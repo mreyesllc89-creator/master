@@ -16,7 +16,7 @@ Every strategy that carries the FlashGold Direction Filter was searched per pair
 | AMVI Full MTF | [AMVI_by_timeframe](AMVI_by_timeframe/README.md#calibration-by-timeframe-on-the-new-data-with-the-direction-as-an-input) | 266,112 | none; the published gold 15m file also loses on this data | BTC 15m, gold 1h |
 | FlashGold v5 (BTCUSD) | [FlashGold_v5_by_timeframe](FlashGold_v5_by_timeframe/README.md#calibration-by-timeframe-with-the-direction-as-an-input) | 223,776 | none | gold 30m normal |
 
-Each page also has the results by timeframe at the file's own defaults, normal against inverted, both as TradingView shows them and with fills checked on 1-minute candles and realistic costs.
+Each page also has the results by timeframe at the file's own defaults, normal against inverted, both as TradingView shows them and with fills checked on 1-minute candles and realistic costs. All of those default results are collected in one report: [PERFORMANCE_BY_TIMEFRAME.md](PERFORMANCE_BY_TIMEFRAME.md).
 
 ## How it was done
 
