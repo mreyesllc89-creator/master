@@ -28,6 +28,7 @@ Bold = profitable in both halves (a half shown as +0.00% is positive but under 0
 | [FlashGold Direction Strategy](FlashGold_Direction_Strategy_by_timeframe/README.md) | -100.0% / -100.0% | -100.0% / -100.0% | -99.8% / -99.7% | -98.3% / -95.3% | -80.6% / -44.4% | -52.2% / -36.6% | -9.2% / -12.0% |
 | [AMVI Full MTF](AMVI_by_timeframe/README.md#results-by-timeframe-on-new-data-normal-vs-inverted) | -3.3% / -4.9% | -1.1% / -1.1% | -4.2% / -3.3% | -4.5% / +3.4% | -4.8% / **+3.6%** | **+3.4%** / -2.1% | +1.3% / **+1.0%** |
 | [FlashGold v5 (BTCUSD)](FlashGold_v5_by_timeframe/README.md) | -10,939R / -61,327R | -4,244R / -23,370R | -1,055R / -8,488R | -250R / -3,834R | no trades | -24.2R / -331R | +155R / -317R |
+| [Triple RSI Pullback](TripleRSI_Pullback_by_timeframe/README.md#normal-vs-inverted-at-the-defaults) | -76.4% / -83.6% | -12.3% / -12.5% | -1.6% / -13.1% | -14.2% / +3.2% | +4.8% / -12.1% | **+5.4%** / -9.7% | **+5.3%** / -7.7% |
 
 ### XAUUSD
 
@@ -42,6 +43,7 @@ Bold = profitable in both halves (a half shown as +0.00% is positive but under 0
 | [FlashGold Direction Strategy](FlashGold_Direction_Strategy_by_timeframe/README.md) | -100.0% / -100.0% | -100.0% / -100.0% | -99.8% / -99.4% | -96.3% / -92.1% | -60.0% / -59.7% | -50.6% / -24.5% | -28.3% / -2.7% |
 | [AMVI Full MTF](AMVI_by_timeframe/README.md#results-by-timeframe-on-new-data-normal-vs-inverted) | -0.69% / -0.44% | -0.35% / -0.50% | -0.21% / -0.30% | -0.35% / -0.35% | -0.47% / -0.52% | -0.04% / -0.43% | -0.03% / -0.44% |
 | [FlashGold v5 (BTCUSD)](FlashGold_v5_by_timeframe/README.md) | -24.3R / -17.9R | -22.0R / -7.6R | -14.9R / -2.7R | +1.3R / -10.3R | no trades | -1.1R / +0.1R | +1.7R / -3.7R |
+| [Triple RSI Pullback](TripleRSI_Pullback_by_timeframe/README.md#normal-vs-inverted-at-the-defaults) | -27.7% / -35.4% | -2.1% / -3.0% | -0.25% / -3.3% | -0.87% / -2.4% | -2.0% / +0.30% | -1.7% / +0.47% | -0.95% / +0.04% |
 
 ## By strategy
 
@@ -296,4 +298,32 @@ File: [`FlashGold_v5_Strategy_BTCUSD_FGF.pine`](FlashGold_v5_Strategy_BTCUSD_FGF
 | 1h | 0 / 0 | no trades | | | | | |
 | 2h | 63 / 65 | -1.1R / +0.1R | -1.0R / -0.0R | +2.0R / -1.9R | 0.94 / 1.00 | 43% / 57% | -1.7R / -0.4R |
 | 4h | 28 / 37 | +1.7R / -3.7R | +1.7R / -0.1R | -2.2R / -1.5R | 1.19 / 0.76 | 46% / 54% | +1.4R / -4.0R |
+
+### Triple RSI Pullback
+
+File: [`Triple_RSI_Pullback_Strategy_FGF.pine`](Triple_RSI_Pullback_Strategy_FGF.pine). Defaults: 100% of equity per trade on a 10,000 account; buy when RSI(5) is below 30 after three falls, sell when RSI is above 50; no stop or target; filter on. Full page: [TripleRSI_Pullback_by_timeframe/README.md](TripleRSI_Pullback_by_timeframe/README.md#normal-vs-inverted-at-the-defaults).
+
+#### BTCUSD
+
+| TF | Trades N / I | Realistic net N / I | Halves normal | Halves inverted | PF N / I | Win % N / I | Max drawdown N / I | TradingView net N / I |
+|---|---|---|---|---|---|---|---|---|
+| 1m | 4,025 / 4,025 | -76.4% / -83.6% | -49.2% / -53.4% | -62.1% / -56.6% | 0.43 / 0.40 | 42% / 22% | 76.5% / 83.8% | -46.6% / -62.9% |
+| 5m | 326 / 326 | -12.3% / -12.5% | -8.8% / -3.9% | -5.0% / -7.9% | 0.60 / 0.65 | 58% / 29% | 13.3% / 13.3% | -6.3% / -6.5% |
+| 15m | 187 / 187 | -1.6% / -13.1% | +4.1% / -5.5% | -11.6% / -1.7% | 0.95 / 0.62 | 65% / 27% | 9.2% / 18.9% | +2.2% / -9.8% |
+| 30m | 140 / 140 | -14.2% / +3.2% | -9.2% / -5.6% | +3.3% / -0.09% | 0.64 / 1.09 | 61% / 35% | 15.7% / 10.7% | -11.8% / +6.2% |
+| 1h | 85 / 85 | +4.8% / -12.1% | +9.3% / -4.1% | -13.4% / +1.5% | 1.17 / 0.64 | 61% / 34% | 8.7% / 21.3% | +6.6% / -10.6% |
+| 2h | 51 / 51 | +5.4% / -9.7% | +2.8% / +2.5% | -5.7% / -4.2% | 1.23 / 0.67 | 61% / 39% | 7.8% / 13.2% | +6.5% / -8.7% |
+| 4h | 27 / 27 | +5.3% / -7.7% | +0.48% / +4.8% | -2.1% / -5.8% | 1.35 / 0.64 | 63% / 33% | 9.6% / 15.3% | +5.9% / -7.2% |
+
+#### XAUUSD
+
+| TF | Trades N / I | Realistic net N / I | Halves normal | Halves inverted | PF N / I | Win % N / I | Max drawdown N / I | TradingView net N / I |
+|---|---|---|---|---|---|---|---|---|
+| 1m | 1,751 / 1,751 | -27.7% / -35.4% | -15.6% / -14.4% | -20.8% / -18.5% | 0.18 / 0.22 | 24% / 14% | 27.8% / 35.6% | -23.5% / -31.9% |
+| 5m | 117 / 117 | -2.1% / -3.0% | -0.95% / -1.1% | -2.0% / -1.0% | 0.46 / 0.44 | 48% / 20% | 2.3% / 3.3% | -1.7% / -2.6% |
+| 15m | 81 / 81 | -0.25% / -3.3% | -1.1% / +0.80% | -0.53% / -2.7% | 0.93 / 0.47 | 68% / 21% | 1.8% / 4.2% | -0.00% / -3.0% |
+| 30m | 74 / 74 | -0.87% / -2.4% | -0.83% / -0.04% | -0.86% / -1.5% | 0.86 / 0.69 | 64% / 31% | 2.5% / 4.1% | -0.64% / -2.1% |
+| 1h | 43 / 43 | -2.0% / +0.30% | +0.75% / -2.8% | -1.9% / +2.3% | 0.69 / 1.05 | 56% / 37% | 4.3% / 3.4% | -1.9% / +0.44% |
+| 2h | 28 / 28 | -1.7% / +0.47% | +0.34% / -2.0% | -1.1% / +1.6% | 0.72 / 1.09 | 61% / 39% | 3.5% / 4.5% | -1.6% / +0.56% |
+| 4h | 18 / 18 | -0.95% / +0.04% | -0.74% / -0.21% | -0.00% / +0.04% | 0.77 / 1.01 | 67% / 33% | 3.0% / 3.4% | -0.89% / +0.10% |
 

@@ -34,6 +34,9 @@ S = [
     dict(key='fgv5', name='FlashGold v5 (BTCUSD)', file='FlashGold_v5_Strategy_BTCUSD_FGF.pine', flt='on', unit='R',
          page='FlashGold_v5_by_timeframe/README.md',
          money='a fixed 10 units on a 100,000 account with no margin, so results are in R (1R = the $30 stop x 10 units = $300); filter on.'),
+    dict(key='trsi', name='Triple RSI Pullback', file='Triple_RSI_Pullback_Strategy_FGF.pine', flt='on', unit='%',
+         page='TripleRSI_Pullback_by_timeframe/README.md#normal-vs-inverted-at-the-defaults',
+         money='100% of equity per trade on a 10,000 account; buy when RSI(5) is below 30 after three falls, sell when RSI is above 50; no stop or target; filter on.'),
 ]
 
 
