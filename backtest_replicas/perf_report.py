@@ -107,7 +107,7 @@ P('- **Data.** BTCUSD: Bitstamp, 2024-11-17 to 2026-11-17 (2 years). XAUUSD: Duk
 P('- **"Realistic"** = stop, target and trailing checked on 1-minute candles, with costs: gold $0.30 per ounce per round trip, BTC 0.02% per side + $0.20. This is the figure to trust.')
 P('- **"TradingView"** = what TradingView\'s Strategy Tester should show with the file\'s own Properties and no Bar Magnifier.')
 P('- **Halves** = the trades entered in each half of the window, each half from a fresh start. A real edge should be positive in both.')
-P('- **Calibration.** Each strategy\'s inputs were also searched per timeframe, with the direction as an input (2,434,321 backtests). No setting survived on any timeframe (two ApexForge settings passed the selection rule and were refuted by independent reviews). See [CALIBRATION_SUMMARY.md](CALIBRATION_SUMMARY.md).')
+P('- **Calibration.** Each strategy\'s inputs were also searched per timeframe, with the direction as an input (2,756,881 backtests). No setting survived on any timeframe (two ApexForge settings and one Triple RSI setting passed the selection rule and were refuted by independent reviews). See [CALIBRATION_SUMMARY.md](CALIBRATION_SUMMARY.md).')
 P('- Nothing was compiled or run in TradingView. The results come from Python replicas of each Pine file (two independent builds each, audited; code in [backtest_replicas](backtest_replicas/README.md)).')
 P('')
 P('## Overview: realistic net result, normal / inverted')

@@ -1,8 +1,8 @@
 # Calibration of every strategy, with the direction as an input
 
-Every strategy that carries the FlashGold Direction Filter was searched per pair (BTCUSD, XAUUSD) and per timeframe (1m to 4h). The search covered the strategy's own inputs, the filter, and the Update 1 option "Inverted direction" (or the file's own "Trade direction: Inverted"): 2,434,321 backtests in all.
+Every strategy that carries the FlashGold Direction Filter was searched per pair (BTCUSD, XAUUSD) and per timeframe (1m to 4h). The search covered the strategy's own inputs, the filter, and the Update 1 option "Inverted direction" (or the file's own "Trade direction: Inverted"): 2,756,881 backtests in all.
 
-**Result: no strategy has a setting that passes on any timeframe, in either direction.** No per-timeframe file was made from this search.
+**Result: no strategy has a setting that survives on any timeframe, in either direction.** Three settings passed the selection rule (ApexForge BTC 5m inverted and BTC 4h, Triple RSI BTC 2h normal), and independent reviews refuted all three. No per-timeframe file was made from this search.
 
 | Strategy | Results by timeframe and calibration | Backtests | Verdict | Closest cell |
 |---|---|---|---|---|
@@ -15,6 +15,7 @@ Every strategy that carries the FlashGold Direction Filter was searched per pair
 | GVLiveV2 | [GVLiveV2_by_timeframe](GVLiveV2_by_timeframe/README.md#calibration-by-timeframe-on-the-new-data-with-the-direction-as-an-input) | 290,304 | none | BTC 4h normal |
 | AMVI Full MTF | [AMVI_by_timeframe](AMVI_by_timeframe/README.md#calibration-by-timeframe-on-the-new-data-with-the-direction-as-an-input) | 266,112 | none; the published gold 15m file also loses on this data | BTC 15m, gold 1h |
 | FlashGold v5 (BTCUSD) | [FlashGold_v5_by_timeframe](FlashGold_v5_by_timeframe/README.md#calibration-by-timeframe-with-the-direction-as-an-input) | 223,776 | none | gold 30m normal |
+| Triple RSI Pullback | [TripleRSI_Pullback_by_timeframe](TripleRSI_Pullback_by_timeframe/README.md#calibration-by-timeframe-with-the-direction-as-an-input) | 322,560 | none: BTC 2h (normal) passed the rule but was refuted by two independent reviews (no better than chance, losing in earlier BTC years) | BTC 2h normal |
 
 Each page also has the results by timeframe at the file's own defaults, normal against inverted, both as TradingView shows them and with fills checked on 1-minute candles and realistic costs. All of those default results are collected in one report: [PERFORMANCE_BY_TIMEFRAME.md](PERFORMANCE_BY_TIMEFRAME.md).
 
@@ -24,7 +25,7 @@ Each page also has the results by timeframe at the file's own defaults, normal a
 - **Replicas.** TradingView cannot be run here, so each Pine file was rebuilt in Python twice, independently. The two builds were compared trade by trade until they agreed, and then an auditor checked them against the Pine line by line. The code is in [backtest_replicas](backtest_replicas/README.md).
 - **Scoring.** Every setting was scored on 1-minute fills with costs (gold $0.30 per ounce per round trip; BTC 0.02% per side + $0.20), on the two halves of the window separately.
 - **The rule, fixed before looking.** A setting must be profitable in both halves and sit among good neighbours. The 40 best settings of one half must also hold up on the other half, in both directions. The setting must beat the same setting with the direction flipped, and survive stressed costs. Last, a setting chosen on one half alone must be profitable on the other. The full rule and its independent audit are on the [ApexForge / HRD page](ApexForge_HRD_by_timeframe/README.md#the-rule-rule-c).
-- **What a pass would have meant.** With no edge in the data, the rule still passes 2% to 19% of the time per cell. So a pass is only a reason for independent reviewers to attack a setting, never a reason to trade it. The two ApexForge settings that passed were refuted that way.
+- **What a pass would have meant.** With no edge in the data, the rule still passes 2% to 19% of the time per cell. So a pass is only a reason for independent reviewers to attack a setting, never a reason to trade it. The three settings that passed (two ApexForge, one Triple RSI) were refuted that way.
 
 ## What it means
 
