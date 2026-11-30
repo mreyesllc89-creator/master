@@ -54,5 +54,6 @@ you paste a file, send it over.
 | DannyPhantomFX V10.21.1 LiveSafe | [DannyPhantomFX_V10_21_1_LiveSafe_FGF.pine](DannyPhantomFX_V10_21_1_LiveSafe_FGF.pine) and the 7 per-timeframe files in [DannyPhantomFX_by_timeframe/](DannyPhantomFX_by_timeframe/) |
 | AMVI Full MTF (already had "Trade direction: Inverted") | [AMVI_Full_MTF_Strategy_FGF.pine](AMVI_Full_MTF_Strategy_FGF.pine) and [AMVI_by_timeframe/AMVI_FGF_XAUUSD_15m.pine](AMVI_by_timeframe/AMVI_FGF_XAUUSD_15m.pine) |
 | FlashGold Direction Strategy (already had "Trade direction: Inverted") | [FlashGold_Direction_Strategy.pine](FlashGold_Direction_Strategy.pine) |
+| Triple RSI Pullback (added 2026-11-30, with Update 1 built in) | [Triple_RSI_Pullback_Strategy_FGF.pine](Triple_RSI_Pullback_Strategy_FGF.pine) |
 
 That is every strategy in this repository that carries the direction filter. The originals you pasted (the files without `_FGF` in the name) are untouched.
