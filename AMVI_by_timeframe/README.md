@@ -93,6 +93,11 @@ This section is separate from everything above, which was calibrated earlier on 
 
 **It loses on this data, in both halves.** This is a different feed and an older period than the one it was calibrated on, so it is a genuine out-of-sample test, and the file did not pass it. The same inputs in the normal direction are positive overall but lose in the second half. Treat the published file's record with caution until it is checked on recent gold data. The file's header now carries a warning saying so (comment lines only; no code, input or default changed).
 
+### Risk-sized copy and the one-trade-per-candle copy (2026-12-06)
+
+- [`AMVI_FGF_XAUUSD_15m_risk_sized.pine`](AMVI_FGF_XAUUSD_15m_risk_sized.pine): the risk-sized version you pasted, stored as given. Same inputs and trades as the 15m file above; each trade risks 1% of equity at the 1-ATR stop (up to 50 oz), so it trades far larger than 10% of equity and the -0.72% loss above would be many times bigger in % of equity.
+- [`AMVI_FGF_XAUUSD_15m_risk_sized_1trade_per_candle.pine`](AMVI_FGF_XAUUSD_15m_risk_sized_1trade_per_candle.pine): the same file with at most one new trade per candle. Entries are decided only on the candle's closing calculation and at most one entry order is sent per candle; the order fills at the next candle's open. With TradingView's default Properties the backtest is unchanged (on history the script already ran once per candle at its close). Live with "Recalculate: On every tick" on, entries no longer fire mid-candle and a trade stopped out mid-candle is not re-entered on that candle. Keep "Recalculate: After order is filled" off. A Data Window row, "Most entries on one candle", should never exceed 1. The changes are listed in its header; no input or default changed. Neither file was compiled or run in TradingView.
+
 ### What it shows
 
 - **Five rows are profitable in both halves with realistic costs.** On BTC: 1h inverted with the filter (+3.6%, 288 trades), 2h normal with the filter (+3.4%, 206 trades), 4h inverted with the filter (+1.0%, 125 trades) and 4h inverted from the EMA (+1.8%, 149 trades, second half +0.1%). On gold: 4h inverted from the EMA (+0.3%, 51 trades). All are single default runs, small and not hold-out tested.
