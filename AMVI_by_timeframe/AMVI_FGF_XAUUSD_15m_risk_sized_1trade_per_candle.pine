@@ -62,6 +62,64 @@
 //   TradingView. Changed lines: this block, the title and short title, and the
 //   lines marked "1/C v2". No input or default changed.
 // -------------------------------------------------------------------------------------
+// v3 (2026-12-13): A FILTER TIMEFRAME AT OR BELOW THE CHART TIMEFRAME CAN TRADE
+//   Why: in v2, a Filter timeframe at or below the chart timeframe (for example 1m
+//   on a 5m chart) allowed no trade with this file's filter inputs ("Signal
+//   close", no-trade band 0.5 ATR, "Allow any combo" on, burst gate off): 0 buy
+//   and 0 sell permissions in 60 days of BTC 5m with a 1m filter. The filter then
+//   signals on nearly every filter candle and puts the level on that candle's
+//   close. One filter candle closes together with each chart candle, so
+//   at the chart candle's close the level almost always equals the close and
+//   price sits inside the no-trade band. Live with "On every tick", the file
+//   without 1/C saw the previous filter candle's level on every tick before the
+//   close.
+//   v3: with such a Filter timeframe and Check price on "Tick" or "Candle close",
+//   a closed candle is judged one millisecond before its close, as a live tick
+//   just before the close saw it: against the level, direction and band left by
+//   the filter candles that closed before the chart candle's last one, with the
+//   closing price. Entries are still decided and sent only at the candle's close,
+//   at most one per candle.
+//    - Changed: every backtest with the filter on, such a Filter timeframe and
+//      Check price on "Tick" or "Candle close", whatever the other inputs. With a
+//      no-trade band of 0, v2 allowed the signal's own side at the level; v3
+//      compares price with the earlier level. "Permission lasts: Candles" still
+//      counts from the signal candle (1 = the signal candle only), but a closed
+//      candle is now judged in a filter candle after the signal, so Candles = 1
+//      allows nothing and Candles = N covers the N - 1 filter candles after it
+//      (use 2 or more, or "Until next signal"). "Minutes" ends 1 ms later.
+//    - Unchanged: Filter timeframes above the chart timeframe, and Check price on
+//      "Candle open". With the default inputs (Filter timeframe 60) the backtest
+//      is unchanged on charts below 1 hour (15m, 5m). On a 1-hour or higher chart,
+//      or with Filter timeframe "Chart", v3 changes it (v2 could not trade there).
+//    - Live: on the closing update of a realtime candle TradingView does not
+//      document which filter candle a lower-timeframe request returns. v3 reads
+//      the same filter candle as the backtest whether the request still returns
+//      the candle closing with the chart candle or has already moved one candle
+//      on (fr, the candle two back, was added to the request for this). The Data
+//      Window row starting "1/C v3 check" shows how many filter candles after the
+//      chart candle's close the request's latest filter candle closes: 0 on
+//      history (-1 where the feed has no filter candle closing with the chart
+//      candle; a fraction when the Filter timeframe does not divide the chart
+//      timeframe; empty when v3 does not apply). On a candle that closed live,
+//      -1 to 1 means the backtest's decision. 2 or more means the request had
+//      moved two or more filter candles on, or no filter candle traded right
+//      after the close (a session break, a quiet market): that candle gets the
+//      backtest's decision or no entry, never a different one (a signal on a
+//      filter candle closing at or after the chart close is not armed at the
+//      clock). Below -1 the request lagged and the decision can differ (as in
+//      v2). Check it on candles that closed live, before reloading the chart.
+//    - With Check price on "Candle close" and "On every tick", the live candle's
+//      shading, level line and status box can show the previous filter candle's
+//      level from the candle's second filter candle on. Orders are not affected.
+//    - On closed candles the status box, level line and signal marks show the
+//      filter candle the gate uses (the one before the last).
+//    - Keep Parent obedience timeframe equal to the Filter timeframe (for a 1m
+//      filter: 1). A parent above the filter stops the script (v2 check).
+//   Changed lines: this block, the title and short title, and the lines marked
+//   "1/C v3" (the filter's clock, its candle pick, the request, and one Data
+//   Window row). No input or default changed. Nothing was compiled or run in
+//   TradingView.
+// -------------------------------------------------------------------------------------
 // WARNING (2026-11-27): THIS SETTING LOST MONEY ON OTHER GOLD DATA.
 //   With exactly these inputs on Dukascopy XAUUSD 15m, 2017-01-02 to 2018-06-19 (a
 //   different feed and period, never used to choose it), it lost in both halves:
@@ -155,7 +213,7 @@
 //  - R results above do not depend on size. The % figures above were measured
 //    at the former size, 10% of equity per trade.
 // =====================================================================================
-strategy("AMVI FGF Inverted | XAUUSD 15m (calibrated, risk-sized, 1 trade per candle v2)", shorttitle="AMVI XAU15 INV 1/C v2", overlay=false, precision=2,
+strategy("AMVI FGF Inverted | XAUUSD 15m (calibrated, risk-sized, 1 trade per candle v3)", shorttitle="AMVI XAU15 INV 1/C v3", overlay=false, precision=2,
      initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=1,
      commission_type=strategy.commission.percent, commission_value=0.04, slippage=1, pyramiding=0,
      margin_long=1, margin_short=1, calc_on_every_tick=false, calc_on_order_fills=false)
@@ -554,17 +612,17 @@ fgfScore(float aPx, int aDir, int aBar) =>
     [l1, lh, s1, sh, r1, rh, ln]
 
 // Each filter candle sends its arm, its conditions, its index, open and close
-// time, and the arm, conditions and close time of the candle before it. An
-// arm is used only once the candle that made it has closed by this chart's
+// time, and the arm, conditions and close time of the candle before it (1/C v3:
+// and of the candle two back, fr; see fgfSelC). An arm is used only once the candle that made it has closed by this chart's
 // clock, so the forming filter candle is never read and nothing repaints.
 fgfRead() =>
     [sBuy, sSell, sPx, sPar, sAl, sAc] = fgfSignal(fgfTfSec)
     float fAtr = ta.atr(14)
     [aAt, aBar, aPx, aDir, aId, aAtr] = fgfArm(sBuy, sSell, sPx, fAtr)
     [cL1, cLh, cS1, cSh, cR1, cRh, cN] = fgfScore(aPx, aDir, aBar)
-    [aAt, aBar, aPx, aDir, aId, sPar, sAl, sAc, bar_index, time, nz(time_close, time), aAt[1], aBar[1], aPx[1], aDir[1], aId[1], sPar[1], sAl[1], sAc[1], nz(time_close[1], time[1]), cL1, cLh, cS1, cSh, cR1, cRh, cN, cL1[1], cLh[1], cS1[1], cSh[1], cR1[1], cRh[1], cN[1], aAtr, aAtr[1]]
+    [aAt, aBar, aPx, aDir, aId, sPar, sAl, sAc, bar_index, time, nz(time_close, time), aAt[1], aBar[1], aPx[1], aDir[1], aId[1], sPar[1], sAl[1], sAc[1], nz(time_close[1], time[1]), cL1, cLh, cS1, cSh, cR1, cRh, cN, cL1[1], cLh[1], cS1[1], cSh[1], cR1[1], cRh[1], cN[1], aAtr, aAtr[1], aAt[2], aBar[2], aPx[2], aDir[2], aId[2], sPar[2], sAl[2], sAc[2], nz(time_close[2], time[2]), cL1[2], cLh[2], cS1[2], cSh[2], cR1[2], cRh[2], cN[2], aAtr[2]]   // 1/C v3: the candle two back (fr) appended
 
-[fpAt, fpBar, fpPx, fpDir, fpId, fpPar, fpAl, fpAc, fpIdx, fpOpen, fpClose, fqAt, fqBar, fqPx, fqDir, fqId, fqPar, fqAl, fqAc, fqClose, fpL1, fpLh, fpS1, fpSh, fpR1, fpRh, fpN, fqL1, fqLh, fqS1, fqSh, fqR1, fqRh, fqN, fpAtr, fqAtr] = request.security(syminfo.tickerid, fgfTfEff, fgfRead(), barmerge.gaps_off, barmerge.lookahead_off)
+[fpAt, fpBar, fpPx, fpDir, fpId, fpPar, fpAl, fpAc, fpIdx, fpOpen, fpClose, fqAt, fqBar, fqPx, fqDir, fqId, fqPar, fqAl, fqAc, fqClose, fpL1, fpLh, fpS1, fpSh, fpR1, fpRh, fpN, fqL1, fqLh, fqS1, fqSh, fqR1, fqRh, fqN, fpAtr, fqAtr, frAt, frBar, frPx, frDir, frId, frPar, frAl, frAc, frClose, frL1, frLh, frS1, frSh, frR1, frRh, frN, frAtr] = request.security(syminfo.tickerid, fgfTfEff, fgfRead(), barmerge.gaps_off, barmerge.lookahead_off)   // 1/C v3: fr* appended
 
 fgfTfText(string tf) =>
     int sec = timeframe.in_seconds(tf)
@@ -572,10 +630,12 @@ fgfTfText(string tf) =>
 string fgfTfTag = fgfTfText(fgfTfEff)
 
 // Clock: the moment a bar is judged ("Check price on").
-//   Tick          a closed bar at its close time; the live bar at the real
+//   Tick          a closed bar at its close time (1/C v3: 1 ms before it when
+//                 the filter timeframe is at or below the chart's); the live bar at the real
 //                 clock (every tick), kept inside the bar.
 //   Candle open   every bar at its open time (fixed from its first tick).
-//   Candle close  a closed bar at its close time; the live bar at its open
+//   Candle close  a closed bar at its close time (1/C v3: 1 ms before it, as
+//                 for Tick); the live bar at its open
 //                 time, with the last closed candle's close (see fgfValue).
 // Closed bars never repaint in any mode.
 bool fgfLiveBar = not barstate.isconfirmed
@@ -584,7 +644,16 @@ bool fgfAtOpen  = fgfCheck == "Candle open" or (fgfCheck == "Candle close" and f
 // real clock never reaches the bar's close, nor the close of the filter
 // candle still forming (fp on a live bar), so a filter candle is never read
 // before its data has closed (delayed data, late ticks).
-int  fgfClockC  = fgfLiveBar ? math.max(time, math.min(timenow, nz(time_close, timenow + 1) - 1, nz(fpClose, timenow + 1) - 1)) : nz(time_close, time)
+// 1/C v3  A filter timeframe at or below the chart timeframe closes a filter
+// 1/C v3  candle together with every chart candle. When that candle signals
+// 1/C v3  (nearly always with "Allow any combo") "Signal close" puts the level
+// 1/C v3  on the closing price, so at the close itself price sits inside the no-trade
+// 1/C v3  band. A closed chart candle is then judged one millisecond before its
+// 1/C v3  close, against the arm of the filter candles that closed before the
+// 1/C v3  last one: the reading a live tick just before the close had. "Candle
+// 1/C v3  open" and filter timeframes above the chart timeframe are unchanged.
+bool fgfPreClose = not fgfLiveBar and fgfCheck != "Candle open" and not na(time_close) and fgfTfSec <= timeframe.in_seconds(timeframe.period)   // 1/C v3
+int  fgfClockC  = fgfLiveBar ? math.max(time, math.min(timenow, nz(time_close, timenow + 1) - 1, nz(fpClose, timenow + 1) - 1)) : nz(time_close, time) - (fgfPreClose ? 1 : 0)   // 1/C v3: "- (fgfPreClose ? 1 : 0)" added
 fgfClock = fgfAtOpen ? time : fgfClockC
 
 // The arm in force = the latest filter candle closed by the clock:
@@ -595,55 +664,61 @@ fgfClock = fgfAtOpen ? time : fgfClockC
 //      candle closed by this bar's open, as none closes between the two;
 //      its index is judged at this bar's open (after a session gap, the
 //      next candle)
-int fgfSelC = fgfClockC >= fpClose ? 1 : 2
+// 1/C v3  3  the candle before fq (fr): only with fgfPreClose, when the request
+// 1/C v3     has already moved on to the next filter candle at a live close (fq
+// 1/C v3     then closes at the chart close itself), so live reads the same arm
+// 1/C v3     as the backtest. Never on history. Further ahead, fr closes at or
+// 1/C v3     after the chart close: a signal there is not armed at the clock, so
+// 1/C v3     the candle gets the backtest's decision or none, never another.
+int fgfSelC = fgfClockC >= fpClose ? 1 : fgfPreClose and fgfClockC < fqClose ? 3 : 2   // 1/C v3: branch 3 added
 int fgfSel  = fgfAtOpen ? (fpClose <= time ? 1 : fqClose <= time ? 2 : 0) : fgfSelC
 // the close-time pick of every bar, kept for the next bar's open (fgfSel 0)
-int   fgfCAt  = fgfSelC == 1 ? fpAt  : fqAt
-int   fgfCBar = fgfSelC == 1 ? fpBar : fqBar
-float fgfCPx  = fgfSelC == 1 ? fpPx  : fqPx
-int   fgfCDir = fgfSelC == 1 ? fpDir : fqDir
-int   fgfCId  = fgfSelC == 1 ? fpId  : fqId
-int   fgfCPar = fgfSelC == 1 ? fpPar : fqPar
-int   fgfCAl  = fgfSelC == 1 ? fpAl  : fqAl
-int   fgfCAc  = fgfSelC == 1 ? fpAc  : fqAc
+int   fgfCAt  = fgfSelC == 1 ? fpAt  : fgfSelC == 2 ? fqAt : frAt   // 1/C v3: fr added
+int   fgfCBar = fgfSelC == 1 ? fpBar : fgfSelC == 2 ? fqBar : frBar   // 1/C v3: fr added
+float fgfCPx  = fgfSelC == 1 ? fpPx  : fgfSelC == 2 ? fqPx : frPx   // 1/C v3: fr added
+int   fgfCDir = fgfSelC == 1 ? fpDir : fgfSelC == 2 ? fqDir : frDir   // 1/C v3: fr added
+int   fgfCId  = fgfSelC == 1 ? fpId  : fgfSelC == 2 ? fqId : frId   // 1/C v3: fr added
+int   fgfCPar = fgfSelC == 1 ? fpPar : fgfSelC == 2 ? fqPar : frPar   // 1/C v3: fr added
+int   fgfCAl  = fgfSelC == 1 ? fpAl  : fgfSelC == 2 ? fqAl : frAl   // 1/C v3: fr added
+int   fgfCAc  = fgfSelC == 1 ? fpAc  : fgfSelC == 2 ? fqAc : frAc   // 1/C v3: fr added
 // The filter candle the clock falls in (Candles mode): the picked candle when
 // it closes exactly at the clock, else the one after it.
-int   fgfCIdx = fgfSelC == 1 ? (fgfClockC == fpClose ? fpIdx : fpIdx + 1) : (fgfClockC == fqClose ? fpIdx - 1 : fpIdx)
+int   fgfCIdx = fgfSelC == 1 ? (fgfClockC == fpClose ? fpIdx : fpIdx + 1) : fgfSelC == 2 ? (fgfClockC == fqClose ? fpIdx - 1 : fpIdx) : (fgfClockC == frClose ? fpIdx - 2 : fpIdx - 1)   // 1/C v3: fr added
 // the picked candle itself and its close, for the next bar's open (fgfSel 0)
-int   fgfCK      = fgfSelC == 1 ? fpIdx : fpIdx - 1
-int   fgfCKClose = fgfSelC == 1 ? fpClose : fqClose
+int   fgfCK      = fgfSelC == 1 ? fpIdx : fgfSelC == 2 ? fpIdx - 1 : fpIdx - 2   // 1/C v3: fr added
+int   fgfCKClose = fgfSelC == 1 ? fpClose : fgfSelC == 2 ? fqClose : frClose   // 1/C v3: fr added
 
-int   fgfSigAt  = fgfSel == 1 ? fpAt  : fgfSel == 2 ? fqAt  : fgfCAt[1]
-int   fgfSigBar = fgfSel == 1 ? fpBar : fgfSel == 2 ? fqBar : fgfCBar[1]
-float fgfLevel  = fgfSel == 1 ? fpPx  : fgfSel == 2 ? fqPx  : fgfCPx[1]
-int   fgfSigDir = nz(fgfSel == 1 ? fpDir : fgfSel == 2 ? fqDir : fgfCDir[1])
+int   fgfSigAt  = fgfSel == 1 ? fpAt  : fgfSel == 2 ? fqAt  : fgfSel == 3 ? frAt : fgfCAt[1]   // 1/C v3: fr added
+int   fgfSigBar = fgfSel == 1 ? fpBar : fgfSel == 2 ? fqBar : fgfSel == 3 ? frBar : fgfCBar[1]   // 1/C v3: fr added
+float fgfLevel  = fgfSel == 1 ? fpPx  : fgfSel == 2 ? fqPx  : fgfSel == 3 ? frPx : fgfCPx[1]   // 1/C v3: fr added
+int   fgfSigDir = nz(fgfSel == 1 ? fpDir : fgfSel == 2 ? fqDir : fgfSel == 3 ? frDir : fgfCDir[1])   // 1/C v3: fr added
 // the ATR(14) of the signal candle (the no-trade band's unit)
-float fgfCAtr   = fgfSelC == 1 ? fpAtr : fqAtr
-float fgfSigAtr = fgfSel == 1 ? fpAtr : fgfSel == 2 ? fqAtr : fgfCAtr[1]
-int   fgfSigId  = nz(fgfSel == 1 ? fpId  : fgfSel == 2 ? fqId  : fgfCId[1])
+float fgfCAtr   = fgfSelC == 1 ? fpAtr : fgfSelC == 2 ? fqAtr : frAtr   // 1/C v3: fr added
+float fgfSigAtr = fgfSel == 1 ? fpAtr : fgfSel == 2 ? fqAtr : fgfSel == 3 ? frAtr : fgfCAtr[1]   // 1/C v3: fr added
+int   fgfSigId  = nz(fgfSel == 1 ? fpId  : fgfSel == 2 ? fqId  : fgfSel == 3 ? frId : fgfCId[1])   // 1/C v3: fr added
 // The conditions of the last closed filter candle (status box).
-int   fgfPar    = fgfSel == 1 ? fpPar : fgfSel == 2 ? fqPar : fgfCPar[1]
-int   fgfAl     = fgfSel == 1 ? fpAl  : fgfSel == 2 ? fqAl  : fgfCAl[1]
-int   fgfAc     = fgfSel == 1 ? fpAc  : fgfSel == 2 ? fqAc  : fgfCAc[1]
+int   fgfPar    = fgfSel == 1 ? fpPar : fgfSel == 2 ? fqPar : fgfSel == 3 ? frPar : fgfCPar[1]   // 1/C v3: fr added
+int   fgfAl     = fgfSel == 1 ? fpAl  : fgfSel == 2 ? fqAl  : fgfSel == 3 ? frAl : fgfCAl[1]   // 1/C v3: fr added
+int   fgfAc     = fgfSel == 1 ? fpAc  : fgfSel == 2 ? fqAc  : fgfSel == 3 ? frAc : fgfCAc[1]   // 1/C v3: fr added
 // The direction score of the last closed filter candle (status box, output).
-fgfPickC(float p, float q) =>
-    fgfSelC == 1 ? p : q
-fgfPick(float p, float q, float cPrev) =>
-    fgfSel == 1 ? p : fgfSel == 2 ? q : cPrev
-float fgsCL1 = fgfPickC(fpL1, fqL1)
-float fgsCLh = fgfPickC(fpLh, fqLh)
-float fgsCS1 = fgfPickC(fpS1, fqS1)
-float fgsCSh = fgfPickC(fpSh, fqSh)
-float fgsCR1 = fgfPickC(fpR1, fqR1)
-float fgsCRh = fgfPickC(fpRh, fqRh)
-float fgsCN  = fgfPickC(fpN, fqN)
-float fgsL1  = fgfPick(fpL1, fqL1, fgsCL1[1])
-float fgsLh  = fgfPick(fpLh, fqLh, fgsCLh[1])
-float fgsS1  = fgfPick(fpS1, fqS1, fgsCS1[1])
-float fgsSh  = fgfPick(fpSh, fqSh, fgsCSh[1])
-float fgsR1  = fgfPick(fpR1, fqR1, fgsCR1[1])
-float fgsRh  = fgfPick(fpRh, fqRh, fgsCRh[1])
-float fgsN   = fgfPick(fpN, fqN, fgsCN[1])
+fgfPickC(float p, float q, float r) =>   // 1/C v3: r (fr) added
+    fgfSelC == 1 ? p : fgfSelC == 2 ? q : r   // 1/C v3
+fgfPick(float p, float q, float r, float cPrev) =>   // 1/C v3: r (fr) added
+    fgfSel == 1 ? p : fgfSel == 2 ? q : fgfSel == 3 ? r : cPrev   // 1/C v3
+float fgsCL1 = fgfPickC(fpL1, fqL1, frL1)   // 1/C v3: fr added
+float fgsCLh = fgfPickC(fpLh, fqLh, frLh)   // 1/C v3: fr added
+float fgsCS1 = fgfPickC(fpS1, fqS1, frS1)   // 1/C v3: fr added
+float fgsCSh = fgfPickC(fpSh, fqSh, frSh)   // 1/C v3: fr added
+float fgsCR1 = fgfPickC(fpR1, fqR1, frR1)   // 1/C v3: fr added
+float fgsCRh = fgfPickC(fpRh, fqRh, frRh)   // 1/C v3: fr added
+float fgsCN  = fgfPickC(fpN, fqN, frN)   // 1/C v3: fr added
+float fgsL1  = fgfPick(fpL1, fqL1, frL1, fgsCL1[1])   // 1/C v3: fr added
+float fgsLh  = fgfPick(fpLh, fqLh, frLh, fgsCLh[1])   // 1/C v3: fr added
+float fgsS1  = fgfPick(fpS1, fqS1, frS1, fgsCS1[1])   // 1/C v3: fr added
+float fgsSh  = fgfPick(fpSh, fqSh, frSh, fgsCSh[1])   // 1/C v3: fr added
+float fgsR1  = fgfPick(fpR1, fqR1, frR1, fgsCR1[1])   // 1/C v3: fr added
+float fgsRh  = fgfPick(fpRh, fqRh, frRh, fgsCRh[1])   // 1/C v3: fr added
+float fgsN   = fgfPick(fpN, fqN, frN, fgsCN[1])   // 1/C v3: fr added
 int   fgfIdx    = not fgfAtOpen ? fgfCIdx : fgfSel == 1 ? (time == fpClose ? fpIdx : fpIdx + 1) : fgfSel == 2 ? (time == fqClose ? fpIdx - 1 : fpIdx) : (time == fgfCKClose[1] ? fgfCK[1] : fgfCK[1] + 1)
 
 // The price compared to the level, at that moment.
@@ -928,6 +1003,7 @@ bool fgdTrigShort = fgdTrig and amviDirDn
 bool fgdTrigNone  = fgdTrig and not amviDirUp and not amviDirDn
 plot(fgfBuyOk  ? 1 : 0, "FGF buy allowed",  display = display.data_window)
 plot(fgfSellOk ? 1 : 0, "FGF sell allowed", display = display.data_window)
+plot(fgfPreClose ? (fpClose - nz(time_close, time)) / (fgfTfSec * 1000.0) : na, "1/C v3 check: filter candles ahead at the close (-1 to 1 = as backtest)", display = display.data_window)   // 1/C v3
 plot(ta.cum(fgdTrig      ? 1 : 0), "FGD triggers",                   display = display.data_window)
 plot(ta.cum(fgdTrigLong  ? 1 : 0), "FGD triggers in BUY ZONE",       display = display.data_window)
 plot(ta.cum(fgdTrigShort ? 1 : 0), "FGD triggers in SELL ZONE",      display = display.data_window)
