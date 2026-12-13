@@ -30,6 +30,38 @@
 //   short title; the strategy() line; the lines marked "1/C" in the STRATEGY ENGINE;
 //   and the check plot. No input or default changed.
 // -------------------------------------------------------------------------------------
+// v2 (2026-12-13): A FORWARD TEST MAKES THE SAME DECISIONS AS THE BACKTEST
+//   Why a forward test could look different: on history TradingView runs a strategy
+//   once per candle, at its close. Live it can also run on every tick ("On every
+//   tick" / "On realtime bar tick") and after every fill ("After order is filled" /
+//   "On order fill"; on history that one replays 4 prices per candle). The file
+//   without 1/C then re-entered after each stop or trail exit inside a live candle.
+//   v2 adds:
+//    - The bracket (stop, target, trail) and the Vol Collapse and Time Stop exits
+//      are also sent only on the candle's closing calculation, as on history. Stops
+//      and trails still fill inside the candle (on real ticks live).
+//    - The script stops with an error message, instead of showing a backtest that a
+//      live run would not repeat, when:
+//      * a historical candle is calculated more than once: turn off Properties ->
+//        "After order is filled" ("On order fill") and "On history bar tick". This
+//        check counts the calculations of a candle with varip; if TradingView does
+//        not let it count them, it never fires, so keep those settings off anyway;
+//      * the filter's Parent obedience timeframe is above its Filter timeframe while
+//        the parent steers signals (trade-zone filter on, or burst gate with "Allow
+//        any combo"): set them equal (a higher parent reads its forming candle live);
+//      * a child zone above the Filter timeframe is used while "Higher-TF zones use
+//        the last CLOSED bar" is off and Minimum child zones aligned > 0: turn it on;
+//      * "Non-Repainting MTF Values" is off while an AMVI timeframe above the chart
+//        timeframe is enabled: turn it on.
+//    - With the default Properties and inputs the backtest is unchanged.
+//   Still different live: fill prices (real ticks against the backtest's assumed
+//   path inside the candle; trailing stops differ most; Bar magnifier brings the
+//   backtest closer), and AMVI timeframes below the chart timeframe (for example
+//   1s-1m on a 5m chart), whose live reading TradingView does not document: if live
+//   and backtest still differ, turn those off. Nothing was compiled or run in
+//   TradingView. Changed lines: this block, the title and short title, and the
+//   lines marked "1/C v2". No input or default changed.
+// -------------------------------------------------------------------------------------
 // WARNING (2026-11-27): THIS SETTING LOST MONEY ON OTHER GOLD DATA.
 //   With exactly these inputs on Dukascopy XAUUSD 15m, 2017-01-02 to 2018-06-19 (a
 //   different feed and period, never used to choose it), it lost in both halves:
@@ -123,7 +155,7 @@
 //  - R results above do not depend on size. The % figures above were measured
 //    at the former size, 10% of equity per trade.
 // =====================================================================================
-strategy("AMVI FGF Inverted | XAUUSD 15m (calibrated, risk-sized, 1 trade per candle)", shorttitle="AMVI XAU15 INV 1/C", overlay=false, precision=2,
+strategy("AMVI FGF Inverted | XAUUSD 15m (calibrated, risk-sized, 1 trade per candle v2)", shorttitle="AMVI XAU15 INV 1/C v2", overlay=false, precision=2,
      initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=1,
      commission_type=strategy.commission.percent, commission_value=0.04, slippage=1, pyramiding=0,
      margin_long=1, margin_short=1, calc_on_every_tick=false, calc_on_order_fills=false)
@@ -923,6 +955,25 @@ f_qty(float stopDistance) =>
 // 0 opens nothing, but still closes an opposite position (its reversal exit).
 float s3Qty      = f_qty(slMult * atrX)
 
+// 1/C v2  Settings under which the backtest would not match a live run stop the
+// 1/C v2  script with a message (see v2 in the header).
+varip int otpcRunBar = -1                                   // 1/C v2
+varip int otpcRuns   = 0                                    // 1/C v2
+otpcRuns   := otpcRunBar == bar_index ? otpcRuns + 1 : 1    // 1/C v2
+otpcRunBar := bar_index                                     // 1/C v2
+if barstate.ishistory and otpcRuns > 1                      // 1/C v2
+    runtime.error("1/C v2: a historical candle was calculated more than once. Turn off Properties > \"After order is filled\" (\"On order fill\") and \"On history bar tick\", so the backtest decides once per candle, like a live run.")
+f_otpcAboveFilter(simple string tf) => timeframe.in_seconds(tf) > fgfTfSec   // 1/C v2
+if barstate.isfirst and fgfOn and (fgfUseZones or (fgfAnyCombo and fgfUseBurst)) and f_otpcAboveFilter(fgfParentTf)   // 1/C v2
+    runtime.error("1/C v2: Parent obedience timeframe is above Filter timeframe, so the filter would read its forming candle live and differ from the backtest. Set Parent obedience timeframe equal to Filter timeframe.")
+bool otpcZoneAbove = (fgfUseZ1 and f_otpcAboveFilter(fgfZTf1)) or (fgfUseZ2 and f_otpcAboveFilter(fgfZTf2)) or (fgfUseZ3 and f_otpcAboveFilter(fgfZTf3)) or (fgfUseZ4 and f_otpcAboveFilter(fgfZTf4)) or (fgfUseZ5 and f_otpcAboveFilter(fgfZTf5)) or (fgfUseZ6 and f_otpcAboveFilter(fgfZTf6))   // 1/C v2
+if barstate.isfirst and fgfOn and fgfUseZones and fgfMinAligned > 0 and not fgfHtfClosed and otpcZoneAbove   // 1/C v2
+    runtime.error("1/C v2: a child zone above Filter timeframe is used with \"Higher-TF zones use the last CLOSED bar\" off, so it would read its forming candle live and differ from the backtest. Turn that setting on.")
+f_otpcAboveChart(simple string tf) => timeframe.in_seconds(tf) > timeframe.in_seconds(timeframe.period)   // 1/C v2
+bool otpcAmviAbove = (en1s and f_otpcAboveChart("1S")) or (en5s and f_otpcAboveChart("5S")) or (en15s and f_otpcAboveChart("15S")) or (en30s and f_otpcAboveChart("30S")) or (en45s and f_otpcAboveChart("45S")) or (en1 and f_otpcAboveChart("1")) or (en5 and f_otpcAboveChart("5")) or (en15 and f_otpcAboveChart("15")) or (en30 and f_otpcAboveChart("30")) or (en60 and f_otpcAboveChart("60")) or (en240 and f_otpcAboveChart("240")) or (enD and f_otpcAboveChart("D"))   // 1/C v2
+if barstate.isfirst and not noRepaint and otpcAmviAbove   // 1/C v2
+    runtime.error("1/C v2: Non-Repainting MTF Values is off, so higher-timeframe AMVI values would read their forming candle live and differ from the backtest. Turn it on.")
+
 // 1/C  One trade per candle: entries are decided only on the candle's closing
 // 1/C  calculation, and at most one entry order is sent per candle (see ONE TRADE PER
 // 1/C  CANDLE in the header). varip keeps the lock across live ticks of one candle.
@@ -973,23 +1024,25 @@ if hasBracket and (strategy.position_size > 0 or enterLong)
     float ep = strategy.position_size > 0 ? strategy.position_avg_price : close
     longSL := slMult > 0 ? ep - entryAtr * slMult : na
     longTP := tpMult > 0 ? ep + entryAtr * tpMult : na
-    strategy.exit("L-Exit", "Long", stop=longSL, limit=longTP, trail_points=trailPts, trail_offset=trailOff,
-         comment_loss="L SL", comment_profit="L TP", comment_trailing="L Trail")
+    if barstate.isconfirmed   // 1/C v2: sent on the candle's close only, as on history
+        strategy.exit("L-Exit", "Long", stop=longSL, limit=longTP, trail_points=trailPts, trail_offset=trailOff,   // 1/C v2: indented
+             comment_loss="L SL", comment_profit="L TP", comment_trailing="L Trail")
 
 if hasBracket and (strategy.position_size < 0 or enterShort)
     float ep = strategy.position_size < 0 ? strategy.position_avg_price : close
     shortSL := slMult > 0 ? ep + entryAtr * slMult : na
     shortTP := tpMult > 0 ? ep - entryAtr * tpMult : na
-    strategy.exit("S-Exit", "Short", stop=shortSL, limit=shortTP, trail_points=trailPts, trail_offset=trailOff,
-         comment_loss="S SL", comment_profit="S TP", comment_trailing="S Trail")
+    if barstate.isconfirmed   // 1/C v2: sent on the candle's close only, as on history
+        strategy.exit("S-Exit", "Short", stop=shortSL, limit=shortTP, trail_points=trailPts, trail_offset=trailOff,   // 1/C v2: indented
+             comment_loss="S SL", comment_profit="S TP", comment_trailing="S Trail")
 
 // Volatility collapse exit (crossunder computed every bar for consistent history)
 bool volCollapse = ta.crossunder(avgAmvi, lowVolThreshold)
-if useVolExit and strategy.position_size != 0 and volCollapse
+if barstate.isconfirmed and useVolExit and strategy.position_size != 0 and volCollapse   // 1/C v2: barstate.isconfirmed added
     strategy.close_all(comment="Vol Collapse")
 
 // Time stop
-if maxBars > 0 and strategy.opentrades > 0 and bar_index - strategy.opentrades.entry_bar_index(0) >= maxBars
+if barstate.isconfirmed and maxBars > 0 and strategy.opentrades > 0 and bar_index - strategy.opentrades.entry_bar_index(0) >= maxBars   // 1/C v2: barstate.isconfirmed added
     strategy.close_all(comment="Time Stop")
 
 // =====================================================================================
