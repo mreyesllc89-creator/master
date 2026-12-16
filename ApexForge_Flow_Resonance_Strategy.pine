@@ -3,7 +3,32 @@
 
 //@version=6
 //@version=5
-strategy("ApexForge Flow Resonance Strategy [Grok Team]", overlay=true, default_qty_type=strategy.percent_of_equity, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0.04)
+// ----------------------------------------------------------------------------
+//  UPDATE 2 (2026-12-16): LIVE-SAFE GUARD
+//    Live must behave like the backtest. New settings group "Live-safe guard
+//    (Update 2)" (last group):
+//    - "Send orders only at the candle close" (on): every entry, exit, close
+//      and cancel is sent only when the candle is closing, as on history,
+//      whatever Properties > Script execution says. This strategy has no
+//      calc_on_every_tick, so with the default Properties live already ran
+//      once per candle at the close and nothing changes; the setting keeps
+//      the "Apex Long" / "Apex Short" entries and their stop / target exit
+//      orders at the close even when Properties "On every tick" is ticked
+//      (a resonance seen on a forming candle no longer sends an order).
+//      Off: the previous behaviour.
+//    - "Stop if a past candle is calculated more than once" (on): with
+//      Properties "On history bar tick" / "On order fill" ticked, TradingView
+//      runs the script inside past candles on 4 simulated prices; the script
+//      then stops with an error.
+//    Data Window rows "Guard: ..." (calculated live, calculations of this
+//    candle, entry/exit price this candle, position size, equity) are read by
+//    lookahead_check/lookahead_check.py.
+//    The historical backtest is unchanged: on history the script already ran
+//    once per candle at the close. Not compiled in TradingView. The title now
+//    ends with "[Update 2]"; there is no short title. The two //@version
+//    lines above are your file's and are left as they are.
+// ----------------------------------------------------------------------------
+strategy("ApexForge Flow Resonance Strategy [Grok Team] [Update 2]", overlay=true, default_qty_type=strategy.percent_of_equity, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0.04)
 
 // ── USER INPUTS ─────────────────────────────────────
 htfTimeframe   = input.timeframe("15", "Higher Timeframe for Structure (Forge Levels)")
@@ -13,6 +38,28 @@ volMultiplier  = input.float(1.7, "Volume Spike Multiplier for IFT Pressure")
 rrRatio        = input.float(3.0, "Reward:Risk Ratio", minval=1.5)
 showZones      = input.bool(true, "Show Demand/Supply Zones")
 showRangeNote  = input.bool(true, "Show Range-Bar Recommendation")
+
+// ── LIVE-SAFE GUARD (Update 2) ───────────────────────────────────────────────
+lsCloseOnly = input.bool(true, "Send orders only at the candle close", group = "Live-safe guard (Update 2)", tooltip = "On: every entry, exit, close and cancel order is sent only when the candle is closing (barstate.isconfirmed), exactly as on history, whatever Properties > Script execution says. Off: the previous behaviour.")
+lsGuard     = input.bool(true, "Stop if a past candle is calculated more than once", group = "Live-safe guard (Update 2)", tooltip = "On history this script runs once per candle, at the close. With Properties > Script execution \"On history bar tick\" or \"On order fill\" (older TradingView: \"Recalculate after order is filled\") ticked, TradingView runs it again inside the candle on 4 simulated prices; fills then land on exact highs and lows and the backtest is not what live trading does. The guard then stops with an error. If TradingView does not let varip see those runs, the check never fires; the Data Window row \"Guard: calculations of this candle\" shows what it saw.")
+
+// ── LIVE-SAFE GUARD (Update 2): calculations per candle ──────────────────────
+// varip keeps its value across the calculations of one candle (live ticks, and
+// the simulated in-candle runs on history if TradingView lets varip see them).
+varip int  lsRunBar  = -1
+varip int  lsRuns    = 0
+varip int  lsFills   = -1
+varip bool lsBarFill = false
+int  lsFillsNow = strategy.opentrades + strategy.closedtrades
+bool lsSameBar  = lsRunBar == bar_index
+lsRuns    := lsSameBar ? lsRuns + 1 : 1
+lsBarFill := (lsSameBar and lsBarFill) or lsFillsNow != lsFills   // a fill happened on this candle
+lsRunBar  := bar_index
+lsFills   := lsFillsNow
+bool lsFillRerunOk = false   // true only where strategy() has calc_on_order_fills=true (recalculation after a fill is this strategy's design)
+if lsGuard and barstate.ishistory and lsRuns > 1 and not (lsFillRerunOk and lsBarFill)
+    runtime.error("Live-safe guard (Update 2): a past candle was calculated more than once. In Properties > Script execution untick \"On history bar tick\" and \"On order fill\" (older TradingView: \"Recalculate after order is filled\"), so the backtest decides once per candle, as live trading does.")
+bool lsCanOrder = not lsCloseOnly or barstate.isconfirmed
 
 // ── HIGHER-TIMEFRAME STRUCTURE (Forge Levels) ─────
 htfHigh = request.security(syminfo.tickerid, htfTimeframe, high)
@@ -48,13 +95,13 @@ bullResonance = bullFlow and volSpike and not na(demandBox) and low <= box.get_t
 bearResonance = bearFlow and volSpike and not na(supplyBox) and high >= box.get_bottom(supplyBox) and close < box.get_top(supplyBox) and close < htfHigh
 
 // ── STRATEGY EXECUTION ─────────────────────────────
-if bullResonance
+if lsCanOrder and bullResonance
     strategy.entry("Apex Long", strategy.long)
     stopPrice = box.get_bottom(demandBox) * 0.995
     targetPrice = close + (close - stopPrice) * rrRatio
     strategy.exit("Exit Long", "Apex Long", stop=stopPrice, limit=targetPrice)
 
-if bearResonance
+if lsCanOrder and bearResonance
     strategy.entry("Apex Short", strategy.short)
     stopPrice = box.get_top(supplyBox) * 1.005
     targetPrice = close - (stopPrice - close) * rrRatio
@@ -77,3 +124,19 @@ if showRangeNote and barstate.islast
 // ── ALERTS ─────────────────────────────────────────
 alertcondition(bullResonance, title="ApexForge LONG",  message="🚀 ApexForge Bullish Resonance → BUY (Strong demand bounce)")
 alertcondition(bearResonance, title="ApexForge SHORT", message="🔻 ApexForge Bearish Resonance → SELL (Bloodbath continuation)")
+
+// ── LIVE-SAFE GUARD (Update 2): Data Window rows read by lookahead_check ─────
+float lsEntryPx = na
+float lsExitPx  = na
+if strategy.opentrades > 0 and strategy.opentrades.entry_bar_index(strategy.opentrades - 1) == bar_index
+    lsEntryPx := strategy.opentrades.entry_price(strategy.opentrades - 1)
+else if strategy.closedtrades > 0 and strategy.closedtrades.entry_bar_index(strategy.closedtrades - 1) == bar_index
+    lsEntryPx := strategy.closedtrades.entry_price(strategy.closedtrades - 1)
+if strategy.closedtrades > 0 and strategy.closedtrades.exit_bar_index(strategy.closedtrades - 1) == bar_index
+    lsExitPx := strategy.closedtrades.exit_price(strategy.closedtrades - 1)
+plot(barstate.isrealtime ? 1 : 0, "Guard: calculated live (1 = yes)", display = display.data_window)
+plot(lsRuns, "Guard: calculations of this candle", display = display.data_window)
+plot(lsEntryPx, "Guard: entry price of the last trade opened this candle", display = display.data_window)
+plot(lsExitPx, "Guard: exit price of the last trade closed this candle", display = display.data_window)
+plot(strategy.position_size, "Guard: position size", display = display.data_window)
+plot(strategy.equity, "Guard: equity", display = display.data_window)

@@ -23,18 +23,33 @@ only for `.xlsx`). README: `lookahead_check/README.md`.
 Ask only for what is missing. TradingView menu names change between versions;
 say so and describe the closest wording.
 
+**Guard rows first.** Every strategy of this repo with the live-safe guard
+(Update 2, 2026-12-16) writes `Guard: ...` rows to the Data Window, and they
+are in the chart export. When they are there, the tool takes the history/live
+split from `Guard: calculated live` (no `--live-from` needed) and runs the fill
+checks from the Guard entry/exit prices (no list of trades needed, except for
+`PROFIT_FROM_SUSPECT_FILLS`). So: run the chart export first, look at
+`GUARD_SUMMARY`, and only then ask for what is still missing. GVLiveV2 has no
+Guard rows (TradingView's plot limit); exports of older strategy versions have
+none either - for those ask as below.
+
 1. **Chart export** (most useful): with the strategy on the chart, layout menu
    (arrow next to the layout name, top right) > *Export chart data*, time
-   format ISO. Ask **when the chart was last loaded or refreshed** (wall-clock,
-   same time zone as the chart) - that is when it went live; pass it as
-   `--live-from`.
+   format ISO. Without Guard rows, ask **when the chart was last loaded or
+   refreshed** (wall-clock, same time zone as the chart) - that is when it
+   went live; pass it as `--live-from`. An export taken right after a reload
+   has no live candles at all (`GUARD_LIVE_SPLIT` says so): ask the user to
+   keep the chart running live for some hours and export again.
 2. **Two-export repaint test**: keep the chart running live for some hours,
    export, reload the page, export again. First file = `--chart`, second =
    `--chart-after`, plus `--live-from` = when the first export's chart was
    loaded. Check both are the same symbol, timeframe and settings, and look
    at where each starts (the second usually starts later).
 3. **List of trades**: Strategy Tester > List of trades > export (CSV or
-   XLSX). Must be from the same chart and time zone as the chart export.
+   XLSX). Must be from the same chart and time zone as the chart export. With
+   Guard rows it is only needed for `PROFIT_FROM_SUSPECT_FILLS` (the profit
+   share of suspect fills); when both are given, `GUARD_VS_TRADES` compares
+   the two counts.
 4. **Pine source**: the script as a `.pine` file (or the path in this repo,
    e.g. `AMVI_by_timeframe/...pine`).
 5. **Screenshot of Settings > Properties** (Script execution / Recalculate,
@@ -75,6 +90,30 @@ Lead with the verdict in one sentence, then the FAIL items, then the WARN
 items that matter, in plain words for a trader. Use the numbers and times from
 `evidence`. Short sentences; explain any term you use.
 
+- `GUARD_MULTI_CALC` FAIL: the strategy's own counter saw past candles
+  calculated more than once - Properties "On history bar tick" / "On order
+  fill" ran the script inside past candles on simulated prices; give the
+  count, share and first/last time, and say to untick them and re-run. For a
+  strategy that "recalculates after fills by design" only candles without a
+  fill (or calculated more than twice) count; say so.
+- `GUARD_LIVE_SPLIT`: say where the live part starts (row, time, number of
+  live candles) and that it came from the strategy itself. If it disagrees
+  with a `--live-from` the user gave, say both and that `--live-from` was
+  used; offer to re-run without it. "every candle ... history": no live part
+  to compare, export again after some live hours.
+- `GUARD_LIVE_TICKS`: live ran N times per candle - expected with "On realtime
+  bar tick"; with the guard on, orders still go at the close. Not a problem by
+  itself.
+- `GUARD_FILLS` and the `FILLS_*` / `SAME_CANDLE_ROUND_TRIPS` findings with
+  `evidence.source = "guard rows"`: the same fill checks, read from the chart
+  export instead of the list of trades. An entry at the close is expected when
+  the title says "fills at the signal close by design" (the evidence says so);
+  do not call it a mid-candle fill then.
+- `GUARD_HIDDEN_POSITION`: position size not 0 while no stop level is plotted
+  on 10+ past candles - same meaning as `S3_HIDDEN_POSITION`, read directly
+  from the Guard position row; inferred, suggest checking a candle.
+- `GUARD_EQUITY`: equity first/last, largest fall from a peak, change before
+  and after the live split - context, not a finding.
 - `FILLS_AT_EXTREMES`: read `evidence.favourable_side`. FAIL (many longs at
   the exact low / shorts at the exact high): the backtest most likely ran on
   TradingView's simulated in-candle prices; live you cannot do that, so that

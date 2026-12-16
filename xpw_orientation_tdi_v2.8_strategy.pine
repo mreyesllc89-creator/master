@@ -2,6 +2,36 @@
 // ============================================================================
 //  XPW ORIENTATION TDI  -  v2.8 STRATEGY (ANY TIMEFRAME, EVERY LABEL TRADES)
 // ----------------------------------------------------------------------------
+//  UPDATE 2 (2026-12-16): LIVE-SAFE GUARD
+//    Live must behave like the backtest. New settings group "Live-safe guard
+//    (Update 2)" (last group):
+//    - "Send orders only at the candle close" (on): every entry, exit, close
+//      and cancel is sent only when the candle is closing, as on history,
+//      whatever Properties > Script execution says. This script calculates on
+//      every tick (calc_on_every_tick=true) and, in "Signal tick" mode, used
+//      to send the market entry on the first live tick a label appeared on
+//      (varip tickPx / tickBar, doneL / doneS). With the guard on, the label
+//      is judged where history judges it: at the candle close. If the rung's
+//      position still differs from the previous candle's at the close, the
+//      entry goes in at the close (tickPx then equals the close, as on
+//      history, and the ENTER label shows that price); a position that
+//      flickered inside the candle and came back enters nothing, as on
+//      history. The "exit only" / opposite-ENTER closes,
+//      the pending-limit cancels, the time stop and the per-entry stop /
+//      target / trail orders go out at the close too.
+//      Off: the previous first-tick behaviour.
+//    - "Stop if a past candle is calculated more than once" (on): with
+//      Properties "On history bar tick" / "On order fill" ticked, TradingView
+//      runs the script inside past candles on 4 simulated prices; the script
+//      then stops with an error.
+//    Data Window rows "Guard: ..." (calculated live, calculations of this
+//    candle, entry/exit price this candle, position size, equity) are read by
+//    lookahead_check/lookahead_check.py. The entry-price row says "(fills at
+//    the signal close by design)": process_orders_on_close=true.
+//    The historical backtest is unchanged: on history the script already ran
+//    once per candle at the close. Not compiled in TradingView. The title now
+//    ends with "[Update 2]"; the short title is unchanged.
+// ----------------------------------------------------------------------------
 //  This is the v2.4 indicator turned into a strategy. Calibration, ladder
 //  logic, rung map, agreement gate and labels are the indicator's, line for
 //  line. The only change to the indicator's own logic: an event is detected
@@ -141,7 +171,7 @@
 //  the map for location. Do not trade the verdict column on its own.
 // ============================================================================
 
-strategy("XPW Orientation TDI v2.8 Strategy", shorttitle="XPW-OTDI8 S", overlay=false, max_labels_count=500, max_lines_count=500, pyramiding=100, initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=0.1, process_orders_on_close=true, calc_on_every_tick=true)
+strategy("XPW Orientation TDI v2.8 Strategy [Update 2]", shorttitle="XPW-OTDI8 S", overlay=false, max_labels_count=500, max_lines_count=500, pyramiding=100, initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=0.1, process_orders_on_close=true, calc_on_every_tick=true)
 
 // ---------------------------------------------------------------- INPUTS ----
 rsiLen   = input.int(13,       "RSI length",            group="TDI core")
@@ -238,6 +268,28 @@ entryFill  = input.string("Signal tick", "Entry fill", options=["Signal tick","L
 limitBars  = input.int(5, "Limit valid (bars)", minval=1, maxval=500, group="Strategy", tooltip="An unfilled limit entry is cancelled after this many bars, or sooner when an exit or an opposite signal arrives.")
 useLimit   = entryFill == "Limit at label price"
 maxOpen    = input.int(20, "Max open entries", minval=1, maxval=100, group="Strategy", tooltip="Every entry label opens its own entry, stacking on an open trade of the same side, up to this many at once. Each entry has its own trailing TP / stop.")
+
+// ── LIVE-SAFE GUARD (Update 2) ───────────────────────────────────────────────
+lsCloseOnly = input.bool(true, "Send orders only at the candle close", group = "Live-safe guard (Update 2)", tooltip = "On: every entry, exit, close and cancel order is sent only when the candle is closing (barstate.isconfirmed), exactly as on history, whatever Properties > Script execution says. Off: the previous behaviour.")
+lsGuard     = input.bool(true, "Stop if a past candle is calculated more than once", group = "Live-safe guard (Update 2)", tooltip = "On history this script runs once per candle, at the close. With Properties > Script execution \"On history bar tick\" or \"On order fill\" (older TradingView: \"Recalculate after order is filled\") ticked, TradingView runs it again inside the candle on 4 simulated prices; fills then land on exact highs and lows and the backtest is not what live trading does. The guard then stops with an error. If TradingView does not let varip see those runs, the check never fires; the Data Window row \"Guard: calculations of this candle\" shows what it saw.")
+
+// ── LIVE-SAFE GUARD (Update 2): calculations per candle ──────────────────────
+// varip keeps its value across the calculations of one candle (live ticks, and
+// the simulated in-candle runs on history if TradingView lets varip see them).
+varip int  lsRunBar  = -1
+varip int  lsRuns    = 0
+varip int  lsFills   = -1
+varip bool lsBarFill = false
+int  lsFillsNow = strategy.opentrades + strategy.closedtrades
+bool lsSameBar  = lsRunBar == bar_index
+lsRuns    := lsSameBar ? lsRuns + 1 : 1
+lsBarFill := (lsSameBar and lsBarFill) or lsFillsNow != lsFills   // a fill happened on this candle
+lsRunBar  := bar_index
+lsFills   := lsFillsNow
+bool lsFillRerunOk = false   // true only where strategy() has calc_on_order_fills=true (recalculation after a fill is this strategy's design)
+if lsGuard and barstate.ishistory and lsRuns > 1 and not (lsFillRerunOk and lsBarFill)
+    runtime.error("Live-safe guard (Update 2): a past candle was calculated more than once. In Properties > Script execution untick \"On history bar tick\" and \"On order fill\" (older TradingView: \"Recalculate after order is filled\"), so the backtest decides once per candle, as live trading does.")
+bool lsCanOrder = not lsCloseOnly or barstate.isconfirmed
 
 // PER-RUNG WINDOWS. 4 parent bars expressed in this rung's bars, floor 12.
 hM   = scaleWin ? 20 : flatWin
@@ -731,8 +783,8 @@ bool allowShort = tradeDir != "Long only (buy only)"
 // its bar, so each bar's labels enter once: on the first tick they appear.
 varip int doneL = -1
 varip int doneS = -1
-bool goLong  = nLong  > 0 and allowLong  and doneL != bar_index
-bool goShort = nShort > 0 and allowShort and doneS != bar_index
+bool goLong  = lsCanOrder and nLong  > 0 and allowLong  and doneL != bar_index
+bool goShort = lsCanOrder and nShort > 0 and allowShort and doneS != bar_index
 
 if (goLong or goShort) and tickBar != bar_index
     tickPx  := close
@@ -743,8 +795,8 @@ if (goLong or goShort) and tickBar != bar_index
 // only opens if its limit fills.
 bool oppL   = oppCloses and nShort > 0 and not allowShort
 bool oppS   = oppCloses and nLong  > 0 and not allowLong
-bool closeL = strategy.position_size > 0 and not goLong  and (useLimit ? (exitL or oppL or goShort) : not goShort and (exitL or oppL))
-bool closeS = strategy.position_size < 0 and not goShort and (useLimit ? (exitS or oppS or goLong)  : not goLong  and (exitS or oppS))
+bool closeL = lsCanOrder and strategy.position_size > 0 and not goLong  and (useLimit ? (exitL or oppL or goShort) : not goShort and (exitL or oppL))
+bool closeS = lsCanOrder and strategy.position_size < 0 and not goShort and (useLimit ? (exitS or oppS or goLong)  : not goLong  and (exitS or oppS))
 string firstLong  = ""
 string firstShort = ""
 if array.size(longSrc) > 0
@@ -785,7 +837,7 @@ entryQty() =>
 var array<string> pendId  = array.new_string()
 var array<int>    pendBar = array.new_int()
 var array<int>    pendDir = array.new_int()
-if useLimit and array.size(pendId) > 0
+if lsCanOrder and useLimit and array.size(pendId) > 0
     for k = array.size(pendId) - 1 to 0
         int  d     = array.get(pendDir, k)
         bool stale = bar_index - array.get(pendBar, k) >= limitBars
@@ -810,7 +862,7 @@ placeEntry(string id, bool isLong, float lim, string src) =>
     placed
 
 // Time stop: close any entry that has been open for timeStop bars.
-if timeStop > 0 and strategy.opentrades > 0
+if lsCanOrder and timeStop > 0 and strategy.opentrades > 0
     for t = strategy.opentrades - 1 to 0
         if bar_index - strategy.opentrades.entry_bar_index(t) >= timeStop
             strategy.close(strategy.opentrades.entry_id(t), comment="time stop | " + strategy.opentrades.entry_comment(t))
@@ -935,3 +987,19 @@ if showTable and barstate.islast
     table.cell(t, 0, 14, "READ HERE", text_color=color.white, bgcolor=hdr, text_size=sz)
     table.cell(t, 1, 14, summary,     text_color=color.white, bgcolor=hdr, text_size=sz)
     table.merge_cells(t, 1, 14, lastCol, 14)
+
+// ── LIVE-SAFE GUARD (Update 2): Data Window rows read by lookahead_check ─────
+float lsEntryPx = na
+float lsExitPx  = na
+if strategy.opentrades > 0 and strategy.opentrades.entry_bar_index(strategy.opentrades - 1) == bar_index
+    lsEntryPx := strategy.opentrades.entry_price(strategy.opentrades - 1)
+else if strategy.closedtrades > 0 and strategy.closedtrades.entry_bar_index(strategy.closedtrades - 1) == bar_index
+    lsEntryPx := strategy.closedtrades.entry_price(strategy.closedtrades - 1)
+if strategy.closedtrades > 0 and strategy.closedtrades.exit_bar_index(strategy.closedtrades - 1) == bar_index
+    lsExitPx := strategy.closedtrades.exit_price(strategy.closedtrades - 1)
+plot(barstate.isrealtime ? 1 : 0, "Guard: calculated live (1 = yes)", display = display.data_window)
+plot(lsRuns, "Guard: calculations of this candle", display = display.data_window)
+plot(lsEntryPx, "Guard: entry price of the last trade opened this candle (fills at the signal close by design)", display = display.data_window)
+plot(lsExitPx, "Guard: exit price of the last trade closed this candle", display = display.data_window)
+plot(strategy.position_size, "Guard: position size", display = display.data_window)
+plot(strategy.equity, "Guard: equity", display = display.data_window)

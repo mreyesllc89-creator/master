@@ -8,7 +8,11 @@ It reads what TradingView lets you export and looks for the usual signs of
 look-ahead, of calculation inside historical candles on made-up prices, of
 repainting, and of a strategy that behaves differently on history and live:
 
-  * a chart export ("Export chart data", CSV) with the strategy's plots
+  * a chart export ("Export chart data", CSV) with the strategy's plots;
+    the "Guard: ..." rows of the Update 2 strategies (calculated live,
+    calculations per candle, entry/exit price, position size, equity) are
+    read when present: they give the history/live split without --live-from
+    and the fill checks without the list of trades
   * optionally a second chart export taken after reloading the page
   * optionally the Strategy Tester "List of trades" export (CSV or XLSX)
   * optionally the Pine source (.pine)
@@ -798,12 +802,16 @@ def scan_split(ev, lf):
 # --------------------------------------------------------------------------
 # chart checks
 # --------------------------------------------------------------------------
-def classify_columns(ch):
+def classify_columns(ch, guard=None):
     span = ch.hi_price - ch.lo_price
     pad = 0.05 * span if span > 0 else 0.05 * abs(ch.hi_price)
     lo, hi = ch.lo_price - pad, ch.hi_price + pad
     classes = OrderedDict()
+    guard_names = set(guard.names()) if guard else set()
     for name, vals in ch.cols.items():
+        if name in guard_names:
+            classes[name] = "guard"      # read by the Guard checks, not by the generic tests
+            continue
         nm = [v for v in vals if v is not None]
         if not nm:
             classes[name] = "empty"
@@ -833,7 +841,7 @@ def gap_kind(ch, i, diff):
     return None
 
 
-def check_data(ch, tick, tick_src, live, res):
+def check_data(ch, tick, tick_src, live, res, live_row=None, live_source=None):
     n = ch.n
     ev = OrderedDict()
     ev["rows"] = n
@@ -853,6 +861,10 @@ def check_data(ch, tick, tick_src, live, res):
         ev["note"] = "rows were not in time order; they were sorted"
     if live is not None:
         ev["live_from"] = fmt_wall(live.replace(tzinfo=None)) if live.tzinfo else fmt_wall(live)
+    if live_row is not None:
+        ev["live_split_row"] = live_row
+        ev["live_split_time"] = fmt_wall(ch.wall[live_row])
+        ev["live_split_source"] = live_source
     tz_note = ""
     if ch.time_kind == "unix":
         tz_note = (" Times in this export are UNIX seconds and are shown in UTC; "
@@ -930,11 +942,13 @@ def check_columns(ch, classes, res):
     groups = OrderedDict()
     for k in ("binary", "counter", "price_level", "empty", "other"):
         groups[k] = [c for c, v in classes.items() if v == k]
+    if cnt["guard"]:
+        groups["guard"] = [c for c, v in classes.items() if v == "guard"]
     # plots with no value on the first rows (e.g. seconds data TradingView keeps
     # only for a short history): older history ran without them
     late = OrderedDict()
     for name, kind in classes.items():
-        if kind == "empty":
+        if kind in ("empty", "guard"):
             continue
         vals = ch.cols[name]
         first = next(i for i, v in enumerate(vals) if v is not None)
@@ -950,9 +964,14 @@ def check_columns(ch, classes, res):
                  "short history (seconds timeframes in particular). In the second case older history "
                  "ran without that input, so the strategy may behave differently there than on recent "
                  "candles and live." % len(late))
-    res.add("COLUMNS", "INFO",
-            "Plot columns: %d on/off, %d counters, %d price levels, %d empty, %d other"
-            % (cnt["binary"], cnt["counter"], cnt["price_level"], cnt["empty"], cnt["other"]),
+    title = ("Plot columns: %d on/off, %d counters, %d price levels, %d empty, %d other"
+             % (cnt["binary"], cnt["counter"], cnt["price_level"], cnt["empty"], cnt["other"]))
+    if cnt["guard"]:
+        title += ", %d Guard rows" % cnt["guard"]
+        extra += (" The %d 'Guard: ...' columns are the Data Window rows of the strategy's live-safe "
+                  "guard (Update 2); they are read by the Guard checks and left out of the generic "
+                  "on/off, counter and price-level tests." % cnt["guard"])
+    res.add("COLUMNS", "INFO", title,
             "How each plot column of the export was read. On/off columns (only 0 and 1) and "
             "counters (a running count) are tested for a change of behaviour; price levels are "
             "compared with the candle prices; 'other' columns are only used in the two-export "
@@ -997,7 +1016,7 @@ def _onsets(st):
     return [0] + [1 if st[i] and not st[i - 1] else 0 for i in range(1, len(st))]
 
 
-def check_behaviour(ch, classes, live_row, live_label, res):
+def check_behaviour(ch, classes, live_row, live_label, res, guard=None, live_source=None):
     N = ch.n - 1  # last row excluded
     if N < 2:
         return
@@ -1016,6 +1035,11 @@ def check_behaviour(ch, classes, live_row, live_label, res):
                 a, b = vals[i - 1], vals[i]
                 ev.append(1 if (a is not None and b is not None and b - a > 0) else 0)
             series.append((name, kind, ev, 1, "rows where the count goes up", None, None))
+        elif kind == "guard" and guard is not None and name == guard.col("entry"):
+            # the Guard entry-price row: a value means a trade was opened on that candle
+            ev = [1 if v is not None else 0 for v in vals[:N]]
+            series.append((name, "guard entries", ev, 0,
+                           "rows where a trade was opened (an entry price is shown)", None, None))
     # buy/sell permission pairs are also tested together: a filter that only ever
     # opens live may show too few events per side to be significant alone
     for a, b, label in direction_pairs(classes):
@@ -1103,7 +1127,8 @@ def check_behaviour(ch, classes, live_row, live_label, res):
             use = lv
             when = lv["split_time"]
             pshow = lv["p"]
-            how = "at the --live-from time"
+            how = ("at the first candle the Guard rows mark as calculated live"
+                   if live_source == GUARD_LIVE_TITLE else "at the --live-from time")
         else:
             use = evd["scan"]
             when = use["split_time"]
@@ -1118,15 +1143,21 @@ def check_behaviour(ch, classes, live_row, live_label, res):
         if switch is not None:
             evd["one_time_switch_row"] = switch
             evd["one_time_switch_time"] = fmt_wall(ch.wall[switch])
-        unit = ("count goes up" if kind == "counter" else "plot turns on (from 0 to 1)")
+        unit = ("count goes up" if kind == "counter" else "strategy opens trades" if kind == "guard entries"
+                else "plot turns on (from 0 to 1)")
         detail = ("This %s at a very different rate from %s on (%s; chance of a split this "
                   "uneven by luck p = %s). A strategy that runs the same way on history and live "
                   "should not change its behaviour at the moment the chart went live. If %s is close "
                   "to when you last loaded or refreshed the chart, history was most likely calculated "
                   "differently from live, and the backtest does not show what the strategy does live. "
                   % (unit, when, how, fmt_p(pshow), when))
-        detail += ("This split is the --live-from time you gave." if live_sig else
-                   "When was the chart last loaded? Pass that time with --live-from to test it directly.")
+        if live_sig and live_source == GUARD_LIVE_TITLE:
+            detail += ("This split is the first candle calculated live according to the strategy's "
+                       "Guard rows (no --live-from needed).")
+        elif live_sig:
+            detail += "This split is the --live-from time you gave."
+        else:
+            detail += "When was the chart last loaded? Pass that time with --live-from to test it directly."
         if members is not None:
             detail = ("The buy side and the sell side are counted together here, because each side "
                       "alone fires too rarely to be sure. " + detail)
@@ -1436,7 +1467,7 @@ def _same(a, b):
     return abs(a - b) <= 1e-9 * max(abs(a), abs(b))
 
 
-def check_repaint(ch, ch2, classes, res, live_row=None):
+def check_repaint(ch, ch2, classes, res, live_row=None, guard=None):
     base = OrderedDict([("first_export", ch.path), ("second_export", ch2.path),
                         ("first_export_start", fmt_wall(ch.wall[0])),
                         ("second_export_start", fmt_wall(ch2.wall[0])),
@@ -1483,12 +1514,17 @@ def check_repaint(ch, ch2, classes, res, live_row=None):
     cols = [("open", ch.O, ch2.O, "ohlc"), ("high", ch.H, ch2.H, "ohlc"),
             ("low", ch.L, ch2.L, "ohlc"), ("close", ch.C, ch2.C, "ohlc")]
     only_a = []
+    by_design = []
     for name in ch.cols:
+        if guard is not None and name in (guard.col("live"), guard.col("runs")):
+            # 0 after a reload and 1 run per candle: these differ by design
+            by_design.append(name)
+            continue
         if name in ch2.cols:
             cols.append((name, ch.cols[name], ch2.cols[name], classes.get(name, "other")))
         else:
             only_a.append(name)
-    only_b = [n for n in ch2.cols if n not in ch.cols]
+    only_b = [n for n in ch2.cols if n not in ch.cols and n not in by_design]
     per_col = Counter()
     rows_diff = set()
     rows_serious = set()
@@ -1510,13 +1546,15 @@ def check_repaint(ch, ch2, classes, res, live_row=None):
                 per_col[name] += 1
                 rows_diff.add(t)
                 kinds_diff.add(kind)
-                if kind in ("binary", "counter", "price_level"):
+                if kind in ("binary", "counter", "price_level", "guard"):
                     rows_serious.add(t)
                 if per_col[name] <= 3:
                     examples.append(OrderedDict([("time", fmt_wall(ch.wall[i])), ("row_first_export", i),
                                                  ("column", name), ("before", va[i] if kind != "counter" else a),
                                                  ("after", vb[j] if kind != "counter" else b)]))
     ev["columns_compared"] = len(cols)
+    if by_design:
+        ev["columns_not_compared_by_design"] = by_design
     if only_a:
         ev["columns_only_in_first"] = only_a[:20]
     if only_b:
@@ -1623,13 +1661,15 @@ def _is_fav_entry(t):
             or (t["side"] == "short" and t["entry_cls"] == "at_high"))
 
 
-def _constant_offset(ch, ents, tick, n_ent):
+def _constant_offset(ch, ents, tick, n_ent, skip_close=False):
     """Entries that all sit the same whole number of ticks from the candle's
     best price (long above the low, short below the high): fills at the extreme
-    shifted by a fixed slippage. Returns (ticks, trades, considered) or None."""
+    shifted by a fixed slippage. Returns (ticks, trades, considered) or None.
+    skip_close: entries at the close are by design (process_orders_on_close)."""
     if not tick or tick <= 0:
         return None
-    cons = [t for t in ents if t["entry_cls"] in ("mid", "at_close") and t["side"] in ("long", "short")]
+    kinds = ("mid",) if skip_close else ("mid", "at_close")
+    cons = [t for t in ents if t["entry_cls"] in kinds and t["side"] in ("long", "short")]
     dist = Counter()
     members = {}
     for t in cons:
@@ -1741,6 +1781,27 @@ def check_trades(trades, info, ch, opts, tick, res):
         res.nc("%d fills fall in the hour that repeats when the clocks go back and match two candles; "
                "they were not compared with candles" % ambiguous)
 
+    fav_ok, checked = _fill_checks(trades, ch, opts, tick, res, "trades export")
+    if not_cov and checked == 0:
+        res.add("FILLS_OUTSIDE_RANGE", "WARN",
+                "None of the %d fills fall inside the chart export's time span" % not_cov,
+                "Every trade is older than the first candle of the chart export, so no fill could be "
+                "compared with its candle. Export the chart with more history loaded (scroll back "
+                "before exporting), and check that both exports come from the same chart and time zone.",
+                OrderedDict([("fills_before_chart_start", not_cov),
+                             ("chart_first_time", fmt_wall(span_lo))]))
+    _same_candle_and_profit(trades, closed, ch, res, info, fav_ok)
+
+
+def _fill_checks(trades, ch, opts, tick, res, source, close_by_design=False):
+    """FILLS_OUTSIDE_RANGE, FILLS_AT_EXTREMES and FILLS_MID_CANDLE for fills that
+    were already matched to their candle (entry_k/entry_cls, exit_k/exit_cls).
+    source is "trades export" (the Strategy Tester list) or "guard rows" (the
+    strategy's own Guard entry/exit price rows). With close_by_design the
+    strategy fills at the signal close (process_orders_on_close), so an entry
+    at the close is expected and not a mid-candle fill.
+    Returns (FILLS_AT_EXTREMES was a FAIL, number of fills checked)."""
+    from_guard = source == "guard rows"
     # outside range
     bad = []
     for t in trades:
@@ -1754,22 +1815,22 @@ def check_trades(trades, info, ch, opts, tick, res):
                                         ("candle_high", ch.H[k] if k is not None else None)]))
     checked = sum(1 for t in trades for r in ("entry", "exit")
                   if t.get(r + "_cls") not in (None, "not_covered", "no_price", "ambiguous_time"))
-    if not bad and not_cov and checked == 0:
-        res.add("FILLS_OUTSIDE_RANGE", "WARN",
-                "None of the %d fills fall inside the chart export's time span" % not_cov,
-                "Every trade is older than the first candle of the chart export, so no fill could be "
-                "compared with its candle. Export the chart with more history loaded (scroll back "
-                "before exporting), and check that both exports come from the same chart and time zone.",
-                OrderedDict([("fills_before_chart_start", not_cov),
-                             ("chart_first_time", fmt_wall(span_lo))]))
     if bad:
+        if from_guard:
+            detail = ("Some entry or exit prices in the Guard rows are not inside the high-low range of "
+                      "their own candle. The price and the candle come from the same export, so this is "
+                      "not a mismatch of two files: the strategy filled at a price the candle never traded "
+                      "(a simulated in-candle price, a price carried over from another candle, or a plot "
+                      "error). Check the example candles on the chart before trusting the other fill checks.")
+        else:
+            detail = ("Some trade prices are not inside the high-low range of the candle at that time, or "
+                      "no candle exists at that time. Usually the chart export and the trades export come "
+                      "from different charts (symbol, timeframe, or time zone). Check that both exports are "
+                      "from the same chart, with the same time zone, before trusting the other fill checks.")
         res.add("FILLS_OUTSIDE_RANGE", "WARN",
                 "%d of %d fills are outside their candle's price range or have no candle" % (len(bad), checked),
-                "Some trade prices are not inside the high-low range of the candle at that time, or "
-                "no candle exists at that time. Usually the chart export and the trades export come "
-                "from different charts (symbol, timeframe, or time zone). Check that both exports are "
-                "from the same chart, with the same time zone, before trusting the other fill checks.",
-                OrderedDict([("fills_checked", checked), ("bad_fills", len(bad)),
+                detail,
+                OrderedDict([("source", source), ("fills_checked", checked), ("bad_fills", len(bad)),
                              ("outside_range", sum(1 for b in bad if b["class"] == "outside")),
                              ("no_candle", sum(1 for b in bad if b["class"] == "no_candle")),
                              ("examples", bad[:EX_LIMIT])]))
@@ -1779,13 +1840,14 @@ def check_trades(trades, info, ch, opts, tick, res):
     n_ent = len(ents)
     ext = [t for t in ents if t["entry_cls"] in ("at_high", "at_low")]
     fav = [t for t in ext if _is_fav_entry(t)]
+    unknown_side = [t for t in ext if t["side"] not in ("long", "short")]
     exits = [t for t in trades if t.get("exit_cls") in ok_cls]
     fav_exit = [t for t in exits if (t["side"] == "long" and t["exit_cls"] == "at_high")
                 or (t["side"] == "short" and t["exit_cls"] == "at_low")]
     cls_count = Counter(t["entry_cls"] for t in ents)
     fav_ok = bool(n_ent and len(fav) >= 10 and len(fav) >= 0.2 * n_ent)
     ext_ok = bool(n_ent and len(ext) >= 10 and len(ext) >= 0.2 * n_ent)
-    offset = _constant_offset(ch, ents, tick, n_ent) if n_ent else None
+    offset = _constant_offset(ch, ents, tick, n_ent, close_by_design) if n_ent else None
     if fav_ok or ext_ok or offset:
         show = fav if fav_ok else ext if ext_ok else offset[1]
         exs = []
@@ -1795,14 +1857,18 @@ def check_trades(trades, info, ch, opts, tick, res):
                                     ("time", fmt_wall(t["entry"]["time"])), ("price", t["entry"]["price"]),
                                     ("candle_open", ch.O[k]), ("candle_high", ch.H[k]),
                                     ("candle_low", ch.L[k]), ("at", t["entry_cls"])]))
-        evd = OrderedDict([("entries_checked", n_ent), ("entries_at_extreme", len(ext)),
+        evd = OrderedDict([("source", source), ("entries_checked", n_ent), ("entries_at_extreme", len(ext)),
                            ("favourable_side", len(fav)),
-                           ("unfavourable_side", len(ext) - len(fav)),
+                           ("unfavourable_side", len(ext) - len(fav) - len(unknown_side)),
                            ("entry_classes", OrderedDict(cls_count.most_common())),
                            ("exits_checked", len(exits)),
                            ("exits_at_favourable_extreme", len(fav_exit)),
                            ("exits_at_favourable_extreme_share",
                             len(fav_exit) / float(len(exits)) if exits else None)])
+        if unknown_side:
+            evd["entries_at_extreme_with_unknown_side"] = len(unknown_side)
+        if close_by_design:
+            evd["entries_at_close_by_design"] = cls_count["at_close"]
         if offset:
             evd["entries_at_constant_offset"] = OrderedDict([
                 ("ticks_from_best_price", offset[0]), ("entries", len(offset[1])),
@@ -1821,6 +1887,11 @@ def check_trades(trades, info, ch, opts, tick, res):
                     "that price can fill there, but live a touch does not always fill.) Treat this "
                     "backtest as most likely not reachable; re-test with only 'On bar close'.", evd)
         elif ext_ok:
+            side_note = ""
+            if unknown_side:
+                side_note = (" For %d of them the side of the trade is unknown (the position was closed "
+                             "again inside the same candle), so they could not be told favourable from "
+                             "unfavourable." % len(unknown_side))
             res.add("FILLS_AT_EXTREMES", "WARN",
                     "%d of %d entries (%s) filled at the candle's exact high or low, but only %d at the "
                     "best price (long at the low, short at the high)"
@@ -1831,7 +1902,7 @@ def check_trades(trades, info, ch, opts, tick, res):
                     "stop orders that trigger on a new high or low fill there, and so does a script that "
                     "runs on TradingView's assumed in-candle prices on history (Properties 'On order "
                     "fill' / 'On history bar tick'). Check how the strategy enters; live, such fills "
-                    "usually come with slippage.", evd)
+                    "usually come with slippage." + side_note, evd)
         else:
             d = offset[0]
             res.add("FILLS_AT_EXTREMES", "WARN",
@@ -1843,22 +1914,35 @@ def check_trades(trades, info, ch, opts, tick, res):
                     "on TradingView's assumed in-candle prices, not live. If the strategy's Properties "
                     "use %d ticks of slippage, run the check again with --slip-ticks %d: these entries "
                     "are then counted as fills at the extreme." % (d, d, d), evd)
-    midl = [t for t in ents if t["entry_cls"] in ("mid", "at_close")]
+    midl = [t for t in ents if t["entry_cls"] == "mid"
+            or (t["entry_cls"] == "at_close" and not close_by_design)]
     if n_ent and len(midl) >= 10 and len(midl) >= 0.2 * n_ent:
         exs = [OrderedDict([("trade", t["num"]), ("time", fmt_wall(t["entry"]["time"])),
                             ("price", t["entry"]["price"]), ("at", t["entry_cls"])]) for t in midl[:EX_LIMIT]]
+        evd = OrderedDict([("source", source), ("entries_checked", n_ent),
+                           ("entries_mid_candle", cls_count["mid"]),
+                           ("entries_at_close", cls_count["at_close"]), ("examples", exs)])
+        detail = ("These entries are neither at the candle's open nor at its high or low. Stop and limit "
+                  "entry orders normally fill at their order price inside the candle, so that alone is "
+                  "fine. Otherwise the script acts inside candles (in-candle calculation, or Bar "
+                  "Magnifier). Entries exactly at the close usually mean process_orders_on_close: the "
+                  "order fills at the close of the very candle that made the signal, which live always "
+                  "comes with a delay. Live fills can differ.")
+        if close_by_design:
+            evd["entries_at_close_note"] = ("expected: this strategy fills at the signal close by design "
+                                            "(process_orders_on_close), so entries at the close were not "
+                                            "counted as mid-candle fills")
+            detail = ("These entries are neither at the candle's open, nor at its close, nor at its high "
+                      "or low. This strategy fills at the signal close by design (process_orders_on_close), "
+                      "so the %d entries at the close are expected and not counted here. Stop and limit "
+                      "entry orders normally fill at their order price inside the candle, so that alone is "
+                      "fine. Otherwise the script acts inside candles (in-candle calculation, or Bar "
+                      "Magnifier). Live fills can differ." % cls_count["at_close"])
         res.add("FILLS_MID_CANDLE", "WARN",
                 "%d of %d entries (%s) filled inside the candle, not at its open"
                 % (len(midl), n_ent, fmt_pct(len(midl) / float(n_ent))),
-                "These entries are neither at the candle's open nor at its high or low. Stop and limit "
-                "entry orders normally fill at their order price inside the candle, so that alone is "
-                "fine. Otherwise the script acts inside candles (in-candle calculation, or Bar "
-                "Magnifier). Entries exactly at the close usually mean process_orders_on_close: the "
-                "order fills at the close of the very candle that made the signal, which live always "
-                "comes with a delay. Live fills can differ.",
-                OrderedDict([("entries_checked", n_ent), ("entries_mid_candle", cls_count["mid"]),
-                             ("entries_at_close", cls_count["at_close"]), ("examples", exs)]))
-    _same_candle_and_profit(trades, closed, ch, res, info, fav_ok)
+                detail, evd)
+    return fav_ok, checked
 
 
 def _same_candle_and_profit(trades, closed, ch, res, info, fav_reported):
@@ -1886,8 +1970,8 @@ def _same_candle_and_profit(trades, closed, ch, res, info, fav_reported):
                 "which TradingView assumes prices moved inside that candle (it only knows open, high, "
                 "low, close). Turn on Bar Magnifier / the finest 'Bar detalization' in Properties and "
                 "compare.",
-                OrderedDict([("method", method), ("trades_checked", len(both)), ("same_candle", len(same)),
-                             ("examples", exs)]))
+                OrderedDict([("source", "trades export"), ("method", method), ("trades_checked", len(both)),
+                             ("same_candle", len(same)), ("examples", exs)]))
     # profit share. Entries at the candle's best price (long at the low, short at
     # the high) are not reachable live -> FAIL, but only when they are common
     # (FILLS_AT_EXTREMES is a FAIL): one limit order that filled at the low is
@@ -1955,6 +2039,538 @@ def _same_candle_and_profit(trades, closed, ch, res, info, fav_reported):
                 "the candle (it only knows open, high, low, close), so live results can be quite "
                 "different. Without them the result is %s. Re-test with Bar Magnifier / the finest "
                 "'Bar detalization' before trusting this profit." % outcome, ev)
+
+
+# --------------------------------------------------------------------------
+# Guard rows: the Data Window rows of the strategies' live-safe guard (Update 2)
+# --------------------------------------------------------------------------
+GUARD_LIVE_TITLE = "Guard: calculated live (1 = yes)"
+GUARD_RUNS_TITLE = "Guard: calculations of this candle"
+GUARD_ENTRY_TITLE = "Guard: entry price of the last trade opened this candle"
+GUARD_EXIT_TITLE = "Guard: exit price of the last trade closed this candle"
+GUARD_POSITION_TITLE = "Guard: position size"
+GUARD_EQUITY_TITLE = "Guard: equity"
+GUARD_RERUN_BY_DESIGN = "recalculates after fills by design"    # suffix of the runs title
+GUARD_CLOSE_BY_DESIGN = "fills at the signal close by design"   # suffix of the entry title
+GUARD_TITLES = OrderedDict([
+    ("live", GUARD_LIVE_TITLE), ("runs", GUARD_RUNS_TITLE), ("entry", GUARD_ENTRY_TITLE),
+    ("exit", GUARD_EXIT_TITLE), ("position", GUARD_POSITION_TITLE), ("equity", GUARD_EQUITY_TITLE)])
+# a title's "(...)" tail (the live row's "(1 = yes)", the two by-design suffixes)
+# and the " #2" a repeated title gets in the export
+_GUARD_TAIL = re.compile(r"(\s*\([^()]*\))?(\s*#\d+)?$")
+_STOP_TITLE = (re.compile(r"\bSL\b"), re.compile(r"stop", re.I))
+_GUARD_HIDDEN_MIN = 10
+
+
+class GuardRows(object):
+    """Which Guard rows the export has (role -> column title) and the by-design
+    flags read from the titles."""
+
+    def __init__(self):
+        self.cols = OrderedDict()
+        self.close_by_design = False    # entry title: fills at the signal close by design
+        self.rerun_by_design = False    # runs title: recalculates after fills by design
+
+    def __bool__(self):
+        return bool(self.cols)
+    __nonzero__ = __bool__
+
+    def col(self, role):
+        return self.cols.get(role)
+
+    def names(self):
+        return list(self.cols.values())
+
+
+def find_guard_rows(ch):
+    """The Guard rows of a chart export, matched by their exact titles (the
+    "(... by design)" suffix and a " #2" from a repeated title are allowed)."""
+    g = GuardRows()
+    cores = OrderedDict((role, _GUARD_TAIL.sub("", t).lower()) for role, t in GUARD_TITLES.items())
+    for name in ch.cols:
+        t = re.sub(r"\s+", " ", name.strip())
+        tl = t.lower()
+        if not tl.startswith("guard:"):
+            continue
+        base = _GUARD_TAIL.sub("", t).lower()
+        for role, core in cores.items():
+            if role not in g.cols and base == core:
+                g.cols[role] = name
+                if role == "runs" and GUARD_RERUN_BY_DESIGN in tl:
+                    g.rerun_by_design = True
+                if role == "entry" and GUARD_CLOSE_BY_DESIGN in tl:
+                    g.close_by_design = True
+                break
+    return g
+
+
+def guard_first_live_row(ch, g):
+    """(first row calculated live or None, number of live rows or None)."""
+    lc = g.col("live")
+    if lc is None:
+        return None, None
+    ones = [i for i, v in enumerate(ch.cols[lc]) if v is not None and v >= 0.5]
+    return (ones[0] if ones else None), len(ones)
+
+
+def guard_row_sets(ch, g):
+    """(history rows, live rows) among rows 0..n-2 (the last candle may be
+    unfinished), by the 'calculated live' row; all history without it."""
+    lc = g.col("live")
+    hist, live = [], []
+    for i in range(ch.n - 1):
+        v = ch.cols[lc][i] if lc is not None else None
+        (live if (v is not None and v >= 0.5) else hist).append(i)
+    return hist, live
+
+
+def check_guard_summary(ch, g, res):
+    present = OrderedDict((role, g.cols[role]) for role in GUARD_TITLES if role in g.cols)
+    missing = [t for role, t in GUARD_TITLES.items() if role not in g.cols]
+    flags = []
+    if g.close_by_design:
+        flags.append(GUARD_CLOSE_BY_DESIGN)
+    if g.rerun_by_design:
+        flags.append(GUARD_RERUN_BY_DESIGN)
+    ev = OrderedDict([("rows_present", present), ("rows_missing", missing),
+                      ("fills_at_signal_close_by_design", g.close_by_design),
+                      ("recalculates_after_fills_by_design", g.rerun_by_design),
+                      ("by_design_flags_read_from", "the plot titles")])
+    res.add("GUARD_SUMMARY", "INFO",
+            "Guard rows (Update 2): %d of %d present%s"
+            % (len(present), len(GUARD_TITLES), " (%s)" % "; ".join(flags) if flags else ""),
+            "The strategy's live-safe guard (Update 2) writes these rows to the Data Window: whether "
+            "each candle was calculated live or as history, how many times it was calculated, the entry "
+            "and exit price of trades on the candle, the position size and the equity. With them this "
+            "tool splits history from live without --live-from, checks fill prices without the list of "
+            "trades, and sees past candles that were calculated more than once. Rows can be missing "
+            "when the script is near TradingView's plot limit (GVLiveV2 has none). The by-design flags "
+            "are read from the titles: 'fills at the signal close by design' means "
+            "process_orders_on_close (an entry at the close is expected, not a mid-candle fill); "
+            "'recalculates after fills by design' means calc_on_order_fills (a past candle with a fill "
+            "may be calculated twice).%s"
+            % ("" if flags else " Neither by-design flag is set for this strategy."), ev)
+
+
+def check_guard_live_split(ch, g, first, count, user_row, user_label, live_given, res):
+    """GUARD_LIVE_SPLIT (INFO): what the 'calculated live' row says and how it
+    was used next to --live-from (user_row is the usable --live-from row)."""
+    lc = g.col("live")
+    ev = OrderedDict([("column", lc), ("rows", ch.n), ("live_rows", count)])
+    if first is None:
+        ev["history_rows"] = ch.n
+        if user_row is not None:
+            used = " The --live-from time you gave was used for the split."
+        elif live_given:
+            used = " The --live-from time you gave is outside the export, so nothing was split."
+        else:
+            used = " Nothing was split."
+        res.add("GUARD_LIVE_SPLIT", "INFO",
+                "Guard rows: every candle of the export was calculated as history, none live",
+                "The 'Guard: calculated live' row is 0 on every candle: the chart was exported right "
+                "after a load or reload, before any candle had finished live, so this export has no live "
+                "part to compare with history.%s For the history-vs-live tests keep the chart running "
+                "live for some hours before exporting (or give the time of the last load with "
+                "--live-from)." % used, ev)
+        return
+    ev["first_live_row"] = first
+    ev["first_live_time"] = fmt_wall(ch.wall[first])
+    ev["history_rows"] = first
+    later_hist = sum(1 for i in range(first, ch.n) if (ch.cols[lc][i] or 0) < 0.5)
+    if later_hist:
+        ev["history_rows_after_first_live"] = later_hist
+    if first == 0:
+        res.add("GUARD_LIVE_SPLIT", "INFO",
+                "Guard rows: every candle of the export was calculated live, none as history",
+                "The 'Guard: calculated live' row is 1 from the first candle on, so the export has no "
+                "history part to compare with live. Export with more history loaded (scroll back before "
+                "exporting).", ev)
+        return
+    if user_row is None:
+        ev["split_used"] = GUARD_LIVE_TITLE
+        res.add("GUARD_LIVE_SPLIT", "INFO",
+                "Live split read from the Guard rows: history up to %s, %d live candles from row %d on"
+                % (fmt_wall(ch.wall[first - 1]), count, first),
+                "The strategy's 'Guard: calculated live' row says which candles TradingView calculated "
+                "as history (0) and which while the chart was live (1). The first live candle is used as "
+                "the split for the history-vs-live tests (behaviour change, repaint comparison, S3 and "
+                "Guard checks), so --live-from is not needed for this export.%s"
+                % (" %d later candles are marked history again (the chart was reloaded during the live "
+                   "period); the split is the first live candle." % later_hist if later_hist else ""), ev)
+        return
+    apart = abs(user_row - first)
+    ev["live_from_row"] = user_row
+    ev["live_from_time"] = user_label
+    ev["candles_apart"] = apart
+    ev["split_used"] = "--live-from"
+    if apart > 2:
+        res.add("GUARD_LIVE_SPLIT", "INFO",
+                "--live-from (%s, row %d) and the Guard rows (%s, row %d) disagree on when the chart "
+                "went live: %d candles apart"
+                % (user_label, user_row, fmt_wall(ch.wall[first]), first, apart),
+                "The time you gave with --live-from and the strategy's own 'Guard: calculated live' row "
+                "do not name the same first live candle. The --live-from split was used, as you asked. "
+                "The Guard row is what TradingView itself reported while calculating "
+                "(barstate.isrealtime), so if you are not sure of the load time, run again without "
+                "--live-from and the Guard split is used.", ev)
+    else:
+        res.add("GUARD_LIVE_SPLIT", "INFO",
+                "--live-from agrees with the Guard rows: first live candle %s (row %d), %d candle(s) apart"
+                % (fmt_wall(ch.wall[first]), first, apart),
+                "The time you gave with --live-from and the strategy's 'Guard: calculated live' row name "
+                "the same first live candle (within 2 candles). The --live-from split was used.", ev)
+
+
+def check_guard_calcs(ch, g, hist, live, res):
+    """GUARD_MULTI_CALC (FAIL): past candles calculated more than once;
+    GUARD_LIVE_TICKS (INFO): how often live candles were calculated."""
+    rc = g.col("runs")
+    if rc is None:
+        res.nc("Calculations per candle (GUARD_MULTI_CALC): the export has no 'Guard: calculations of "
+               "this candle' row")
+        return
+    R = ch.cols[rc]
+    ec, xc, pc = g.col("entry"), g.col("exit"), g.col("position")
+
+    def fill_on(i):
+        """True/False when a fill on row i can be seen, None when it cannot."""
+        if ec is not None or xc is not None:
+            return ((ec is not None and ch.cols[ec][i] is not None)
+                    or (xc is not None and ch.cols[xc][i] is not None))
+        if pc is not None and i > 0:
+            a, b = ch.cols[pc][i - 1], ch.cols[pc][i]
+            return a is not None and b is not None and a != b
+        return None
+    vals = [(i, R[i]) for i in hist if R[i] is not None]
+    multi = [(i, v) for i, v in vals if v > 1]
+    allowed = []
+    if g.rerun_by_design:
+        flagged = []
+        for i, v in multi:
+            if v > 2 or fill_on(i) is False:
+                flagged.append((i, v))
+            else:
+                allowed.append((i, v))
+    else:
+        flagged = multi
+    histogram = Counter(int(round(v)) for _, v in vals)
+    if flagged:
+        mx = int(round(max(v for _, v in flagged)))
+        ev = OrderedDict([
+            ("column", rc), ("history_rows_checked", len(vals)),
+            ("rows_calculated_more_than_once", len(multi)), ("rows_flagged", len(flagged)),
+            ("share_of_history_rows", len(flagged) / float(len(vals))),
+            ("first_time", fmt_wall(ch.wall[flagged[0][0]])),
+            ("last_time", fmt_wall(ch.wall[flagged[-1][0]])),
+            ("max_calculations", mx),
+            ("histogram_calculations_per_history_candle",
+             OrderedDict((str(k), histogram[k]) for k in sorted(histogram))),
+            ("examples", [OrderedDict([("row", i), ("time", fmt_wall(ch.wall[i])),
+                                       ("calculations", int(round(v))), ("fill_on_row", fill_on(i))])
+                          for i, v in flagged[:EX_LIMIT]])])
+        by = ""
+        if g.rerun_by_design:
+            ev["recalculates_after_fills_by_design"] = True
+            ev["rows_allowed_as_fill_recalculation"] = len(allowed)
+            by = (" This strategy recalculates after each fill by design (calc_on_order_fills=true), so "
+                  "a past candle with a fill that was calculated twice is allowed (%d such candles); only "
+                  "candles calculated more than twice, or twice without a fill, are counted here. Untick "
+                  "'On history bar tick' and keep 'On order fill'." % len(allowed))
+        if g.col("live") is None:
+            ev["note"] = ("no 'Guard: calculated live' row in the export: live candles could not be told "
+                          "from history, so every candle but the last was treated as history")
+        res.add("GUARD_MULTI_CALC", "FAIL",
+                "%d of %d past candles were calculated more than once (up to %d times)"
+                % (len(flagged), len(vals), mx),
+                "On history TradingView runs a strategy once per candle, at its close; that single run is "
+                "what the backtest should rest on. The 'Guard: calculations of this candle' row counted "
+                "several runs on these past candles. That happens when Properties > Script execution has "
+                "'On history bar tick' or 'On order fill' (older TradingView: 'Recalculate after order is "
+                "filled') ticked: the script then runs again inside past candles on 4 simulated prices "
+                "(open, high, low, close), can fill at the exact high or low, and values set in those "
+                "runs can be rolled back, so the backtest is not what live trading does. Untick them and "
+                "run the backtest again. The strategy's own setting 'Stop if a past candle is calculated "
+                "more than once' would have stopped the script with an error: it was off, or the extra "
+                "runs were only visible to the counter after the fact.%s" % by, ev)
+    lv = [R[i] for i in live if R[i] is not None]
+    if lv:
+        avg = sum(lv) / float(len(lv))
+        mx = int(round(max(lv)))
+        ev = OrderedDict([("column", rc), ("live_rows", len(lv)),
+                          ("average_calculations_per_live_candle", avg), ("max_calculations", mx),
+                          ("live_rows_calculated_once", sum(1 for v in lv if v <= 1)),
+                          ("last_row_excluded", True)])
+        if mx > 1:
+            res.add("GUARD_LIVE_TICKS", "INFO",
+                    "Live ran on %.1f ticks per candle on average (history: once per candle)" % avg,
+                    "Live, the script ran on several price updates per candle (Properties 'On realtime "
+                    "bar tick', older 'On every tick', or calc_on_every_tick in the code). That is expected "
+                    "and does not change history. With the guard's 'Send orders only at the candle close' "
+                    "on, orders are still sent only at the close, as on history; with it off, live "
+                    "decisions could be taken inside the candle, which the backtest never did.", ev)
+        else:
+            res.add("GUARD_LIVE_TICKS", "INFO",
+                    "Live candles were calculated once each, as on history",
+                    "The 'Guard: calculations of this candle' row is 1 on every live candle: live, the "
+                    "script ran once per candle, at its close, the same way as on history.", ev)
+
+
+def _guard_trade(i, side, qty):
+    return {"num": "row %d" % i, "row": i, "side": side, "entry": None, "exit": None, "open": True,
+            "profit": None, "qty": qty, "entry_cls": None, "entry_k": None,
+            "exit_cls": None, "exit_k": None}
+
+
+def check_guard_fills(ch, g, opts, tick, res, trades_given):
+    """Fill checks from the Guard entry/exit price rows (FILLS_OUTSIDE_RANGE,
+    FILLS_AT_EXTREMES, FILLS_MID_CANDLE, SAME_CANDLE_ROUND_TRIPS with source
+    "guard rows", and the GUARD_FILLS summary). Returns the counts used for
+    the comparison with the trades export, or None without entry/exit rows."""
+    ec, xc, pc = g.col("entry"), g.col("exit"), g.col("position")
+    if ec is None and xc is None:
+        res.nc("Fill checks from the Guard rows: the export has no 'Guard: entry price' / 'Guard: exit "
+               "price' rows")
+        return None
+    tol = (opts.slip_ticks + 0.5) * tick
+    E = ch.cols[ec] if ec else [None] * ch.n
+    X = ch.cols[xc] if xc else [None] * ch.n
+    P = ch.cols[pc] if pc else None
+    pseudo = []
+    same_rows = []
+    n_entry = n_exit = n_noside = 0
+    for i in range(ch.n - 1):            # the last candle may be unfinished
+        ep, xp = E[i], X[i]
+        if ep is None and xp is None:
+            continue
+        pos = P[i] if P is not None else None
+        prev = P[i - 1] if (P is not None and i > 0) else None
+        when = ch.wall[i]
+        flat = pos is None or pos == 0
+        if ep is not None:
+            n_entry += 1
+            side = "long" if (pos or 0) > 0 else "short" if (pos or 0) < 0 else None
+            if side is None:
+                n_noside += 1
+            t = _guard_trade(i, side, abs(pos) if pos else None)
+            t["entry"] = {"price": ep, "time": when}
+            t["entry_k"] = i
+            t["entry_cls"] = classify_fill(ch, i, ep, tol)
+            if xp is not None and flat:
+                # opened and closed inside this candle
+                n_exit += 1
+                same_rows.append(i)
+                t["exit"] = {"price": xp, "time": when}
+                t["exit_k"] = i
+                t["exit_cls"] = classify_fill(ch, i, xp, tol)
+                t["open"] = False
+                pseudo.append(t)
+                continue
+            pseudo.append(t)
+        if xp is not None:
+            # the exit of an earlier trade (with an entry on the same row: a reversal)
+            n_exit += 1
+            side_x = "long" if (prev or 0) > 0 else "short" if (prev or 0) < 0 else None
+            tx = _guard_trade(i, side_x, abs(prev) if prev else None)
+            tx["exit"] = {"price": xp, "time": when}
+            tx["exit_k"] = i
+            tx["exit_cls"] = classify_fill(ch, i, xp, tol)
+            tx["open"] = False
+            pseudo.append(tx)
+    n_same = len(same_rows)
+    counts = OrderedDict([("entries", n_entry), ("exits", n_exit), ("same_candle_round_trips", n_same)])
+    profit_nc = ("Profit share of suspect fills (PROFIT_FROM_SUSPECT_FILLS): the Guard rows carry no "
+                 "per-trade profit; give the Strategy Tester list of trades with --trades")
+    if not pseudo:
+        res.add("GUARD_FILLS", "INFO",
+                "Guard rows: no trade was opened or closed in the exported period",
+                "The Guard entry/exit price rows are empty on every candle but the last, so there are no "
+                "fills to check from the chart export.%s"
+                % ("" if trades_given else " Give the list of trades (--trades) if the Strategy Tester "
+                   "shows trades in this period."),
+                OrderedDict([("source", "guard rows"), ("entries", 0), ("exits", 0)]))
+        if not trades_given:
+            res.nc(profit_nc)
+        return counts
+    _fill_checks(pseudo, ch, opts, tick, res, "guard rows", g.close_by_design)
+    ok_cls = ("at_open", "at_high", "at_low", "at_close", "mid")
+    ents = [t for t in pseudo if t.get("entry_cls") in ok_cls]
+    cls_count = Counter(t["entry_cls"] for t in pseudo if t.get("entry_cls"))
+    n_fav = sum(1 for t in ents if _is_fav_entry(t))
+    n_ext = sum(1 for t in ents if t["entry_cls"] in ("at_high", "at_low"))
+    counts["entries_at_best_price"] = n_fav
+    counts["entries_at_extreme"] = n_ext
+    ev = OrderedDict([("source", "guard rows"), ("entries", n_entry), ("exits", n_exit),
+                      ("same_candle_round_trips", n_same),
+                      ("entries_by_fill_class", OrderedDict(cls_count.most_common())),
+                      ("entries_at_best_price", n_fav), ("entries_with_unknown_side", n_noside),
+                      ("price_tolerance", tol), ("last_row_excluded", True),
+                      ("fills_at_signal_close_by_design", g.close_by_design)])
+    if ec is None:
+        ev["note"] = "no entry price row in the export: only exits were checked"
+    if xc is None:
+        ev["note"] = "no exit price row in the export: only entries were checked"
+    by = ""
+    if g.close_by_design:
+        by = (" This strategy fills at the signal close by design (process_orders_on_close): the %d "
+              "entries at the close are expected and were not counted as mid-candle fills."
+              % cls_count["at_close"])
+        ev["entries_at_close_note"] = ("%d entries at the close are expected (fills at the signal close "
+                                       "by design) and were not counted as mid-candle fills"
+                                       % cls_count["at_close"])
+    res.add("GUARD_FILLS", "INFO",
+            "Guard rows: %d entries and %d exits in the exported period, %d same-candle round trips"
+            % (n_entry, n_exit, n_same),
+            "Fill prices read from the strategy's own Guard rows (the last trade opened / closed on "
+            "each candle), compared with that candle's open, high, low and close, allowing %s price "
+            "units (slippage %s ticks + half a tick). The fill checks (FILLS_AT_EXTREMES, "
+            "FILLS_MID_CANDLE, FILLS_OUTSIDE_RANGE, SAME_CANDLE_ROUND_TRIPS) run on these rows, so the "
+            "list of trades is not needed for them; the side of an entry is read from the position size "
+            "after it (unknown for a trade closed inside the same candle). The Guard rows show at most "
+            "one entry and one exit per candle, leave out the last (unfinished) candle, and carry no "
+            "per-trade profit, so PROFIT_FROM_SUSPECT_FILLS still needs the list of trades.%s"
+            % (fmt_num(tol), fmt_num(opts.slip_ticks), by), ev)
+    if n_exit and n_same >= 10 and n_same >= 0.2 * n_exit:
+        exs = [OrderedDict([("row", i), ("time", fmt_wall(ch.wall[i])), ("entry", E[i]), ("exit", X[i])])
+               for i in same_rows[:EX_LIMIT]]
+        method = "entry and exit price both shown on the row"
+        if P is not None:
+            method += " and position size 0 at its close"
+        res.add("SAME_CANDLE_ROUND_TRIPS", "WARN",
+                "%d of %d trades (%s) opened and closed inside the same candle"
+                % (n_same, n_exit, fmt_pct(n_same / float(n_exit))),
+                "When a trade opens and closes inside one candle, its result depends on the order in "
+                "which TradingView assumes prices moved inside that candle (it only knows open, high, "
+                "low, close). Turn on Bar Magnifier / the finest 'Bar detalization' in Properties and "
+                "compare. Read from the Guard rows (%s); trades = candles with an exit." % method,
+                OrderedDict([("source", "guard rows"), ("method", method), ("trades_checked", n_exit),
+                             ("same_candle", n_same), ("examples", exs)]))
+    if not trades_given:
+        res.nc(profit_nc)
+    return counts
+
+
+def compare_guard_and_trades(trades, counts, res):
+    """GUARD_VS_TRADES (INFO): the trades export and the Guard rows side by side."""
+    if trades is None or counts is None:
+        return
+    t_ent = sum(1 for t in trades if t.get("entry_k") is not None)
+    t_exit = sum(1 for t in trades if t.get("exit_k") is not None)
+    t_same = sum(1 for t in trades if t.get("entry_k") is not None and t["entry_k"] == t.get("exit_k"))
+    t_fav = sum(1 for t in trades if t.get("entry_k") is not None and _is_fav_entry(t))
+    tv = OrderedDict([("entries", t_ent), ("exits", t_exit), ("same_candle_round_trips", t_same),
+                      ("entries_at_best_price", t_fav)])
+    agree = t_ent == counts.get("entries") and t_exit == counts.get("exits")
+    ev = OrderedDict([("trades_export_in_chart_period", tv), ("guard_rows", counts),
+                      ("counts_agree", agree)])
+    res.add("GUARD_VS_TRADES", "INFO",
+            "Trades export and Guard rows %s: %d / %d entries, %d / %d exits in the chart period"
+            % ("agree" if agree else "differ", t_ent, counts["entries"], t_exit, counts["exits"]),
+            "The same trades seen two ways: the Strategy Tester list (fills matched to candles by their "
+            "time) and the strategy's Guard rows (price of the last trade opened / closed on each "
+            "candle). Small differences are normal: the Guard rows show at most one entry and one exit "
+            "per candle and leave out the last candle. Large differences mean the two exports are not "
+            "from the same chart, settings or time zone; trust neither fill check until that is sorted "
+            "out. Both sets of fill findings are in this report, each marked with its source.", ev)
+
+
+def check_guard_position(ch, g, classes, hist, live, res):
+    """GUARD_HIDDEN_POSITION (WARN): a position is open on past candles while
+    every stop-level plot is empty."""
+    pc = g.col("position")
+    if pc is None:
+        res.nc("Hidden position from the Guard rows (GUARD_HIDDEN_POSITION): the export has no 'Guard: "
+               "position size' row")
+        return
+    stop_cols = [c for c, k in classes.items()
+                 if k == "price_level" and any(rx.search(c) for rx in _STOP_TITLE)]
+    if not stop_cols:
+        res.nc("Hidden position from the Guard rows (GUARD_HIDDEN_POSITION): the export has no "
+               "stop-level plot (a price level whose title contains 'SL' or 'Stop')")
+        return
+    P = ch.cols[pc]
+
+    def hidden(i):
+        return P[i] is not None and P[i] != 0 and all(ch.cols[c][i] is None for c in stop_cols)
+    held = [i for i in hist if P[i] is not None and P[i] != 0]
+    rows = [i for i in held if hidden(i)]
+    live_rows = [i for i in live if hidden(i)]
+    if len(rows) < _GUARD_HIDDEN_MIN:
+        return
+    sizes = Counter(P[i] for i in rows)
+    ev = OrderedDict([
+        ("rows_with_hidden_position", len(rows)), ("history_rows_with_position", len(held)),
+        ("share_of_history_rows_with_position", len(rows) / float(len(held))),
+        ("first_time", fmt_wall(ch.wall[rows[0]])), ("last_time", fmt_wall(ch.wall[rows[-1]])),
+        ("stop_level_columns_checked", stop_cols),
+        ("position_sizes", [OrderedDict([("size", s), ("rows", k)]) for s, k in sizes.most_common(EX_LIMIT)]),
+        ("live_rows_with_hidden_position", len(live_rows)),
+        ("examples", [OrderedDict([("row", i), ("time", fmt_wall(ch.wall[i])), ("position_size", P[i])])
+                      for i in rows[:EX_LIMIT]])])
+    res.add("GUARD_HIDDEN_POSITION", "WARN",
+            "A position is open on %d past candles while no stop level is shown" % len(rows),
+            "The Guard row 'position size' is not 0 on these past candles, while every stop-level plot "
+            "(%s) is empty there: the strategy held a trade with no stop on the chart. That is typical "
+            "when the stop's value was saved only during an in-candle run that TradingView later threw "
+            "away (on history, variables set during in-candle runs are rolled back at the candle's "
+            "close); live, the position would then have no protection. It can also be a strategy that "
+            "does not plot its stop on every candle, or that trades without a stop by design. Check an "
+            "example candle on the chart. This is the Guard-row version of S3_HIDDEN_POSITION, which "
+            "rebuilds the position from the S3 columns instead." % ", ".join(stop_cols[:4]), ev)
+
+
+def check_guard_equity(ch, g, live_row, live_label, res):
+    """GUARD_EQUITY (INFO): equity at the first and last row, the largest fall
+    from a peak, and the change before and after the live split."""
+    ec = g.col("equity")
+    if ec is None:
+        return
+    E = ch.cols[ec]
+    rows = [i for i in range(ch.n) if E[i] is not None]
+    if len(rows) < 2:
+        return
+    first, last = rows[0], rows[-1]
+    peak_i = first
+    mdd = 0.0
+    mdd_from = mdd_to = None
+    for i in rows:
+        if E[i] > E[peak_i]:
+            peak_i = i
+        dd = E[peak_i] - E[i]
+        if dd > mdd:
+            mdd, mdd_from, mdd_to = dd, peak_i, i
+    imax = max(rows, key=lambda i: E[i])
+    imin = min(rows, key=lambda i: E[i])
+    change = E[last] - E[first]
+    mdd_pct = (mdd / E[mdd_from]) if (mdd_from is not None and E[mdd_from]) else 0.0
+    ev = OrderedDict([
+        ("column", ec), ("equity_first", E[first]), ("first_time", fmt_wall(ch.wall[first])),
+        ("equity_last", E[last]), ("last_time", fmt_wall(ch.wall[last])), ("change", change),
+        ("change_share", change / E[first] if E[first] else None),
+        ("equity_max", E[imax]), ("equity_max_time", fmt_wall(ch.wall[imax])),
+        ("equity_min", E[imin]), ("equity_min_time", fmt_wall(ch.wall[imin])),
+        ("max_drawdown", mdd), ("max_drawdown_share", mdd_pct),
+        ("max_drawdown_from", fmt_wall(ch.wall[mdd_from]) if mdd_from is not None else None),
+        ("max_drawdown_to", fmt_wall(ch.wall[mdd_to]) if mdd_to is not None else None)])
+    extra = ""
+    if live_row is not None:
+        before = [i for i in rows if i < live_row]
+        if before and live_row > first:
+            b = before[-1]
+            ev["live_split_row"] = live_row
+            ev["live_split_time"] = live_label
+            ev["change_before_live"] = E[b] - E[first]
+            ev["change_after_live"] = E[last] - E[b]
+            ev["hours_before_live"] = (ch.epoch[b] - ch.epoch[first]) / 3600.0
+            ev["hours_after_live"] = (ch.epoch[last] - ch.epoch[b]) / 3600.0
+            extra = (" Before the live split (%s): %s; after it: %s."
+                     % (live_label, "%+.2f" % ev["change_before_live"], "%+.2f" % ev["change_after_live"]))
+    res.add("GUARD_EQUITY", "INFO",
+            "Equity from the Guard rows: %s -> %s (%+.2f), largest fall from a peak %s (%s)"
+            % (fmt_num(E[first], 2), fmt_num(E[last], 2), change, fmt_num(mdd, 2), fmt_pct(mdd_pct)),
+            "The strategy's equity as plotted by its Guard row (strategy.equity: initial capital plus "
+            "closed and open profit) at the first and last exported candle, with the largest fall from a "
+            "peak in between. Use it to see when the backtest made or lost money and whether the live "
+            "part behaves like the history part.%s" % extra, ev)
 
 
 # --------------------------------------------------------------------------
@@ -3036,28 +3652,58 @@ def run(opts):
         tick = estimate_tick(raw)
         tick_src = "estimated from the price decimals"
 
-    live_row = live_label = None
+    live_row = live_label = live_source = None
+    guard = None
+    guard_counts = None
     if ch:
+        user_row = None
         if live is not None:
-            live_row = first_live_row(ch, live)
-            if live_row is None or live_row == 0:
+            user_row = first_live_row(ch, live)
+            if user_row is None or user_row == 0:
                 res.nc("--live-from %s is outside the chart export, so the live split was not tested"
                        % opts.live_from)
-                live_row = None
+                user_row = None
             else:
-                live_label = fmt_wall(ch.wall[live_row])
-        check_data(ch, tick, tick_src, live, res)
-        classes = classify_columns(ch)
+                live_row, live_label, live_source = user_row, fmt_wall(ch.wall[user_row]), "--live-from"
+        # the Guard rows of the Update 2 strategies: without --live-from, the
+        # first candle calculated live is the split
+        guard = find_guard_rows(ch)
+        g_first, g_count = guard_first_live_row(ch, guard) if guard else (None, None)
+        if user_row is None and g_first is not None and g_first > 0:
+            live_row, live_label, live_source = g_first, fmt_wall(ch.wall[g_first]), GUARD_LIVE_TITLE
+        check_data(ch, tick, tick_src, live, res, live_row, live_source)
+        classes = classify_columns(ch, guard)
         check_columns(ch, classes, res)
-        check_behaviour(ch, classes, live_row, live_label, res)
+        if guard:
+            check_guard_summary(ch, guard, res)
+            if guard.col("live") is not None:
+                check_guard_live_split(ch, guard, g_first, g_count, user_row,
+                                       live_label if user_row is not None else None,
+                                       live is not None, res)
+        check_behaviour(ch, classes, live_row, live_label, res, guard, live_source)
         check_level_close(ch, classes, tick, res)
         s3_pairs = check_s3(ch, opts, tick, live_row, res)
         check_frozen_spread(ch, classes, tick, res, s3_pairs or ())
-        if live is None:
-            res.nc("Live split at a known time: no --live-from given, so only the most surprising "
-                   "split in each on/off column was tested")
+        if guard:
+            hist_rows, live_rows = guard_row_sets(ch, guard)
+            check_guard_calcs(ch, guard, hist_rows, live_rows, res)
+            guard_counts = check_guard_fills(ch, guard, opts, tick or 0.0, res, trades is not None)
+            check_guard_position(ch, guard, classes, hist_rows, live_rows, res)
+            check_guard_equity(ch, guard, live_row, live_label, res)
+        else:
+            res.nc("Guard rows (Update 2): the export has no 'Guard: ...' columns, so the live split, "
+                   "the fill prices and the calculations per candle could not be read from the chart "
+                   "itself (the Update 2 strategies write them; GVLiveV2 cannot, it is at TradingView's "
+                   "plot limit)")
+        if live_row is None:
+            if guard and guard.col("live") is not None:
+                res.nc("Live split at a known time: no --live-from given and the Guard rows show no live "
+                       "candle, so only the most surprising split in each on/off column was tested")
+            else:
+                res.nc("Live split at a known time: no --live-from given, so only the most surprising "
+                       "split in each on/off column was tested")
         if ch2:
-            check_repaint(ch, ch2, classes, res, live_row)
+            check_repaint(ch, ch2, classes, res, live_row, guard)
         else:
             res.nc("Repaint test (two exports): no --chart-after export given")
     else:
@@ -3065,7 +3711,8 @@ def run(opts):
         res.nc("Repaint test (two exports): no chart exports given")
     if trades is not None:
         check_trades(trades, info, ch, opts, tick or 0.0, res)
-    else:
+        compare_guard_and_trades(trades, guard_counts, res)
+    elif guard_counts is None:
         res.nc("Fill checks (exact high/low fills, same-candle trades, profit from suspect fills): "
                "no --trades export given")
     if opts.pine:
@@ -3078,7 +3725,8 @@ def run(opts):
 
     inputs = OrderedDict([
         ("chart", opts.chart), ("chart_after", opts.chart_after), ("trades", opts.trades),
-        ("pine", opts.pine), ("live_from", opts.live_from), ("tick", tick), ("tick_source", tick_src),
+        ("pine", opts.pine), ("live_from", opts.live_from), ("live_split", live_label),
+        ("live_split_source", live_source), ("tick", tick), ("tick_source", tick_src),
         ("slip_ticks", opts.slip_ticks), ("qty_step", opts.qty_step), ("atr_len", opts.atr_len),
         ("sl_mult", opts.sl_mult), ("tp_mult", opts.tp_mult)])
     return res, inputs

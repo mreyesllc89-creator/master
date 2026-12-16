@@ -2153,5 +2153,507 @@ class TestReviewRegressions(ToolTestCase):
         self.assertEqual(names, {"Plot", "Plot #2", "Plot #3"})
 
 
+# ==========================================================================
+# Guard rows (the Data Window rows of the strategies' live-safe guard, Update 2)
+# ==========================================================================
+
+GUARD_LIVE = "Guard: calculated live (1 = yes)"
+GUARD_RUNS = "Guard: calculations of this candle"
+GUARD_RUNS_BD = GUARD_RUNS + " (recalculates after fills by design)"
+GUARD_ENTRY = "Guard: entry price of the last trade opened this candle"
+GUARD_ENTRY_BD = GUARD_ENTRY + " (fills at the signal close by design)"
+GUARD_EXIT = "Guard: exit price of the last trade closed this candle"
+GUARD_POS = "Guard: position size"
+GUARD_EQUITY = "Guard: equity"
+GUARD_ALL = (GUARD_LIVE, GUARD_RUNS, GUARD_ENTRY, GUARD_EXIT, GUARD_POS, GUARD_EQUITY)
+
+
+def guard_trades(bars, kinds, hold=3, start=30, step=12, qty=0.05, dec=1):
+    """Trades as the Guard rows show them. kinds: one of
+         'open'    entry at the candle's open (market order filled at the next open)
+         'close'   entry at the candle's close (process_orders_on_close)
+         'best'    long at the exact low / short at the exact high
+         'mid'     inside the candle, away from open, high, low and close
+         'outside' above the candle's high
+         'same'    entry at the open and exit inside the same candle (position 0 at its close)
+    Sides alternate long/short. Each trade but 'same' exits at the open `hold`
+    candles later. Returns (entries, exits, position, equity, trades) where the
+    lists have one value per candle and trades is in build_trades format."""
+    tick = 10.0 ** -dec
+    n = len(bars)
+    entries, exits = [None] * n, [None] * n
+    pos = [0.0] * n
+    equity = [10000.0] * n
+    eq = 10000.0
+    out = []
+    i = start
+    for k, kind in enumerate(kinds):
+        side = "long" if k % 2 == 0 else "short"
+        d = 1 if side == "long" else -1
+        while True:
+            if i >= n - hold - 3:
+                raise RuntimeError("fixture ran out of candles")
+            b = bars[i]
+            o, h, l, c = b["o"], b["h"], b["l"], b["c"]
+            ok = True
+            if kind in ("open", "same"):
+                ep = o
+                if kind == "same":
+                    ok = abs(c - o) >= 3 * tick
+            elif kind == "close":
+                ep = c
+                ok = abs(c - o) >= 3 * tick
+            elif kind == "best":
+                ep = l if side == "long" else h
+                ok = (o - ep >= 10 * tick and c - ep >= 10 * tick) if side == "long" else \
+                     (ep - o >= 10 * tick and ep - c >= 10 * tick)
+            elif kind == "mid":
+                ep = _q((o + c) / 2.0, dec)
+                ok = min(abs(ep - o), abs(ep - c), abs(ep - h), abs(ep - l)) >= 3 * tick
+            elif kind == "outside":
+                ep = _q(h + 50 * tick, dec)
+            else:
+                raise ValueError(kind)
+            if ok:
+                break
+            i += 1
+        entries[i] = ep
+        if kind == "same":
+            xp = c
+            exits[i] = xp
+            xi = i
+        else:
+            xi = i + hold
+            xp = bars[xi]["o"]
+            for j in range(i, xi):
+                pos[j] = d * qty
+            exits[xi] = xp
+        eq = round(eq + d * (xp - ep) * qty, 2)
+        for j in range(xi, n):
+            equity[j] = eq
+        out.append({"side": side, "et": b["t"], "ep": ep, "xt": bars[xi]["t"], "xp": xp, "qty": qty,
+                    "kind": kind, "profit": round(d * (xp - ep) * qty, 2)})
+        i = xi + step
+    return entries, exits, pos, equity, out
+
+
+def guard_columns(bars, live_from=None, runs=None, live_runs=1, trades=None, equity=None,
+                  close_by_design=False, rerun_by_design=False,
+                  include=("live", "runs", "entry", "exit", "position", "equity")):
+    """The Guard rows of a chart export. live_from: first row calculated live
+    (None: every row history). runs: calculations per candle (default 1 on
+    history, live_runs on live rows). trades: a guard_trades() result."""
+    n = len(bars)
+    live = [1 if (live_from is not None and i >= live_from) else 0 for i in range(n)]
+    if runs is None:
+        runs = [live_runs if live[i] else 1 for i in range(n)]
+    if trades is None:
+        entries, exits, pos, eq = [None] * n, [None] * n, [0.0] * n, [10000.0] * n
+    else:
+        entries, exits, pos, eq = trades[0], trades[1], trades[2], trades[3]
+    if equity is not None:
+        eq = equity
+    titles = {"live": GUARD_LIVE, "runs": GUARD_RUNS_BD if rerun_by_design else GUARD_RUNS,
+              "entry": GUARD_ENTRY_BD if close_by_design else GUARD_ENTRY, "exit": GUARD_EXIT,
+              "position": GUARD_POS, "equity": GUARD_EQUITY}
+    series = {"live": live, "runs": runs, "entry": entries, "exit": exits, "position": pos, "equity": eq}
+    return [(titles[r], series[r]) for r in include]
+
+
+class TestGuardRows(ToolTestCase):
+
+    def chart(self, name, bars, extra_cols=(), **kw):
+        return write_chart(self.path(name), bars, list(extra_cols) + guard_columns(bars, **kw))
+
+    @staticmethod
+    def sources(report, fid):
+        return sorted(f["evidence"].get("source") for f in report["findings"] if f["id"] == fid)
+
+    def not_checked_matching(self, report, pattern):
+        return [x for x in report["not_checked"] if re.search(pattern, x, re.I)]
+
+    # -- (a) GUARD_SUMMARY -------------------------------------------------------
+    def test_guard_summary_lists_rows_and_reads_by_design_flags(self):
+        bars = make_bars(300, seed=41)
+        chart = self.chart("g.csv", bars, live_from=250)
+        report, _ = self.run_ok(["--chart", chart, "--tick", "0.1"])
+        gs = self.assertHas(report, "GUARD_SUMMARY", "INFO")
+        ev = gs[0]["evidence"]
+        self.assertIs(ev["fills_at_signal_close_by_design"], False)
+        self.assertIs(ev["recalculates_after_fills_by_design"], False)
+        self.assertEqual(set(ev["rows_present"].values()), set(GUARD_ALL))
+        self.assertEqual(ev["rows_missing"], [])
+        self.assertIn("6 of 6", gs[0]["title"])
+        cf = self.assertHas(report, "COLUMNS", "INFO")
+        self.assertEqual(set(cf[0]["evidence"]["guard"]), set(GUARD_ALL))
+        for kind in ("binary", "counter", "price_level", "other"):
+            self.assertFalse(set(cf[0]["evidence"][kind]) & set(GUARD_ALL),
+                             "Guard rows must not be classified as %s" % kind)
+        # the live flag switches once and stays: not a BEHAVIOUR_CHANGE
+        self.assertHasNot(report, "BEHAVIOUR_CHANGE")
+        self.assertFalse(self.not_checked_matching(report, r"^Guard rows"))
+
+    def test_guard_summary_by_design_variants_and_partial_set(self):
+        bars = make_bars(300, seed=41)
+        chart = self.chart("g_bd.csv", bars, live_from=250, close_by_design=True, rerun_by_design=True)
+        report, _ = self.run_ok(["--chart", chart, "--tick", "0.1"])
+        ev = self.assertHas(report, "GUARD_SUMMARY", "INFO")[0]["evidence"]
+        self.assertIs(ev["fills_at_signal_close_by_design"], True)
+        self.assertIs(ev["recalculates_after_fills_by_design"], True)
+        self.assertEqual(ev["rows_present"]["entry"], GUARD_ENTRY_BD)
+        self.assertEqual(ev["rows_present"]["runs"], GUARD_RUNS_BD)
+        # plot budget: only the first three rows of the priority list
+        chart3 = self.chart("g_part.csv", bars, live_from=250, include=("live", "runs", "entry"))
+        report3, _ = self.run_ok(["--chart", chart3, "--tick", "0.1"])
+        gs = self.assertHas(report3, "GUARD_SUMMARY", "INFO")[0]
+        self.assertIn("3 of 6", gs["title"])
+        self.assertEqual(set(gs["evidence"]["rows_missing"]), {GUARD_EXIT, GUARD_POS, GUARD_EQUITY})
+        self.assertHasNot(report3, "GUARD_EQUITY")
+        self.assertTrue(self.not_checked_matching(report3, "GUARD_HIDDEN_POSITION"))
+
+    def test_no_guard_rows_is_listed_under_not_checked(self):
+        bars = make_bars(300, seed=3)
+        chart = write_chart(self.path("plain.csv"), bars, honest_columns(bars))
+        report, _ = self.run_ok(["--chart", chart, "--tick", "0.1"])
+        for fid in ("GUARD_SUMMARY", "GUARD_LIVE_SPLIT", "GUARD_MULTI_CALC", "GUARD_FILLS",
+                    "GUARD_EQUITY", "GUARD_HIDDEN_POSITION", "GUARD_LIVE_TICKS"):
+            self.assertHasNot(report, fid)
+        nc = self.not_checked_matching(report, r"^Guard rows")
+        self.assertTrue(nc)
+        self.assertIn("GVLiveV2", nc[0])
+
+    # -- (b) automatic live split ------------------------------------------------
+    def test_live_split_from_guard_rows_replaces_live_from(self):
+        bars, cols = behaviour_fixture(1000, seed=5)      # 'FGF buy allowed' fires from row 402 on
+        chart = self.chart("live.csv", bars, cols, live_from=402)
+        report, _ = self.run_ok(["--chart", chart, "--tick", "0.1"])
+        ls = self.assertHas(report, "GUARD_LIVE_SPLIT", "INFO")[0]
+        self.assertEqual(ls["evidence"]["first_live_row"], 402)
+        self.assertEqual(ls["evidence"]["first_live_time"], fmt_wall(bars[402]["t"]))
+        self.assertEqual(ls["evidence"]["live_rows"], 1000 - 402)
+        self.assertEqual(ls["evidence"]["split_used"], GUARD_LIVE)
+        bc = self.assertHas(report, "BEHAVIOUR_CHANGE", "WARN", column="FGF buy allowed")[0]
+        self.assertEqual(bc["evidence"]["live_from"]["split_row"], 402)
+        self.assertEqual(bc["evidence"]["live_from"]["split_time"], fmt_wall(bars[402]["t"]))
+        self.assertLess(bc["evidence"]["live_from"]["p"], 0.01)
+        self.assertIn("Guard", bc["detail"])
+        self.assertNotIn("--live-from time you gave", bc["detail"])
+        ds = self.assertHas(report, "DATA_SUMMARY", "INFO")[0]
+        self.assertEqual(ds["evidence"]["live_split_row"], 402)
+        self.assertEqual(ds["evidence"]["live_split_source"], GUARD_LIVE)
+        self.assertEqual(report["inputs"]["live_split_source"], GUARD_LIVE)
+        self.assertIsNone(report["inputs"]["live_from"])
+        self.assertFalse(self.not_checked_matching(report, r"^Live split at a known time"))
+
+    def test_live_column_without_live_rows_does_not_split(self):
+        bars, cols = behaviour_fixture(1000, seed=5)
+        chart = self.chart("hist.csv", bars, cols, live_from=None)
+        report, _ = self.run_ok(["--chart", chart, "--tick", "0.1"])
+        ls = self.assertHas(report, "GUARD_LIVE_SPLIT", "INFO")[0]
+        self.assertEqual(ls["evidence"]["live_rows"], 0)
+        self.assertIn("history", ls["title"])
+        self.assertNotIn("first_live_row", ls["evidence"])
+        bc = self.assertHas(report, "BEHAVIOUR_CHANGE", "WARN", column="FGF buy allowed")[0]
+        self.assertNotIn("live_from", bc["evidence"])          # only the scan split was tested
+        self.assertIn("scan", bc["evidence"])
+        self.assertTrue(self.not_checked_matching(report, r"^Live split at a known time"))
+        self.assertNotIn("live_split_row", self.assertHas(report, "DATA_SUMMARY")[0]["evidence"])
+        self.assertIsNone(report["inputs"]["live_split_source"])
+
+    def test_live_from_disagreeing_with_guard_rows_is_noted_and_used(self):
+        bars, cols = behaviour_fixture(1000, seed=5)
+        chart = self.chart("dis.csv", bars, cols, live_from=402)
+        # --live-from 48 candles after the Guard split
+        report, _ = self.run_ok(["--chart", chart, "--tick", "0.1", "--live-from", fmt_wall(bars[450]["t"])])
+        ls = self.assertHas(report, "GUARD_LIVE_SPLIT", "INFO")[0]
+        self.assertIn("disagree", ls["title"])
+        self.assertEqual(ls["evidence"]["first_live_row"], 402)
+        self.assertEqual(ls["evidence"]["live_from_row"], 450)
+        self.assertEqual(ls["evidence"]["candles_apart"], 48)
+        self.assertEqual(ls["evidence"]["split_used"], "--live-from")
+        bc = self.assertHas(report, "BEHAVIOUR_CHANGE", "WARN", column="FGF buy allowed")[0]
+        self.assertEqual(bc["evidence"]["live_from"]["split_row"], 450)
+        self.assertEqual(report["inputs"]["live_split_source"], "--live-from")
+        # within 2 candles: agreement, no disagreement note
+        report2, _ = self.run_ok(["--chart", chart, "--tick", "0.1", "--live-from", fmt_wall(bars[403]["t"])])
+        ls2 = self.assertHas(report2, "GUARD_LIVE_SPLIT", "INFO")[0]
+        self.assertNotIn("disagree", ls2["title"])
+        self.assertIn("agree", ls2["title"])
+        self.assertEqual(ls2["evidence"]["candles_apart"], 1)
+        self.assertEqual(ls2["evidence"]["split_used"], "--live-from")
+
+    # -- (c) GUARD_MULTI_CALC / GUARD_LIVE_TICKS --------------------------------
+    def test_multi_calc_on_history_is_fail_and_live_ticks_are_info(self):
+        n = 600
+        bars = make_bars(n, seed=43)
+        runs = [7 if i >= 500 else 1 for i in range(n)]
+        for i in range(100, 160, 2):
+            runs[i] = 2
+        runs[130] = 4
+        chart = self.chart("multi.csv", bars, live_from=500, runs=runs)
+        report, proc = self.run_ok(["--chart", chart, "--tick", "0.1"])
+        self.assertEqual(proc.returncode, 2)
+        mc = self.assertHas(report, "GUARD_MULTI_CALC", "FAIL")[0]
+        ev = mc["evidence"]
+        self.assertEqual(ev["rows_flagged"], 30)
+        self.assertEqual(ev["history_rows_checked"], 500)
+        self.assertAlmostEqual(ev["share_of_history_rows"], 30 / 500.0)
+        self.assertEqual(ev["first_time"], fmt_wall(bars[100]["t"]))
+        self.assertEqual(ev["last_time"], fmt_wall(bars[158]["t"]))
+        self.assertEqual(ev["max_calculations"], 4)
+        self.assertEqual(ev["histogram_calculations_per_history_candle"], {"1": 470, "2": 29, "4": 1})
+        self.assertIn("On history bar tick", mc["detail"])
+        self.assertIn("On order fill", mc["detail"])
+        lt = self.assertHas(report, "GUARD_LIVE_TICKS", "INFO")[0]
+        self.assertEqual(lt["evidence"]["live_rows"], 99)        # rows 500..598, last row excluded
+        self.assertAlmostEqual(lt["evidence"]["average_calculations_per_live_candle"], 7.0)
+        self.assertIn("7.0", lt["title"])
+        self.assertIn("On realtime bar tick", lt["detail"])
+        # honest: once per candle everywhere
+        chart_ok = self.chart("once.csv", bars, live_from=500)
+        report_ok, _ = self.run_ok(["--chart", chart_ok, "--tick", "0.1"])
+        self.assertHasNot(report_ok, "GUARD_MULTI_CALC")
+        self.assertIn("once", self.assertHas(report_ok, "GUARD_LIVE_TICKS", "INFO")[0]["title"])
+
+    def test_multi_calc_by_design_allows_one_rerun_on_fill_candles(self):
+        n = 700
+        bars = make_bars(n, seed=44)
+        tr = guard_trades(bars, ["open"] * 20, hold=3, step=12)
+        entry_rows = [i for i, v in enumerate(tr[0]) if v is not None]
+        exit_rows = [i for i, v in enumerate(tr[1]) if v is not None]
+        runs = [1] * n
+        for i in entry_rows + exit_rows:
+            runs[i] = 2                       # the recalculation after the fill
+        for i in entry_rows[:2]:
+            runs[i] = 3                       # more than one rerun on a fill candle
+        no_fill = [i for i in range(400, 460, 5) if tr[0][i] is None and tr[1][i] is None][:12]
+        self.assertEqual(len(no_fill), 12)
+        for i in no_fill:
+            runs[i] = 2                       # rerun without a fill
+        chart_bd = self.chart("bd.csv", bars, live_from=650, runs=runs, trades=tr, rerun_by_design=True)
+        report, _ = self.run_ok(["--chart", chart_bd, "--tick", "0.1"])
+        mc = self.assertHas(report, "GUARD_MULTI_CALC", "FAIL")[0]
+        self.assertEqual(mc["evidence"]["rows_flagged"], 14)
+        self.assertEqual(mc["evidence"]["rows_allowed_as_fill_recalculation"],
+                         len(entry_rows) + len(exit_rows) - 2)
+        self.assertIs(mc["evidence"]["recalculates_after_fills_by_design"], True)
+        self.assertIn("by design", mc["detail"])
+        # the same data without the by-design title: every rerun counts
+        chart_plain = self.chart("plain_runs.csv", bars, live_from=650, runs=runs, trades=tr)
+        report2, _ = self.run_ok(["--chart", chart_plain, "--tick", "0.1"])
+        self.assertEqual(self.assertHas(report2, "GUARD_MULTI_CALC", "FAIL")[0]["evidence"]["rows_flagged"],
+                         14 + len(entry_rows) + len(exit_rows) - 2)
+        # by design with reruns only on fill candles: nothing to flag
+        runs_ok = [2 if (tr[0][i] is not None or tr[1][i] is not None) else 1 for i in range(n)]
+        chart_ok = self.chart("bd_ok.csv", bars, live_from=650, runs=runs_ok, trades=tr, rerun_by_design=True)
+        report3, _ = self.run_ok(["--chart", chart_ok, "--tick", "0.1"])
+        self.assertHasNot(report3, "GUARD_MULTI_CALC")
+
+    # -- (d) fill checks from the Guard rows -------------------------------------
+    def test_guard_entries_at_best_price_fail_without_trades_export(self):
+        bars = make_bars(800, seed=45)
+        tr = guard_trades(bars, ["best"] * 30)
+        chart = self.chart("best.csv", bars, live_from=780, trades=tr)
+        report, proc = self.run_ok(["--chart", chart, "--tick", "0.1"])
+        self.assertEqual(proc.returncode, 2)
+        fe = self.assertHas(report, "FILLS_AT_EXTREMES", "FAIL")[0]
+        self.assertEqual(fe["evidence"]["source"], "guard rows")
+        self.assertEqual(fe["evidence"]["favourable_side"], 30)
+        self.assertEqual(fe["evidence"]["entries_checked"], 30)
+        gf = self.assertHas(report, "GUARD_FILLS", "INFO")[0]
+        self.assertEqual(gf["evidence"]["entries"], 30)
+        self.assertEqual(gf["evidence"]["exits"], 30)
+        self.assertEqual(gf["evidence"]["entries_at_best_price"], 30)
+        self.assertHasNot(report, "PROFIT_FROM_SUSPECT_FILLS")
+        self.assertHasNot(report, "TRADES_SUMMARY")
+        self.assertHasNot(report, "FILLS_MID_CANDLE")
+        self.assertHasNot(report, "FILLS_OUTSIDE_RANGE")
+        self.assertTrue(self.not_checked_matching(report, "PROFIT_FROM_SUSPECT_FILLS"))
+        self.assertFalse(self.not_checked_matching(report, r"^Fill checks \(exact high/low fills"))
+
+    def test_guard_honest_entries_at_the_open_are_clean(self):
+        bars = make_bars(800, seed=46)
+        tr = guard_trades(bars, ["open"] * 30)
+        chart = self.chart("open.csv", bars, live_from=780, trades=tr)
+        report, _ = self.run_ok(["--chart", chart, "--tick", "0.1"])
+        self.assertNoFail(report)
+        for fid in ("FILLS_AT_EXTREMES", "FILLS_MID_CANDLE", "FILLS_OUTSIDE_RANGE",
+                    "SAME_CANDLE_ROUND_TRIPS", "GUARD_HIDDEN_POSITION", "GUARD_MULTI_CALC"):
+            self.assertHasNot(report, fid)
+        gf = self.assertHas(report, "GUARD_FILLS", "INFO")[0]
+        self.assertEqual(gf["evidence"]["entries_by_fill_class"], {"at_open": 30})
+        # the Guard rows are not price levels: no LEVEL_EQUALS_CLOSE / FROZEN_SPREAD on them
+        self.assertHasNot(report, "LEVEL_EQUALS_CLOSE")
+        self.assertHasNot(report, "FROZEN_SPREAD")
+
+    def test_guard_entries_at_the_close_by_design_are_not_mid_candle(self):
+        bars = make_bars(800, seed=47)
+        tr = guard_trades(bars, ["close"] * 30)
+        chart_bd = self.chart("close_bd.csv", bars, live_from=780, trades=tr, close_by_design=True)
+        report, _ = self.run_ok(["--chart", chart_bd, "--tick", "0.1"])
+        self.assertHasNot(report, "FILLS_MID_CANDLE")
+        self.assertHasNot(report, "FILLS_AT_EXTREMES")
+        gf = self.assertHas(report, "GUARD_FILLS", "INFO")[0]
+        self.assertEqual(gf["evidence"]["entries_by_fill_class"], {"at_close": 30})
+        self.assertIn("by design", gf["evidence"]["entries_at_close_note"])
+        self.assertIn("30", gf["evidence"]["entries_at_close_note"])
+        # a level equal to the close on every entry row must not be LEVEL_EQUALS_CLOSE
+        self.assertHasNot(report, "LEVEL_EQUALS_CLOSE")
+        # without the by-design title an entry at the close is a mid-candle fill
+        chart_plain = self.chart("close_plain.csv", bars, live_from=780, trades=tr)
+        report2, _ = self.run_ok(["--chart", chart_plain, "--tick", "0.1"])
+        mc = self.assertHas(report2, "FILLS_MID_CANDLE", "WARN")[0]
+        self.assertEqual(mc["evidence"]["source"], "guard rows")
+        self.assertEqual(mc["evidence"]["entries_at_close"], 30)
+        self.assertNotIn("entries_at_close_note", mc["evidence"])
+
+    def test_guard_fills_outside_the_candle_range(self):
+        bars = make_bars(800, seed=48)
+        tr = guard_trades(bars, ["outside"] * 20)
+        chart = self.chart("out.csv", bars, live_from=780, trades=tr)
+        report, _ = self.run_ok(["--chart", chart, "--tick", "0.1"])
+        fo = self.assertHas(report, "FILLS_OUTSIDE_RANGE", "WARN")[0]
+        self.assertEqual(fo["evidence"]["source"], "guard rows")
+        self.assertEqual(fo["evidence"]["outside_range"], 20)
+        self.assertIn("same export", fo["detail"])
+        self.assertHasNot(report, "FILLS_AT_EXTREMES")
+
+    def test_guard_same_candle_round_trips(self):
+        bars = make_bars(900, seed=49)
+        kinds = ["same" if t % 7 in (0, 2, 4) else "open" for t in range(35)]
+        tr = guard_trades(bars, kinds, step=10)
+        n_same = kinds.count("same")
+        chart = self.chart("same.csv", bars, live_from=880, trades=tr)
+        report, _ = self.run_ok(["--chart", chart, "--tick", "0.1"])
+        sc = self.assertHas(report, "SAME_CANDLE_ROUND_TRIPS", "WARN")[0]
+        self.assertEqual(sc["evidence"]["source"], "guard rows")
+        self.assertEqual(sc["evidence"]["same_candle"], n_same)
+        self.assertEqual(sc["evidence"]["trades_checked"], 35)
+        self.assertIn("position size 0", sc["evidence"]["method"])
+        gf = self.assertHas(report, "GUARD_FILLS", "INFO")[0]
+        self.assertEqual(gf["evidence"]["same_candle_round_trips"], n_same)
+        self.assertEqual(gf["evidence"]["entries_with_unknown_side"], n_same)
+        self.assertHasNot(report, "PROFIT_FROM_SUSPECT_FILLS")
+        # without the position row, entry and exit on one row is enough
+        chart2 = self.chart("same_nopos.csv", bars, live_from=880, trades=tr,
+                            include=("live", "runs", "entry", "exit", "equity"))
+        report2, _ = self.run_ok(["--chart", chart2, "--tick", "0.1"])
+        sc2 = self.assertHas(report2, "SAME_CANDLE_ROUND_TRIPS", "WARN")[0]
+        self.assertEqual(sc2["evidence"]["same_candle"], n_same)
+        self.assertNotIn("position size", sc2["evidence"]["method"])
+
+    def test_guard_rows_and_trades_export_both_run_and_are_compared(self):
+        bars = make_bars(800, seed=45)
+        tr = guard_trades(bars, ["best"] * 30)
+        chart = self.chart("both.csv", bars, live_from=780, trades=tr)
+        tpath = write_trades_csv(self.path("both_trades.csv"), tr[4], layout="new")
+        report, proc = self.run_ok(["--chart", chart, "--trades", tpath, "--tick", "0.1"])
+        self.assertEqual(proc.returncode, 2)
+        self.assertEqual(self.sources(report, "FILLS_AT_EXTREMES"), ["guard rows", "trades export"])
+        self.assertHas(report, "PROFIT_FROM_SUSPECT_FILLS", "FAIL")       # from the trades export
+        self.assertHas(report, "TRADES_SUMMARY", "INFO")
+        cmp_ = self.assertHas(report, "GUARD_VS_TRADES", "INFO")[0]
+        self.assertEqual(cmp_["evidence"]["trades_export_in_chart_period"]["entries"], 30)
+        self.assertEqual(cmp_["evidence"]["guard_rows"]["entries"], 30)
+        self.assertEqual(cmp_["evidence"]["trades_export_in_chart_period"]["exits"], 30)
+        self.assertEqual(cmp_["evidence"]["guard_rows"]["exits"], 30)
+        self.assertIs(cmp_["evidence"]["counts_agree"], True)
+        self.assertIn("agree", cmp_["title"])
+        self.assertFalse(self.not_checked_matching(report, "PROFIT_FROM_SUSPECT_FILLS"))
+
+    def test_guard_entries_only_live_are_a_behaviour_change(self):
+        n = 1000
+        bars = make_bars(n, seed=50)
+        tr = guard_trades(bars, ["open"] * 22, start=705, step=10)
+        chart = self.chart("live_only.csv", bars, live_from=700, trades=tr)
+        report, _ = self.run_ok(["--chart", chart, "--tick", "0.1"])
+        bc = self.assertHas(report, "BEHAVIOUR_CHANGE", "WARN", column=GUARD_ENTRY)[0]
+        self.assertEqual(bc["evidence"]["live_from"]["split_row"], 700)
+        self.assertEqual(bc["evidence"]["live_from"]["events_before"], 0)
+        self.assertEqual(bc["evidence"]["live_from"]["events_after"], 22)
+        self.assertIn("opens trades", bc["detail"])
+
+    # -- (e) GUARD_HIDDEN_POSITION ----------------------------------------------
+    def hidden_fixture(self, name, sl_until, with_sl_cols=True):
+        n = 600
+        bars = make_bars(n, seed=51)
+        tr = guard_trades(bars, ["open"], hold=300, start=100)     # long held on rows 100..399
+        lsl = [None] * n
+        ssl = [None] * n
+        for i in range(100, sl_until):
+            lsl[i] = bars[100]["o"] - 150.0
+        cols = [("Long SL", lsl), ("Short SL", ssl)] if with_sl_cols else []
+        chart = self.chart(name, bars, cols, live_from=500, trades=tr)
+        return bars, chart
+
+    def test_guard_hidden_position_warn(self):
+        bars, chart = self.hidden_fixture("hidden.csv", sl_until=150)
+        report, _ = self.run_ok(["--chart", chart, "--tick", "0.1"])
+        hp = self.assertHas(report, "GUARD_HIDDEN_POSITION", "WARN")[0]
+        ev = hp["evidence"]
+        self.assertEqual(ev["rows_with_hidden_position"], 250)
+        self.assertEqual(ev["history_rows_with_position"], 300)
+        self.assertEqual(ev["first_time"], fmt_wall(bars[150]["t"]))
+        self.assertEqual(ev["last_time"], fmt_wall(bars[399]["t"]))
+        self.assertEqual(ev["stop_level_columns_checked"], ["Long SL"])
+        self.assertEqual(ev["position_sizes"][0]["size"], 0.05)
+        self.assertIn("no stop", hp["title"])
+        self.assertHasNot(report, "S3_HIDDEN_POSITION")
+
+    def test_guard_hidden_position_not_reported_when_stop_is_shown_or_absent(self):
+        _bars, chart = self.hidden_fixture("shown.csv", sl_until=400)
+        report, _ = self.run_ok(["--chart", chart, "--tick", "0.1"])
+        self.assertHasNot(report, "GUARD_HIDDEN_POSITION")
+        _bars, chart2 = self.hidden_fixture("nosl.csv", sl_until=150, with_sl_cols=False)
+        report2, _ = self.run_ok(["--chart", chart2, "--tick", "0.1"])
+        self.assertHasNot(report2, "GUARD_HIDDEN_POSITION")
+        self.assertTrue(self.not_checked_matching(report2, "GUARD_HIDDEN_POSITION.*stop-level"))
+
+    # -- (f) GUARD_EQUITY --------------------------------------------------------
+    def test_guard_equity_info(self):
+        n = 400
+        bars = make_bars(n, seed=52)
+        equity = [10000.0] * n
+        for i in range(100, 200):
+            equity[i] = 10500.0
+        for i in range(200, 300):
+            equity[i] = 10100.0
+        for i in range(300, n):
+            equity[i] = 10800.0
+        chart = self.chart("eq.csv", bars, live_from=250, equity=equity)
+        report, _ = self.run_ok(["--chart", chart, "--tick", "0.1"])
+        ge = self.assertHas(report, "GUARD_EQUITY", "INFO")[0]
+        ev = ge["evidence"]
+        self.assertEqual(ev["equity_first"], 10000.0)
+        self.assertEqual(ev["equity_last"], 10800.0)
+        self.assertEqual(ev["change"], 800.0)
+        self.assertEqual(ev["max_drawdown"], 400.0)
+        self.assertAlmostEqual(ev["max_drawdown_share"], 400.0 / 10500.0)
+        self.assertEqual(ev["max_drawdown_from"], fmt_wall(bars[100]["t"]))
+        self.assertEqual(ev["max_drawdown_to"], fmt_wall(bars[200]["t"]))
+        self.assertEqual(ev["live_split_row"], 250)
+        self.assertEqual(ev["change_before_live"], 100.0)
+        self.assertEqual(ev["change_after_live"], 700.0)
+        self.assertIn("10000", ge["title"])
+        self.assertIn("10800", ge["title"])
+        self.assertIn("400", ge["title"])
+
+    # -- two exports: the live and runs rows differ by design -------------------
+    def test_repaint_compare_skips_live_and_runs_rows(self):
+        bars = make_bars(400, seed=53)
+        tr = guard_trades(bars, ["open"] * 10)
+        first = self.chart("rp1.csv", bars, live_from=300, live_runs=6, trades=tr)
+        second = self.chart("rp2.csv", bars, live_from=None, trades=tr)
+        report, _ = self.run_ok(["--chart", first, "--chart-after", second, "--tick", "0.1"])
+        rc = self.assertHas(report, "REPAINT_COMPARE", "INFO")[0]
+        self.assertIn("match", rc["title"])
+        self.assertEqual(set(rc["evidence"]["columns_not_compared_by_design"]), {GUARD_LIVE, GUARD_RUNS})
+        # an entry shown live that is gone after the reload is repainting
+        tr2 = guard_trades(bars, ["open"] * 9)
+        third = self.chart("rp3.csv", bars, live_from=None, trades=tr2)
+        report2, _ = self.run_ok(["--chart", first, "--chart-after", third, "--tick", "0.1"])
+        rc2 = self.assertHas(report2, "REPAINT_COMPARE", "FAIL")[0]
+        self.assertIn(GUARD_ENTRY, rc2["evidence"]["differences_per_column"])
+
 if __name__ == "__main__":
     unittest.main()

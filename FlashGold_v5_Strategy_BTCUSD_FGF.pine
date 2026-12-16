@@ -298,7 +298,32 @@
 //  - "Points" everywhere = syminfo.mintick units, as in the indicator.
 //    BTCUSDT: mintick 0.01, so 100 pts = $1 per BTC.
 //@version=5
-strategy("FlashGold v5 Strategy (BTCUSD) [Update 1]", "FlashGold v5 S (BTCUSD) U1", overlay = true, max_labels_count = 500, max_lines_count = 500,
+// ----------------------------------------------------------------------------
+//  UPDATE 2 (2026-12-16): LIVE-SAFE GUARD
+//    Live must behave like the backtest. New settings group "Live-safe guard
+//    (Update 2)" (last group):
+//    - "Send orders only at the candle close" (on): every entry, exit, close
+//      and cancel is sent only when the candle is closing, as on history,
+//      whatever Properties > Script execution says. This strategy has
+//      calc_on_every_tick = false, so with the default Properties live already
+//      ran once per candle at the close and nothing changes; the setting keeps
+//      the entry orders (with their locked SL / TP / trail distances), the
+//      stale-entry cancel, the opposite-signal close, the SL / TP / runner /
+//      trailing exit orders and the time stop at the close even when
+//      Properties "On every tick" is ticked. Off: the previous behaviour.
+//    - "Stop if a past candle is calculated more than once" (on): with
+//      Properties "On history bar tick" / "On order fill" ticked, TradingView
+//      runs the script inside past candles on 4 simulated prices; the script
+//      then stops with an error.
+//    Data Window rows "Guard: ..." (calculated live, calculations of this
+//    candle, entry/exit price this candle, position size, equity) are read by
+//    lookahead_check/lookahead_check.py.
+//    The historical backtest is unchanged: on history the script already ran
+//    once per candle at the close. Not compiled in TradingView. The title now
+//    ends with "[Update 2]" (was "[Update 1]"); the short title ends with
+//    "U2" (was "U1").
+// ----------------------------------------------------------------------------
+strategy("FlashGold v5 Strategy (BTCUSD) [Update 2]", "FlashGold v5 S (BTCUSD) U2", overlay = true, max_labels_count = 500, max_lines_count = 500,
      pyramiding = 0, initial_capital = 100000, currency = currency.NONE,
      default_qty_type = strategy.fixed, default_qty_value = 10,
      commission_type = strategy.commission.percent, commission_value = 0.02,  // % of notional per side (typical crypto futures taker fee)
@@ -989,6 +1014,28 @@ if fgfShowTbl and fgfOn and barstate.islast
 // UPDATE 1: declared after every other input on purpose, so that no existing setting changes its place.
 fgvInv = input.bool(false, "Inverted direction: opposite side at the same entries", group = "Inverted direction (Update 1)", tooltip = "Off: exactly the previous version. On: every entry is placed on the OPPOSITE side at the same price: a BUY signal's buy stop (ask + entry distance) becomes a SELL LIMIT at that price, a SELL signal's sell stop (bid - entry distance) a BUY LIMIT. Both kinds fill when price reaches that price, so the fill is on the same candle; only two Properties tell them apart in the backtest: slippage is added to the stop entry and not to the limit entry, and 'Verify price for limit orders' (0 by default) applies to the limit entry only (above 0 it fills only after price has gone that many ticks through its price: later, or not at all). Same OCA group, same 'Cancel unfilled entry after N bars', same quantity. Signals, zones and the direction filter decide as before: a BUY signal the filter allows (BUY ZONE) is placed as a sell, a SELL signal it allows (SELL ZONE) as a buy, a blocked signal stays blocked. Exits keep their distances on the side really open (a sell: stop loss above its fill, take profit below; partial, runner, breakeven, trailing and time stop follow the real trade). Close / reversal on the opposite signal read the position mirrored: a SELL signal closes or reverses the short a BUY signal opened. 'Direction' means the orders really placed (Long = only real buys). Live, a limit order can stay unfilled when price only touches it.")
 
+// ── LIVE-SAFE GUARD (Update 2) ───────────────────────────────────────────────
+lsCloseOnly = input.bool(true, "Send orders only at the candle close", group = "Live-safe guard (Update 2)", tooltip = "On: every entry, exit, close and cancel order is sent only when the candle is closing (barstate.isconfirmed), exactly as on history, whatever Properties > Script execution says. Off: the previous behaviour.")
+lsGuard     = input.bool(true, "Stop if a past candle is calculated more than once", group = "Live-safe guard (Update 2)", tooltip = "On history this script runs once per candle, at the close. With Properties > Script execution \"On history bar tick\" or \"On order fill\" (older TradingView: \"Recalculate after order is filled\") ticked, TradingView runs it again inside the candle on 4 simulated prices; fills then land on exact highs and lows and the backtest is not what live trading does. The guard then stops with an error. If TradingView does not let varip see those runs, the check never fires; the Data Window row \"Guard: calculations of this candle\" shows what it saw.")
+
+// ── LIVE-SAFE GUARD (Update 2): calculations per candle ──────────────────────
+// varip keeps its value across the calculations of one candle (live ticks, and
+// the simulated in-candle runs on history if TradingView lets varip see them).
+varip int  lsRunBar  = -1
+varip int  lsRuns    = 0
+varip int  lsFills   = -1
+varip bool lsBarFill = false
+int  lsFillsNow = strategy.opentrades + strategy.closedtrades
+bool lsSameBar  = lsRunBar == bar_index
+lsRuns    := lsSameBar ? lsRuns + 1 : 1
+lsBarFill := (lsSameBar and lsBarFill) or lsFillsNow != lsFills   // a fill happened on this candle
+lsRunBar  := bar_index
+lsFills   := lsFillsNow
+bool lsFillRerunOk = false   // true only where strategy() has calc_on_order_fills=true (recalculation after a fill is this strategy's design)
+if lsGuard and barstate.ishistory and lsRuns > 1 and not (lsFillRerunOk and lsBarFill)
+    runtime.error("Live-safe guard (Update 2): a past candle was calculated more than once. In Properties > Script execution untick \"On history bar tick\" and \"On order fill\" (older TradingView: \"Recalculate after order is filled\"), so the backtest decides once per candle, as live trading does.")
+bool lsCanOrder = not lsCloseOnly or barstate.isconfirmed
+
 // Exported values (Data Window + linkable as a source from other scripts).
 plot(fgfOn and fgfOpen ? 1 : 0, "FGF active", display=display.data_window)
 plot(fgfBuyOk ? 1 : 0, "FGF buy allowed", display=display.data_window)
@@ -1221,15 +1268,15 @@ var int placedBarL = na
 var int placedBarS = na
 
 // opposite-signal handling on an open position (inverted: the trade a BUY signal opened is the "Short", so a SELL signal closes it)
-if exitOnOpposite and sellSignal and fgvNL
+if lsCanOrder and exitOnOpposite and sellSignal and fgvNL
     strategy.close(fgvInv ? "Short" : "Long", comment = "opp signal")
-if exitOnOpposite and buySignal and fgvNS
+if lsCanOrder and exitOnOpposite and buySignal and fgvNS
     strategy.close(fgvInv ? "Long" : "Short", comment = "opp signal")
 
 // BUY signal: a buy stop at the indicator's entry price ("Long"). Inverted: a SELL LIMIT at that same price ("Short");
 // both fill when price reaches it (the Properties that tell a stop from a limit fill: header, INVERTED DIRECTION, "Fills").
 // The gate is the BUY signal's (fgfBuyOk) either way.
-if buySignal and allowL and not fgvNL and (flat or allowReverse or exitOnOpposite) and fgfBuyOk
+if lsCanOrder and buySignal and allowL and not fgvNL and (flat or allowReverse or exitOnOpposite) and fgfBuyOk
     qL = calcQty(slTicksNow)
     if qL > 0 and not na(buyEntryPrice)
         if fgvInv
@@ -1251,7 +1298,7 @@ if buySignal and allowL and not fgvNL and (flat or allowReverse or exitOnOpposit
 
 // SELL signal: a sell stop at the indicator's entry price ("Short"). Inverted: a BUY LIMIT at that same price ("Long").
 // The gate is the SELL signal's (fgfSellOk) either way.
-if sellSignal and allowS and not fgvNS and (flat or allowReverse or exitOnOpposite) and fgfSellOk
+if lsCanOrder and sellSignal and allowS and not fgvNS and (flat or allowReverse or exitOnOpposite) and fgfSellOk
     qS = calcQty(slTicksNow)
     if qS > 0 and not na(sellEntryPrice)
         if fgvInv
@@ -1287,7 +1334,7 @@ plot(ta.cum(fgdBlockedLong  ? 1 : 0), "FGD blocked long count",  display = displ
 plot(ta.cum(fgdBlockedShort ? 1 : 0), "FGD blocked short count", display = display.data_window)
 
 // cancel a stale unfilled entry (by order id: "Long" is the pending buy, "Short" the pending sell, stop or limit)
-if entryValidBars > 0
+if lsCanOrder and entryValidBars > 0
     if not na(placedBarL) and not inLong and bar_index - placedBarL >= entryValidBars
         strategy.cancel("Long")
         placedBarL := na
@@ -1317,7 +1364,7 @@ if inLong and not na(tpL) and high >= strategy.position_avg_price + tpL * pt
 if inShort and not na(tpS) and low <= strategy.position_avg_price - tpS * pt
     tpHitS := true
 
-if TpStyle == "Partial + runner" and partPct < 100
+if lsCanOrder and TpStyle == "Partial + runner" and partPct < 100
     // part 1: partial at the take profit (with the normal stop)
     if partPct > 0
         strategy.exit("XL1", "Long",  qty_percent = partPct, loss = slL, profit = tpL, comment_loss = "SL", comment_profit = "TP part")
@@ -1331,7 +1378,7 @@ if TpStyle == "Partial + runner" and partPct < 100
         strategy.exit("XS2", "Short", qty_percent = 100, stop = strategy.position_avg_price, trail_points = tpS, trail_offset = lockRunS, comment_loss = "BE", comment_trailing = "runner")
     else
         strategy.exit("XS2", "Short", qty_percent = 100, loss = slS, trail_points = tpS, trail_offset = lockRunS, comment_loss = "SL", comment_trailing = "runner")
-else
+else if lsCanOrder
     if useTrail
         strategy.exit("XL", "Long",  loss = slL, profit = tpL, trail_points = lockActL, trail_offset = lockDstL, comment_loss = "SL", comment_profit = "TP", comment_trailing = "trail")
         strategy.exit("XS", "Short", loss = slS, profit = tpS, trail_points = lockActS, trail_offset = lockDstS, comment_loss = "SL", comment_profit = "TP", comment_trailing = "trail")
@@ -1340,7 +1387,7 @@ else
         strategy.exit("XS", "Short", loss = slS, profit = tpS, comment_loss = "SL", comment_profit = "TP")
 
 // time stop
-if maxBarsHeld > 0 and not flat and strategy.opentrades > 0
+if lsCanOrder and maxBarsHeld > 0 and not flat and strategy.opentrades > 0
     heldBars = bar_index - strategy.opentrades.entry_bar_index(strategy.opentrades - 1)
     if heldBars >= maxBarsHeld
         strategy.close_all(comment = "time stop")
@@ -1400,3 +1447,19 @@ if showZoneTable and barstate.islast
     wr = strategy.closedtrades > 0 ? strategy.wintrades * 100.0 / strategy.closedtrades : na
     table.cell(tb, 0, 11, "Trades / win% / net", text_color = color.gray, text_size = size.tiny)
     table.cell(tb, 1, 11, str.tostring(strategy.closedtrades) + " / " + str.tostring(wr, "#") + "% / " + str.tostring(strategy.netprofit, "#.##"), text_color = strategy.netprofit >= 0 ? color.lime : color.red, text_size = size.tiny)
+
+// ── LIVE-SAFE GUARD (Update 2): Data Window rows read by lookahead_check ─────
+float lsEntryPx = na
+float lsExitPx  = na
+if strategy.opentrades > 0 and strategy.opentrades.entry_bar_index(strategy.opentrades - 1) == bar_index
+    lsEntryPx := strategy.opentrades.entry_price(strategy.opentrades - 1)
+else if strategy.closedtrades > 0 and strategy.closedtrades.entry_bar_index(strategy.closedtrades - 1) == bar_index
+    lsEntryPx := strategy.closedtrades.entry_price(strategy.closedtrades - 1)
+if strategy.closedtrades > 0 and strategy.closedtrades.exit_bar_index(strategy.closedtrades - 1) == bar_index
+    lsExitPx := strategy.closedtrades.exit_price(strategy.closedtrades - 1)
+plot(barstate.isrealtime ? 1 : 0, "Guard: calculated live (1 = yes)", display = display.data_window)
+plot(lsRuns, "Guard: calculations of this candle", display = display.data_window)
+plot(lsEntryPx, "Guard: entry price of the last trade opened this candle", display = display.data_window)
+plot(lsExitPx, "Guard: exit price of the last trade closed this candle", display = display.data_window)
+plot(strategy.position_size, "Guard: position size", display = display.data_window)
+plot(strategy.equity, "Guard: equity", display = display.data_window)

@@ -2,6 +2,8 @@
 
 Two versions were backtested and swept: the original (`AMVI_Full_MTF_Strategy.pine`, direction from EMA / candle / Donchian) and the direction filter version (`AMVI_Full_MTF_Strategy_FGF.pine`, direction from the FlashGold Direction Filter, with Trade direction Follow the filter or Inverted).
 
+**Update 2 (2026-12-16).** The three `.pine` files in this folder carry the live-safe guard (settings group "Live-safe guard (Update 2)", last group, both switches on by default; title ending in `[Update 2]`): the 15m file has the first four "Guard: ..." Data Window rows, the risk-sized file the first two (plot limit), and the 1 trade per candle file none and no switches, because its own 1/C checks already send orders only at the close and stop on a past candle calculated twice. The historical backtest is unchanged, so every result below still holds. See [UPDATES.md](../UPDATES.md).
+
 Python replica of both files (reviewed twice; no lookahead). Costs: gold $0.30 spread per round trip, BTC 0.02% per side + $0.20; the files' own properties (0.04% per side + 1 tick) are shown as 'file costs'. R = the stop distance. Seconds timeframes (1s-45s) were off in every run (no seconds data). Gold 45m uses the 45m chart from 2025-01-01, where 30m data exists. BTC is Bitfinex 2018-2019 only.
 
 Rule v3.1 with nested hold-outs: a setting becomes a file only if the settings chosen on one half beat random settings on the other half, in both directions, on searches that never saw the scored half, and the pick survives stressed costs.

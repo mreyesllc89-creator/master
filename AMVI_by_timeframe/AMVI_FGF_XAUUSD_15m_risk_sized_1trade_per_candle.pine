@@ -1,5 +1,25 @@
 //@version=6
 // =====================================================================================
+// UPDATE 2 (2026-12-16): LIVE-SAFE GUARD
+//   Update 2 gives every strategy of the repo a live-safe guard (orders only at the
+//   candle close, stops set at the close, stop with an error when a past candle is
+//   calculated more than once, Data Window rows for lookahead_check). This file's 1/C
+//   checks (ONE TRADE PER CANDLE, v2, v3 below) already do the first three: otpcOk
+//   (barstate.isconfirmed) on every entry and reversal close, barstate.isconfirmed on
+//   the bracket and the Vol Collapse / Time Stop closes, entry ATR set in the gated
+//   entry block, otpcRuns + runtime.error on a historical candle calculated twice. They
+//   are always on: this file has no on/off inputs for them (the other strategies get
+//   the inputs "Send orders only at the candle close" and "Stop if a past candle is
+//   calculated more than once").
+//   Update 2 adds no Data Window rows: the script is at TradingView's plot limit (62 of
+//   64 plot counts; Update 2 keeps two spare). So lookahead_check gets no "Guard: ..."
+//   rows from this file (its Guard-row checks report "not checked"). It still reads the
+//   S3 rows "S3 quantity (entry on this bar)" and "S3 risk at the stop, % of equity";
+//   the 1/C and FGD rows ("Most entries on one candle", "1/C v3 check ...", "FGD ...")
+//   stay in the Data Window for a manual check.
+//   Changed lines: this block and the title. No code line, input or default changed.
+//   Not compiled in TradingView.
+// -------------------------------------------------------------------------------------
 // AMVI Full MTF Strategy (direction filter version): XAUUSD 15m
 // STATUS: CALIBRATED FOR THIS PAIR AND TIMEFRAME (rule v3.1, nested hold-outs passed)
 // READ FIRST: the result is concentrated in a few long trades (see below).
@@ -213,7 +233,7 @@
 //  - R results above do not depend on size. The % figures above were measured
 //    at the former size, 10% of equity per trade.
 // =====================================================================================
-strategy("AMVI FGF Inverted | XAUUSD 15m (calibrated, risk-sized, 1 trade per candle v3)", shorttitle="AMVI XAU15 INV 1/C v3", overlay=false, precision=2,
+strategy("AMVI FGF Inverted | XAUUSD 15m (calibrated, risk-sized, 1 trade per candle v3) [Update 2]", shorttitle="AMVI XAU15 INV 1/C v3", overlay=false, precision=2,
      initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=1,
      commission_type=strategy.commission.percent, commission_value=0.04, slippage=1, pyramiding=0,
      margin_long=1, margin_short=1, calc_on_every_tick=false, calc_on_order_fills=false)
