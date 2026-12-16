@@ -1,0 +1,26 @@
+//@version=5
+strategy("Triple RSI Pullback", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.01, process_orders_on_close=true)
+
+rsiLen   = input.int(5, "RSI length", minval=1)
+maLen    = input.int(200, "Trend MA length", minval=1)
+useEma   = input.bool(false, "Use EMA instead of SMA")
+entryLvl = input.float(30, "Buy when RSI below")
+priorLvl = input.float(60, "RSI 3 days ago below")
+exitLvl  = input.float(50, "Sell when RSI above")
+
+r  = ta.rsi(close, rsiLen)
+ma = useEma ? ta.ema(close, maLen) : ta.sma(close, maLen)
+
+down3   = r < r[1] and r[1] < r[2] and r[2] < r[3]
+longCond = r < entryLvl and down3 and r[3] < priorLvl and close > ma
+exitCond = r > exitLvl
+
+if longCond and strategy.position_size == 0
+    strategy.entry("Long", strategy.long)
+if exitCond and strategy.position_size > 0
+    strategy.close("Long")
+
+plot(ma, "Trend MA", color.orange, 2)
+plotshape(longCond and strategy.position_size == 0, "Buy", shape.triangleup, location.belowbar, color.green, size=size.small)
+alertcondition(longCond, "Triple RSI buy", "Triple RSI BUY on {{ticker}} at {{close}}")
+alertcondition(exitCond, "Triple RSI sell", "Triple RSI SELL on {{ticker}} at {{close}}")
