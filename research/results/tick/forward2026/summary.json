@@ -1,0 +1,513 @@
+{
+ "periods": {
+  "unseen": "16 May - 13 Nov 2026 (the months the nine were picked out on)",
+  "forward": "14 Nov - 15 Dec 2026 (new data, used for no choice)"
+ },
+ "assumptions": {
+  "swap_btc_per_year": 0.2,
+  "swap_gold_per_year": 0.06,
+  "deposit": 10000.0,
+  "contract": {
+   "BTCUSD": 1.0,
+   "XAUUSD": 1.0
+  },
+  "min_lot": 0.01,
+  "leverage": {
+   "broker": {
+    "BTCUSD": 100.0,
+    "XAUUSD": 100.0
+   },
+   "mid": {
+    "BTCUSD": 20.0,
+    "XAUUSD": 100.0
+   },
+   "retail_eu_au": {
+    "BTCUSD": 2.0,
+    "XAUUSD": 20.0
+   }
+  },
+  "note": "Spread, swap, contract and leverage are assumptions: check the broker's MT5 symbol specification."
+ },
+ "together": [
+  {
+   "scenario": "base",
+   "period": "unseen",
+   "trades": 1331,
+   "pf": 1.5799315874852244,
+   "net_r": 225.10528391146423,
+   "win_pct": 52.81743050338091,
+   "avg_r": 0.16912493156383487
+  },
+  {
+   "scenario": "base",
+   "period": "forward",
+   "trades": 243,
+   "pf": 1.7655780781856951,
+   "net_r": 50.76310130376385,
+   "win_pct": 54.32098765432099,
+   "avg_r": 0.2089016514558183
+  },
+  {
+   "scenario": "stressed",
+   "period": "unseen",
+   "trades": 1333,
+   "pf": 1.2895392891653483,
+   "net_r": 122.96306798628495,
+   "win_pct": 48.612153038259564,
+   "avg_r": 0.09224536233029629
+  },
+  {
+   "scenario": "stressed",
+   "period": "forward",
+   "trades": 242,
+   "pf": 1.6901067178750013,
+   "net_r": 45.80028485537235,
+   "win_pct": 55.371900826446286,
+   "avg_r": 0.18925737543542293
+  },
+  {
+   "scenario": "realistic",
+   "period": "unseen",
+   "trades": 1330,
+   "pf": 1.4235648463213222,
+   "net_r": 173.9296207228773,
+   "win_pct": 50.97744360902256,
+   "avg_r": 0.13077415091945663
+  },
+  {
+   "scenario": "realistic",
+   "period": "forward",
+   "trades": 243,
+   "pf": 1.6307387638585613,
+   "net_r": 43.33564341579951,
+   "win_pct": 52.674897119341566,
+   "avg_r": 0.1783359811349774
+  }
+ ],
+ "sides": {
+  "base": {
+   "btc_sells": {
+    "trades": 157,
+    "pf": 2.296262569469543,
+    "net_r": 45.22898697060303,
+    "win_pct": 62.42038216560509,
+    "avg_r": 0.2880827195579811
+   },
+   "btc_buys": {
+    "trades": 54,
+    "pf": 0.977095993894508,
+    "net_r": -0.4903142996376506,
+    "win_pct": 31.48148148148148,
+    "avg_r": -0.00907989443773427
+   },
+   "all_sells": {
+    "trades": 183,
+    "pf": 2.1697984442248504,
+    "net_r": 50.44142284235727,
+    "win_pct": 61.20218579234973,
+    "avg_r": 0.27563619039539494
+   },
+   "all_buys": {
+    "trades": 60,
+    "pf": 1.0138731442980922,
+    "net_r": 0.32167846140656975,
+    "win_pct": 33.33333333333333,
+    "avg_r": 0.005361307690109496
+   }
+  },
+  "realistic": {
+   "btc_sells": {
+    "trades": 157,
+    "pf": 2.100005452732105,
+    "net_r": 40.242973823963894,
+    "win_pct": 59.87261146496815,
+    "avg_r": 0.2563246740379866
+   },
+   "btc_buys": {
+    "trades": 54,
+    "pf": 0.8712365369366439,
+    "net_r": -2.8474930129814267,
+    "win_pct": 31.48148148148148,
+    "avg_r": -0.05273135209224864
+   },
+   "all_sells": {
+    "trades": 183,
+    "pf": 2.012471778584238,
+    "net_r": 45.37114366773672,
+    "win_pct": 59.01639344262295,
+    "avg_r": 0.24792974681823343
+   },
+   "all_buys": {
+    "trades": 60,
+    "pf": 0.9148109281216642,
+    "net_r": -2.035500251937206,
+    "win_pct": 33.33333333333333,
+    "avg_r": -0.03392500419895343
+   }
+  }
+ },
+ "weekday_weekend_btc": {
+  "spread10_unseen": {
+   "weekend": {
+    "trades": 252,
+    "pf": 1.3605008263617733,
+    "net_r": 30.700845900945307,
+    "win_pct": 50.0,
+    "avg_r": 0.12182875357517979
+   },
+   "weekday": {
+    "trades": 876,
+    "pf": 1.654991045736935,
+    "net_r": 166.52617592146166,
+    "win_pct": 52.96803652968036,
+    "avg_r": 0.1900983743395681
+   }
+  },
+  "spread10_forward": {
+   "weekend": {
+    "trades": 70,
+    "pf": 3.5482561301606013,
+    "net_r": 39.72031150354576,
+    "win_pct": 60.0,
+    "avg_r": 0.5674330214792251
+   },
+   "weekday": {
+    "trades": 141,
+    "pf": 1.1232650711316445,
+    "net_r": 5.018361167419622,
+    "win_pct": 51.77304964539007,
+    "avg_r": 0.035591213953330654
+   }
+  },
+  "spread20_unseen": {
+   "weekend": {
+    "trades": 251,
+    "pf": 1.142578087516305,
+    "net_r": 13.189253370130913,
+    "win_pct": 45.81673306772908,
+    "avg_r": 0.05254682617582037
+   },
+   "weekday": {
+    "trades": 876,
+    "pf": 1.4965331843342924,
+    "net_r": 133.5325449319123,
+    "win_pct": 51.369863013698634,
+    "avg_r": 0.15243441202273095
+   }
+  },
+  "spread20_forward": {
+   "weekend": {
+    "trades": 70,
+    "pf": 3.342439952747785,
+    "net_r": 37.381353939590426,
+    "win_pct": 58.57142857142858,
+    "avg_r": 0.5340193419941489
+   },
+   "weekday": {
+    "trades": 141,
+    "pf": 1.0003305290504576,
+    "net_r": 0.014126871392036888,
+    "win_pct": 49.645390070921984,
+    "avg_r": 0.00010019057724848857
+   }
+  },
+  "spread30_unseen": {
+   "weekend": {
+    "trades": 251,
+    "pf": 1.033450922739182,
+    "net_r": 3.27049898091005,
+    "win_pct": 44.223107569721115,
+    "avg_r": 0.013029876417968326
+   },
+   "weekday": {
+    "trades": 873,
+    "pf": 1.400035199115847,
+    "net_r": 109.74667944682636,
+    "win_pct": 50.97365406643757,
+    "avg_r": 0.12571211849579195
+   }
+  },
+  "spread30_forward": {
+   "weekend": {
+    "trades": 70,
+    "pf": 3.716048797606968,
+    "net_r": 41.69685552773589,
+    "win_pct": 62.857142857142854,
+    "avg_r": 0.5956693646819413
+   },
+   "weekday": {
+    "trades": 141,
+    "pf": 0.8603822889579701,
+    "net_r": -6.2692122657569485,
+    "win_pct": 48.226950354609926,
+    "avg_r": -0.044462498338701764
+   }
+  }
+ },
+ "nights_share": {
+  "BTCUSD_unseen": 0.0026619343389529724,
+  "BTCUSD_forward": 0.0,
+  "XAUUSD_unseen": 0.024630541871921183,
+  "XAUUSD_forward": 0.0625
+ },
+ "forward_day_bootstrap": {
+  "days": 31,
+  "pf_p05": 1.134480597248229,
+  "pf_p95": 2.21109021766811,
+  "share_below_1_3": 0.1502,
+  "pf_without_best_3_days": 1.2337052125350554,
+  "net_without_best_3_days": 14.354064178078945,
+  "best_3_days": [
+   "2026-12-05",
+   "2026-11-28",
+   "2026-11-25"
+  ]
+ },
+ "forward_distinct_entries": 150,
+ "markets": {
+  "btc": {
+   "start": 68409.1,
+   "end": 44306.35,
+   "low": 41118.04,
+   "high": 68431.03,
+   "change_pct": -35.23325113179388
+  },
+  "gold": {
+   "start": 3879.8515,
+   "end": 3694.79,
+   "low": 3431.035,
+   "high": 3901.0215,
+   "change_pct": -4.769808844487999
+  }
+ },
+ "account": {
+  "forward_0.5_broker": {
+   "deposit": 10000.0,
+   "risk_pct": 0.5,
+   "leverage": {
+    "BTCUSD": 100.0,
+    "XAUUSD": 100.0
+   },
+   "trades": 243,
+   "skipped_min_lot": 0,
+   "skipped_margin": 0,
+   "cut_for_margin": 0,
+   "end_balance": 12244.697101556163,
+   "return_pct": 22.446971015561633,
+   "max_drawdown_equity_pct": 4.374697546969061,
+   "max_drawdown_closed_pct": 3.403529662808815,
+   "lowest_equity": 9616.380199999987,
+   "peak_exposure_x_equity": 13.228428846553667,
+   "lowest_margin_level_pct": 755.985097211857
+  },
+  "forward_0.5_mid": {
+   "deposit": 10000.0,
+   "risk_pct": 0.5,
+   "leverage": {
+    "BTCUSD": 20.0,
+    "XAUUSD": 100.0
+   },
+   "trades": 243,
+   "skipped_min_lot": 0,
+   "skipped_margin": 0,
+   "cut_for_margin": 0,
+   "end_balance": 12244.697101556163,
+   "return_pct": 22.446971015561633,
+   "max_drawdown_equity_pct": 4.374697546969061,
+   "max_drawdown_closed_pct": 3.403529662808815,
+   "lowest_equity": 9616.380199999987,
+   "peak_exposure_x_equity": 13.228428846553667,
+   "lowest_margin_level_pct": 151.19701944237138
+  },
+  "forward_0.5_retail_eu_au": {
+   "deposit": 10000.0,
+   "risk_pct": 0.5,
+   "leverage": {
+    "BTCUSD": 2.0,
+    "XAUUSD": 20.0
+   },
+   "trades": 208,
+   "skipped_min_lot": 0,
+   "skipped_margin": 35,
+   "cut_for_margin": 38,
+   "end_balance": 11287.605300920552,
+   "return_pct": 12.876053009205513,
+   "max_drawdown_equity_pct": 4.3609585271348,
+   "max_drawdown_closed_pct": 3.369071870161991,
+   "lowest_equity": 9679.925589999997,
+   "peak_exposure_x_equity": 8.210253413272289,
+   "lowest_margin_level_pct": 100.23830404385458
+  },
+  "forward_0.1_broker": {
+   "deposit": 10000.0,
+   "risk_pct": 0.1,
+   "leverage": {
+    "BTCUSD": 100.0,
+    "XAUUSD": 100.0
+   },
+   "trades": 225,
+   "skipped_min_lot": 18,
+   "skipped_margin": 0,
+   "cut_for_margin": 0,
+   "end_balance": 10422.383451430136,
+   "return_pct": 4.223834514301372,
+   "max_drawdown_equity_pct": 0.8466817062158993,
+   "max_drawdown_closed_pct": 0.6137543327381607,
+   "lowest_equity": 9933.518499999995,
+   "peak_exposure_x_equity": 2.294588397016365,
+   "lowest_margin_level_pct": 4358.4169771074185
+  },
+  "forward_0.1_mid": {
+   "deposit": 10000.0,
+   "risk_pct": 0.1,
+   "leverage": {
+    "BTCUSD": 20.0,
+    "XAUUSD": 100.0
+   },
+   "trades": 225,
+   "skipped_min_lot": 18,
+   "skipped_margin": 0,
+   "cut_for_margin": 0,
+   "end_balance": 10422.383451430136,
+   "return_pct": 4.223834514301372,
+   "max_drawdown_equity_pct": 0.8466817062158993,
+   "max_drawdown_closed_pct": 0.6137543327381607,
+   "lowest_equity": 9933.518499999995,
+   "peak_exposure_x_equity": 2.294588397016365,
+   "lowest_margin_level_pct": 871.6833954214836
+  },
+  "forward_0.1_retail_eu_au": {
+   "deposit": 10000.0,
+   "risk_pct": 0.1,
+   "leverage": {
+    "BTCUSD": 2.0,
+    "XAUUSD": 20.0
+   },
+   "trades": 222,
+   "skipped_min_lot": 19,
+   "skipped_margin": 2,
+   "cut_for_margin": 1,
+   "end_balance": 10398.568651430136,
+   "return_pct": 3.9856865143013565,
+   "max_drawdown_equity_pct": 0.8486563342515013,
+   "max_drawdown_closed_pct": 0.6151994148264548,
+   "lowest_equity": 9937.422799999995,
+   "peak_exposure_x_equity": 1.96794639659871,
+   "lowest_margin_level_pct": 101.61593847611321
+  },
+  "since_16_may_0.5_broker": {
+   "deposit": 10000.0,
+   "risk_pct": 0.5,
+   "leverage": {
+    "BTCUSD": 100.0,
+    "XAUUSD": 100.0
+   },
+   "trades": 1573,
+   "skipped_min_lot": 0,
+   "skipped_margin": 0,
+   "cut_for_margin": 0,
+   "end_balance": 27531.776103643875,
+   "return_pct": 175.31776103643875,
+   "max_drawdown_equity_pct": 11.349106663463433,
+   "max_drawdown_closed_pct": 10.504992221153508,
+   "lowest_equity": 9907.353799999992,
+   "peak_exposure_x_equity": 20.47485302914229,
+   "lowest_margin_level_pct": 488.3172758704287
+  },
+  "since_16_may_0.5_mid": {
+   "deposit": 10000.0,
+   "risk_pct": 0.5,
+   "leverage": {
+    "BTCUSD": 20.0,
+    "XAUUSD": 100.0
+   },
+   "trades": 1573,
+   "skipped_min_lot": 0,
+   "skipped_margin": 0,
+   "cut_for_margin": 2,
+   "end_balance": 27527.196303643872,
+   "return_pct": 175.27196303643873,
+   "max_drawdown_equity_pct": 11.324931262593497,
+   "max_drawdown_closed_pct": 10.48061645269792,
+   "lowest_equity": 9907.353799999992,
+   "peak_exposure_x_equity": 19.79112171577315,
+   "lowest_margin_level_pct": 101.03685146778487
+  },
+  "since_16_may_0.5_retail_eu_au": {
+   "deposit": 10000.0,
+   "risk_pct": 0.5,
+   "leverage": {
+    "BTCUSD": 2.0,
+    "XAUUSD": 20.0
+   },
+   "trades": 1271,
+   "skipped_min_lot": 0,
+   "skipped_margin": 302,
+   "cut_for_margin": 464,
+   "end_balance": 16935.521327753417,
+   "return_pct": 69.35521327753418,
+   "max_drawdown_equity_pct": 6.712167659644049,
+   "max_drawdown_closed_pct": 6.213971796375767,
+   "lowest_equity": 9972.413999999999,
+   "peak_exposure_x_equity": 9.110500329380208,
+   "lowest_margin_level_pct": 100.00152286680186
+  },
+  "since_16_may_0.1_broker": {
+   "deposit": 10000.0,
+   "risk_pct": 0.1,
+   "leverage": {
+    "BTCUSD": 100.0,
+    "XAUUSD": 100.0
+   },
+   "trades": 1547,
+   "skipped_min_lot": 26,
+   "skipped_margin": 0,
+   "cut_for_margin": 0,
+   "end_balance": 12111.373985775337,
+   "return_pct": 21.113739857753377,
+   "max_drawdown_equity_pct": 2.1768319976924437,
+   "max_drawdown_closed_pct": 2.0041596984754726,
+   "lowest_equity": 9982.887599999998,
+   "peak_exposure_x_equity": 3.920551023477971,
+   "lowest_margin_level_pct": 2550.415709653806
+  },
+  "since_16_may_0.1_mid": {
+   "deposit": 10000.0,
+   "risk_pct": 0.1,
+   "leverage": {
+    "BTCUSD": 20.0,
+    "XAUUSD": 100.0
+   },
+   "trades": 1547,
+   "skipped_min_lot": 26,
+   "skipped_margin": 0,
+   "cut_for_margin": 0,
+   "end_balance": 12111.373985775337,
+   "return_pct": 21.113739857753377,
+   "max_drawdown_equity_pct": 2.1768319976924437,
+   "max_drawdown_closed_pct": 2.0041596984754726,
+   "lowest_equity": 9982.887599999998,
+   "peak_exposure_x_equity": 3.920551023477971,
+   "lowest_margin_level_pct": 510.08314193076114
+  },
+  "since_16_may_0.1_retail_eu_au": {
+   "deposit": 10000.0,
+   "risk_pct": 0.1,
+   "leverage": {
+    "BTCUSD": 2.0,
+    "XAUUSD": 20.0
+   },
+   "trades": 1524,
+   "skipped_min_lot": 28,
+   "skipped_margin": 21,
+   "cut_for_margin": 24,
+   "end_balance": 12006.043464410952,
+   "return_pct": 20.060434644109513,
+   "max_drawdown_equity_pct": 1.8219546466127359,
+   "max_drawdown_closed_pct": 1.7162347635049309,
+   "lowest_equity": 9982.887599999998,
+   "peak_exposure_x_equity": 2.786168666616387,
+   "lowest_margin_level_pct": 100.06313546964228
+  }
+ }
+}

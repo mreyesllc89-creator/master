@@ -77,6 +77,7 @@
 .l26-fail { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-md) 0; }
 .l26-caveat { display: grid; gap: var(--cds-gap-sm); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
 .l26-caveat h3 { margin: var(--cds-gap-sm) 0 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.l26-h3 { margin: var(--cds-gap-sm) 0 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
 .l26-defs { max-width: 86ch; }
 .l26-defs summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
 .l26-defs dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: var(--cds-gap-sm) 0 0; font-size: var(--cds-font-size-caption); }
@@ -92,6 +93,34 @@
     <p class="l26-take" id="takeaway"><b data-draw="sum" data-source="summary2026" data-field="reached" data-row="0">—</b> of the <b data-draw="sum" data-source="summary2026" data-field="eligible" data-row="0">—</b> combinations of symbol, timeframe and trailing system with <span data-draw="k" data-k="min">—</span> or more trades in 2026 reached a profit factor of <span data-draw="k" data-k="bar">—</span>: <b data-draw="sum" data-source="summary2026" data-field="reached_gold" data-row="0">—</b> of <b data-draw="sum" data-source="summary2026" data-field="eligible_gold" data-row="0">—</b> on gold and <b data-draw="sum" data-source="summary2026" data-field="reached_btc" data-row="0">—</b> of <b data-draw="sum" data-source="summary2026" data-field="eligible_btc" data-row="0">—</b> on BTC. The highest was <b data-draw="sum" data-source="summary2026" data-field="best_label" data-row="0">—</b>: <b data-draw="sum" data-source="summary2026" data-field="best_pf" data-row="0">—</b> on <b data-draw="sum" data-source="summary2026" data-field="best_trades" data-row="0">—</b> trades, with a gain in <b data-draw="sum" data-source="summary2026" data-field="best_months_up" data-row="0">—</b> of the <b data-draw="sum" data-source="summary2026" data-field="best_months_traded" data-row="0">—</b> months it traded.</p>
     <p class="l26-take-warn" id="takeaway-check">On the earlier data, <b data-draw="sum" data-source="summary2026" data-field="held_before" data-row="0">—</b> of these <b data-draw="sum" data-source="summary2026" data-field="reached" data-row="0">—</b> reached <span data-draw="k" data-k="bar">—</span> in every period (highest <b data-draw="sum" data-source="summary2026" data-field="highest_before" data-row="0">—</b>), and <b data-draw="sum" data-source="summary2026" data-field="lost_before" data-row="0">—</b> lost money in at least one: their 2026 figures are what they were picked out on, not proof.</p>
   </header>
+
+  <section class="l26-sec" id="newmonth">
+    <h2>The new month: 14 Nov – 15 Dec 2026</h2>
+    <p class="l26-take">In the weeks after the 2026 months, which played no part in any choice, the nine combinations at the top of the table below took <b data-draw="ctx" data-source="context2026" data-field="all_trades" data-row="0">—</b> trades: a profit factor of <b data-draw="ctx" data-source="context2026" data-field="all_pf" data-row="0">—</b> and net <b data-draw="ctx" data-source="context2026" data-field="all_net_r" data-row="0">—</b>R at the earlier costs, <b data-draw="ctx" data-source="context2026" data-field="all_real_pf" data-row="0">—</b> and <b data-draw="ctx" data-source="context2026" data-field="all_real_net_r" data-row="0">—</b>R at realistic costs. <b data-draw="fwdn" data-source="fwdsum2026" data-field="up_real" data-row="0">—</b> of the <b data-draw="fwdn" data-source="fwdsum2026" data-field="combos" data-row="0">—</b> made money at realistic costs.</p>
+    <p class="l26-take-warn">Read it with care. Both markets fell: BTC <b data-draw="ctx" data-source="context2026" data-field="btc_change_pct" data-row="0">—</b>% (closes from $<b data-draw="ctx" data-source="context2026" data-field="btc_start" data-row="0">—</b> to $<b data-draw="ctx" data-source="context2026" data-field="btc_end" data-row="0">—</b>) and gold <b data-draw="ctx" data-source="context2026" data-field="gold_change_pct" data-row="0">—</b>%. At realistic costs the <b data-draw="ctx" data-source="context2026" data-field="sells_trades" data-row="0">—</b> sells made <b data-draw="ctx" data-source="context2026" data-field="sells_net_r" data-row="0">—</b>R (profit factor <b data-draw="ctx" data-source="context2026" data-field="sells_pf" data-row="0">—</b>) and the <b data-draw="ctx" data-source="context2026" data-field="buys_trades" data-row="0">—</b> buys <b data-draw="ctx" data-source="context2026" data-field="buys_net_r" data-row="0">—</b>R (<b data-draw="ctx" data-source="context2026" data-field="buys_pf" data-row="0">—</b>). At a $20 spread the <b data-draw="ctx" data-source="context2026" data-field="wkend_trades" data-row="0">—</b> BTC trades entered on Saturdays and Sundays made <b data-draw="ctx" data-source="context2026" data-field="wkend_net_r" data-row="0">—</b>R and the <b data-draw="ctx" data-source="context2026" data-field="wkday_trades" data-row="0">—</b> weekday trades <b data-draw="ctx" data-source="context2026" data-field="wkday_net_r" data-row="0">—</b>R (in the 2026 months the weekdays did better: <b data-draw="ctx" data-source="context2026" data-field="wkday_2026_pf" data-row="0">—</b> against <b data-draw="ctx" data-source="context2026" data-field="wkend_2026_pf" data-row="0">—</b>). The replay uses Binance prices, which trade all weekend: check your broker's weekend BTCUSD hours and spreads. Resampling the <b data-draw="ctx" data-source="context2026" data-field="boot_days" data-row="0">—</b> trading days gives a profit factor between <b data-draw="ctx" data-source="context2026" data-field="boot_pf_p05" data-row="0">—</b> and <b data-draw="ctx" data-source="context2026" data-field="boot_pf_p95" data-row="0">—</b> in 9 cases out of 10, and <b data-draw="ctx" data-source="context2026" data-field="pf_without_best_3_days" data-row="0">—</b> without the three best days. One month of one kind of market is not proof.</p>
+    <div class="l26-scroll">
+      <table class="l26-table" data-source="forward2026" data-row-key="combo" aria-label="The nine combinations in the new month">
+        <thead><tr>
+          <th data-field="label">Combination</th><th data-field="trades">Trades</th><th data-field="pf">Profit factor</th><th data-field="net_r">Net R</th><th data-field="win_pct">Win %</th>
+          <th data-field="real_pf">PF, realistic costs</th><th data-field="real_net_r">Net R, realistic</th><th data-field="stress_pf">Stressed PF (BTC at $20)</th>
+          <th data-field="wide_pf">PF, BTC $30 spread / gold Dukascopy spreads</th><th data-field="picked_on_pf">2026 PF (picked on; BTC at $10)</th>
+        </tr></thead>
+        <tbody data-draw="fwdrows"></tbody>
+      </table>
+    </div>
+    <h3 class="l26-h3">One $10,000 account running all 32 presets, realistic costs</h3>
+    <div class="l26-scroll">
+      <table class="l26-table" data-source="account2026" data-row-key="case" aria-label="Account simulation, realistic costs">
+        <thead><tr>
+          <th data-field="period">Period</th><th data-field="risk_pct">Risk per preset (%)</th><th data-field="end_balance">End balance ($)</th>
+          <th data-field="return_pct">Return (%)</th><th data-field="max_drawdown_equity_pct">Largest drawdown of equity (%)</th><th data-field="trades">Trades</th>
+          <th data-field="skipped">Skipped</th><th data-field="retail_return_pct">Return with BTC at 1:2 leverage (%)</th>
+        </tr></thead>
+        <tbody data-draw="accrows"></tbody>
+      </table>
+    </div>
+    <p class="l26-note">Earlier costs: BTC $10 spread; gold VT Markets' spread and $0.60 commission per ounce. Realistic costs (assumed, not your broker's figures): BTC $20 spread and an overnight charge of 20% a year (no BTC trade of the new month was open at a server midnight, so the charge changed nothing); gold VT costs and 6% a year overnight. Stressed: BTC $20 spread, entries one minute late, $3 worse fills on entries and stop exits, $2 commission per BTC; gold one minute late, $0.10 slippage, $0.67 commission per ounce (a minute's delay happened to help this month). Account: every preset its own EA on one hedging account; lots from the equity and RiskPercent, rounded down to 0.01 lot and cut to fit 95% of the free margin; 1 BTC and 1 ounce per lot (VT's XAUUSD-ECNc as reported); BTC and gold leverage 1:100. At 0.5% per preset the open positions reached 13 times the equity in the new month, so BTC leverage under about 1:20 cuts or skips trades: the last column uses 1:2, the retail limit for crypto CFDs in the EU and Australia. Drawdown on the equity marked every minute. The presets' news filter was not applied. For your broker's own spreads, swaps and contract sizes, run the presets in MT5's Strategy Tester ("Every tick based on real ticks") over these weeks.</p>
+  </section>
 
   <section class="l26-sec" id="reached">
     <h2>Reached a profit factor of <span data-draw="k" data-k="bar">—</span> on <span data-draw="k" data-k="min">—</span>+ trades</h2>
@@ -243,6 +272,55 @@
         gold_best_duk_pf: gold.dukascopy_pf ?? null, gold_best_duk_trades: gold.dukascopy_trades ?? null,
       }];
     },
+  });
+
+  dash.calc('fwdsum2026', {
+    inputs: ['forward2026'],
+    title: 'New month summary',
+    description: 'How many of the nine combinations made money in 14 Nov - 15 Dec 2026 at realistic costs.',
+    fn: (rows) => [{ combos: rows.length, up_real: rows.filter((r) => r.real_net_r > 0).length, up_base: rows.filter((r) => r.net_r > 0).length }],
+  });
+
+  const CTX_FMT = { btc_start: 'usd', btc_end: 'usd', btc_low: 'usd', btc_change_pct: 'pct', gold_change_pct: 'pct', all_pf: 'pf', all_real_pf: 'pf',
+    all_stress_pf: 'pf', all_2026_pf: 'pf', sells_pf: 'pf', buys_pf: 'pf', all_net_r: 'r', all_real_net_r: 'r', sells_net_r: 'r', buys_net_r: 'r',
+    wkend_net_r: 'r', wkday_net_r: 'r', wkday_2026_pf: 'pf', wkend_2026_pf: 'pf', boot_pf_p05: 'pf', boot_pf_p95: 'pf', pf_without_best_3_days: 'pf' };
+  dash.draw('ctx', (el) => {
+    const d = dash.data('context2026');
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+    const v = d.data[0][el.dataset.field], f = CTX_FMT[el.dataset.field];
+    el.textContent = v == null ? '—' : f === 'usd' ? Math.round(v).toLocaleString('en-US') : f === 'pct' ? Math.abs(v).toFixed(0) : f === 'pf' ? v.toFixed(2)
+      : f === 'r' ? sr(v) : String(v);
+  });
+
+  dash.draw('fwdn', (el) => {
+    const d = dash.data('fwdsum2026');
+    el.textContent = d.status === 'ok' && d.data.length ? String(d.data[0][el.dataset.field]) : '—';
+  });
+
+  dash.draw('fwdrows', (tbody) => {
+    const d = dash.data('forward2026');
+    if (d.status !== 'ok') { tbody.replaceChildren(); return; }
+    const pfx = (v, noLoss) => (noLoss ? 'no loss' : f2(v));
+    tbody.replaceChildren(...d.data.slice().sort((a, b) => a.order - b.order).map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = r.combo;
+      const cells = [r.label, String(r.trades), pfx(r.pf, r.pf_no_loss), sr(r.net_r), f1(r.win_pct), pfx(r.real_pf, r.real_pf_no_loss), sr(r.real_net_r),
+        pfx(r.stress_pf, r.stress_pf_no_loss), pfx(r.wide_pf, r.wide_pf_no_loss), f2(r.picked_on_pf)];
+      cells.forEach((v, i) => { const td = document.createElement(i === 0 ? 'th' : 'td'); if (i === 0) td.scope = 'row'; td.textContent = v; tr.append(td); });
+      return tr;
+    }));
+  });
+
+  dash.draw('accrows', (tbody) => {
+    const d = dash.data('account2026');
+    if (d.status !== 'ok') { tbody.replaceChildren(); return; }
+    const money = (v) => (v == null ? '–' : Math.round(v).toLocaleString('en-US'));
+    const pct = (v) => (v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(1));
+    tbody.replaceChildren(...d.data.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = r.case;
+      const cells = [r.period, String(r.risk_pct), money(r.end_balance), pct(r.return_pct), f1(r.max_drawdown_equity_pct), String(r.trades), String(r.skipped), pct(r.retail_return_pct)];
+      cells.forEach((v, i) => { const td = document.createElement(i === 0 ? 'th' : 'td'); if (i === 0) td.scope = 'row'; td.textContent = v; tr.append(td); });
+      return tr;
+    }));
   });
 
   dash.draw('k', (el) => {

@@ -48,7 +48,7 @@ TICK_DIR = os.environ.get("TICK_DIR", os.path.join(SP, "ticks"))
 GOLD_DIV = 1000.0
 BTC_DIV = 100.0
 VT_HALF = 0.075               # VT Markets XAUUSD-ECNc spread 0.15 / 2
-BTC_HALF = 5.0                # the study's BTC spread 10 / 2
+BTC_HALF = float(os.environ.get("TICK_BTC_HALF", "5.0"))   # the study's BTC spread 10 / 2; TICK_BTC_HALF: a wider spread scenario
 
 
 # ----------------------------------------------------------------------------- clock
@@ -102,7 +102,7 @@ def _sec(x):
 
 # the UTC months the downloads cover (tick_download.py: Dukascopy XAUUSD 2024-07-01 .. 2026-11-13, Binance BTCUSDT
 # 2023-01-01 .. 2026-11-13); inside them every month a span touches must be on disk (require_months)
-DATA_MONTHS = {"gold": ("2024-07", "2026-11"), "btc": ("2023-01", "2026-11")}
+DATA_MONTHS = {"gold": ("2024-07", "2026-12"), "btc": ("2023-01", "2026-12")}       # 2026-12: the forward test, to 15 Dec
 _FILE = {"gold": ("gold", "XAUUSD"), "btc": ("btc", "BTCUSDT")}
 
 
@@ -193,7 +193,12 @@ def empty_leading_seconds(sec, ref_open):
 
 def btc_reference_m1(a, b):
     """The study's Binance BTCUSDT one-minute bars (server time) for [a, b): the pretest series (btc_raw_pre zips)
-    before 2025, the re-calibration series (recal/btc/m1.pkl) from 2025."""
+    before 2025, the re-calibration series (recal/btc/m1.pkl) from 2025. With BTC_REF_ZIPS set: the same series read
+    from Binance's own one-minute zips in that folder (the study's source), for a span past the stored series."""
+    ref_dir = os.environ.get("BTC_REF_ZIPS")
+    if ref_dir:
+        m = btc_minutes_from_zips(ref_dir)
+        return m[(m.index >= pd.Timestamp(a)) & (m.index < pd.Timestamp(b))]
     out = []
     if pd.Timestamp(a) < pd.Timestamp("2025-01-01 02:00"):
         pre = btc_minutes_from_zips(os.path.join(SP, "btc_raw_pre"))

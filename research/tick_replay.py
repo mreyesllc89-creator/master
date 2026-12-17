@@ -182,8 +182,16 @@ def derive_picks(work, out_dir, tfs=None):
 
 
 # ----------------------------------------------------------------------------- spans, cost models
-SPANS = {"XAUUSD": {"pre": ("2024-07-01 00:00", "2025-01-01 00:00"), "main": ("2025-01-01 00:00", "2026-11-14 00:00")},
-         "BTCUSD": {"pre": ("2023-01-01 02:00", "2025-01-01 02:00"), "main": ("2025-01-01 02:00", "2026-11-14 02:00")}}
+SPANS = {"XAUUSD": {"pre": ("2024-07-01 00:00", "2025-01-01 00:00"), "main": ("2025-01-01 00:00", "2026-11-14 00:00"),
+                    "fwd": ("2026-04-02 00:00", "2026-12-16 02:00"), "fwdq": ("2026-11-02 00:00", "2026-12-16 02:00")},
+         "BTCUSD": {"pre": ("2023-01-01 02:00", "2025-01-01 02:00"), "main": ("2025-01-01 02:00", "2026-11-14 02:00"),
+                    "fwd": ("2025-01-01 02:00", "2026-12-16 02:00")}}
+# fwd: the forward test after the 2026 months, to 15 Dec 2026 (UTC) = 16 Dec 02:00 server time. Gold starts in April 2026,
+# six weeks before the 2026 months (its picks' trend filters are M30 EMA 200, H1 EMA 100 and H4 EMA 20, settled within one
+# to two weeks; a span from 2 Apr to 14 Nov reproduces the page's gold figures exactly); BTC keeps the study's start for its
+# D1 trend filters (EMA up to 200 days). fwdq: gold's forward month on a short span; its forward trades are identical to
+# fwd's (95 of 95, three models). Gold's VT spread is scaled by the median spread of the span's part of each month file, so
+# a month's figures shift slightly with how much of that month a span holds (1 - 13 Nov 2026: 0.013R in all).
 MODELS = {"XAUUSD": {"vt": dict(quotes="vt", grid=0.01, extra=dict(comm=R.VT_COMM), y_extra={}),
                      "duk_raw": dict(quotes="raw", grid=0.001, extra=dict(comm=R.VT_COMM), y_extra={}),
                      "vt_stress": dict(quotes="vt", grid=0.01, extra=dict(comm=R.VT_COMM + 0.07, slip=0.10, delay=1),
@@ -202,6 +210,12 @@ def periods(span, first_bar):
     if span == "main":
         a, b = SPANS[SYM]["main"]
         return [("calibration", np.datetime64(pd.Timestamp(a)), R.IS_END), ("unseen", R.IS_END, np.datetime64(pd.Timestamp(b)))]
+    if span == "fwdq":                                   # gold's forward month alone, on a short span (equal to fwd's)
+        return [("forward", np.datetime64(pd.Timestamp(SPANS[SYM]["main"][1])), np.datetime64(pd.Timestamp(SPANS[SYM]["fwdq"][1])))]
+    if span == "fwd":                                    # the 2026 months as before, then the forward test
+        a, m = SPANS[SYM]["main"]; b = SPANS[SYM]["fwd"][1]
+        cal = [("calibration", np.datetime64(pd.Timestamp(a)), R.IS_END)] if BTC else []
+        return cal + [("unseen", R.IS_END, np.datetime64(pd.Timestamp(m))), ("forward", np.datetime64(pd.Timestamp(m)), np.datetime64(pd.Timestamp(b)))]
     if BTC:
         return [("2023", np.datetime64("2023-01-15"), np.datetime64("2024-01-01")), ("2024", np.datetime64("2024-01-01"), np.datetime64("2025-01-01"))]
     return [("earlier", np.datetime64(first_bar + pd.Timedelta(days=14)), np.datetime64("2025-01-01"))]
@@ -469,10 +483,12 @@ def replay(out_dir, span, cells="ea", models=None, worker=0, workers=1, order=0,
             plab = np.full(len(ent), -1, np.int8)
             for pi, (lab, a, b) in enumerate(per):
                 plab[(ent >= a.astype("datetime64[ms]").astype(np.int64)) & (ent < b.astype("datetime64[ms]").astype(np.int64))] = pi
+            px = lambda c: (d[c].values.astype(float) if eng == "tick" and len(d) and c in d else np.full(len(d), np.nan))
             trades.append(pd.DataFrame(dict(key=key, model=m, engine=eng, entry_ms=ent, exit_ms=ext,
                                             side=d.side.values.astype(int) if len(d) else np.zeros(0, int), r=r,
                                             reason=d.reason.values.astype(int) if eng == "tick" and len(d) else np.zeros(len(d), int),
-                                            period=plab)))
+                                            period=plab, entry_px=px("entry_px"), exit_px=px("exit_px"),
+                                            risk=d.risk.values.astype(float) if len(d) else np.zeros(0))))
             for lab, a, b in per:
                 sel = (ent >= a.astype("datetime64[ms]").astype(np.int64)) & (ent < b.astype("datetime64[ms]").astype(np.int64))
                 rows_out.append(dict(key=key, tf=J["tf"], kind=J["kind"], model=m, engine=eng, period=lab, n=int(sel.sum()),
@@ -489,8 +505,11 @@ def replay(out_dir, span, cells="ea", models=None, worker=0, workers=1, order=0,
                         key=tr.key.map(kix).values.astype(np.int32), model=tr.model.map(mix).values.astype(np.int8),
                         engine=tr.engine.map(ENGINES).values.astype(np.int8), entry_ms=tr.entry_ms.values.astype(np.int64),
                         exit_ms=tr.exit_ms.values.astype(np.int64), side=tr.side.values.astype(np.int8), r=tr.r.values.astype(np.float64),
-                        reason=tr.reason.values.astype(np.int8))
-    print(f"{SYM} {span}: {len(picks)} picks, {len(tr):,} trades written ({time.time() - t0:.0f}s)", flush=True)
+                        reason=tr.reason.values.astype(np.int8), half_spread=np.float64(D.BTC_HALF if BTC else np.nan),
+                        entry_px=tr.entry_px.values.astype(np.float64),
+                        exit_px=tr.exit_px.values.astype(np.float64), risk=tr.risk.values.astype(np.float64))
+    print(f"{SYM} {span}: {len(picks)} picks, {len(tr):,} trades written ({time.time() - t0:.0f}s)"
+          + (f"; BTC half spread {D.BTC_HALF:g}" if BTC else ""), flush=True)
     return res, tr
 
 
