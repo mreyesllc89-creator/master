@@ -1,10 +1,14 @@
-; XAUUSD_Loma_TrendPullback v1.35 on XAUUSD - forward-tested nine, row 5 of 9 (Gold M10 ATR at entry): ATRentry trailing (TrailMode 1), setup 4 of 4: sell, no session limit, trend filter H1 EMA 100, target 2R. DO NOT LOAD ON BTC.
+; XAUUSD_Loma_TrendPullback v1.35 preset for XAUUSD only: DO NOT LOAD ON BTC.
+; Forward-tested nine, row 5 of 9 (Gold M10 ATR at entry): ATRentry trailing (TrailMode 1), setup 4 of 4: sell, no session limit, trend filter H1 EMA 100, target 2R.
 ; Trailing: 1.5 x ATR(14) of M10 at entry (Wilder's ATR of the M10 signal bar, not MT5's ATR indicator) behind the best price once the profit reaches 0.5 x that ATR, stop moved once per closed minute. If the price is already through the new
 ; stop, the EA closes at market. Needs EA v1.35 or later (TrailMode 1, TrailParam 0).
-; Exits: the stop, the 2R target, the trailing, a maximum hold of 120 minutes, a close at 23:00 server time, a Friday close at 23:00 server time.
+; Exits: the stop, the 2R target, the trailing, a maximum hold of 120 minutes (counted in one-minute bars with prices), a close at 23:00 server time (a position opened at or after 23:00 closes at the next day's 23:00), a Friday close at 23:00
+; server time.
 ; Same setup as Loma_T15_Gold_M10_ATRentry_4of4_Sell_AllDay_H1 in Loma_XAUUSD_v1_35.zip and Loma_BT_Gold_M10_ATRentry_4of4_Sell_AllDay_H1 in Loma_BestTrailing_v1_35.zip (only the magic number and the trade comment differ): run one copy of
-; each setup, not two. The Loma_T15 header gives the one-minute backtest's figures (FTMO spreads, no commission); the figures here are the tick replay's.
-; Setup picked on 1 Jan 2025 - 15 May 2026 only (one-minute backtest at the study's costs: FTMO spreads, no commission; score 1.32): 81 trades, PF 1.59.
+; each setup, not two. The Loma_T15 header gives the one-minute backtest's figures (at FTMO spreads without commission, and in one line at a fixed 1.5-pip spread with commission); here every figure but the setup-pick line is the tick
+; replay's.
+; Setup picked on 1 Jan 2025 - 15 May 2026 only (one-minute backtest at the study's costs: FTMO spreads, no commission): 81 trades, PF 1.59; score 1.32 = its lowest PF over the three in-sample blocks (2025 H1, 2025 H2, 2026 to 15 May), at
+; these costs and at the study's stressed costs.
 ; 16 May - 13 Nov 2026, the months the nine combinations were picked out on (tick replay, VT costs, no overnight charge): this setup 44 trades, PF 0.98, net -0.2R; the 4 setups of row 5 together 203 trades, PF 1.57, net +27.9R.
 ; FORWARD TEST 14 Nov - 15 Dec 2026, new data used for no choice (tick replay; realistic costs = VT costs and an assumed overnight charge of 6% a year): this setup 7 trades, PF 2.20, net +1.3R (at the VT costs, no overnight charge: PF 2.24,
 ; net +1.3R; stressed PF 4.57; gold at Dukascopy's own spreads PF 2.21). The 4 setups of row 5 together: 32 trades, PF 1.59, net +5.9R at realistic costs. One month: not proof.

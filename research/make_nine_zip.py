@@ -73,12 +73,19 @@ def wrap(lines, width=240):
     return out
 
 
+def late_entry(o):
+    """True when a trade can open at or after EndOfDayTime (no session limit, or a session ending after it): the EA then keeps
+    it to the next day's EndOfDayTime (TimeExitPositions closes only positions opened before today's EndOfDayTime)."""
+    return o["CloseAtEndOfDay"] == "true" and (o["UseTradingHours"] != "true" or o["TradingHoursEnd"] > o["EndOfDayTime"])
+
+
 def exits(o, target):
-    """The exits of a preset in words, from its inputs."""
-    mh = int(o["MaxHoldMinutes"])
+    """The exits of a preset in words, from its inputs and the EA's rules (R10: the maximum hold counts M1 bars with prices)."""
+    mh, e = int(o["MaxHoldMinutes"]), o["EndOfDayTime"]
     parts = [f"the stop, the {target} target, the trailing",
-             f"a maximum hold of {mh} minutes" if mh > 0 else "no maximum hold",
-             f"a close at {o['EndOfDayTime']} server time" if o["CloseAtEndOfDay"] == "true" else "no end-of-day close"]
+             f"a maximum hold of {mh} minutes (counted in one-minute bars with prices)" if mh > 0 else "no maximum hold",
+             (f"a close at {e} server time" + (f" (a position opened at or after {e} closes at the next day's {e})" if late_entry(o) else ""))
+             if o["CloseAtEndOfDay"] == "true" else "no end-of-day close"]
     if o.get("CloseBeforeWeekend") == "true":
         parts.append(f"a Friday close at {o['WeekendCloseTime']} server time")
     return ", ".join(parts)
@@ -243,11 +250,11 @@ def presets(S, scen, early):
         costs_base = "10 USD spread" if btc else "VT costs, no overnight charge"
         label = f"{TAG[sym]} {tf} {F.NAME[kind]}"
         when = "no session limit" if p["session"] == "all" else f"session {sess} server time"
-        cnt = lambda sc: f" ({fw[sc]['trades']} trades)" if fw[sc]["trades"] != fw["realistic"]["trades"] else ""
+        cnt = lambda sc: f" on {fw[sc]['trades']} trades" if fw[sc]["trades"] != fw["realistic"]["trades"] else ""
         clk, d1h4 = clock_inputs(vo)
-        head = [MP.plain(f"XAUUSD_Loma_TrendPullback v{MP.EA_VERSION} on {sym} - forward-tested nine, row {row} of 9 ({label}): {name} trailing "
-                         f"(TrailMode {mode}), setup {k} of {n}: {side.lower()}, {when}, trend filter {trend}, target {target}. "
-                         + ("DO NOT LOAD ON GOLD." if btc else "DO NOT LOAD ON BTC.")),
+        head = [f"XAUUSD_Loma_TrendPullback v{MP.EA_VERSION} preset for {sym} only: " + ("DO NOT LOAD ON GOLD." if btc else "DO NOT LOAD ON BTC."),
+                MP.plain(f"Forward-tested nine, row {row} of 9 ({label}): {name} trailing (TrailMode {mode}), setup {k} of {n}: {side.lower()}, "
+                         f"{when}, trend filter {trend}, target {target}."),
                 MP.plain(f"Trailing: {rule(p)}. If the price is already through the new stop, the EA closes at market. Needs EA v1.35 or "
                          f"later (TrailMode {mode}, TrailParam {int(p.get('trail_p', 0))})."
                          + (f" Its trailing starts at or beyond its {target} target, so the stop never moves before the target." if BT.never_trails(p) else "")),
@@ -255,11 +262,12 @@ def presets(S, scen, early):
                 MP.plain(f"Same setup as {same['T15'][0]} in {same['T15'][1]}"
                          + (f" and {same['BT'][0]} in {same['BT'][1]}" if "BT" in same else "")
                          + " (only the magic number and the trade comment differ): run one copy of each setup, not two. The Loma_T15 header "
-                           "gives the one-minute backtest's figures" + ("" if btc else " (FTMO spreads, no commission)")
-                         + "; the figures here are the tick replay's."),
+                           "gives the one-minute backtest's figures" + ("" if btc else " (at FTMO spreads without commission, and in one line at a "
+                           "fixed 1.5-pip spread with commission)") + "; here every figure but the setup-pick line is the tick replay's."),
                 MP.plain(f"Setup picked on 1 Jan 2025 - 15 May 2026 only (one-minute backtest at the study's costs: "
-                         f"{'10 USD spread' if btc else 'FTMO spreads, no commission'}; score {q['in_sample_score']:.2f}): "
-                         f"{q['in_sample_trades']} trades, PF {q['in_sample_pf']:.2f}."),
+                         f"{'10 USD spread' if btc else 'FTMO spreads, no commission'}): {q['in_sample_trades']} trades, PF {q['in_sample_pf']:.2f}; "
+                         f"score {q['in_sample_score']:.2f} = its lowest PF over the three in-sample blocks (2025 H1, 2025 H2, 2026 to 15 May), at "
+                         f"these costs and at the study's stressed costs."),
                 MP.plain(f"16 May - 13 Nov 2026, the months the nine combinations were picked out on (tick replay, {costs_base}): this setup "
                          f"{un['base']['trades']} trades, PF {pf_txt(un['base'])}, net {fmt_r(un['base']['net_r'])}; the {n} setups of row {row} "
                          f"together {cu['base']['trades']} trades, PF {pf_txt(cu['base'])}, net {fmt_r(cu['base']['net_r'])}."),
@@ -352,6 +360,8 @@ def guide(S, scen, sets, combos, early):
     n_eod = sum(v["CloseAtEndOfDay"] == "true" for v in o.values())
     n_d1h4 = sum(v["UseHTFFilter"] == "true" and v["HTF_Timeframe"] in (str(MP.TF["D1"]), str(MP.TF["H4"])) for v in o.values())
     n_wkc = sum(v["CloseBeforeWeekend"] == "true" for v in o.values())
+    n_late = sum(late_entry(v) for v in o.values())
+    assert n_late == sum(late_entry(v) and v["UseTradingHours"] != "true" for v in o.values())   # only presets without a session limit
     n_held = sum(all(v["pf"] >= 1.3 for v in early[row].values()) for row in early)
     btc_rows = [row for row, (sym, _, _) in enumerate(F.NINE, 1) if sym == "BTCUSD"]
     lost23 = sum(early[row]["2023"]["pf"] < 1.0 for row in btc_rows)
@@ -551,6 +561,9 @@ def guide(S, scen, sets, combos, early):
          "- **Keep MT5 running 24/7** (a VPS), weekends included for BTC: the EA sends the entries, the trailing moves, the trailing closes "
          "at market (when the price is already through the new stop), the end-of-day close, the maximum-hold close and gold's Friday close. "
          "With the terminal off only the last stop and target stay on the server.",
+         f"- **Time exits** (each preset's `Exits:` header line): the maximum hold counts one-minute bars with prices, so minutes without "
+         f"prices (a daily break, a weekend) do not count. The end-of-day close closes the positions opened before that day's close time; "
+         f"in the {n_late} presets without a session limit a position opened at or after it stays open until the next day's close.",
          "- **Risk:** every preset has `RiskPercent=0.5`, the setting of the account simulation. For a first month on a live account a lower "
          "setting such as 0.1 is safer, at the price of the skipped trades above. Lower it on every preset, not on some.",
          "- **BTC:** points are 0.01 USD (`AutoScalePoints=true`); `MaxSpread_Points=3000` ($30): when the spread is wider the EA skips the "
@@ -585,9 +598,11 @@ def guide(S, scen, sets, combos, early):
          "| `MQL5/Include/EVK/EVK.mqh` | Records trades in the Strategy Tester only (EA Validation Kit). The EA needs it to compile. |",
          f"| `MQL5/Presets/Loma_N9_*_BTC_*.set` | {n_btc} BTC presets. The number after `N9_` is the combination's row in the table above. |",
          f"| `MQL5/Presets/Loma_N9_*_Gold_*.set` | {n_gold} gold presets (row {gold_row}). |",
-         "| `NINE_PRESETS.csv` | Every preset: settings in words (time exits included; empty = none), magic number, and its figures: `setup_pick_*` = "
-         "1 Jan 2025 – 15 May 2026 (one-minute backtest at the study's costs: BTC 10 USD spread, gold FTMO spreads without commission; the "
-         "setup's own pick); `may_nov_2026_*` = 16 May – 13 Nov 2026 (tick replay, the months the nine were picked out on; gold within "
+         "| `NINE_PRESETS.csv` | Every preset: settings in words (time exits included; empty = none), magic number, and its figures: "
+         "`setup_pick_trades` and `setup_pick_pf` = 1 Jan 2025 – 15 May 2026 (one-minute backtest at the study's costs: BTC 10 USD spread, "
+         "gold FTMO spreads without commission; the setup's own pick), `setup_pick_score` = the lowest PF over its three in-sample blocks "
+         "(2025 H1, 2025 H2, 1 Jan – 15 May 2026) at these costs and at the study's stressed costs; `may_nov_2026_*` = 16 May – 13 Nov 2026 "
+         "(tick replay, the months the nine were picked out on; gold within "
          f"{page_gap:.2f}R of the results page, from a slightly different November spread); `forward_*` = 14 Nov – 15 Dec 2026 at each cost "
          "(`inf` = no losing trade). |",
          "| `NINE_COMBINATIONS.csv` | The nine combinations: the table above with net R at every cost, and the earlier data. |", "",

@@ -1,11 +1,12 @@
-; XAUUSD_Loma_TrendPullback v1.35 on BTCUSD - forward-tested nine, row 8 of 9 (BTC M3 candle lows / highs): Candles trailing (TrailMode 6), setup 1 of 3: sell, session 1200-2000 server time, trend filter H1 EMA 50, target 1R. DO NOT LOAD ON
-; GOLD.
+; XAUUSD_Loma_TrendPullback v1.35 preset for BTCUSD only: DO NOT LOAD ON GOLD.
+; Forward-tested nine, row 8 of 9 (BTC M3 candle lows / highs): Candles trailing (TrailMode 6), setup 1 of 3: sell, session 1200-2000 server time, trend filter H1 EMA 50, target 1R.
 ; Trailing: stop beyond the low / high of the last 2 closed M3 candles, once the profit reaches 0.5R; the stop sits SL_Buffer_Points (5 USD) beyond the level, plus the spread on a sell. If the price is already through the new stop, the EA
 ; closes at market. Needs EA v1.35 or later (TrailMode 6, TrailParam 2).
-; Exits: the stop, the 1R target, the trailing, a maximum hold of 120 minutes, a close at 21:00 server time.
+; Exits: the stop, the 1R target, the trailing, a maximum hold of 120 minutes (counted in one-minute bars with prices), a close at 21:00 server time.
 ; Same setup as Loma_T15_BTC_M3_Candles_1of3_Sell_1200-2000_H1 in Loma_BTCUSD_v1_35.zip and Loma_BT_BTC_M3_Candles_1of3_Sell_1200-2000_H1 in Loma_BestTrailing_v1_35.zip (only the magic number and the trade comment differ): run one copy of
-; each setup, not two. The Loma_T15 header gives the one-minute backtest's figures; the figures here are the tick replay's.
-; Setup picked on 1 Jan 2025 - 15 May 2026 only (one-minute backtest at the study's costs: 10 USD spread; score 1.42): 122 trades, PF 2.15.
+; each setup, not two. The Loma_T15 header gives the one-minute backtest's figures; here every figure but the setup-pick line is the tick replay's.
+; Setup picked on 1 Jan 2025 - 15 May 2026 only (one-minute backtest at the study's costs: 10 USD spread): 122 trades, PF 2.15; score 1.42 = its lowest PF over the three in-sample blocks (2025 H1, 2025 H2, 2026 to 15 May), at these costs and
+; at the study's stressed costs.
 ; 16 May - 13 Nov 2026, the months the nine combinations were picked out on (tick replay, 10 USD spread): this setup 55 trades, PF 1.44, net +6.9R; the 3 setups of row 8 together 140 trades, PF 1.41, net +16.2R.
 ; FORWARD TEST 14 Nov - 15 Dec 2026, new data used for no choice (tick replay; realistic costs = 20 USD spread and an assumed overnight charge of 20% a year): this setup 8 trades, PF 1.98, net +1.6R (at the 10 USD spread: PF 2.05, net +1.7R;
 ; stressed PF 2.38; BTC at a 30 USD spread PF 2.08). The 3 setups of row 8 together: 27 trades, PF 0.84, net -1.5R at realistic costs. One month: not proof.
