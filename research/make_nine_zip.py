@@ -10,6 +10,9 @@ The settings of every preset are the setup the forward test replayed: the pick o
     zip): every input but MagicNumber and TradeComment.
 The figures in the headers and the CSV files are the forward test's, per setup, from the replay's trade files, with the
 cost scenarios of fwd_test_9.py; the per-combination sums are asserted against research/results/tick/forward2026/combos.csv.
+The earlier-data figures (2023 and 2024 for BTC, 15 Jul - 31 Dec 2024 for gold) are the tick replay's at the base costs,
+per combination, from research/results/tick/tick_cells.csv (as on the 2026 results page and in the best-trailing guide),
+their trade counts asserted equal to the study's one-minute backtest (successful_trailing.json "earlier").
 
 Usage (repository root):
   python3 research/make_nine_zip.py <btc10_dir> <btc20_dir> <btc30_dir> <gold_dir>      (the directories of fwd_test_9.py)
@@ -22,7 +25,7 @@ import numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "research"))
 import make_v135_presets as MP                       # ea_inputs, write_set, defaults, plain, TRAIL_MODE, TRAIL_NAME, SESS_NAME, SIDE
-import make_best_trailing as BT                      # describe, is_tie, never_trails, f2, to_csv
+import make_best_trailing as BT                      # describe, is_tie, never_trails, f2, to_csv, PERIOD_TEXT
 import fwd_test_9 as F                               # load, with_swap, stats, NINE, NAME, SWAP_BTC, SWAP_GOLD
 
 OUT_SETS = os.path.join(ROOT, "presets", "nine2026")
@@ -33,8 +36,10 @@ MAGIC0 = 26121700                                    # 26121701 - 26121732, free
 TAG = {"BTCUSD": "BTC", "XAUUSD": "Gold"}
 FOLDER = {"BTCUSD": "btc", "XAUUSD": "gold"}
 SESS = {"all": "all day", "london_07-12": "07:00-12:00", "ldn_ny_07-20": "07:00-20:00", "ny_12-20": "12:00-20:00", "ny_12-1630": "12:00-16:30"}
-EARLIER = {"y2024": "2024", "y2023": "2023", "y2024H2": "Jul - Dec 2024"}
+EARLY_PERIODS = {"BTCUSD": ["2024", "2023"], "XAUUSD": ["earlier"]}             # tick_cells.csv periods; labels BT.PERIOD_TEXT
+JSON_EARLY = {"2024": "y2024", "2023": "y2023", "earlier": "y2024H2"}            # the same periods in successful_trailing.json
 WIDE = {"BTCUSD": "BTC at a 30 USD spread", "XAUUSD": "gold at Dukascopy's own spreads"}
+LEVEL_KINDS = ("candles", "ema", "sma", "psar", "bollinger", "htfcandle", "pivots", "hump")
 
 
 def fmt_r(x):
@@ -43,6 +48,18 @@ def fmt_r(x):
 
 def pf_txt(s):
     return "no trades" if s["trades"] == 0 else BT.f2(s["pf"])
+
+
+def rule(p):
+    """The trailing rule in words (make_best_trailing.describe), with the EA's ATR and the buffer of a level stop."""
+    k, a, b, tf = p["trail_kind"], p["trail_start"], p["trail_dist"], p["tf"]
+    if k == "atr":
+        return (f"{b:g} x ATR(14) of {tf} at entry (Wilder's ATR of the {tf} signal bar, not MT5's ATR indicator) behind the best "
+                f"price once the profit reaches {a:g} x that ATR, stop moved once per closed minute")
+    txt = BT.describe(p)
+    if k in LEVEL_KINDS:
+        txt += f"; the stop sits SL_Buffer_Points ({p['buf']:g} USD) beyond the level, plus the spread on a sell"
+    return txt
 
 
 def setups():
@@ -58,6 +75,28 @@ def setups():
             assert q["params"]["tf"] == tf and q["params"]["trail_kind"] == kind, (sym, tf, kind, k)
             out.append(dict(row=row, sym=sym, tf=tf, kind=kind, k=k, n=len(c["picks"]), pick=q, combo=c))
     return out
+
+
+def earlier_tick(S):
+    """Per combination: the tick replay's earlier-data figures at the base costs (model vt), trade counts = the JSON's."""
+    tc = pd.read_csv(os.path.join(ROOT, "research", "results", "tick", "tick_cells.csv"))
+    out = {}
+    for row, (sym, tf, kind) in enumerate(F.NINE, 1):
+        c = next(s["combo"] for s in S if s["row"] == row)
+        e = {}
+        for per in EARLY_PERIODS[sym]:
+            x = tc[(tc.symbol == sym) & (tc.tf == tf) & (tc.trailing == kind) & (tc.model == "vt") & (tc.period == per)]
+            assert len(x) == 1, (sym, tf, kind, per)
+            x = x.iloc[0]
+            assert int(x.setups) == c["setups"] and int(x.tick_trades) == c["earlier"][JSON_EARLY[per]]["trades"], (sym, tf, kind, per)
+            e[per] = dict(trades=int(x.tick_trades), pf=float(x.tick_pf), net_r=float(x.tick_net_r), one_minute_pf=float(x.one_minute_pf))
+        assert set(JSON_EARLY[p] for p in e) == set(c["earlier"]), (sym, tf, kind)
+        out[row] = e
+    return out
+
+
+def early_txt(e):
+    return "; ".join(f"{BT.PERIOD_TEXT[per]}: PF {v['pf']:.2f} ({v['trades']} trades)" for per, v in e.items())
 
 
 def check_replay_setups(S, rdirs):
@@ -119,7 +158,12 @@ def read_set(path):
     return dict(x.split("=", 1) for x in open(path, encoding="ascii").read().splitlines() if x and not x.startswith(";"))
 
 
-def presets(S, scen):
+def put(r, prefix, fig, scs):
+    for sc in scs:
+        r[f"{prefix}_{sc}_trades"] = fig[sc]["trades"]; r[f"{prefix}_{sc}_pf"] = fig[sc]["pf"]; r[f"{prefix}_{sc}_net_r"] = fig[sc]["net_r"]
+
+
+def presets(S, scen, early):
     shutil.rmtree(OUT_SETS, ignore_errors=True)
     for f in FOLDER.values():
         os.makedirs(os.path.join(OUT_SETS, f))
@@ -132,7 +176,7 @@ def presets(S, scen):
                     used.add(int(v))
     rows, comments = [], set()
     for i, s in enumerate(S, 1):
-        sym, tf, kind, k, n, row, q, c = s["sym"], s["tf"], s["kind"], s["k"], s["n"], s["row"], s["pick"], s["combo"]
+        sym, tf, kind, k, n, row, q = s["sym"], s["tf"], s["kind"], s["k"], s["n"], s["row"], s["pick"]
         p = dict(q["params"]); btc = sym == "BTCUSD"
         key = f"{tf}:{kind}:{k}"
         keys_combo = [f"{tf}:{kind}:{x['k']}" for x in S if x["row"] == row]
@@ -162,51 +206,53 @@ def presets(S, scen):
         cu, cf = figures(scen[sym], keys_combo, "unseen"), figures(scen[sym], keys_combo, "forward")
         trend = "none" if p["htf"] == "none" else f"{p['htf']} EMA {p['htf_ema']}"
         target = f"{p['tp_rr']:g}R" if p["tp_mode"] == 1 else "previous hump"
-        early = "; ".join(f"{EARLIER[y]} PF {v['pf']:.2f} ({v['trades']} trades)" for y, v in c["earlier"].items())
-        held = all(v["pf"] >= 1.3 for v in c["earlier"].values())
+        e = early[row]
+        held = all(v["pf"] >= 1.3 for v in e.values())
         costs_real = ("20 USD spread and an assumed overnight charge of 20% a year" if btc else
                       "VT costs and an assumed overnight charge of 6% a year")
         costs_base = "10 USD spread" if btc else "VT costs, no overnight charge"
         label = f"{TAG[sym]} {tf} {F.NAME[kind]}"
+        when = "no session limit" if p["session"] == "all" else f"session {sess} server time"
         head = [MP.plain(f"XAUUSD_Loma_TrendPullback v{MP.EA_VERSION} on {sym} - forward-tested nine, row {row} of 9 ({label}): {name} trailing "
-                         f"(TrailMode {mode}), setup {k} of {n}: {side.lower()}, session {sess} server time, trend filter {trend}, target {target}. "
+                         f"(TrailMode {mode}), setup {k} of {n}: {side.lower()}, {when}, trend filter {trend}, target {target}. "
                          + ("DO NOT LOAD ON GOLD." if btc else "DO NOT LOAD ON BTC.")),
-                MP.plain(f"Trailing: {BT.describe(p)}. Needs EA v1.35 or later (TrailMode {mode}, TrailParam {int(p.get('trail_p', 0))})."
+                MP.plain(f"Trailing: {rule(p)}. Needs EA v1.35 or later (TrailMode {mode}, TrailParam {int(p.get('trail_p', 0))})."
                          + (f" Its trailing starts at or beyond its {target} target, so the stop never moves before the target." if BT.never_trails(p) else "")),
                 MP.plain(f"Same setup as {same['T15'][0]} in {same['T15'][1]}"
                          + (f" and {same['BT'][0]} in {same['BT'][1]}" if "BT" in same else "")
                          + " (only the magic number and the trade comment differ): run one copy of each setup, not two."),
-                MP.plain(f"Picked on 1 Jan 2025 - 15 May 2026 only (one-minute backtest at the study's costs, score {q['in_sample_score']:.2f}): "
+                MP.plain(f"Setup picked on 1 Jan 2025 - 15 May 2026 only (one-minute backtest at the study's costs: "
+                         f"{'10 USD spread' if btc else 'FTMO spreads, no commission'}; score {q['in_sample_score']:.2f}): "
                          f"{q['in_sample_trades']} trades, PF {q['in_sample_pf']:.2f}."),
-                MP.plain(f"16 May - 13 Nov 2026, the months the nine were picked out on (tick replay, {costs_base}): this setup {un['base']['trades']} trades, "
-                         f"PF {pf_txt(un['base'])}, net {fmt_r(un['base']['net_r'])}; the {n} setups of row {row} together {cu['base']['trades']} trades, "
-                         f"PF {pf_txt(cu['base'])}, net {fmt_r(cu['base']['net_r'])}."),
+                MP.plain(f"16 May - 13 Nov 2026, the months the nine combinations were picked out on (tick replay, {costs_base}): this setup "
+                         f"{un['base']['trades']} trades, PF {pf_txt(un['base'])}, net {fmt_r(un['base']['net_r'])}; the {n} setups of row {row} "
+                         f"together {cu['base']['trades']} trades, PF {pf_txt(cu['base'])}, net {fmt_r(cu['base']['net_r'])}."),
                 MP.plain(f"FORWARD TEST 14 Nov - 15 Dec 2026, new data used for no choice (tick replay; realistic costs = {costs_real}): "
                          + (f"this setup {fw['realistic']['trades']} trades, PF {pf_txt(fw['realistic'])}, net {fmt_r(fw['realistic']['net_r'])} "
                             f"(at the {costs_base}: PF {pf_txt(fw['base'])}, net {fmt_r(fw['base']['net_r'])}; stressed PF {pf_txt(fw['stressed'])}; "
                             f"{WIDE[sym]} PF {pf_txt(fw['wide'])})" if fw["realistic"]["trades"] else "this setup took no trade")
                          + f". The {n} setups of row {row} together: {cf['realistic']['trades']} trades, PF {pf_txt(cf['realistic'])}, "
                            f"net {fmt_r(cf['realistic']['net_r'])} at realistic costs. One month: not proof."),
-                MP.plain(f"EARLIER DATA (one-minute backtest at the study's costs, used for no choice): the {n} setups together {early}. "
+                MP.plain(f"EARLIER DATA (tick replay at the {costs_base}, used for no choice): the {n} setups together {early_txt(e)}. "
                          + ("They held (PF 1.3 or more in every earlier period)." if held else
                             "They did NOT hold (PF under 1.3): unproven, Strategy Tester and demo first.")),
                 ("Data: Binance BTCUSDT one-second prices, broker server time. Points are 0.01 USD: 2000 points = 20 USD. "
                  "The spread and the overnight charge are assumptions: check BTCUSD in MT5's symbol specification." if btc else
-                 "Data: Dukascopy XAUUSD ticks, broker server time. The figures include 0.60 USD commission per ounce: set CommissionPerLot "
-                 "to your round-trip commission per lot."),
-                "Times are BROKER SERVER TIME (New York + 7 h: GMT+2 in the US winter, GMT+3 in the US summer).",
+                 "Data: Dukascopy XAUUSD ticks, broker server time. The tick-replay figures above include 0.60 USD commission per ounce (the "
+                 "setup-pick figures do not): set CommissionPerLot to your round-trip commission per lot."),
+                "Times are BROKER SERVER TIME, New York + 7 h (GMT+2 in the US winter, GMT+3 in the US summer), the clock of VT Markets: on "
+                "another clock shift TradingHoursStart, TradingHoursEnd, EndOfDayTime and WeekendCloseTime (see START_HERE.md).",
                 "UseNewsFilter is on: on demo or live the EA skips entries within 30 minutes of high-impact USD news, which the tests did not do "
                 "(no effect in the Strategy Tester). Set it to false to trade exactly what was tested.",
                 "RiskPercent=0.5 as in the forward test's account simulation of all 32 presets together: read START_HERE.md before running them."]
         MP.write_set(os.path.join(OUT_SETS, FOLDER[sym], fname + ".set"), head, o)
         r = dict(file=fname, row=row, combination=label, symbol=sym, timeframe=tf, trailing=name, trail_mode=mode,
-                 trail_param=int(p.get("trail_p", 0)), trailing_rule=BT.describe(p), setup=f"{k} of {n}", direction=side.lower(),
+                 trail_param=int(p.get("trail_p", 0)), trailing_rule=rule(p), setup=f"{k} of {n}", direction=side.lower(),
                  session=SESS[p["session"]], trend_filter=trend, target=target, min_reward_risk=o["MinRewardRisk"], risk_percent=o["RiskPercent"],
                  magic=magic, trade_comment=comment, same_setup_as_t15=same["T15"][0], same_setup_as_bt=same.get("BT", ("",))[0],
-                 picked_on_trades=q["in_sample_trades"], picked_on_pf=q["in_sample_pf"])
-        for per, fig in (("months_picked_on", un), ("forward", fw)):
-            for sc in (("base", "realistic") if per == "months_picked_on" else ("realistic", "base", "stressed", "wide")):
-                r[f"{per}_{sc}_trades"] = fig[sc]["trades"]; r[f"{per}_{sc}_pf"] = fig[sc]["pf"]; r[f"{per}_{sc}_net_r"] = fig[sc]["net_r"]
+                 setup_pick_score=q["in_sample_score"], setup_pick_trades=q["in_sample_trades"], setup_pick_pf=q["in_sample_pf"])
+        put(r, "may_nov_2026", un, ("base", "realistic"))
+        put(r, "forward", fw, ("realistic", "base", "stressed", "wide"))
         r["key"] = key
         rows.append(r)
     out = pd.DataFrame(rows)
@@ -215,23 +261,27 @@ def presets(S, scen):
     return out
 
 
-def combinations(S, scen):
+def combinations(S, scen, early):
     rows = []
     for row, (sym, tf, kind) in enumerate(F.NINE, 1):
         keys = [f"{tf}:{kind}:{s['k']}" for s in S if s["row"] == row]
         un, fw = figures(scen[sym], keys, "unseen"), figures(scen[sym], keys, "forward")
         r = dict(row=row, combination=f"{TAG[sym]} {tf} {F.NAME[kind]}", symbol=sym, timeframe=tf, trailing=MP.TRAIL_NAME[kind],
                  presets=len(keys), files=f"Loma_N9_{row}_{TAG[sym]}_{tf}_{MP.TRAIL_NAME[kind]}_*.set", wide_spread=WIDE[sym])
-        for per, fig in (("months_picked_on", un), ("forward", fw)):
-            for sc in (("base", "realistic") if per == "months_picked_on" else ("realistic", "base", "stressed", "wide")):
-                r[f"{per}_{sc}_trades"] = fig[sc]["trades"]; r[f"{per}_{sc}_pf"] = fig[sc]["pf"]; r[f"{per}_{sc}_net_r"] = fig[sc]["net_r"]
+        put(r, "may_nov_2026", un, ("base", "realistic"))
+        put(r, "forward", fw, ("realistic", "base", "stressed", "wide"))
+        for per in ("2024", "2023", "earlier"):
+            v = early[row].get(per)
+            col = {"2024": "earlier_2024", "2023": "earlier_2023_from_15_jan", "earlier": "earlier_15_jul_31_dec_2024"}[per]
+            r[f"{col}_trades"] = v["trades"] if v else None; r[f"{col}_pf"] = v["pf"] if v else None
+            r[f"{col}_net_r"] = v["net_r"] if v else None
         rows.append(r)
     out = pd.DataFrame(rows)
     BT.to_csv(out, os.path.join(OUT_SETS, "NINE_COMBINATIONS.csv"), ["row", "presets"] + [c for c in out if c.endswith("_trades")])
     return out
 
 
-def guide(S, scen, sets, combos):
+def guide(S, scen, sets, combos, early):
     sm = json.load(open(os.path.join(FWD, "summary.json")))
     tg = {(x["scenario"], x["period"]): x for x in sm["together"]}
     acc, mk, sd, wk, bt = sm["account"], sm["markets"], sm["sides"]["realistic"], sm["weekday_weekend_btc"], sm["forward_day_bootstrap"]
@@ -243,14 +293,29 @@ def guide(S, scen, sets, combos):
     n_btc, n_gold = int((sets.symbol == "BTCUSD").sum()), int((sets.symbol == "XAUUSD").sum())
     won = combos[combos.forward_realistic_net_r > 0]
     lost = combos[combos.forward_realistic_net_r <= 0]
-    src = {s: json.load(open(os.path.join(ROOT, "research", "results", "recal", f"{s.lower()}_successful_trailing.json"))) for s in TAG}
-    early_rows = []
-    for row, (sym, tf, kind) in enumerate(F.NINE, 1):
-        c = [c for c in src[sym]["combinations"] if c["timeframe"] == tf and c["trailing"] == kind][0]
-        early_rows.append((row, f"{TAG[sym]} {tf} {F.NAME[kind]}", c["earlier"]))
-    n_held = sum(all(v["pf"] >= 1.3 for v in e.values()) for *_, e in early_rows)
-    n_lost_2023 = sum(1 for _, lab, e in early_rows if "y2023" in e and e["y2023"]["pf"] < 1.0)
-    n_btc_combos = sum(1 for _, lab, e in early_rows if "y2023" in e)
+    # trades that paid an overnight charge (realistic scenario)
+    nights_fb = int((fwd_real[fwd_real.symbol == "BTCUSD"].nights > 0).sum())
+    nights_fg = int((fwd_real[fwd_real.symbol == "XAUUSD"].nights > 0).sum())
+    n_fg = int((fwd_real.symbol == "XAUUSD").sum())
+    # stop sizes (1R per unit) of the realistic trades
+    btc_since = since[since.symbol == "BTCUSD"]
+    gold_f, gold_s = fwd_real[fwd_real.symbol == "XAUUSD"], since[since.symbol == "XAUUSD"]
+    btc_max_stop = float(btc_since.risk.max())
+    dep = lambda rp: btc_max_stop * 0.01 / (rp / 100.0)                    # equity that fits 0.01 lot of the widest BTC stop
+    g10_f, g10_s = int((gold_f.risk > 10).sum()), int((gold_s.risk > 10).sum())
+    g50_s = int((gold_s.risk > 50).sum())
+    # presets whose results depend on the server clock
+    o = {r.file: read_set(os.path.join(OUT_SETS, FOLDER[r.symbol], r.file + ".set")) for r in sets.itertuples()}
+    n_sess = sum(v["UseTradingHours"] == "true" for v in o.values())
+    n_eod = sum(v["CloseAtEndOfDay"] == "true" for v in o.values())
+    n_d1h4 = sum(v["UseHTFFilter"] == "true" and v["HTF_Timeframe"] in (str(MP.TF["D1"]), str(MP.TF["H4"])) for v in o.values())
+    n_wkc = sum(v["CloseBeforeWeekend"] == "true" for v in o.values())
+    n_held = sum(all(v["pf"] >= 1.3 for v in early[row].values()) for row in early)
+    btc_rows = [row for row, (sym, _, _) in enumerate(F.NINE, 1) if sym == "BTCUSD"]
+    lost23 = sum(early[row]["2023"]["pf"] < 1.0 for row in btc_rows)
+    lost24 = sum(early[row]["2024"]["pf"] < 1.0 for row in btc_rows)
+    gold_row = next(row for row, (sym, _, _) in enumerate(F.NINE, 1) if sym == "XAUUSD")
+    gold_e = early[gold_row]["earlier"]
     a = lambda k: acc[k]
 
     def pct(x):
@@ -259,38 +324,46 @@ def guide(S, scen, sets, combos):
     def dd(x):
         return f"{x:.2f}%" if x < 1 else f"{x:.1f}%"
 
-    def rpf(s, x):
+    def rpf(x):
         return "no losses" if np.isinf(x) else f"{x:.2f}"
 
-    t = ["| Row | Combination | Presets | Trades | PF realistic | Net R realistic | PF earlier costs | PF stressed | PF wide spread | 2026 months PF (picked on) |",
+    t = ["| Row | Combination | Presets | Trades | PF realistic | Net R realistic | PF base costs | PF stressed | PF wide spread | 16 May – 13 Nov: PF base costs (trades) |",
          "|---|---|---|---|---|---|---|---|---|---|"]
     for r in combos.itertuples():
-        t.append(f"| {r.row} | {r.combination} | {r.presets} | {r.forward_realistic_trades} | {rpf(r, r.forward_realistic_pf)} | "
-                 f"{r.forward_realistic_net_r:+.1f} | {rpf(r, r.forward_base_pf)} | {rpf(r, r.forward_stressed_pf)} | {rpf(r, r.forward_wide_pf)} | "
-                 f"{rpf(r, r.months_picked_on_base_pf)} ({r.months_picked_on_base_trades}) |")
+        t.append(f"| {r.row} | {r.combination} | {r.presets} | {r.forward_realistic_trades} | {rpf(r.forward_realistic_pf)} | "
+                 f"{r.forward_realistic_net_r:+.1f} | {rpf(r.forward_base_pf)} | {rpf(r.forward_stressed_pf)} | {rpf(r.forward_wide_pf)} | "
+                 f"{rpf(r.may_nov_2026_base_pf)} ({r.may_nov_2026_base_trades}) |")
     R, B, ST, U = tg[("realistic", "forward")], tg[("base", "forward")], tg[("stressed", "forward")], tg[("base", "unseen")]
     t.append(f"| | **All nine** | **{len(sets)}** | **{R['trades']}** | **{R['pf']:.2f}** | **{R['net_r']:+.1f}** | **{B['pf']:.2f}** | "
              f"**{ST['pf']:.2f}** | | **{U['pf']:.2f} ({U['trades']})** |")
-    early_t = ["| Row | Combination | Earlier data (one-minute backtest, study's costs) |", "|---|---|---|"]
-    for row, lab, e in early_rows:
-        early_t.append(f"| {row} | {lab} | " + "; ".join(f"{EARLIER[y]}: PF {v['pf']:.2f} ({v['trades']} trades)" for y, v in e.items()) + " |")
+    other_n = [f"row {r.row} {nm}: {n} trades" for r in combos.itertuples()
+               for nm, n in (("stressed", r.forward_stressed_trades), ("wide spread", r.forward_wide_trades)) if n != r.forward_realistic_trades]
+    if ST["trades"] != R["trades"]:
+        other_n.append(f"all nine stressed: {ST['trades']} trades")
+    early_t = ["| Row | Combination | Earlier data (tick replay at the base costs) |", "|---|---|---|"]
+    for row, (sym, tf, kind) in enumerate(F.NINE, 1):
+        early_t.append(f"| {row} | {TAG[sym]} {tf} {F.NAME[kind]} | {early_txt(early[row])} |")
     acc_t = ["| Period | Risk per preset | End balance | Return | Biggest equity drop | Trades | Skipped |", "|---|---|---|---|---|---|---|"]
     for per, lab in (("forward", "14 Nov – 15 Dec 2026 (the new month)"), ("since_16_may", "16 May – 15 Dec 2026 (mostly the months the nine were picked on)")):
         for rp in (0.5, 0.1):
             x = a(f"{per}_{rp}_broker")
             acc_t.append(f"| {lab} | {rp}% | ${x['end_balance']:,.0f} | {pct(x['return_pct'])} | {dd(x['max_drawdown_equity_pct'])} | {x['trades']} | "
                          f"{x['skipped_min_lot'] + x['skipped_margin']} |")
-    lo = a("forward_0.5_retail_eu_au")
+    lo, los = a("forward_0.5_retail_eu_au"), a("since_16_may_0.5_retail_eu_au")
+    hi_f, hi_s = a("forward_0.5_broker"), a("since_16_may_0.5_broker")
     f01 = a("forward_0.1_broker")
-    best_row = combos.loc[combos.forward_realistic_net_r.idxmax()]
+    assert lo["leverage"] == {"BTCUSD": 2.0, "XAUUSD": 20.0} and hi_f["leverage"] == {"BTCUSD": 100.0, "XAUUSD": 100.0}
+    assert f01["skipped_margin"] == 0 and f01["skipped_min_lot"] > 0
+    low_margin = min(lo["lowest_margin_level_pct"], los["lowest_margin_level_pct"])
     g = [f"# Loma EA v{MP.EA_VERSION}: the nine forward-tested combinations, start here", "",
          f"`XAUUSD_Loma_TrendPullback.mq5` v{MP.EA_VERSION} (the same file as in the other Loma zips) with {len(sets)} presets: every setup of the "
          "first nine combinations of the 2026 results page, from BTC M2 ATR at entry to BTC M2 Parabolic SAR, the combinations that were "
          f"forward-tested on 14 Nov – 15 Dec 2026. {n_btc} presets are for BTCUSD and {n_gold} for XAUUSD (gold). **The file names say BTC or Gold: "
          "do not load BTC presets on gold or gold presets on BTC.**", "",
          "> **One month of new data is not proof. Strategy Tester and demo first.**",
-         "> - The nine were picked out on their results in 16 May – 13 Nov 2026. The forward test is the month after, 14 Nov – 15 Dec 2026: new "
-         "data that played no part in any choice, but only one month.",
+         "> - Two choices came before the test: each setup was picked on 1 Jan 2025 – 15 May 2026, and the nine combinations were picked out "
+         "on their results in 16 May – 13 Nov 2026. The forward test is the month after, 14 Nov – 15 Dec 2026: new data that played no part "
+         "in any choice, but only one month.",
          f"> - BTC fell {abs(mk['btc']['change_pct']):.0f}% in that month ({mk['btc']['start']:,.0f} to {mk['btc']['end']:,.0f} USD) and gold "
          f"{abs(mk['gold']['change_pct']):.1f}%. At realistic costs the {sd['all_sells']['trades']} sells made {sd['all_sells']['net_r']:+.1f}R "
          f"(PF {sd['all_sells']['pf']:.2f}) and the {sd['all_buys']['trades']} buys {sd['all_buys']['net_r']:+.1f}R (PF {sd['all_buys']['pf']:.2f}): "
@@ -301,14 +374,16 @@ def guide(S, scen, sets, combos):
          f"(PF {wk['spread20_forward']['weekday']['pf']:.2f}). In the 2026 months it was the other way round (weekdays "
          f"{wk['spread20_unseen']['weekday']['pf']:.2f}, weekends {wk['spread20_unseen']['weekend']['pf']:.2f}). The prices are Binance's; your "
          "broker's weekend BTC prices and spreads may differ.",
-         f"> - Resampling the month's {bt['days']} trading days gives a profit factor from {bt['pf_p05']:.2f} to {bt['pf_p95']:.2f} (90% of "
+         f"> - Resampling the month's {bt['days']} days with trades gives a profit factor from {bt['pf_p05']:.2f} to {bt['pf_p95']:.2f} (90% of "
          f"resamples); without the three best days it is {bt['pf_without_best_3_days']:.2f}. Many presets take the same trade: the "
          f"{R['trades']} trades came from {sm['forward_distinct_entries']} distinct entries, so they win and lose together.",
          f"> - On the earlier data, which played no part in any choice, {'none' if n_held == 0 else n_held} of the nine held there (held = profit "
-         f"factor 1.3 or more in every earlier period). {n_lost_2023} of the {n_btc_combos} BTC combinations lost money in 2023, and the gold "
-         "combination lost money in July – December 2024 (table below).",
+         f"factor 1.3 or more in every earlier period). On the tick replay "
+         f"{f'all {lost23}' if lost23 == len(btc_rows) else f'{lost23} of the {len(btc_rows)}'} BTC combinations lost money in 2023 and "
+         f"{lost24} in 2024, and the gold combination lost money from 15 Jul to 31 Dec 2024 (PF {gold_e['pf']:.2f}; table below).",
          "> - The BTC spread (20 USD) and the overnight charges (20% a year on BTC, 6% on gold) are assumptions: VT's own figures were not "
-         "found. Check BTCUSD and XAUUSD in MT5's symbol specification (spread, swap, contract size).",
+         "found. Check BTCUSD and XAUUSD in MT5's symbol specification (spread, swap, contract size, minimum lot, stops level).",
+         "> - The presets assume a broker server clock of New York + 7 h (VT Markets). On another clock see *Server time* below.",
          f"> - These {len(sets)} presets are the same setups as `Loma_T15` presets of the BTC and gold zips "
          f"({int((sets.same_setup_as_bt != '').sum())} of them also as `Loma_BT` presets of the best-trailing zip), with other magic numbers. "
          "Run one copy of each setup, or every trade is taken twice.",
@@ -321,63 +396,93 @@ def guide(S, scen, sets, combos):
          *t, "",
          "- **Realistic:** BTC at a 20 USD spread with an assumed overnight charge of 20% a year on the position's value, both sides, every night "
          "held; gold at VT's costs (VT's 0.15 USD spread scaled by Dukascopy's own spread, 0.60 USD commission per ounce) with an assumed 6% a "
-         "year, three nights on Wednesdays.",
-         "- **Earlier costs:** BTC at a 10 USD spread, gold at VT's costs without overnight charges (the costs of the 2026 results page).",
+         f"year, three nights on Wednesdays. Few positions were open at a server midnight ({nights_fb} BTC trades and {nights_fg} of the {n_fg} gold "
+         "trades in the new month), so the overnight-charge assumption barely changes these figures.",
+         "- **Base costs:** BTC at a 10 USD spread, gold at VT's costs without overnight charges: the costs of the 2026 results page.",
          "- **Stressed:** BTC at a 20 USD spread, every entry one minute late, 3 USD worse fills and 2 USD commission per BTC; gold one minute late, "
          "0.10 USD worse fills and 0.67 USD commission per ounce.",
          "- **Wide spread:** BTC at a 30 USD spread; gold at Dukascopy's own spreads.",
+         "- Each cost case has its own trades: a late entry or a wider spread can remove a trade"
+         + (f" ({'; '.join(other_n)})" if other_n else "") + ". The counts are in `NINE_COMBINATIONS.csv`.",
          "- *no losses* = no losing trade in the month. Each preset's own figures are in its header and in `NINE_PRESETS.csv`.", "",
-         "Earlier data, before the months the nine were picked on:", "",
+         "Earlier data, before the months the setups and the nine were picked on (tick replay at the base costs, as on the 2026 results page; "
+         "the study's one-minute backtest of the same trades gave slightly higher figures and the same conclusion):", "",
          *early_t, "",
          f"## One account running all {len(sets)}", "",
          f"A simulated $10,000 hedging account with every preset as its own EA, sized as the EA sizes trades (lots from the equity and "
          f"`RiskPercent`, cut to fit 95% of the free margin, skipped under 0.01 lot), at realistic costs, BTC and gold at leverage 1:100, 1 BTC "
-         f"and 1 ounce per lot (assumed; check your contract sizes):", "",
+         f"per lot (assumed) and 1 ounce of gold per lot (VT's XAUUSD-ECNc, as you reported it). Check the contract sizes, minimum lots and "
+         f"leverage in MT5's symbol specification.", "",
          *acc_t, "",
-         f"- At BTC leverage 1:2 (the EU and Australian retail limit) the new month at 0.5% made {pct(lo['return_pct'])}: the margin limit "
-         f"skipped {lo['skipped_min_lot'] + lo['skipped_margin']} trades and cut the size of {lo['cut_for_margin']} others.",
-         f"- At 0.1% risk, {f01['skipped_min_lot']} trades were skipped because 0.01 lot of BTC risked more than 0.1% of the account (BTC stops "
-         "are hundreds of dollars wide).",
+         "- The 16 May – 15 Dec rows are mostly the months the nine were picked on: they are flattered by that choice and are not an estimate "
+         "of future returns. Figures with skipped trades are approximate: a live preset could take a later signal instead.",
+         f"- At leverage 1:2 on BTC and 1:20 on gold (the EU and Australian retail limits) the new month at 0.5% made {pct(lo['return_pct'])}: the "
+         f"margin limit skipped {lo['skipped_min_lot'] + lo['skipped_margin']} trades and cut the size of {lo['cut_for_margin']} others. From 16 May "
+         f"it made {pct(los['return_pct'])} instead of {pct(hi_s['return_pct'])} ({los['skipped_min_lot'] + los['skipped_margin']} skipped, "
+         f"{los['cut_for_margin']} cut), and the margin level fell to {low_margin:.0f}%, where brokers usually call margin.",
+         f"- At 0.1% risk, {f01['skipped_min_lot']} BTC trades were skipped. A trade is skipped when 0.01 lot risks more than `RiskPercent` of the "
+         f"equity: at 0.1% of about $10,000 that is a stop wider than about $1,000 per BTC. Since 16 May the widest BTC stop was "
+         f"${btc_max_stop:,.0f} per BTC, so taking every BTC trade needs about ${dep(0.5):,.0f} of equity at 0.5% and ${dep(0.1):,.0f} at 0.1%.",
+         f"- On a broker where a gold lot is 100 ounces (0.01 lot = 1 ounce), 0.01 lot risks the whole stop in dollars: gold stops were "
+         f"${gold_f.risk.min():.2f} to ${gold_f.risk.max():.2f} per ounce in the new month (median ${gold_f.risk.median():.2f}). At 0.1% of $10,000 "
+         f"($10) the {g10_f} of {len(gold_f)} gold trades with wider stops would be skipped ({g10_s} of {len(gold_s)} from 16 May); at 0.5% ($50) "
+         f"{'none' if (gold_f.risk > 50).sum() == 0 else int((gold_f.risk > 50).sum())} in the new month and {g50_s} from 16 May.",
          f"- The most positions open at once were {mo_f} in the new month (at most {mo_fb} on BTC and {mo_fg} on gold, not at the same "
-         f"time) and {mo_s} from 16 May: with "
-         f"`RiskPercent=0.5` that is up to {mo_f * 0.5:.1f}% and {mo_s * 0.5:.1f}% of the account at risk at once. All {len(sets)} presets "
-         f"could hold {len(sets) * 0.5:.0f}% at once.", "",
+         f"time) and {mo_s} from 16 May: with `RiskPercent=0.5` that is up to {mo_f * 0.5:.1f}% and {mo_s * 0.5:.1f}% of the account at risk at "
+         f"once if every stop fills at its price. All {len(sets)} presets could hold {len(sets) * 0.5:.0f}% at once. At 1:100 the open positions "
+         f"reached about {hi_f['peak_exposure_x_equity']:.0f} times the equity in value in the new month ({hi_s['peak_exposure_x_equity']:.0f} "
+         "times from 16 May): a price gap through the stops costs more than the risk.", "",
          "## How to run the presets", "",
          f"- **One chart per preset:** {n_btc} BTCUSD charts and {n_gold} XAUUSD charts, on a **hedging** account (on a netting account the "
-         "presets on one symbol share one position). The chart's timeframe does not matter: each preset sets its own (`TriggerTimeframe`).",
+         "presets on one symbol share one position). The chart's timeframe does not matter: each preset sets its own (`TriggerTimeframe`). "
+         "Your broker's symbol may have a suffix (VT's gold is XAUUSD-ECNc): the EA trades the chart's symbol.",
+         "- **Keep MT5 running 24/7** (a VPS), weekends included for BTC: the EA sends the entries, the trailing moves, the end-of-day close "
+         "and the maximum-hold close. With the terminal off only the last stop and target stay on the server.",
          "- **Risk:** every preset has `RiskPercent=0.5`, the setting of the account simulation. For a first month on a live account a lower "
-         "setting such as 0.1 is safer, at the price of the skipped BTC trades above. Lower it on every preset, not on some.",
+         "setting such as 0.1 is safer, at the price of the skipped trades above. Lower it on every preset, not on some.",
          "- **BTC:** points are 0.01 USD (`AutoScalePoints=true`); `MaxSpread_Points=3000` ($30): when the spread is wider the EA skips the "
-         "entry; `TrailStep_Points=200` ($2); no weekend close.",
-         "- **Gold:** set `CommissionPerLot` to your round-trip commission per lot in the account currency (the figures include $0.60 per "
-         "ounce); `MaxSpread_Points=60` ($0.60); positions close on Friday at 23:00 server time.",
-         "- **Server time:** sessions and the end-of-day close are broker server time (New York + 7 h: GMT+2 in the US winter, GMT+3 in the US "
-         "summer), the clock of VT Markets.",
+         "entry (the tests had no spread limit; at the tested 10 to 30 USD spreads it removes no entry); `TrailStep_Points=200` ($2); no "
+         "weekend close.",
+         "- **Gold:** set `CommissionPerLot` to your round-trip commission per lot in the account currency (0.6 on a USD account with "
+         "$0.60 per ounce and 1 ounce per lot, 60 on a USC cent account, doubled if your broker quotes it per side), so a stop-out costs "
+         "`RiskPercent` including commission; the simulation sized lots without it, and the figures include $0.60 per ounce. "
+         f"`MaxSpread_Points=60` ($0.60); positions close on Friday at 23:00 server time ({n_wkc} presets).",
+         "- **Stops level:** the tests assumed a stops level and freeze level of 0. With a larger level in the symbol specification the EA "
+         "skips stops and trailing moves that are too close to the price.",
+         f"- **Server time:** every preset assumes a broker server clock of New York + 7 h (GMT+2 in the US winter, GMT+3 in the US summer), "
+         f"the clock of VT Markets. The sessions ({n_sess} presets), the end-of-day close ({n_eod}), gold's Friday close ({n_wkc}) and the D1 and "
+         f"H4 trend filters ({n_d1h4}) depend on it. On a broker with another clock, shift `TradingHoursStart`, `TradingHoursEnd`, "
+         "`EndOfDayTime` and `WeekendCloseTime` by the difference in every preset; the D1 and H4 trend filters will still see other bars, so "
+         "the results will differ. A New York + 7 h broker is the closer match.",
          "- **News filter:** `UseNewsFilter` is on: on demo or live the EA skips entries within 30 minutes of high-impact USD news (BTC too), "
          "which the tests did not do. It does nothing in the Strategy Tester. Set it to false to trade exactly what was tested.", "",
          "## If you want to test it", "",
-         "1. **Strategy Tester:** \"Every tick based on real ticks\" on your broker's symbol, 14 Nov – 15 Dec 2026, one preset at a time; compare "
-         "each run with its preset's header or `NINE_PRESETS.csv`. Your broker's prices and spreads are not Binance's or Dukascopy's: expect "
-         "some other trades and figures. In the tester the Load dialog usually opens in `MQL5\\Profiles\\Tester`; browse to `MQL5\\Presets`.",
+         "1. **Strategy Tester:** \"Every tick based on real ticks\" on your broker's symbol, 14 Nov – 15 Dec 2026, one preset at a time, with "
+         "a deposit and currency like your account's; compare each run with its preset's header or `NINE_PRESETS.csv`. Your broker's prices "
+         "and spreads are not Binance's or Dukascopy's: expect some other trades and figures. In the tester the Load dialog usually opens in "
+         "`MQL5\\Profiles\\Tester`; browse to `MQL5\\Presets`.",
          "2. **Then demo.** A tester run that matches shows that the EA trades its backtest, not that the edge is real.", "",
          "## What is in the zip", "", "| File | What it is |", "|---|---|",
          f"| `MQL5/Experts/XAUUSD_Loma_TrendPullback.mq5` | The EA, v{MP.EA_VERSION}. |",
          "| `MQL5/Include/EVK/EVK.mqh` | Records trades in the Strategy Tester only (EA Validation Kit). The EA needs it to compile. |",
          f"| `MQL5/Presets/Loma_N9_*_BTC_*.set` | {n_btc} BTC presets. The number after `N9_` is the combination's row in the table above. |",
-         f"| `MQL5/Presets/Loma_N9_*_Gold_*.set` | {n_gold} gold presets (row 5). |",
-         "| `NINE_PRESETS.csv` | Every preset: settings in words, magic number, and its figures in the months it was picked on and in the "
-         "forward month at each cost (`inf` = no losing trade). |",
-         "| `NINE_COMBINATIONS.csv` | The nine combinations: the table above with net R at every cost. |", "",
+         f"| `MQL5/Presets/Loma_N9_*_Gold_*.set` | {n_gold} gold presets (row {gold_row}). |",
+         "| `NINE_PRESETS.csv` | Every preset: settings in words, magic number, and its figures: `setup_pick_*` = 1 Jan 2025 – 15 May 2026 "
+         "(one-minute backtest, the setup's own pick); `may_nov_2026_*` = 16 May – 13 Nov 2026 (tick replay, the months the nine were "
+         "picked out on); `forward_*` = 14 Nov – 15 Dec 2026 at each cost (`inf` = no losing trade). |",
+         "| `NINE_COMBINATIONS.csv` | The nine combinations: the table above with net R at every cost, and the earlier data. |", "",
          "## Install", "",
          "1. In MT5 choose **File > Open Data Folder**.",
          "2. Copy the zip's `MQL5` folder over the data folder's `MQL5` folder.",
-         f"3. In MetaEditor open `MQL5/Experts/XAUUSD_Loma_TrendPullback.mq5` and press **F7** (compile). If the compiler reports anything, send "
+         "3. In MetaEditor open `MQL5/Experts/XAUUSD_Loma_TrendPullback.mq5` and press **F7** (compile). If the compiler reports anything, send "
          "the log rather than editing the file.",
-         "4. Attach the EA to a BTCUSD or XAUUSD chart. In **Inputs** click **Load** and pick a preset of that symbol.",
-         "5. Enable **Algo Trading**.", ""]
+         "4. Attach the EA to your broker's BTCUSD or XAUUSD chart. In **Inputs** click **Load** and pick a preset of that symbol. In the "
+         "**Common** tab tick **Allow Algo Trading**.",
+         "5. Enable **Algo Trading** on the toolbar.",
+         f"6. With {len(sets)} charts open, save them as a profile (**File > Profiles > Save As**) so they come back after a restart.", ""]
     os.makedirs(os.path.dirname(GUIDE), exist_ok=True)
     open(GUIDE, "w", encoding="utf-8", newline="\n").write("\n".join(g))
-    return dict(max_open_forward=mo_f, max_open_since=mo_s, best=best_row.combination)
+    return dict(max_open_forward=mo_f, max_open_since=mo_s, sessions=n_sess, eod=n_eod, d1h4=n_d1h4, btc_max_stop=btc_max_stop)
 
 
 def make_zip(sets):
@@ -422,15 +527,16 @@ def main(btc10, btc20, btc30, gold):
     check_replay_setups(S, {"BTCUSD": [btc10, btc20, btc30], "XAUUSD": [gold]})
     scen = scenarios(F.load(btc10, "BTCUSD", 5.0), F.load(btc20, "BTCUSD", 10.0), F.load(btc30, "BTCUSD", 15.0), F.load(gold, "XAUUSD"))
     n = check_combos(scen, S)
-    print(f"32 setups = the replay's settings in all 4 directories; {n} combination figures = combos.csv")
-    sets = presets(S, scen)
-    combos = combinations(S, scen)
-    info = guide(S, scen, sets, combos)
+    early = earlier_tick(S)
+    print(f"32 setups = the replay's settings in all 4 directories; {n} combination figures = combos.csv; earlier data from tick_cells.csv")
+    sets = presets(S, scen, early)
+    combos = combinations(S, scen, early)
+    info = guide(S, scen, sets, combos, early)
     make_zip(sets)
     print(info)
     pd.set_option("display.width", 250)
     print(combos[["row", "combination", "presets", "forward_realistic_trades", "forward_realistic_pf", "forward_realistic_net_r",
-                  "forward_stressed_pf", "months_picked_on_base_pf"]].round(3).to_string(index=False))
+                  "forward_stressed_pf", "may_nov_2026_base_pf"]].round(3).to_string(index=False))
 
 
 if __name__ == "__main__":

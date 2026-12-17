@@ -1,12 +1,12 @@
 ; XAUUSD_Loma_TrendPullback v1.35 on BTCUSD - forward-tested nine, row 8 of 9 (BTC M3 candle lows / highs): Candles trailing (TrailMode 6), setup 3 of 3: buy, session 0700-1200 server time, trend filter none, target 2R. DO NOT LOAD ON GOLD.
-; Trailing: stop beyond the low / high of the last 5 closed M3 candles, from the minute after entry. Needs EA v1.35 or later (TrailMode 6, TrailParam 5).
+; Trailing: stop beyond the low / high of the last 5 closed M3 candles, from the minute after entry; the stop sits SL_Buffer_Points (10 USD) beyond the level, plus the spread on a sell. Needs EA v1.35 or later (TrailMode 6, TrailParam 5).
 ; Same setup as Loma_T15_BTC_M3_Candles_3of3_Buy_0700-1200_NoFilter in Loma_BTCUSD_v1_35.zip and Loma_BT_BTC_M3_Candles_3of3_Buy_0700-1200_NoFilter in Loma_BestTrailing_v1_35.zip (only the magic number and the trade comment differ): run one copy of each setup, not two.
-; Picked on 1 Jan 2025 - 15 May 2026 only (one-minute backtest at the study's costs, score 1.31): 191 trades, PF 1.57.
-; 16 May - 13 Nov 2026, the months the nine were picked out on (tick replay, 10 USD spread): this setup 63 trades, PF 1.67, net +10.3R; the 3 setups of row 8 together 140 trades, PF 1.41, net +16.2R.
+; Setup picked on 1 Jan 2025 - 15 May 2026 only (one-minute backtest at the study's costs: 10 USD spread; score 1.31): 191 trades, PF 1.57.
+; 16 May - 13 Nov 2026, the months the nine combinations were picked out on (tick replay, 10 USD spread): this setup 63 trades, PF 1.67, net +10.3R; the 3 setups of row 8 together 140 trades, PF 1.41, net +16.2R.
 ; FORWARD TEST 14 Nov - 15 Dec 2026, new data used for no choice (tick replay; realistic costs = 20 USD spread and an assumed overnight charge of 20% a year): this setup 10 trades, PF 0.49, net -1.9R (at the 10 USD spread: PF 0.54, net -1.7R; stressed PF 0.60; BTC at a 30 USD spread PF 0.44). The 3 setups of row 8 together: 27 trades, PF 0.84, net -1.5R at realistic costs. One month: not proof.
-; EARLIER DATA (one-minute backtest at the study's costs, used for no choice): the 3 setups together 2024 PF 0.85 (271 trades); 2023 PF 0.87 (242 trades). They did NOT hold (PF under 1.3): unproven, Strategy Tester and demo first.
+; EARLIER DATA (tick replay at the 10 USD spread, used for no choice): the 3 setups together 2024: PF 0.82 (271 trades); 2023 (from 15 Jan): PF 0.84 (242 trades). They did NOT hold (PF under 1.3): unproven, Strategy Tester and demo first.
 ; Data: Binance BTCUSDT one-second prices, broker server time. Points are 0.01 USD: 2000 points = 20 USD. The spread and the overnight charge are assumptions: check BTCUSD in MT5's symbol specification.
-; Times are BROKER SERVER TIME (New York + 7 h: GMT+2 in the US winter, GMT+3 in the US summer).
+; Times are BROKER SERVER TIME, New York + 7 h (GMT+2 in the US winter, GMT+3 in the US summer), the clock of VT Markets: on another clock shift TradingHoursStart, TradingHoursEnd, EndOfDayTime and WeekendCloseTime (see START_HERE.md).
 ; UseNewsFilter is on: on demo or live the EA skips entries within 30 minutes of high-impact USD news, which the tests did not do (no effect in the Strategy Tester). Set it to false to trade exactly what was tested.
 ; RiskPercent=0.5 as in the forward test's account simulation of all 32 presets together: read START_HERE.md before running them.
 MagicNumber=26121729

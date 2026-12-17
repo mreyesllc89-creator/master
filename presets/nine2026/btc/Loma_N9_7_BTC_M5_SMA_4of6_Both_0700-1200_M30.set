@@ -1,12 +1,12 @@
 ; XAUUSD_Loma_TrendPullback v1.35 on BTCUSD - forward-tested nine, row 7 of 9 (BTC M5 SMA): SMA trailing (TrailMode 8), setup 4 of 6: both, session 0700-1200 server time, trend filter M30 EMA 20, target 3R. DO NOT LOAD ON GOLD.
-; Trailing: stop beyond the SMA(50) of M5 closes, once the profit reaches 0.5R. Needs EA v1.35 or later (TrailMode 8, TrailParam 50).
+; Trailing: stop beyond the SMA(50) of M5 closes, once the profit reaches 0.5R; the stop sits SL_Buffer_Points (20 USD) beyond the level, plus the spread on a sell. Needs EA v1.35 or later (TrailMode 8, TrailParam 50).
 ; Same setup as Loma_T15_BTC_M5_SMA_4of6_Both_0700-1200_M30 in Loma_BTCUSD_v1_35.zip (only the magic number and the trade comment differ): run one copy of each setup, not two.
-; Picked on 1 Jan 2025 - 15 May 2026 only (one-minute backtest at the study's costs, score 1.32): 128 trades, PF 1.65.
-; 16 May - 13 Nov 2026, the months the nine were picked out on (tick replay, 10 USD spread): this setup 37 trades, PF 1.06, net +1.0R; the 6 setups of row 7 together 205 trades, PF 1.44, net +30.4R.
+; Setup picked on 1 Jan 2025 - 15 May 2026 only (one-minute backtest at the study's costs: 10 USD spread; score 1.32): 128 trades, PF 1.65.
+; 16 May - 13 Nov 2026, the months the nine combinations were picked out on (tick replay, 10 USD spread): this setup 37 trades, PF 1.06, net +1.0R; the 6 setups of row 7 together 205 trades, PF 1.44, net +30.4R.
 ; FORWARD TEST 14 Nov - 15 Dec 2026, new data used for no choice (tick replay; realistic costs = 20 USD spread and an assumed overnight charge of 20% a year): this setup 7 trades, PF 1.63, net +1.7R (at the 10 USD spread: PF 1.69, net +1.8R; stressed PF 1.88; BTC at a 30 USD spread PF 1.96). The 6 setups of row 7 together: 36 trades, PF 0.98, net -0.2R at realistic costs. One month: not proof.
-; EARLIER DATA (one-minute backtest at the study's costs, used for no choice): the 6 setups together 2024 PF 1.10 (462 trades); 2023 PF 0.71 (425 trades). They did NOT hold (PF under 1.3): unproven, Strategy Tester and demo first.
+; EARLIER DATA (tick replay at the 10 USD spread, used for no choice): the 6 setups together 2024: PF 1.07 (462 trades); 2023 (from 15 Jan): PF 0.70 (425 trades). They did NOT hold (PF under 1.3): unproven, Strategy Tester and demo first.
 ; Data: Binance BTCUSDT one-second prices, broker server time. Points are 0.01 USD: 2000 points = 20 USD. The spread and the overnight charge are assumptions: check BTCUSD in MT5's symbol specification.
-; Times are BROKER SERVER TIME (New York + 7 h: GMT+2 in the US winter, GMT+3 in the US summer).
+; Times are BROKER SERVER TIME, New York + 7 h (GMT+2 in the US winter, GMT+3 in the US summer), the clock of VT Markets: on another clock shift TradingHoursStart, TradingHoursEnd, EndOfDayTime and WeekendCloseTime (see START_HERE.md).
 ; UseNewsFilter is on: on demo or live the EA skips entries within 30 minutes of high-impact USD news, which the tests did not do (no effect in the Strategy Tester). Set it to false to trade exactly what was tested.
 ; RiskPercent=0.5 as in the forward test's account simulation of all 32 presets together: read START_HERE.md before running them.
 MagicNumber=26121724
