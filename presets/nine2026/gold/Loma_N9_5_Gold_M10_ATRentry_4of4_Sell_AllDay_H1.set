@@ -1,0 +1,79 @@
+; XAUUSD_Loma_TrendPullback v1.35 on XAUUSD - forward-tested nine, row 5 of 9 (Gold M10 ATR at entry): ATRentry trailing (TrailMode 1), setup 4 of 4: sell, session AllDay server time, trend filter H1 EMA 100, target 2R. DO NOT LOAD ON BTC.
+; Trailing: 1.5 x ATR(14) of M10 at entry behind the best price once the profit reaches 0.5 x ATR, stop moved once per closed minute. Needs EA v1.35 or later (TrailMode 1, TrailParam 0).
+; Same setup as Loma_T15_Gold_M10_ATRentry_4of4_Sell_AllDay_H1 in Loma_XAUUSD_v1_35.zip and Loma_BT_Gold_M10_ATRentry_4of4_Sell_AllDay_H1 in Loma_BestTrailing_v1_35.zip (only the magic number and the trade comment differ): run one copy of each setup, not two.
+; Picked on 1 Jan 2025 - 15 May 2026 only (one-minute backtest at the study's costs, score 1.32): 81 trades, PF 1.59.
+; 16 May - 13 Nov 2026, the months the nine were picked out on (tick replay, VT costs, no overnight charge): this setup 44 trades, PF 0.98, net -0.2R; the 4 setups of row 5 together 203 trades, PF 1.57, net +27.9R.
+; FORWARD TEST 14 Nov - 15 Dec 2026, new data used for no choice (tick replay; realistic costs = VT costs and an assumed overnight charge of 6% a year): this setup 7 trades, PF 2.20, net +1.3R (at the VT costs, no overnight charge: PF 2.24, net +1.3R; stressed PF 4.57; gold at Dukascopy's own spreads PF 2.21). The 4 setups of row 5 together: 32 trades, PF 1.59, net +5.9R at realistic costs. One month: not proof.
+; EARLIER DATA (one-minute backtest at the study's costs, used for no choice): the 4 setups together Jul - Dec 2024 PF 0.70 (154 trades). They did NOT hold (PF under 1.3): unproven, Strategy Tester and demo first.
+; Data: Dukascopy XAUUSD ticks, broker server time. The figures include 0.60 USD commission per ounce: set CommissionPerLot to your round-trip commission per lot.
+; Times are BROKER SERVER TIME (New York + 7 h: GMT+2 in the US winter, GMT+3 in the US summer).
+; UseNewsFilter is on: on demo or live the EA skips entries within 30 minutes of high-impact USD news, which the tests did not do (no effect in the Strategy Tester). Set it to false to trade exactly what was tested.
+; RiskPercent=0.5 as in the forward test's account simulation of all 32 presets together: read START_HERE.md before running them.
+MagicNumber=26121716
+TradeComment=LOMA_N5M10ATRe4
+TradeDirection=1
+AutoScalePoints=true
+VerboseLog=true
+ShowLevels=true
+ShowStatusPanel=true
+MarkSignals=true
+ShowHumpLabels=true
+TriggerTimeframe=10
+MACD_Fast=10
+MACD_Slow=22
+MACD_Signal=9
+Stoch_K=14
+Stoch_Slowing=1
+Stoch_D=7
+HumpWarmupBars=3000
+BigHumpHistory=20
+BigHumpMultiplier=1.0
+BigHumpMinBars=8
+RequireStochLevel=false
+StochLow=15.0
+StochHigh=85.0
+TrendBreakRatio=99.0
+MaxSignalsPerBigHump=2
+TrendMaxBars=240
+PullbackMinBars=4
+PullbackMaxRatio=0.4
+SkipBigPullback=true
+SL_Buffer_Points=10
+TP_Mode=1
+TP_Anticipation=0.35
+TP_RR=2.0
+MinRewardRisk=0.3
+MinSL_Points=50
+MaxSL_Points=0
+ScaleWithPrice=false
+ReferencePrice=0.0
+UseHTFFilter=true
+HTF_Timeframe=16385
+HTF_EMA_Period=100
+UseStochTurnFilter=false
+StochTurnBars=5
+StochTurnHigh=80.0
+StochTurnLow=20.0
+RiskPercent=0.5
+MaxLotSize=0.0
+SkipIfBelowMinLot=true
+CommissionPerLot=0.0
+MaxSpread_Points=60
+MaxSlippage_Points=20
+MaxEntryDelaySeconds=0
+TrailStartR=0.5
+TrailDistanceR=1.5
+TrailStep_Points=10
+TrailMode=1
+TrailParam=0
+UseTradingHours=false
+TradingHoursStart=07:00
+TradingHoursEnd=20:00
+CloseBeforeWeekend=true
+WeekendCloseTime=23:00
+UseNewsFilter=true
+NewsCurrency=USD
+NewsWindowMinutes=30
+MaxHoldMinutes=120
+CloseAtEndOfDay=true
+EndOfDayTime=23:00

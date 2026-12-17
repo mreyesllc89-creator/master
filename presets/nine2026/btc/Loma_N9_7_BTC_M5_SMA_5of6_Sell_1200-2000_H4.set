@@ -1,0 +1,79 @@
+; XAUUSD_Loma_TrendPullback v1.35 on BTCUSD - forward-tested nine, row 7 of 9 (BTC M5 SMA): SMA trailing (TrailMode 8), setup 5 of 6: sell, session 1200-2000 server time, trend filter H4 EMA 200, target 1R. DO NOT LOAD ON GOLD.
+; Trailing: stop beyond the SMA(50) of M5 closes, from the minute after entry. Needs EA v1.35 or later (TrailMode 8, TrailParam 50).
+; Same setup as Loma_T15_BTC_M5_SMA_5of6_Sell_1200-2000_H4 in Loma_BTCUSD_v1_35.zip (only the magic number and the trade comment differ): run one copy of each setup, not two.
+; Picked on 1 Jan 2025 - 15 May 2026 only (one-minute backtest at the study's costs, score 1.31): 83 trades, PF 1.74.
+; 16 May - 13 Nov 2026, the months the nine were picked out on (tick replay, 10 USD spread): this setup 34 trades, PF 1.01, net +0.1R; the 6 setups of row 7 together 205 trades, PF 1.44, net +30.4R.
+; FORWARD TEST 14 Nov - 15 Dec 2026, new data used for no choice (tick replay; realistic costs = 20 USD spread and an assumed overnight charge of 20% a year): this setup 10 trades, PF 1.24, net +0.4R (at the 10 USD spread: PF 1.34, net +0.6R; stressed PF 1.12; BTC at a 30 USD spread PF 0.48). The 6 setups of row 7 together: 36 trades, PF 0.98, net -0.2R at realistic costs. One month: not proof.
+; EARLIER DATA (one-minute backtest at the study's costs, used for no choice): the 6 setups together 2024 PF 1.10 (462 trades); 2023 PF 0.71 (425 trades). They did NOT hold (PF under 1.3): unproven, Strategy Tester and demo first.
+; Data: Binance BTCUSDT one-second prices, broker server time. Points are 0.01 USD: 2000 points = 20 USD. The spread and the overnight charge are assumptions: check BTCUSD in MT5's symbol specification.
+; Times are BROKER SERVER TIME (New York + 7 h: GMT+2 in the US winter, GMT+3 in the US summer).
+; UseNewsFilter is on: on demo or live the EA skips entries within 30 minutes of high-impact USD news, which the tests did not do (no effect in the Strategy Tester). Set it to false to trade exactly what was tested.
+; RiskPercent=0.5 as in the forward test's account simulation of all 32 presets together: read START_HERE.md before running them.
+MagicNumber=26121725
+TradeComment=LOMA_N7M5SMA5
+TradeDirection=1
+AutoScalePoints=true
+VerboseLog=true
+ShowLevels=true
+ShowStatusPanel=true
+MarkSignals=true
+ShowHumpLabels=true
+TriggerTimeframe=5
+MACD_Fast=16
+MACD_Slow=35
+MACD_Signal=9
+Stoch_K=7
+Stoch_Slowing=1
+Stoch_D=7
+HumpWarmupBars=3000
+BigHumpHistory=10
+BigHumpMultiplier=1.5
+BigHumpMinBars=3
+RequireStochLevel=true
+StochLow=15.0
+StochHigh=85.0
+TrendBreakRatio=1.0
+MaxSignalsPerBigHump=99
+TrendMaxBars=80
+PullbackMinBars=3
+PullbackMaxRatio=1.5
+SkipBigPullback=true
+SL_Buffer_Points=1000
+TP_Mode=1
+TP_Anticipation=0.1
+TP_RR=1.0
+MinRewardRisk=0.95
+MinSL_Points=1000
+MaxSL_Points=0
+ScaleWithPrice=false
+ReferencePrice=0.0
+UseHTFFilter=true
+HTF_Timeframe=16388
+HTF_EMA_Period=200
+UseStochTurnFilter=false
+StochTurnBars=5
+StochTurnHigh=80.0
+StochTurnLow=20.0
+RiskPercent=0.5
+MaxLotSize=0.0
+SkipIfBelowMinLot=true
+CommissionPerLot=0.0
+MaxSpread_Points=3000
+MaxSlippage_Points=1000
+MaxEntryDelaySeconds=0
+TrailStartR=0.0
+TrailDistanceR=0.5
+TrailStep_Points=200
+TrailMode=8
+TrailParam=50
+UseTradingHours=true
+TradingHoursStart=12:00
+TradingHoursEnd=20:00
+CloseBeforeWeekend=false
+WeekendCloseTime=23:00
+UseNewsFilter=true
+NewsCurrency=USD
+NewsWindowMinutes=30
+MaxHoldMinutes=240
+CloseAtEndOfDay=true
+EndOfDayTime=21:00

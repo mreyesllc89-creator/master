@@ -1,0 +1,98 @@
+# Loma EA v1.35: the nine forward-tested combinations, start here
+
+`XAUUSD_Loma_TrendPullback.mq5` v1.35 (the same file as in the other Loma zips) with 32 presets: every setup of the first nine combinations of the 2026 results page, from BTC M2 ATR at entry to BTC M2 Parabolic SAR, the combinations that were forward-tested on 14 Nov – 15 Dec 2026. 28 presets are for BTCUSD and 4 for XAUUSD (gold). **The file names say BTC or Gold: do not load BTC presets on gold or gold presets on BTC.**
+
+> **One month of new data is not proof. Strategy Tester and demo first.**
+> - The nine were picked out on their results in 16 May – 13 Nov 2026. The forward test is the month after, 14 Nov – 15 Dec 2026: new data that played no part in any choice, but only one month.
+> - BTC fell 35% in that month (68,409 to 44,306 USD) and gold 4.8%. At realistic costs the 183 sells made +45.4R (PF 2.01) and the 60 buys -2.0R (PF 0.91): a month that moves differently may not repeat this.
+> - At a 20 USD spread the 70 BTC trades entered on weekends made +37.4R (PF 3.34) and the 141 on weekdays +0.0R (PF 1.00). In the 2026 months it was the other way round (weekdays 1.50, weekends 1.14). The prices are Binance's; your broker's weekend BTC prices and spreads may differ.
+> - Resampling the month's 31 trading days gives a profit factor from 1.13 to 2.21 (90% of resamples); without the three best days it is 1.23. Many presets take the same trade: the 243 trades came from 150 distinct entries, so they win and lose together.
+> - On the earlier data, which played no part in any choice, none of the nine held there (held = profit factor 1.3 or more in every earlier period). 7 of the 8 BTC combinations lost money in 2023, and the gold combination lost money in July – December 2024 (table below).
+> - The BTC spread (20 USD) and the overnight charges (20% a year on BTC, 6% on gold) are assumptions: VT's own figures were not found. Check BTCUSD and XAUUSD in MT5's symbol specification (spread, swap, contract size).
+> - These 32 presets are the same setups as `Loma_T15` presets of the BTC and gold zips (15 of them also as `Loma_BT` presets of the best-trailing zip), with other magic numbers. Run one copy of each setup, or every trade is taken twice.
+> - The EA v1.35 has not been compiled or run in MetaTrader yet: its trailing systems were checked only in a simulated terminal. If the compiler reports anything, send the log.
+
+## The nine in the forward month
+
+Tick replay of every setup with the EA's rules on new data, 14 Nov – 15 Dec 2026 (BTC: Binance one-second prices; gold: Dukascopy ticks). Together at realistic costs: 243 trades, profit factor 1.63, net +43.3R (R = the amount risked on one trade). 7 of the 9 made money; BTC M5 SMA and BTC M3 candle lows / highs did not.
+
+| Row | Combination | Presets | Trades | PF realistic | Net R realistic | PF earlier costs | PF stressed | PF wide spread | 2026 months PF (picked on) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | BTC M2 ATR at entry | 3 | 16 | no losses | +6.1 | no losses | no losses | 5.28 | 1.97 (121) |
+| 2 | BTC M10 EMA | 2 | 18 | 1.85 | +4.0 | 1.89 | 2.04 | 3.20 | 1.90 (102) |
+| 3 | BTC M5 candle lows / highs | 3 | 28 | 1.18 | +1.8 | 1.52 | 1.32 | 1.16 | 1.81 (156) |
+| 4 | BTC M5 higher-timeframe candle | 4 | 30 | 1.98 | +10.8 | 2.12 | 1.90 | 1.93 | 1.69 (166) |
+| 5 | Gold M10 ATR at entry | 4 | 32 | 1.59 | +5.9 | 1.60 | 1.72 | 1.45 | 1.57 (203) |
+| 6 | BTC M10 swing pivots | 4 | 39 | 3.97 | +15.9 | 4.21 | 4.61 | 3.79 | 1.49 (129) |
+| 7 | BTC M5 SMA | 6 | 36 | 0.98 | -0.2 | 1.07 | 1.21 | 0.87 | 1.44 (205) |
+| 8 | BTC M3 candle lows / highs | 3 | 27 | 0.84 | -1.5 | 0.90 | 0.88 | 0.81 | 1.41 (140) |
+| 9 | BTC M2 Parabolic SAR | 3 | 17 | 1.06 | +0.4 | 1.11 | 0.68 | 0.74 | 1.37 (109) |
+| | **All nine** | **32** | **243** | **1.63** | **+43.3** | **1.77** | **1.69** | | **1.58 (1331)** |
+
+- **Realistic:** BTC at a 20 USD spread with an assumed overnight charge of 20% a year on the position's value, both sides, every night held; gold at VT's costs (VT's 0.15 USD spread scaled by Dukascopy's own spread, 0.60 USD commission per ounce) with an assumed 6% a year, three nights on Wednesdays.
+- **Earlier costs:** BTC at a 10 USD spread, gold at VT's costs without overnight charges (the costs of the 2026 results page).
+- **Stressed:** BTC at a 20 USD spread, every entry one minute late, 3 USD worse fills and 2 USD commission per BTC; gold one minute late, 0.10 USD worse fills and 0.67 USD commission per ounce.
+- **Wide spread:** BTC at a 30 USD spread; gold at Dukascopy's own spreads.
+- *no losses* = no losing trade in the month. Each preset's own figures are in its header and in `NINE_PRESETS.csv`.
+
+Earlier data, before the months the nine were picked on:
+
+| Row | Combination | Earlier data (one-minute backtest, study's costs) |
+|---|---|---|
+| 1 | BTC M2 ATR at entry | 2024: PF 1.10 (214 trades); 2023: PF 0.60 (187 trades) |
+| 2 | BTC M10 EMA | 2024: PF 1.04 (156 trades); 2023: PF 1.02 (201 trades) |
+| 3 | BTC M5 candle lows / highs | 2024: PF 1.02 (306 trades); 2023: PF 0.92 (320 trades) |
+| 4 | BTC M5 higher-timeframe candle | 2024: PF 1.14 (321 trades); 2023: PF 0.70 (337 trades) |
+| 5 | Gold M10 ATR at entry | Jul - Dec 2024: PF 0.70 (154 trades) |
+| 6 | BTC M10 swing pivots | 2024: PF 1.11 (283 trades); 2023: PF 0.72 (269 trades) |
+| 7 | BTC M5 SMA | 2024: PF 1.10 (462 trades); 2023: PF 0.71 (425 trades) |
+| 8 | BTC M3 candle lows / highs | 2024: PF 0.85 (271 trades); 2023: PF 0.87 (242 trades) |
+| 9 | BTC M2 Parabolic SAR | 2024: PF 0.80 (227 trades); 2023: PF 0.71 (204 trades) |
+
+## One account running all 32
+
+A simulated $10,000 hedging account with every preset as its own EA, sized as the EA sizes trades (lots from the equity and `RiskPercent`, cut to fit 95% of the free margin, skipped under 0.01 lot), at realistic costs, BTC and gold at leverage 1:100, 1 BTC and 1 ounce per lot (assumed; check your contract sizes):
+
+| Period | Risk per preset | End balance | Return | Biggest equity drop | Trades | Skipped |
+|---|---|---|---|---|---|---|
+| 14 Nov – 15 Dec 2026 (the new month) | 0.5% | $12,245 | +22.4% | 4.4% | 243 | 0 |
+| 14 Nov – 15 Dec 2026 (the new month) | 0.1% | $10,422 | +4.2% | 0.85% | 225 | 18 |
+| 16 May – 15 Dec 2026 (mostly the months the nine were picked on) | 0.5% | $27,532 | +175.3% | 11.3% | 1573 | 0 |
+| 16 May – 15 Dec 2026 (mostly the months the nine were picked on) | 0.1% | $12,111 | +21.1% | 2.2% | 1547 | 26 |
+
+- At BTC leverage 1:2 (the EU and Australian retail limit) the new month at 0.5% made +12.9%: the margin limit skipped 35 trades and cut the size of 38 others.
+- At 0.1% risk, 18 trades were skipped because 0.01 lot of BTC risked more than 0.1% of the account (BTC stops are hundreds of dollars wide).
+- The most positions open at once were 11 in the new month (at most 11 on BTC and 4 on gold, not at the same time) and 13 from 16 May: with `RiskPercent=0.5` that is up to 5.5% and 6.5% of the account at risk at once. All 32 presets could hold 16% at once.
+
+## How to run the presets
+
+- **One chart per preset:** 28 BTCUSD charts and 4 XAUUSD charts, on a **hedging** account (on a netting account the presets on one symbol share one position). The chart's timeframe does not matter: each preset sets its own (`TriggerTimeframe`).
+- **Risk:** every preset has `RiskPercent=0.5`, the setting of the account simulation. For a first month on a live account a lower setting such as 0.1 is safer, at the price of the skipped BTC trades above. Lower it on every preset, not on some.
+- **BTC:** points are 0.01 USD (`AutoScalePoints=true`); `MaxSpread_Points=3000` ($30): when the spread is wider the EA skips the entry; `TrailStep_Points=200` ($2); no weekend close.
+- **Gold:** set `CommissionPerLot` to your round-trip commission per lot in the account currency (the figures include $0.60 per ounce); `MaxSpread_Points=60` ($0.60); positions close on Friday at 23:00 server time.
+- **Server time:** sessions and the end-of-day close are broker server time (New York + 7 h: GMT+2 in the US winter, GMT+3 in the US summer), the clock of VT Markets.
+- **News filter:** `UseNewsFilter` is on: on demo or live the EA skips entries within 30 minutes of high-impact USD news (BTC too), which the tests did not do. It does nothing in the Strategy Tester. Set it to false to trade exactly what was tested.
+
+## If you want to test it
+
+1. **Strategy Tester:** "Every tick based on real ticks" on your broker's symbol, 14 Nov – 15 Dec 2026, one preset at a time; compare each run with its preset's header or `NINE_PRESETS.csv`. Your broker's prices and spreads are not Binance's or Dukascopy's: expect some other trades and figures. In the tester the Load dialog usually opens in `MQL5\Profiles\Tester`; browse to `MQL5\Presets`.
+2. **Then demo.** A tester run that matches shows that the EA trades its backtest, not that the edge is real.
+
+## What is in the zip
+
+| File | What it is |
+|---|---|
+| `MQL5/Experts/XAUUSD_Loma_TrendPullback.mq5` | The EA, v1.35. |
+| `MQL5/Include/EVK/EVK.mqh` | Records trades in the Strategy Tester only (EA Validation Kit). The EA needs it to compile. |
+| `MQL5/Presets/Loma_N9_*_BTC_*.set` | 28 BTC presets. The number after `N9_` is the combination's row in the table above. |
+| `MQL5/Presets/Loma_N9_*_Gold_*.set` | 4 gold presets (row 5). |
+| `NINE_PRESETS.csv` | Every preset: settings in words, magic number, and its figures in the months it was picked on and in the forward month at each cost (`inf` = no losing trade). |
+| `NINE_COMBINATIONS.csv` | The nine combinations: the table above with net R at every cost. |
+
+## Install
+
+1. In MT5 choose **File > Open Data Folder**.
+2. Copy the zip's `MQL5` folder over the data folder's `MQL5` folder.
+3. In MetaEditor open `MQL5/Experts/XAUUSD_Loma_TrendPullback.mq5` and press **F7** (compile). If the compiler reports anything, send the log rather than editing the file.
+4. Attach the EA to a BTCUSD or XAUUSD chart. In **Inputs** click **Load** and pick a preset of that symbol.
+5. Enable **Algo Trading**.
