@@ -1,12 +1,16 @@
 ; XAUUSD_Loma_TrendPullback v1.35 on XAUUSD - forward-tested nine, row 5 of 9 (Gold M10 ATR at entry): ATRentry trailing (TrailMode 1), setup 4 of 4: sell, no session limit, trend filter H1 EMA 100, target 2R. DO NOT LOAD ON BTC.
-; Trailing: 1.5 x ATR(14) of M10 at entry (Wilder's ATR of the M10 signal bar, not MT5's ATR indicator) behind the best price once the profit reaches 0.5 x that ATR, stop moved once per closed minute. Needs EA v1.35 or later (TrailMode 1, TrailParam 0).
-; Same setup as Loma_T15_Gold_M10_ATRentry_4of4_Sell_AllDay_H1 in Loma_XAUUSD_v1_35.zip and Loma_BT_Gold_M10_ATRentry_4of4_Sell_AllDay_H1 in Loma_BestTrailing_v1_35.zip (only the magic number and the trade comment differ): run one copy of each setup, not two.
+; Trailing: 1.5 x ATR(14) of M10 at entry (Wilder's ATR of the M10 signal bar, not MT5's ATR indicator) behind the best price once the profit reaches 0.5 x that ATR, stop moved once per closed minute. If the price is already through the new
+; stop, the EA closes at market. Needs EA v1.35 or later (TrailMode 1, TrailParam 0).
+; Exits: the stop, the 2R target, the trailing, a maximum hold of 120 minutes, a close at 23:00 server time, a Friday close at 23:00 server time.
+; Same setup as Loma_T15_Gold_M10_ATRentry_4of4_Sell_AllDay_H1 in Loma_XAUUSD_v1_35.zip and Loma_BT_Gold_M10_ATRentry_4of4_Sell_AllDay_H1 in Loma_BestTrailing_v1_35.zip (only the magic number and the trade comment differ): run one copy of
+; each setup, not two. The Loma_T15 header gives the one-minute backtest's figures (FTMO spreads, no commission); the figures here are the tick replay's.
 ; Setup picked on 1 Jan 2025 - 15 May 2026 only (one-minute backtest at the study's costs: FTMO spreads, no commission; score 1.32): 81 trades, PF 1.59.
 ; 16 May - 13 Nov 2026, the months the nine combinations were picked out on (tick replay, VT costs, no overnight charge): this setup 44 trades, PF 0.98, net -0.2R; the 4 setups of row 5 together 203 trades, PF 1.57, net +27.9R.
-; FORWARD TEST 14 Nov - 15 Dec 2026, new data used for no choice (tick replay; realistic costs = VT costs and an assumed overnight charge of 6% a year): this setup 7 trades, PF 2.20, net +1.3R (at the VT costs, no overnight charge: PF 2.24, net +1.3R; stressed PF 4.57; gold at Dukascopy's own spreads PF 2.21). The 4 setups of row 5 together: 32 trades, PF 1.59, net +5.9R at realistic costs. One month: not proof.
+; FORWARD TEST 14 Nov - 15 Dec 2026, new data used for no choice (tick replay; realistic costs = VT costs and an assumed overnight charge of 6% a year): this setup 7 trades, PF 2.20, net +1.3R (at the VT costs, no overnight charge: PF 2.24,
+; net +1.3R; stressed PF 4.57; gold at Dukascopy's own spreads PF 2.21). The 4 setups of row 5 together: 32 trades, PF 1.59, net +5.9R at realistic costs. One month: not proof.
 ; EARLIER DATA (tick replay at the VT costs, no overnight charge, used for no choice): the 4 setups together 15 Jul - 31 Dec 2024: PF 0.58 (154 trades). They did NOT hold (PF under 1.3): unproven, Strategy Tester and demo first.
 ; Data: Dukascopy XAUUSD ticks, broker server time. The tick-replay figures above include 0.60 USD commission per ounce (the setup-pick figures do not): set CommissionPerLot to your round-trip commission per lot.
-; Times are BROKER SERVER TIME, New York + 7 h (GMT+2 in the US winter, GMT+3 in the US summer), the clock of VT Markets: on another clock shift TradingHoursStart, TradingHoursEnd, EndOfDayTime and WeekendCloseTime (see START_HERE.md).
+; Times are BROKER SERVER TIME, New York + 7 h (GMT+2 in the US winter, GMT+3 in the US summer), the clock of VT Markets. On another clock shift EndOfDayTime and WeekendCloseTime by the difference (see START_HERE.md).
 ; UseNewsFilter is on: on demo or live the EA skips entries within 30 minutes of high-impact USD news, which the tests did not do (no effect in the Strategy Tester). Set it to false to trade exactly what was tested.
 ; RiskPercent=0.5 as in the forward test's account simulation of all 32 presets together: read START_HERE.md before running them.
 MagicNumber=26121716
