@@ -282,3 +282,15 @@ effect there.
 ```
 python3 -m unittest discover -s lookahead_check/tests -v
 ```
+
+**Pairs with forward_check.** This tool judges the backtest;
+[forward_check](../forward_check/README.md) judges whether live trading
+repeats it: `expect` turns an honest list of trades into the band, the
+tripwire and the minimum number of trades a forward test must be measured
+against, and `reconcile` lines up the backtest recalculated after the window,
+the live decisions (a webhook log of the TradingView alerts, or the Guard rows
+of a chart export) and the exchange's fills, order by order, and splits the
+P&L gap into slippage, fees, orders not executed and fills nobody decided. Run
+this detector first: a backtest that looks ahead reconciles badly for reasons
+no exchange can fix. The procedure that uses both is
+[REALISM_GATE.md](../REALISM_GATE.md) at the repository root.
