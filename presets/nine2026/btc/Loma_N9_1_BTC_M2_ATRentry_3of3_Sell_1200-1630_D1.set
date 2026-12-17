@@ -6,7 +6,7 @@
 ; Same setup as Loma_T15_BTC_M2_ATRentry_3of3_Sell_1200-1630_D1 in Loma_BTCUSD_v1_35.zip and Loma_BT_BTC_M2_ATRentry_3of3_Sell_1200-1630_D1 in Loma_BestTrailing_v1_35.zip (only the magic number and the trade comment differ): run one copy of
 ; each setup, not two. The Loma_T15 header gives the one-minute backtest's figures; here every figure but the setup-pick line is the tick replay's.
 ; Setup picked on 1 Jan 2025 - 15 May 2026 only (one-minute backtest at the study's costs: 10 USD spread): 78 trades, PF 1.66; score 1.31 = its lowest PF over the three in-sample blocks (2025 H1, 2025 H2, 2026 to 15 May), at these costs and
-; at the study's stressed costs.
+; at the study's stressed costs (see START_HERE.md).
 ; 16 May - 13 Nov 2026, the months the nine combinations were picked out on (tick replay, 10 USD spread): this setup 26 trades, PF 1.70, net +4.4R; the 3 setups of row 1 together 121 trades, PF 1.97, net +19.5R.
 ; FORWARD TEST 14 Nov - 15 Dec 2026, new data used for no choice (tick replay; realistic costs = 20 USD spread and an assumed overnight charge of 20% a year): this setup 5 trades, PF no losses, net +3.0R (at the 10 USD spread: PF no losses,
 ; net +3.2R; stressed PF no losses; BTC at a 30 USD spread PF no losses). The 3 setups of row 1 together: 16 trades, PF no losses, net +6.1R at realistic costs. One month: not proof.

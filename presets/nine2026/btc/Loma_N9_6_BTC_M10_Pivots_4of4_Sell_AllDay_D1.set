@@ -2,11 +2,12 @@
 ; Forward-tested nine, row 6 of 9 (BTC M10 swing pivots): Pivots trailing (TrailMode 12), setup 4 of 4: sell, no session limit, trend filter D1 EMA 100, target 1.5R.
 ; Trailing: stop beyond the last confirmed M10 swing with 3 bars on each side, once the profit reaches 0.5R; the stop sits SL_Buffer_Points (5 USD) beyond the level, plus the spread on a sell. If the price is already through the new stop, the
 ; EA closes at market. Needs EA v1.35 or later (TrailMode 12, TrailParam 3).
-; Exits: the stop, the 1.5R target, the trailing, a maximum hold of 60 minutes (counted in one-minute bars with prices), a close at 22:00 server time (a position opened at or after 22:00 closes at the next day's 22:00).
+; Exits: the stop, the 1.5R target, the trailing, a maximum hold of 60 minutes (counted in one-minute bars with prices), a close at 22:00 server time (a position opened at or after 22:00 is not closed by that day's close: its 60-minute
+; maximum hold closes it at the latest).
 ; Same setup as Loma_T15_BTC_M10_Pivots_4of4_Sell_AllDay_D1 in Loma_BTCUSD_v1_35.zip (only the magic number and the trade comment differ): run one copy of each setup, not two. The Loma_T15 header gives the one-minute backtest's figures; here
 ; every figure but the setup-pick line is the tick replay's.
 ; Setup picked on 1 Jan 2025 - 15 May 2026 only (one-minute backtest at the study's costs: 10 USD spread): 83 trades, PF 1.74; score 1.40 = its lowest PF over the three in-sample blocks (2025 H1, 2025 H2, 2026 to 15 May), at these costs and
-; at the study's stressed costs.
+; at the study's stressed costs (see START_HERE.md).
 ; 16 May - 13 Nov 2026, the months the nine combinations were picked out on (tick replay, 10 USD spread): this setup 25 trades, PF 3.47, net +7.2R; the 4 setups of row 6 together 129 trades, PF 1.49, net +18.0R.
 ; FORWARD TEST 14 Nov - 15 Dec 2026, new data used for no choice (tick replay; realistic costs = 20 USD spread and an assumed overnight charge of 20% a year): this setup 12 trades, PF 107.20, net +7.9R (at the 10 USD spread: PF 165.66, net
 ; +8.2R; stressed PF no losses; BTC at a 30 USD spread PF 80.95). The 4 setups of row 6 together: 39 trades, PF 3.97, net +15.9R at realistic costs. One month: not proof.
