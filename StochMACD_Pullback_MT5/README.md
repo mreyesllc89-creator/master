@@ -13,6 +13,8 @@ Files:
 |---|---|
 | `StochMACD_Pullback.mq5` | The expert advisor. Copy to `MQL5/Experts/`, compile in MetaEditor, attach to XAUUSD M1. |
 | `python/entry_check.py` | Python replica of the entry, run on 1-minute gold bars to count signals and measure what price does after them. |
+| `python/plot_examples.py` | Draws real signals in the layout of the screenshots (candles + MA + Bollinger, Stochastic over MACD, RSI). |
+| `examples/*.png` | Six such signals from 2018 (three short, three long), entry arrow and placeholder exit arrow. |
 
 ## The entry, as read from the screenshots
 
@@ -98,6 +100,28 @@ Dukascopy tick branches, then
 ```bash
 python3 -I StochMACD_Pullback_MT5/python/entry_check.py xau_1m_2018.parquet
 ```
+
+## Testing the entry in MT5
+
+MetaTrader cannot run on the machine this was written on (Wine's server fails in its
+sandbox), so the EA has **not been compiled**. Steps on your own MT5:
+
+1. In MT5: File > Open Data Folder, then put `StochMACD_Pullback.mq5` in `MQL5\Experts\`.
+2. Open MetaEditor (F4), open the file, press F7 to compile. Send me any error line; the
+   fix will be small (the code uses only standard `iMA`, `iBands`, `iStochastic`, `iMACD`,
+   `iRSI` and `CTrade`).
+3. To watch entries without risking anything: View > Strategy Tester (Ctrl+R), expert
+   `StochMACD_Pullback`, symbol XAUUSD, period M1, modelling "Every tick based on real
+   ticks", tick "Visual mode", then Start. The arrows it places should match the
+   screenshots' red-down / blue-up pairs. The Journal tab shows every order.
+4. On a live chart use a demo account first. The EA acts once per bar, on the first tick
+   of a new M1 bar, so an entry appears at most one minute after the signal bar closes.
+
+Trend-rule note: `InpSlopeBars` = 10 (MA lower than 10 bars ago) is the default. On
+2017-2018 a longer window lets in more signals with the same quality (20 bars: 7.3 per
+day, 74% placeholder-exit win rate, all six quarters positive; 10 bars: 4.5 per day, 73%).
+A 10-bar slope can also read "down" inside a larger up-move (see `examples/short_1_*.png`),
+so a longer MA for the trend is a candidate for the next version.
 
 ## Open items
 
