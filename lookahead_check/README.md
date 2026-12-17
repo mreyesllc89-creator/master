@@ -43,6 +43,30 @@ Menu names change between TradingView versions; look for the closest wording.
 5. **Properties**: the tool cannot see the strategy's Properties dialog.
    Check it by hand (the report lists what to look for).
 
+**Guard rows (Update 2 strategies).** Every strategy of this repo with the
+live-safe guard (Update 2, 2026-12-16) writes rows titled `Guard: ...` to the
+Data Window, and they come out in the chart export like any other plot. The
+tool reads them by their exact titles:
+
+| row | what it holds |
+| --- | --- |
+| `Guard: calculated live (1 = yes)` | 1 on candles TradingView calculated while the chart was live, 0 on history |
+| `Guard: calculations of this candle` (or `... (recalculates after fills by design)`) | how many times the script ran on the candle |
+| `Guard: entry price of the last trade opened this candle` (or `... (fills at the signal close by design)`) | entry price when a trade opened on the candle |
+| `Guard: exit price of the last trade closed this candle` | exit price when a trade closed on the candle |
+| `Guard: position size` | `strategy.position_size` at the candle |
+| `Guard: equity` | `strategy.equity` at the candle |
+
+With them `--live-from` is not needed (the first candle marked live is the
+history/live split) and the fill checks run from the chart export alone, so
+the list of trades is only needed for `PROFIT_FROM_SUSPECT_FILLS`. The two
+"by design" title variants tell the tool that an entry at the close is
+expected (`process_orders_on_close`) and that a past candle with a fill may be
+calculated twice (`calc_on_order_fills`). A script near TradingView's plot
+limit writes fewer rows (from the top of the table down); GVLiveV2 writes none,
+it is at the limit. Exports of older strategy versions have no Guard rows and
+are checked as before.
+
 ## Usage
 
 ```
@@ -76,7 +100,7 @@ Options:
 
 | option | meaning |
 | --- | --- |
-| `--live-from` | wall-clock time the chart went live, in the same time zone as the times printed in the export. Candles that closed after it count as live. |
+| `--live-from` | wall-clock time the chart went live, in the same time zone as the times printed in the export. Candles that closed after it count as live. Not needed when the export has the `Guard: calculated live` row; if both are given and disagree by more than 2 candles, `GUARD_LIVE_SPLIT` says so and `--live-from` is used. |
 | `--tick` | price step; estimated from the price decimals when left out |
 | `--slip-ticks` | ticks of slippage allowed when matching a fill to a price (default 1). Set it to the slippage in the strategy's Properties. |
 | `--qty-step` | quantity step of the symbol (default 0.001), used to recognise position sizes |
@@ -120,6 +144,52 @@ times).
   "S3 risk at the stop, % of equity"): `S3_EQUITY` (equity rebuilt from the
   columns), `S3_HIDDEN_POSITION` (equity moves like an open position while no
   stop/target is plotted), `S3_FROZEN_ATR` (every bracket uses one old ATR).
+
+**Guard rows** (exports of the Update 2 strategies; see above)
+- `GUARD_SUMMARY` (INFO): which Guard rows are present and whether the two
+  by-design flags were read from the titles.
+- `GUARD_LIVE_SPLIT` (INFO): the history/live split read from
+  `Guard: calculated live` (row, time, number of live candles), used by
+  `BEHAVIOUR_CHANGE`, `REPAINT_COMPARE`, the S3 checks and `GUARD_EQUITY`
+  when `--live-from` is not given; with `--live-from` it reports whether the
+  two agree (more than 2 candles apart is noted; `--live-from` wins). An
+  export taken right after a reload has no live candle: it says so and nothing
+  is split.
+- `GUARD_MULTI_CALC` (FAIL): past candles (calculated live = 0, last row
+  excluded) with more than one calculation - Properties "On history bar tick"
+  or "On order fill" ran the script inside past candles on simulated prices.
+  With the `recalculates after fills by design` title, a candle with a fill
+  (entry or exit price shown) may be calculated twice; only candles calculated
+  more than twice, or twice without a fill, count. Evidence: count, share,
+  first/last time, histogram of the values. `GUARD_LIVE_TICKS` (INFO): how
+  often live candles were calculated (several times per candle is expected
+  with "On realtime bar tick"; with the guard, orders still go at the close).
+- `GUARD_FILLS` (INFO) plus `FILLS_AT_EXTREMES`, `FILLS_MID_CANDLE`,
+  `FILLS_OUTSIDE_RANGE` and `SAME_CANDLE_ROUND_TRIPS` with `"source": "guard
+  rows"` in the evidence: the Guard entry/exit prices are classified against
+  their own candle exactly like the trades export (same `--slip-ticks`
+  tolerance). The side of an entry comes from the position size after it. With
+  the `fills at the signal close by design` title, an entry at the close is
+  expected and is not counted as mid-candle (the evidence says so). A
+  same-candle round trip is a row with both prices and position size 0. The
+  last row is left out. `PROFIT_FROM_SUSPECT_FILLS` needs per-trade profit, so
+  it still needs `--trades` (listed under "Not checked" otherwise). With both a
+  trades export and Guard rows, both sets of checks run and `GUARD_VS_TRADES`
+  (INFO) compares their counts.
+- `GUARD_HIDDEN_POSITION` (WARN): on 10 or more past candles the position size
+  is not 0 while every stop-level plot (a price-level column whose title
+  contains "SL" or "Stop") is empty - the generic version of
+  `S3_HIDDEN_POSITION`, which stays as it is. Skipped (noted under "Not
+  checked") when the export has no such plot.
+- `GUARD_EQUITY` (INFO): equity at the first and last row, the largest fall
+  from a peak, and the change before and after the live split.
+- The Guard rows are left out of the generic on/off, counter and price-level
+  tests (so the live flag is not a `BEHAVIOUR_CHANGE` and an entry price at
+  the close is not `LEVEL_EQUALS_CLOSE`); the entry-price row is tested for a
+  behaviour change of its own (trades opened at a different rate live than on
+  history). In the two-export comparison the `calculated live` and
+  `calculations` rows are skipped (they differ by design after a reload); the
+  other Guard rows count as serious differences.
 
 **Two exports**: `REPAINT_COMPARE` - FAIL when an on/off, counter or level
 column changed after the reload and the exports start at the same candle; if

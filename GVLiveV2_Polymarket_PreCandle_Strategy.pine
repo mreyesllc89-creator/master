@@ -1,5 +1,33 @@
 //@version=6
-strategy("GVLiveV2 | Crypto Polymarket Any-Chart Pre-Candle", shorttitle="GVLiveV2 Poly PreArm", overlay=true, initial_capital=100000, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0, slippage=0, calc_on_every_tick=true, calc_on_order_fills=true, process_orders_on_close=false, pyramiding=0, max_labels_count=500)
+// ----------------------------------------------------------------------------
+//  UPDATE 2 (2026-12-16): LIVE-SAFE GUARD
+//    Live must behave like the backtest. New settings group "Live-safe guard
+//    (Update 2)" (last group):
+//    - "Send orders only at the candle close" (on): every entry, exit, close
+//      and cancel is sent only when the candle is closing, as on history,
+//      whatever Properties > Script execution says. This script calculates on
+//      every tick (calc_on_every_tick=true), so live the EMA-cross signal
+//      entries, the unfilled pre-stop cancel and the max-bars / daily-lock /
+//      session-flat closes could go out inside a candle, on a tick history
+//      never saw; now they wait for the close. The pre-candle arms already
+//      required the closing tick (barstate.isconfirmed): unchanged.
+//    - "Stop if a past candle is calculated more than once" (on): with
+//      Properties "On history bar tick" ticked, TradingView runs the script
+//      inside past candles on 4 simulated prices; the script then stops with
+//      an error. This strategy recalculates after each fill by design
+//      (calc_on_order_fills=true), so a past candle with a fill may be
+//      calculated more than once; only candles without a fill are checked.
+//      Keep "On order fill" ticked, untick "On history bar tick".
+//    There are no Data Window rows: the script is near TradingView's plot
+//    limit (61 plot calls + 4 series-colour backgrounds = 65 by the Update 2
+//    count, over the 62 allowed), so lookahead_check gets no "Guard: ..." rows
+//    from it.
+//    The historical backtest is unchanged: on history every calculation (the
+//    close, and the recalculation after a fill) runs with barstate.isconfirmed
+//    true, so the gate is always open there. Not compiled in TradingView. The
+//    title now ends with "[Update 2]".
+// ----------------------------------------------------------------------------
+strategy("GVLiveV2 | Crypto Polymarket Any-Chart Pre-Candle [Update 2]", shorttitle="GVLiveV2 Poly PreArm", overlay=true, initial_capital=100000, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0, slippage=0, calc_on_every_tick=true, calc_on_order_fills=true, process_orders_on_close=false, pyramiding=0, max_labels_count=500)
 
 //==============================================================================
 // Volatility Filter (DEVMA)
@@ -101,6 +129,28 @@ tradePreset = input.string("Balanced", "Trade Preset", options=["Aggressive", "B
 entry_session = input.session("0945-1530", "Custom/Aggressive Entry Session", group=group_session, tooltip="Used by Aggressive, Balanced, and Custom presets.")
 morning_entry_session = input.session("0945-1115", "Conservative AM Entry Session", group=group_session)
 flat_session = input.session("0930-1545", "Must Be Flat Outside This NY Session", group=group_session)
+
+// ── LIVE-SAFE GUARD (Update 2) ───────────────────────────────────────────────
+lsCloseOnly = input.bool(true, "Send orders only at the candle close", group = "Live-safe guard (Update 2)", tooltip = "On: every entry, exit, close and cancel order is sent only when the candle is closing (barstate.isconfirmed), exactly as on history, whatever Properties > Script execution says. Off: the previous behaviour.")
+lsGuard     = input.bool(true, "Stop if a past candle is calculated more than once", group = "Live-safe guard (Update 2)", tooltip = "On history this script runs once per candle, at the close. With Properties > Script execution \"On history bar tick\" or \"On order fill\" (older TradingView: \"Recalculate after order is filled\") ticked, TradingView runs it again inside the candle on 4 simulated prices; fills then land on exact highs and lows and the backtest is not what live trading does. The guard then stops with an error. This strategy recalculates after each fill by design (calc_on_order_fills=true), so a candle with a fill is calculated more than once and is allowed; only candles without a fill are checked. Keep \"On order fill\" ticked; untick \"On history bar tick\".")
+
+// ── LIVE-SAFE GUARD (Update 2): calculations per candle ──────────────────────
+// varip keeps its value across the calculations of one candle (live ticks, and
+// the simulated in-candle runs on history if TradingView lets varip see them).
+varip int  lsRunBar  = -1
+varip int  lsRuns    = 0
+varip int  lsFills   = -1
+varip bool lsBarFill = false
+int  lsFillsNow = strategy.closedtrades * 2 + strategy.opentrades   // grows on every fill (an exit moves a trade from open to closed, so the plain sum would not change)
+bool lsSameBar  = lsRunBar == bar_index
+lsRuns    := lsSameBar ? lsRuns + 1 : 1
+lsBarFill := (lsSameBar and lsBarFill) or lsFillsNow != lsFills   // a fill happened on this candle
+lsRunBar  := bar_index
+lsFills   := lsFillsNow
+bool lsFillRerunOk = true   // strategy() has calc_on_order_fills=true: recalculation after a fill is this strategy's design
+if lsGuard and barstate.ishistory and lsRuns > 1 and not (lsFillRerunOk and lsBarFill)
+    runtime.error("Live-safe guard (Update 2): a past candle without a fill was calculated more than once. In Properties > Script execution untick \"On history bar tick\" (keep \"On order fill\": this strategy recalculates after fills by design), so the backtest decides once per candle, as live trading does.")
+bool lsCanOrder = not lsCloseOnly or barstate.isconfirmed
 
 //==============================================================================
 // Calculations
@@ -432,7 +482,7 @@ float trainingPlannedOrderPrice = na
 float trainingEntryNumber = na
 string trainingEntryReason = ""
 
-if preCanOrder and preLongEntryArm and can_enter
+if lsCanOrder and preCanOrder and preLongEntryArm and can_enter
     expected_entry = preCandleEntryMode == "Stop Next Candle" ? preLongStopPrice : close
     stop_loss = expected_entry - stop_distance
     take_profit = expected_entry + profit_distance
@@ -455,7 +505,7 @@ if preCanOrder and preLongEntryArm and can_enter
     else
         strategy.exit("Exit Long", "Long", stop=stop_loss, limit=take_profit, alert_message=f_alert_message("exit", "long", "pre_candle_atr_stop_or_target", entry_qty, stop_loss, take_profit), disable_alert=not sendExitAlertsToWebhook)
 
-if preCanOrder and preShortEntryArm and can_enter and not preOrderThisBar
+if lsCanOrder and preCanOrder and preShortEntryArm and can_enter and not preOrderThisBar
     expected_entry = preCandleEntryMode == "Stop Next Candle" ? preShortStopPrice : close
     stop_loss = expected_entry + stop_distance
     take_profit = expected_entry - profit_distance
@@ -478,12 +528,12 @@ if preCanOrder and preShortEntryArm and can_enter and not preOrderThisBar
     else
         strategy.exit("Exit Short", "Short", stop=stop_loss, limit=take_profit, alert_message=f_alert_message("exit", "short", "pre_candle_atr_stop_or_target", entry_qty, stop_loss, take_profit), disable_alert=not sendExitAlertsToWebhook)
 
-if preCandleEntryMode == "Stop Next Candle" and strategy.position_size == 0 and not na(lastPreStopOrderBar) and bar_index - lastPreStopOrderBar > preCancelAfterBars
+if lsCanOrder and preCandleEntryMode == "Stop Next Candle" and strategy.position_size == 0 and not na(lastPreStopOrderBar) and bar_index - lastPreStopOrderBar > preCancelAfterBars
     strategy.cancel("Long")
     strategy.cancel("Short")
     lastPreStopOrderBar := na
 
-if longCondition and can_enter and not preOrderThisBar
+if lsCanOrder and longCondition and can_enter and not preOrderThisBar
     stop_loss = close - stop_distance
     take_profit = close + profit_distance
     strategy.entry("Long", strategy.long, qty=entry_qty, alert_message=f_alert_message("entry", "long", "signal", entry_qty, stop_loss, take_profit), disable_alert=not sendEntryAlertsToWebhook)
@@ -499,7 +549,7 @@ if longCondition and can_enter and not preOrderThisBar
     else
         strategy.exit("Exit Long", "Long", stop=stop_loss, limit=take_profit, alert_message=f_alert_message("exit", "long", "atr_stop_or_target", entry_qty, stop_loss, take_profit), disable_alert=not sendExitAlertsToWebhook)
 
-if shortCondition and can_enter and not preOrderThisBar
+if lsCanOrder and shortCondition and can_enter and not preOrderThisBar
     stop_loss = close + stop_distance
     take_profit = close - profit_distance
     strategy.entry("Short", strategy.short, qty=entry_qty, alert_message=f_alert_message("entry", "short", "signal", entry_qty, stop_loss, take_profit), disable_alert=not sendEntryAlertsToWebhook)
@@ -525,19 +575,19 @@ if strategy.position_size == 0
 barsInTrade = strategy.position_size != 0 and not na(entryBarIndex) ? bar_index - entryBarIndex : na
 maxBarsExitHit = useMaxBarsExit and strategy.position_size != 0 and not na(barsInTrade) and barsInTrade >= maxBarsInTrade
 
-if maxBarsExitHit
+if lsCanOrder and maxBarsExitHit
     if strategy.position_size > 0
         strategy.close("Long", comment="Max Bars Exit", alert_message=f_alert_message("close", "long", "max_bars_exit", math.abs(strategy.position_size), na, na), disable_alert=not sendExitAlertsToWebhook)
     if strategy.position_size < 0
         strategy.close("Short", comment="Max Bars Exit", alert_message=f_alert_message("close", "short", "max_bars_exit", math.abs(strategy.position_size), na, na), disable_alert=not sendExitAlertsToWebhook)
 
-if dailyLocked and strategy.position_size != 0
+if lsCanOrder and dailyLocked and strategy.position_size != 0
     if strategy.position_size > 0
         strategy.close("Long", comment="Daily Lock", alert_message=f_alert_message("close", "long", "daily_lock", math.abs(strategy.position_size), na, na), disable_alert=not sendExitAlertsToWebhook)
     if strategy.position_size < 0
         strategy.close("Short", comment="Daily Lock", alert_message=f_alert_message("close", "short", "daily_lock", math.abs(strategy.position_size), na, na), disable_alert=not sendExitAlertsToWebhook)
 
-if not flat_window_ok and strategy.position_size != 0
+if lsCanOrder and not flat_window_ok and strategy.position_size != 0
     if strategy.position_size > 0
         strategy.close("Long", comment="EOD", alert_message=f_alert_message("close", "long", "session_flat", math.abs(strategy.position_size), na, na), disable_alert=not sendExitAlertsToWebhook)
     if strategy.position_size < 0

@@ -5,6 +5,39 @@
 // STATUS: CALIBRATED FOR THIS PAIR AND TIMEFRAME (rule v3.1 hold-out passed)
 // READ FIRST: the FRAGILITY lines below say where this result comes from.
 // ----------------------------------------------------------------------------
+//  UPDATE 2 (2026-12-16): LIVE-SAFE GUARD
+//    Live must behave like the backtest. New settings group "Live-safe guard
+//    (Update 2)" (last group):
+//    - "Send orders only at the candle close" (on): every entry, exit, close
+//      and cancel is sent only when the candle is closing, as on history,
+//      whatever Properties > Script execution says. This script already
+//      decides at the close (calc_on_every_tick=false, orders processed on
+//      the close), so with the default Properties little changes live. What
+//      does: the extra calculation TradingView runs right after a stop or
+//      target fills inside a candle, and the per-tick calculation that
+//      Properties "On every tick" switches on, could send the next entry,
+//      reversal or close early and mark the one-per-bar locks, so the
+//      decision at the close was skipped. Now those calculations send
+//      nothing: the entry / reversal blocks (with their locks and the
+//      pending stop state), the stop / target bracket (trailing and
+//      breakeven follow the close) and the blackout / dead / time closes
+//      (with their locks and the cooldown) wait for the close, as on history.
+//    - "Stop if a past candle is calculated more than once" (on): with
+//      Properties "On history bar tick" ticked, TradingView runs the script
+//      inside past candles on 4 simulated prices; the script then stops with
+//      an error. This strategy recalculates after each fill by design
+//      (calc_on_order_fills=true), so a past candle with a fill may be
+//      calculated more than once; only candles without a fill are checked.
+//      Keep "On order fill" ticked, untick "On history bar tick".
+//    Data Window rows "Guard: ..." (calculated live, calculations of this
+//    candle, entry/exit price this candle, position size, equity) are read by
+//    lookahead_check/lookahead_check.py.
+//    The historical backtest is unchanged: on history the script already ran
+//    once per candle at the close. Not compiled in TradingView. The title now
+//    ends with "[Update 2]" (was "[Update 1]"), the short title with "U2".
+//    Both settings default on; they change no historical result, so the
+//    record below still applies.
+// ----------------------------------------------------------------------------
 //  UPDATE 1 (2026-11-23)
 //    New option "Inverted direction: opposite side at the same entries" (group
 //    "Inverted direction (Update 1)", off by default). On: every entry this
@@ -188,6 +221,37 @@
 //====================================================//
 // Danny Phantom FX V10.21.1 LiveSafe
 //====================================================//
+//  UPDATE 2 (2026-12-16): LIVE-SAFE GUARD
+//    Live must behave like the backtest. New settings group "Live-safe guard
+//    (Update 2)" (last group):
+//    - "Send orders only at the candle close" (on): every entry, exit, close
+//      and cancel is sent only when the candle is closing, as on history,
+//      whatever Properties > Script execution says. This script already
+//      decides at the close (calc_on_every_tick=false, orders processed on
+//      the close), so with the default Properties little changes live. What
+//      does: the extra calculation TradingView runs right after a stop or
+//      target fills inside a candle, and the per-tick calculation that
+//      Properties "On every tick" switches on, could send the next entry,
+//      reversal or close early and mark the one-per-bar locks, so the
+//      decision at the close was skipped. Now those calculations send
+//      nothing: the entry / reversal blocks (with their locks and the
+//      pending stop state), the stop / target bracket (trailing and
+//      breakeven follow the close) and the blackout / dead / time closes
+//      (with their locks and the cooldown) wait for the close, as on history.
+//    - "Stop if a past candle is calculated more than once" (on): with
+//      Properties "On history bar tick" ticked, TradingView runs the script
+//      inside past candles on 4 simulated prices; the script then stops with
+//      an error. This strategy recalculates after each fill by design
+//      (calc_on_order_fills=true), so a past candle with a fill may be
+//      calculated more than once; only candles without a fill are checked.
+//      Keep "On order fill" ticked, untick "On history bar tick".
+//    Data Window rows "Guard: ..." (calculated live, calculations of this
+//    candle, entry/exit price this candle, position size, equity) are read by
+//    lookahead_check/lookahead_check.py.
+//    The historical backtest is unchanged: on history the script already ran
+//    once per candle at the close. Not compiled in TradingView. The title now
+//    ends with "[Update 2]" (was "[Update 1]"), the short title with "U2".
+//
 //  UPDATE 1 (2026-11-23)
 //    New option "Inverted direction: opposite side at the same entries" (group
 //    "Inverted direction (Update 1)", off by default). On: every entry this
@@ -257,7 +321,7 @@
 //   acceptance. Validate end-to-end at minimum lot before increasing risk.
 //====================================================//
 
-strategy("Danny Phantom FX V10.21.1 LiveSafe FGF | XAUUSD 45m (calibrated) [Update 1]", shorttitle="DPFX XAU 45m U1", overlay=true, pyramiding=0, initial_capital=2000, default_qty_type=strategy.fixed, default_qty_value=1, calc_on_every_tick=false, calc_on_order_fills=true, process_orders_on_close=true, commission_type=strategy.commission.percent, commission_value=0.001, slippage=75, margin_long=0.2, margin_short=0.2, max_lines_count=500, max_labels_count=500, max_bars_back=500)
+strategy("Danny Phantom FX V10.21.1 LiveSafe FGF | XAUUSD 45m (calibrated) [Update 2]", shorttitle="DPFX XAU 45m U2", overlay=true, pyramiding=0, initial_capital=2000, default_qty_type=strategy.fixed, default_qty_value=1, calc_on_every_tick=false, calc_on_order_fills=true, process_orders_on_close=true, commission_type=strategy.commission.percent, commission_value=0.001, slippage=75, margin_long=0.2, margin_short=0.2, max_lines_count=500, max_labels_count=500, max_bars_back=500)
 
 //====================================================//
 // PRESET MODE
@@ -1016,6 +1080,28 @@ if fgfShowTbl and fgfOn and barstate.islast
 // UPDATE 1: declared after every other input on purpose, so that no existing setting changes its place.
 dpInv = input.bool(false, "Inverted direction: opposite side at the same entries", group="Inverted direction (Update 1)", tooltip="Off: exactly the previous version. On: every entry this script would take is placed on the OPPOSITE side, on the same candle and at the same price (a market order at the candle close), sized by the same rule. Nothing that decides changes: 'Signal direction', the EMA, session, blackout, cooldown, loss-cluster and cost rules, the directional time windows and the direction filter work on the normal direction. A normal BUY the filter allows (BUY ZONE) is placed as a SELL, a normal SELL it allows (SELL ZONE) as a BUY, an entry it blocks stays blocked, and an opposite signal still reverses the open trade in one order. Stop loss, take profit, trailing and breakeven keep their distances from the fill of the trade really open (a sell has its stop above, its target below); the dead-trade exit, the time stop and the loss-cluster count use that trade, so trades end at other candles than before. The entry id, the BUY / SELL triangles, Last Action and the MT4 alert text (BUY / SELL, same SL / TP points and lots) show the order really placed; the Raw Active circles and the FGD values keep the signal's side. The filter's 'Allow buys' / 'Allow sells' and its status box keep meaning the normal direction: with this option on, 'Allow buys' off removes the SELL orders (the normal BUYs) and 'Allow sells' off the BUY orders, and 'buys allowed' in the status box means the normal BUYs may trade, as SELL orders. 'Signal direction' is a different thing: it flips the zone signals BEFORE the time windows and the filter (its BUY needs the BUY ZONE and is bought); this option flips the order AFTER them (the BUY that needs the BUY ZONE is sold). With the filter off and no directional time window in force (XAUUSD / XAGUSD / NAS100 5m presets only) this option on trades exactly like this option off with the other 'Signal direction'. Not backtested: every result quoted for this script is with this option off.")
 
+// ── LIVE-SAFE GUARD (Update 2) ───────────────────────────────────────────────
+lsCloseOnly = input.bool(true, "Send orders only at the candle close", group = "Live-safe guard (Update 2)", tooltip = "On: every entry, exit, close and cancel order is sent only when the candle is closing (barstate.isconfirmed), exactly as on history, whatever Properties > Script execution says. Off: the previous behaviour.")
+lsGuard     = input.bool(true, "Stop if a past candle is calculated more than once", group = "Live-safe guard (Update 2)", tooltip = "On history this script runs once per candle, at the close. With Properties > Script execution \"On history bar tick\" or \"On order fill\" (older TradingView: \"Recalculate after order is filled\") ticked, TradingView runs it again inside the candle on 4 simulated prices; fills then land on exact highs and lows and the backtest is not what live trading does. The guard then stops with an error. This strategy recalculates after each fill by design (calc_on_order_fills=true), so a candle with a fill is calculated more than once and is allowed; only candles without a fill are checked. Keep \"On order fill\" ticked; untick \"On history bar tick\".")
+
+// ── LIVE-SAFE GUARD (Update 2): calculations per candle ──────────────────────
+// varip keeps its value across the calculations of one candle (live ticks, and
+// the simulated in-candle runs on history if TradingView lets varip see them).
+varip int  lsRunBar  = -1
+varip int  lsRuns    = 0
+varip int  lsFills   = -1
+varip bool lsBarFill = false
+int  lsFillsNow = strategy.closedtrades * 2 + strategy.opentrades   // grows on every fill (an exit moves a trade from open to closed, so the plain sum would not change)
+bool lsSameBar  = lsRunBar == bar_index
+lsRuns    := lsSameBar ? lsRuns + 1 : 1
+lsBarFill := (lsSameBar and lsBarFill) or lsFillsNow != lsFills   // a fill happened on this candle
+lsRunBar  := bar_index
+lsFills   := lsFillsNow
+bool lsFillRerunOk = true   // strategy() has calc_on_order_fills=true: recalculation after a fill is this strategy's design
+if lsGuard and barstate.ishistory and lsRuns > 1 and not (lsFillRerunOk and lsBarFill)
+    runtime.error("Live-safe guard (Update 2): a past candle without a fill was calculated more than once. In Properties > Script execution untick \"On history bar tick\" (keep \"On order fill\": this strategy recalculates after fills by design), so the backtest decides once per candle, as live trading does.")
+bool lsCanOrder = not lsCloseOnly or barstate.isconfirmed
+
 // Exported values (Data Window + linkable as a source from other scripts).
 plot(fgfOn and fgfOpen ? 1 : 0, "FGF active", display=display.data_window)
 plot(fgfBuyOk ? 1 : 0, "FGF buy allowed", display=display.data_window)
@@ -1484,7 +1570,7 @@ bool dpLongFromDemand = dpInv ? (not tradeOriginalDirection) : tradeOriginalDire
 // ENTRY / ATOMIC REVERSAL EXECUTION
 //====================================================//
 
-if dpPlaceLong
+if lsCanOrder and dpPlaceLong
     float qtyLong = f_qty(slDistNow)
     pendingLongAtr := atrValue
     pendingShortAtr := na
@@ -1509,7 +1595,7 @@ if dpPlaceLong
             supplyKeyTop := na
             supplyKeyBottom := na
             supplyBar := na
-else if dpPlaceShort
+else if lsCanOrder and dpPlaceShort
     float qtyShort = f_qty(slDistNow)
     pendingShortAtr := atrValue
     pendingLongAtr := na
@@ -1553,7 +1639,7 @@ plot(ta.cum(fgdBlockedShort ? 1 : 0), "FGD blocked short count", display = displ
 // CONFIRMED FILL / ATR STATE
 //====================================================//
 
-if strategy.position_size > 0 and na(longAtrAtEntry)
+if lsCanOrder and strategy.position_size > 0 and na(longAtrAtEntry)
     longAtrAtEntry := not na(pendingLongAtr) ? pendingLongAtr : atrValue
     slDistAtEntry := not na(pendingSlDist) ? pendingSlDist : slDistNow
     tpDistAtEntry := not na(pendingSlDist) ? pendingTpDist : tpDistNow
@@ -1565,7 +1651,7 @@ if strategy.position_size > 0 and na(longAtrAtEntry)
     beArmedLong := false
     beArmedShort := false
 
-if strategy.position_size < 0 and na(shortAtrAtEntry)
+if lsCanOrder and strategy.position_size < 0 and na(shortAtrAtEntry)
     shortAtrAtEntry := not na(pendingShortAtr) ? pendingShortAtr : atrValue
     slDistAtEntry := not na(pendingSlDist) ? pendingSlDist : slDistNow
     tpDistAtEntry := not na(pendingSlDist) ? pendingTpDist : tpDistNow
@@ -1596,7 +1682,7 @@ if strategy.position_size == 0
 var float trailStopLong = na
 var float trailStopShort = na
 
-if strategy.position_size > 0 and not na(longAtrAtEntry)
+if lsCanOrder and strategy.position_size > 0 and not na(longAtrAtEntry)
     float longStop = slDistAtEntry > 0 ? strategy.position_avg_price - slDistAtEntry : na
     float longTarget = na(tpDistAtEntry) ? na : strategy.position_avg_price + tpDistAtEntry
     if useTrailing
@@ -1615,7 +1701,7 @@ if strategy.position_size > 0 and not na(longAtrAtEntry)
 else
     trailStopLong := na
 
-if strategy.position_size < 0 and not na(shortAtrAtEntry)
+if lsCanOrder and strategy.position_size < 0 and not na(shortAtrAtEntry)
     float shortStop = slDistAtEntry > 0 ? strategy.position_avg_price + slDistAtEntry : na
     float shortTarget = na(tpDistAtEntry) ? na : strategy.position_avg_price - tpDistAtEntry
     if useTrailing
@@ -1639,7 +1725,7 @@ else
 // Priority: blackout > dead trade > time exit
 //====================================================//
 
-if canSubmitFlatExitThisBar
+if lsCanOrder and canSubmitFlatExitThisBar
     if blackoutExitIntent
         strategy.close_all(comment="Blackout Close", alert_message=closeBlackoutMsg)
         lastFlatExitDecisionBar := bar_index
@@ -1743,3 +1829,19 @@ if barstate.islast
     table.cell(infoTable, 1, 16, presetXAGUSD ? "SET 1000 TICKS" : "75 TICKS", text_color=color.white, bgcolor=presetXAGUSD ? warnBg : cellBg)
     table.cell(infoTable, 0, 17, "Validation", text_color=color.white, bgcolor=headerBg)
     table.cell(infoTable, 1, 17, "MIN LOT / 50 TRADES", text_color=color.white, bgcolor=warnBg)
+
+// ── LIVE-SAFE GUARD (Update 2): Data Window rows read by lookahead_check ─────
+float lsEntryPx = na
+float lsExitPx  = na
+if strategy.opentrades > 0 and strategy.opentrades.entry_bar_index(strategy.opentrades - 1) == bar_index
+    lsEntryPx := strategy.opentrades.entry_price(strategy.opentrades - 1)
+else if strategy.closedtrades > 0 and strategy.closedtrades.entry_bar_index(strategy.closedtrades - 1) == bar_index
+    lsEntryPx := strategy.closedtrades.entry_price(strategy.closedtrades - 1)
+if strategy.closedtrades > 0 and strategy.closedtrades.exit_bar_index(strategy.closedtrades - 1) == bar_index
+    lsExitPx := strategy.closedtrades.exit_price(strategy.closedtrades - 1)
+plot(barstate.isrealtime ? 1 : 0, "Guard: calculated live (1 = yes)", display = display.data_window)
+plot(lsRuns, "Guard: calculations of this candle (recalculates after fills by design)", display = display.data_window)
+plot(lsEntryPx, "Guard: entry price of the last trade opened this candle (fills at the signal close by design)", display = display.data_window)
+plot(lsExitPx, "Guard: exit price of the last trade closed this candle", display = display.data_window)
+plot(strategy.position_size, "Guard: position size", display = display.data_window)
+plot(strategy.equity, "Guard: equity", display = display.data_window)
