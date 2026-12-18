@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """
 Account simulation of the 32 presets of the nine forward-tested combinations (fwd_test_9.py): all of them on ONE hedging
-account, the guide's account case: $10,000, RiskPercent 0.5 on every preset, leverage 1:100 on BTC and gold, the realistic
-cost scenario (BTC: 20 USD spread + an assumed 20% a year overnight charge; gold: VT Markets' costs + an assumed 6% a year,
-triple on Wednesdays). Every preset is its own EA with one position; lots are sized as the EA does (see fwd_test_9.py).
+account, the guide's account case: $10,000, RiskPercent 0.5 on every preset (--risk sets another), leverage 1:100 on BTC
+and gold, the realistic cost scenario (BTC: 20 USD spread + an assumed 20% a year overnight charge; gold: VT Markets' costs
++ an assumed 6% a year, triple on Wednesdays). Every preset is its own EA with one position; lots are sized as the EA does
+(see fwd_test_9.py).
 
 Two runs on the tick replay's trades (server time = New York + 7 h):
   forward       14 Nov - 15 Dec 2026, the new month: starts at $10,000 on 14 Nov
   since_16_may  16 May - 15 Dec 2026: the months the nine were picked on, then the new month: starts at $10,000 on 16 May
 
 Steps
-  1. fwd_test_9.account() on each run. Its figures must equal summary.json (fwd_test_9.py's output) to 1e-9.
+  1. fwd_test_9.account() on each run. Its figures must equal summary.json (fwd_test_9.py's output) to 1e-9. summary.json
+     holds RiskPercent 0.1 and 0.5; for any other --risk this comparison is skipped and step 2 is the only agreement check.
   2. detail(): a copy of that function that also keeps every position taken and the equity marked every minute; asserted to
      give the same figures as account().
   3. breakdown(): by month, combination, symbol and day; the deepest drops (peak, trough, recovery); the worst and best
@@ -20,14 +22,18 @@ Steps
   4. results.json, positions_<run>.csv (every position taken) and the chart (matplotlib; skipped if it is not installed).
 
 Usage (repository root; LOMA_SCRATCH and BTC_REF_ZIPS as for the replay, see fwd_test_9.py):
-  python3 research/account_nine.py <btc20_dir> <gold_dir> [out_dir]
+  python3 research/account_nine.py <btc20_dir> <gold_dir> [out_dir] [--risk PCT]
     btc20_dir, gold_dir  the replay's output directories fwd_test_9.py was run on (BTC with the 20 USD spread; gold)
-    out_dir              default research/results/tick/forward2026/account_nine
-  -> out_dir/results.json, positions_forward.csv, positions_since_16_may.csv, account_10000_0.5pct_1to100.png
+    out_dir              default research/results/tick/forward2026/account_nine for --risk 0.5, else
+                         research/results/tick/forward2026/account_nine_risk<PCT>pct
+    --risk PCT           RiskPercent of every preset (default 0.5)
+  -> out_dir/results.json, positions_forward.csv, positions_since_16_may.csv, account_10000_<PCT>pct_1to100.png
 
 A simulation, not a broker statement: prices are Binance (BTC) and Dukascopy (gold), the overnight charges are assumptions,
-the BTC contract (1 BTC per lot) is an assumption. A skipped trade would leave its preset busy in the replay's trade list;
-none was skipped in these two runs.
+the BTC contract (1 BTC per lot) is an assumption. A skipped trade (under 0.01 lot, or margin) would leave its preset busy in
+the replay's trade list, so the figures of a run with skips are approximate: the script prints a warning, and when the skips
+make the two runs take different trades in the new month it leaves out the "new month two ways" comparison (and the chart's
+footer line about it). At --risk 0.5 and 1 none was skipped and none cut for margin.
 """
 import json, os, sys
 import numpy as np, pandas as pd
@@ -36,7 +42,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "research"))
 import fwd_test_9 as F
 
-RISK, PROFILE = 0.5, "broker"
+DEFAULT_RISK, PROFILE = 0.5, "broker"
 LEV = F.LEVERAGE[PROFILE]
 DEPOSIT = F.DEPOSIT
 NEW_MONTH_MS = int(pd.Timestamp("2026-11-14 00:00").value // 10**6)
@@ -273,7 +279,7 @@ def draw_chart(res, curves, path):
                 x.axvspan(fwd_start, t[-1], color=FWD, lw=0)
             a.text(t[0] + (fwd_start - t[0]) / 2, 0.97, "months the nine were picked on\n(flattered by that choice)", transform=a.get_xaxis_transform(),
                    ha="center", va="top", color=MUTED, fontsize=9)
-            a.text(fwd_start + (t[-1] - fwd_start) / 2, 0.55, "new\nmonth", transform=a.get_xaxis_transform(), ha="center", va="center",
+            a.text(fwd_start + (t[-1] - fwd_start) / 2, 0.16, "new\nmonth", transform=a.get_xaxis_transform(), ha="center", va="bottom",
                    color="#2b6aa3", fontsize=9)
         a.plot(t, eq, color=LINE, lw=1.1)
         a.axhline(DEPOSIT, color="#9aa7b4", lw=0.8, ls=":")
@@ -308,9 +314,10 @@ def draw_chart(res, curves, path):
                  f"{s['leverage']['BTCUSD']:g} · realistic costs (tick replay, BTC at a 20 USD spread)",
                  x=0.065, y=0.975, ha="left", fontsize=12, color=INK, fontweight="bold")
     nm = res["new_month_two_ways"]
-    fig.text(0.065, 0.034, f"Left panel, new-month band: the same {nm['trades']} trades as the right panel, at about {nm['lot_ratio']:.2f} times the lot sizes "
-             f"because the account had grown to about ${round(nm['inside_16_may_run']['equity_before'], -2):,.0f} by 14 Nov "
-             f"({nm['inside_16_may_run']['result_on_equity_pct']:+.1f}% in the month).", fontsize=8.5, color=MUTED)
+    if "lot_ratio" in nm:                                       # absent when skips made the two runs take different trades
+        fig.text(0.065, 0.034, f"Left panel, new-month band: the same {nm['trades']} trades as the right panel, at about {nm['lot_ratio']:.2f} times the lot sizes "
+                 f"because the account had grown to about ${round(nm['inside_16_may_run']['equity_before'], -2):,.0f} by 14 Nov "
+                 f"({nm['inside_16_may_run']['result_on_equity_pct']:+.1f}% in the month).", fontsize=8.5, color=MUTED)
     fig.text(0.065, 0.008, "Simulation, not trading: Binance BTC prices and Dukascopy gold ticks, server time. Equity includes open positions at each minute's close. "
              "A different broker's prices, spreads and swaps will give different figures.", fontsize=8.5, color=MUTED)
     fig.savefig(path, dpi=160, bbox_inches="tight", facecolor="white")
@@ -318,18 +325,17 @@ def draw_chart(res, curves, path):
     return True
 
 
-def main(btc20_dir, gold_dir, out_dir=None):
+def main(btc20_dir, gold_dir, out_dir=None, risk=DEFAULT_RISK):
     if "BTC_REF_ZIPS" not in os.environ:
         sys.exit("set BTC_REF_ZIPS (the Binance one-minute zips) as for the replay; see fwd_test_9.py")
-    out_dir = out_dir or os.path.join(F.OUT, "account_nine")
-    os.makedirs(out_dir, exist_ok=True)
+    out_dir = out_dir or os.path.join(F.OUT, "account_nine" if risk == DEFAULT_RISK else f"account_nine_risk{risk:g}pct")
     b20 = F.load(btc20_dir, "BTCUSD", 10.0)
     g = F.load(gold_dir, "XAUUSD")
     real = pd.concat([F.with_swap(b20[b20.model == "vt"], F.SWAP_BTC, False), F.with_swap(g[g.model == "vt"], F.SWAP_GOLD, True)])
     marks = F.minute_closes(int(pd.Timestamp("2026-05-01").value // 10**6), int(pd.Timestamp("2026-12-16 03:00").value // 10**6))
     ref = json.load(open(os.path.join(F.OUT, "summary.json")))["account"]
     runs = {"forward": real[real.period == "forward"], "since_16_may": real[real.period.isin(["unseen", "forward"])]}
-    res = dict(settings=dict(deposit=DEPOSIT, risk_percent_per_preset=RISK, leverage=LEV, contract=F.CONTRACT, min_lot=F.MIN_LOT, lot_step=F.LOT_STEP,
+    res = dict(settings=dict(deposit=DEPOSIT, risk_percent_per_preset=risk, leverage=LEV, contract=F.CONTRACT, min_lot=F.MIN_LOT, lot_step=F.LOT_STEP,
                              costs="realistic: BTC 20 USD spread + 20%/yr overnight charge; gold VT costs + 6%/yr (triple Wednesday)",
                              presets=int(real.key.nunique()), server_time="New York + 7 h",
                              prices="equity marked every minute: Binance one-minute closes (BTC), Dukascopy minute mids (gold)",
@@ -338,47 +344,62 @@ def main(btc20_dir, gold_dir, out_dir=None):
     assert res["settings"]["presets"] == 32, res["settings"]["presets"]
     positions, curves = {}, {}
     for name, part in runs.items():
-        a = F.account(part, RISK, LEV, marks)
-        r = ref[f"{name}_{RISK}_{PROFILE}"]
-        for k in ("trades", "skipped_min_lot", "skipped_margin", "cut_for_margin"):
-            assert a[k] == r[k], (name, k, a[k], r[k])
-        for k in ("end_balance", "return_pct", "max_drawdown_equity_pct", "max_drawdown_closed_pct", "lowest_equity", "peak_exposure_x_equity",
-                  "lowest_margin_level_pct"):
-            assert abs(a[k] - r[k]) <= 1e-9 * max(1.0, abs(r[k])), (name, k, a[k], r[k])
-        head, pos, grid, eq, peak, dd, skipped, max_open = detail(part, RISK, LEV, marks)
+        a = F.account(part, risk, LEV, marks)
+        r = ref.get(f"{name}_{risk}_{PROFILE}")                    # summary.json holds RiskPercent 0.1 and 0.5 only
+        if r is not None:
+            for k in ("trades", "skipped_min_lot", "skipped_margin", "cut_for_margin"):
+                assert a[k] == r[k], (name, k, a[k], r[k])
+            for k in ("end_balance", "return_pct", "max_drawdown_equity_pct", "max_drawdown_closed_pct", "lowest_equity", "peak_exposure_x_equity",
+                      "lowest_margin_level_pct"):
+                assert abs(a[k] - r[k]) <= 1e-9 * max(1.0, abs(r[k])), (name, k, a[k], r[k])
+        head, pos, grid, eq, peak, dd, skipped, max_open = detail(part, risk, LEV, marks)
         for k in head:
             assert (a[k] == head[k]) or abs(a[k] - head[k]) <= 1e-9 * max(1.0, abs(a[k])), (name, k, a[k], head[k])
         if skipped:
             print(f"WARNING {name}: {len(skipped)} trades skipped; the replay's trade list would differ in a live account, figures are approximate")
         out, pos, _ = breakdown(head, pos, grid, eq, peak, dd, skipped, max_open)
-        out["matches_summary_json"] = True
+        out["matches_summary_json"] = True if r is not None else None
         res[name] = out
         positions[name], curves[name] = pos, (grid, eq, dd)
-        print(name, "equals fwd_test_9.account() and summary.json:", {k: (round(v, 3) if isinstance(v, float) else v) for k, v in head.items()})
+        print(name, "equals fwd_test_9.account()" + (" and summary.json" if r is not None else " (summary.json has no reference at this risk)") + ":",
+              {k: (round(v, 3) if isinstance(v, float) else v) for k, v in head.items()})
     # the new month twice: on its own $10,000 and inside the 16 May run (the same trades; larger lots there because the account had grown)
     fw, lg = positions["forward"], positions["since_16_may"]
     lg_new = lg[lg.period == "forward"]
-    assert sorted(zip(fw.key, fw.entry_ms)) == sorted(zip(lg_new.key, lg_new.entry_ms)), "the new month's trades differ between the runs"
     inside = new_month_inside(lg, *curves["since_16_may"][:2], res["since_16_may"]["headline"]["end_balance"])
     assert abs(inside["their_net_usd"] - float(lg_new.usd.sum())) < 1e-9
-    separate = dict(net_usd=float(fw.usd.sum()), return_pct=res["forward"]["headline"]["return_pct"],
-                    median_lots={s: float(fw[fw.symbol == s].lots.median()) for s in ("BTCUSD", "XAUUSD")},
-                    mean_equity_at_entry=float(fw.equity_at_entry.mean()))
-    res["new_month_two_ways"] = dict(
-        note="the same trades once on a fresh account on 14 Nov (separate run) and once inside the 16 May run, whose account had grown by then: "
-             "same signals, larger lots",
-        trades=int(len(fw)), separate_run=separate, inside_16_may_run=inside,
-        lot_ratio=float(inside["mean_equity_at_entry"] / separate["mean_equity_at_entry"]))
+    if sorted(zip(fw.key, fw.entry_ms)) == sorted(zip(lg_new.key, lg_new.entry_ms)):
+        separate = dict(net_usd=float(fw.usd.sum()), return_pct=res["forward"]["headline"]["return_pct"],
+                        median_lots={s: float(fw[fw.symbol == s].lots.median()) for s in ("BTCUSD", "XAUUSD")},
+                        mean_equity_at_entry=float(fw.equity_at_entry.mean()))
+        res["new_month_two_ways"] = dict(
+            note="the same trades once on a fresh account on 14 Nov (separate run) and once inside the 16 May run, whose account had grown by then: "
+                 "same signals, larger lots",
+            trades=int(len(fw)), separate_run=separate, inside_16_may_run=inside,
+            lot_ratio=float(inside["mean_equity_at_entry"] / separate["mean_equity_at_entry"]))
+    else:                                                       # skips made the two runs take different trades: no like-for-like comparison
+        print(f"WARNING: the new month's trades differ between the runs ({len(fw)} on its own account, {len(lg_new)} inside the 16 May run) "
+              "because of skipped trades; the 'two ways' comparison is left out")
+        res["new_month_two_ways"] = dict(
+            note="not comparable: skipped trades (under 0.01 lot, or margin) made the two runs take different trades in the new month",
+            trades_separate_run=int(len(fw)), trades_inside_16_may_run=int(len(lg_new)), inside_16_may_run=inside)
+    os.makedirs(out_dir, exist_ok=True)
     for name, pos in positions.items():
         pos.to_csv(os.path.join(out_dir, f"positions_{name}.csv"), index=False, float_format="%.6f")
     json.dump(res, open(os.path.join(out_dir, "results.json"), "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
     print("written", os.path.join(out_dir, "results.json"), "and positions_<run>.csv")
-    png = os.path.join(out_dir, f"account_{DEPOSIT:.0f}_{RISK:g}pct_1to{LEV['BTCUSD']:.0f}.png")
+    png = os.path.join(out_dir, f"account_{DEPOSIT:.0f}_{risk:g}pct_1to{LEV['BTCUSD']:.0f}.png")
     if draw_chart(res, curves, png):
         print("written", png)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (3, 4):
-        sys.exit(__doc__)
-    main(*sys.argv[1:])
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("btc20_dir")
+    ap.add_argument("gold_dir")
+    ap.add_argument("out_dir", nargs="?")
+    ap.add_argument("--risk", type=float, default=DEFAULT_RISK, help="RiskPercent of every preset (default %(default)g)")
+    args = ap.parse_args()
+    assert args.risk > 0, "--risk must be positive"
+    main(args.btc20_dir, args.gold_dir, args.out_dir, args.risk)

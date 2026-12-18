@@ -1,0 +1,1377 @@
+{
+ "settings": {
+  "deposit": 10000.0,
+  "risk_percent_per_preset": 1.0,
+  "leverage": {
+   "BTCUSD": 100.0,
+   "XAUUSD": 100.0
+  },
+  "contract": {
+   "BTCUSD": 1.0,
+   "XAUUSD": 1.0
+  },
+  "min_lot": 0.01,
+  "lot_step": 0.01,
+  "costs": "realistic: BTC 20 USD spread + 20%/yr overnight charge; gold VT costs + 6%/yr (triple Wednesday)",
+  "presets": 32,
+  "server_time": "New York + 7 h",
+  "prices": "equity marked every minute: Binance one-minute closes (BTC), Dukascopy minute mids (gold)",
+  "assumptions": "1 BTC per lot is assumed; 1 ounce of gold per lot is as the account owner reported (VT XAUUSD-ECNc); overnight charges are assumed rates"
+ },
+ "forward": {
+  "headline": {
+   "trades": 243,
+   "skipped_min_lot": 0,
+   "skipped_margin": 0,
+   "cut_for_margin": 0,
+   "end_balance": 14725.899117161642,
+   "return_pct": 47.25899117161643,
+   "max_drawdown_equity_pct": 8.838180824435781,
+   "max_drawdown_closed_pct": 6.806861719901333,
+   "lowest_equity": 9221.919599999968,
+   "peak_exposure_x_equity": 26.835112110719336,
+   "lowest_margin_level_pct": 372.6652593896023
+  },
+  "max_open": 11,
+  "skipped": [],
+  "months": [
+   {
+    "month": "2026-11",
+    "trades_closed": 139,
+    "net_usd": 1922.5903999999928,
+    "win_pct": 53.23741007194245,
+    "start_balance": 10000.0,
+    "end_balance": 11922.590399999994,
+    "return_pct": 19.22590399999993,
+    "equity_at_month_end": 11922.590399999992
+   },
+   {
+    "month": "2026-12",
+    "trades_closed": 104,
+    "net_usd": 2803.30871716165,
+    "win_pct": 51.92307692307693,
+    "start_balance": 11922.590399999994,
+    "end_balance": 14725.899117161644,
+    "return_pct": 23.51258093343247,
+    "equity_at_month_end": 14725.899117161642
+   }
+  ],
+  "combos": [
+   {
+    "row": 1,
+    "label": "BTC M2 ATR at entry",
+    "trades": 16,
+    "win_pct": 100.0,
+    "net_usd": 703.4111999999938,
+    "share_of_net_pct": 14.884177223454142,
+    "pf_usd": null,
+    "net_r": 6.058321555780871
+   },
+   {
+    "row": 2,
+    "label": "BTC M10 EMA",
+    "trades": 18,
+    "win_pct": 44.44444444444444,
+    "net_usd": 454.708099999994,
+    "share_of_net_pct": 9.621620959888155,
+    "pf_usd": 1.889152764165743,
+    "net_r": 4.007630128664269
+   },
+   {
+    "row": 3,
+    "label": "BTC M5 candle lows / highs",
+    "trades": 28,
+    "win_pct": 46.42857142857143,
+    "net_usd": 234.5583000000067,
+    "share_of_net_pct": 4.963252371347307,
+    "pf_usd": 1.2117231724730502,
+    "net_r": 1.82131352154633
+   },
+   {
+    "row": 4,
+    "label": "BTC M5 higher-timeframe candle",
+    "trades": 30,
+    "win_pct": 60.0,
+    "net_usd": 1011.8541999999997,
+    "share_of_net_pct": 21.410829450962026,
+    "pf_usd": 1.741415595623495,
+    "net_r": 10.846862994528152
+   },
+   {
+    "row": 5,
+    "label": "Gold M10 ATR at entry",
+    "trades": 32,
+    "win_pct": 53.125,
+    "net_usd": 627.463017161647,
+    "share_of_net_pct": 13.2771140814893,
+    "pf_usd": 1.5294439819990657,
+    "net_r": 5.9401626048170435
+   },
+   {
+    "row": 6,
+    "label": "BTC M10 swing pivots",
+    "trades": 39,
+    "win_pct": 66.66666666666666,
+    "net_usd": 1811.2743999999868,
+    "share_of_net_pct": 38.32655660004505,
+    "pf_usd": 3.9104342301340034,
+    "net_r": 15.933449244448518
+   },
+   {
+    "row": 7,
+    "label": "BTC M5 SMA",
+    "trades": 36,
+    "win_pct": 27.77777777777778,
+    "net_usd": -32.80889999999561,
+    "share_of_net_pct": -0.6942361482252822,
+    "pf_usd": 0.9734188355698563,
+    "net_r": -0.17484800519619964
+   },
+   {
+    "row": 8,
+    "label": "BTC M3 candle lows / highs",
+    "trades": 27,
+    "win_pct": 40.74074074074074,
+    "net_usd": -190.7494999999917,
+    "share_of_net_pct": -4.036258398053895,
+    "pf_usd": 0.8317612932126609,
+    "net_r": -1.5148013592575007
+   },
+   {
+    "row": 9,
+    "label": "BTC M2 Parabolic SAR",
+    "trades": 17,
+    "win_pct": 52.94117647058824,
+    "net_usd": 106.18830000000241,
+    "share_of_net_pct": 2.2469438590931814,
+    "pf_usd": 1.128320461405185,
+    "net_r": 0.4175527304680325
+   }
+  ],
+  "symbols": {
+   "BTCUSD": {
+    "trades": 211,
+    "net_usd": 4098.436099999995,
+    "median_lots": 0.27,
+    "min_lots": 0.07,
+    "max_lots": 1.0
+   },
+   "XAUUSD": {
+    "trades": 32,
+    "net_usd": 627.463017161647,
+    "median_lots": 7.460000000000001,
+    "min_lots": 2.87,
+    "max_lots": 17.27
+   }
+  },
+  "drawdown_episodes": [
+   {
+    "pct": 8.838180824435781,
+    "usd": 894.069400000033,
+    "peak_equity": 10115.989000000001,
+    "trough_equity": 9221.919599999968,
+    "peak_time": "2026-11-14 10:56:00",
+    "trough_time": "2026-11-14 14:32:00",
+    "recovered_time": "2026-11-14 15:04:00"
+   },
+   {
+    "pct": 8.67207109024419,
+    "usd": 1008.8873999999832,
+    "peak_equity": 11633.75379999998,
+    "trough_equity": 10624.866399999997,
+    "peak_time": "2026-11-26 12:11:00",
+    "trough_time": "2026-11-27 19:07:00",
+    "recovered_time": "2026-11-28 07:10:00"
+   },
+   {
+    "pct": 8.427053556136991,
+    "usd": 929.6726999999955,
+    "peak_equity": 11032.001799999984,
+    "trough_equity": 10102.329099999988,
+    "peak_time": "2026-11-23 07:46:00",
+    "trough_time": "2026-11-24 08:52:00",
+    "recovered_time": "2026-11-25 13:30:00"
+   },
+   {
+    "pct": 7.286232882730796,
+    "usd": 919.8109000000004,
+    "peak_equity": 12623.95691716164,
+    "trough_equity": 11704.14601716164,
+    "peak_time": "2026-12-04 10:27:00",
+    "trough_time": "2026-12-05 12:11:00",
+    "recovered_time": "2026-12-05 12:30:00"
+   },
+   {
+    "pct": 6.8866351854020795,
+    "usd": 983.2956999999988,
+    "peak_equity": 14278.318417161641,
+    "trough_equity": 13295.022717161643,
+    "peak_time": "2026-12-05 18:14:00",
+    "trough_time": "2026-12-06 11:04:00",
+    "recovered_time": "2026-12-10 17:02:00"
+   }
+  ],
+  "biggest_drop": {
+   "pct": 8.838180824435781,
+   "peak_equity": 10115.989000000001,
+   "trough_equity": 9221.919599999968,
+   "peak_time": "2026-11-14 10:56:00",
+   "trough_time": "2026-11-14 14:32:00",
+   "recovered_time": "2026-11-14 15:04:00",
+   "usd": 894.069400000033
+  },
+  "days": {
+   "n": 32,
+   "losing": 14,
+   "winning": 17,
+   "worst_pct": -3.1102637185329685,
+   "worst_day": "2026-11-26",
+   "worst_usd": -355.4277999999995,
+   "best_pct": 10.625589323070495,
+   "best_day": "2026-11-28",
+   "best_usd": 1146.458999999997
+  },
+  "trades": {
+   "n": 243,
+   "win_pct": 52.674897119341566,
+   "pf_usd": 1.591691447727809,
+   "avg_win_usd": 99.3203102903252,
+   "avg_loss_usd": -69.45304869565203,
+   "longest_losing_streak": 8
+  },
+  "extremes": {
+   "note": "each record is ONE position: its dollars, R and share of the equity at entry belong together; the rankings differ because the lots differ",
+   "worst_by_usd": [
+    {
+     "rank": 1,
+     "key": "M10:atr:3",
+     "symbol": "XAUUSD",
+     "side": "short",
+     "entry_time": "2026-12-15 13:20:00.117000",
+     "exit_time": "2026-12-15 14:31:57.670000",
+     "lots": 17.27,
+     "usd": -160.95639999999653,
+     "r": -1.0774566473988094,
+     "pct_of_equity_at_entry": -1.0768517917404952,
+     "exit": "stop"
+    },
+    {
+     "rank": 2,
+     "key": "M5:htfcandle:1",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-12-14 16:25:00",
+     "exit_time": "2026-12-14 17:17:12",
+     "lots": 0.46,
+     "usd": -159.68439999999975,
+     "r": -1.0538874889948087,
+     "pct_of_equity_at_entry": -1.0438545603996556,
+     "exit": "stop"
+    },
+    {
+     "rank": 3,
+     "key": "M5:candles:1",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-12-05 17:50:00",
+     "exit_time": "2026-12-05 19:22:24",
+     "lots": 0.09,
+     "usd": -146.80439999999967,
+     "r": -1.0649482920714484,
+     "pct_of_equity_at_entry": -1.0450000316456143,
+     "exit": "stop"
+    },
+    {
+     "rank": 4,
+     "key": "M3:candles:1",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-12-05 17:39:00",
+     "exit_time": "2026-12-05 19:22:24",
+     "lots": 0.09,
+     "usd": -143.41049999999973,
+     "r": -1.0665876824835812,
+     "pct_of_equity_at_entry": -1.0222307128013097,
+     "exit": "stop"
+    },
+    {
+     "rank": 5,
+     "key": "M10:ema:2",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-12-02 09:00:00",
+     "exit_time": "2026-12-02 10:00:41",
+     "lots": 0.28,
+     "usd": -140.3275999999995,
+     "r": -1.1532284044364587,
+     "pct_of_equity_at_entry": -1.147379757406348,
+     "exit": "stop"
+    }
+   ],
+   "worst_by_r": [
+    {
+     "rank": 1,
+     "key": "M5:candles:1",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-12-02 08:05:00",
+     "exit_time": "2026-12-02 10:00:41",
+     "lots": 0.28,
+     "usd": -137.3035999999987,
+     "r": -1.1571334182830635,
+     "pct_of_equity_at_entry": -1.1223947273859485,
+     "exit": "stop"
+    },
+    {
+     "rank": 2,
+     "key": "M10:ema:2",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-12-02 09:00:00",
+     "exit_time": "2026-12-02 10:00:41",
+     "lots": 0.28,
+     "usd": -140.3275999999995,
+     "r": -1.1532284044364587,
+     "pct_of_equity_at_entry": -1.147379757406348,
+     "exit": "stop"
+    },
+    {
+     "rank": 3,
+     "key": "M2:psar:2",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-11-26 11:38:00",
+     "exit_time": "2026-11-26 12:37:33",
+     "lots": 0.5,
+     "usd": -128.63999999999942,
+     "r": -1.1329927778756248,
+     "pct_of_equity_at_entry": -1.1133894357899001,
+     "exit": "stop"
+    },
+    {
+     "rank": 4,
+     "key": "M10:atr:3",
+     "symbol": "XAUUSD",
+     "side": "short",
+     "entry_time": "2026-12-04 15:10:00.029000",
+     "exit_time": "2026-12-04 15:30:01.737000",
+     "lots": 5.29,
+     "usd": -137.22260000000077,
+     "r": -1.115698924731189,
+     "pct_of_equity_at_entry": -1.1149009023233465,
+     "exit": "stop"
+    },
+    {
+     "rank": 5,
+     "key": "M5:candles:1",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-11-14 09:40:00",
+     "exit_time": "2026-11-14 11:48:35",
+     "lots": 0.24,
+     "usd": -109.94640000000014,
+     "r": -1.1097357137666315,
+     "pct_of_equity_at_entry": -1.0994640000000013,
+     "exit": "stop"
+    }
+   ],
+   "worst_by_pct_of_equity": [
+    {
+     "rank": 1,
+     "key": "M10:ema:2",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-12-02 09:00:00",
+     "exit_time": "2026-12-02 10:00:41",
+     "lots": 0.28,
+     "usd": -140.3275999999995,
+     "r": -1.1532284044364587,
+     "pct_of_equity_at_entry": -1.147379757406348,
+     "exit": "stop"
+    },
+    {
+     "rank": 2,
+     "key": "M5:candles:1",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-12-02 08:05:00",
+     "exit_time": "2026-12-02 10:00:41",
+     "lots": 0.28,
+     "usd": -137.3035999999987,
+     "r": -1.1571334182830635,
+     "pct_of_equity_at_entry": -1.1223947273859485,
+     "exit": "stop"
+    },
+    {
+     "rank": 3,
+     "key": "M10:atr:3",
+     "symbol": "XAUUSD",
+     "side": "short",
+     "entry_time": "2026-12-04 15:10:00.029000",
+     "exit_time": "2026-12-04 15:30:01.737000",
+     "lots": 5.29,
+     "usd": -137.22260000000077,
+     "r": -1.115698924731189,
+     "pct_of_equity_at_entry": -1.1149009023233465,
+     "exit": "stop"
+    },
+    {
+     "rank": 4,
+     "key": "M2:psar:2",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-11-26 11:38:00",
+     "exit_time": "2026-11-26 12:37:33",
+     "lots": 0.5,
+     "usd": -128.63999999999942,
+     "r": -1.1329927778756248,
+     "pct_of_equity_at_entry": -1.1133894357899001,
+     "exit": "stop"
+    },
+    {
+     "rank": 5,
+     "key": "M5:candles:1",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-11-14 09:40:00",
+     "exit_time": "2026-11-14 11:48:35",
+     "lots": 0.24,
+     "usd": -109.94640000000014,
+     "r": -1.1097357137666315,
+     "pct_of_equity_at_entry": -1.0994640000000013,
+     "exit": "stop"
+    }
+   ],
+   "best_by_usd": [
+    {
+     "rank": 1,
+     "key": "M5:sma:4",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-12-06 10:00:00",
+     "exit_time": "2026-12-06 14:31:06",
+     "lots": 0.21,
+     "usd": 399.70980000000094,
+     "r": 3.0090110029088333,
+     "pct_of_equity_at_entry": 2.992606358297963,
+     "exit": "target"
+    },
+    {
+     "rank": 2,
+     "key": "M2:psar:2",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-12-09 08:54:00",
+     "exit_time": "2026-12-09 09:08:48",
+     "lots": 0.46,
+     "usd": 397.3065999999996,
+     "r": 3.005776927092408,
+     "pct_of_equity_at_entry": 2.9726481593388088,
+     "exit": "target"
+    },
+    {
+     "rank": 3,
+     "key": "M10:pivots:1",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-12-05 11:40:00",
+     "exit_time": "2026-12-05 14:49:21",
+     "lots": 0.12,
+     "usd": 351.5292000000004,
+     "r": 3.047025171624736,
+     "pct_of_equity_at_entry": 2.8929015779490417,
+     "exit": "target"
+    },
+    {
+     "rank": 4,
+     "key": "M10:atr:2",
+     "symbol": "XAUUSD",
+     "side": "short",
+     "entry_time": "2026-11-25 13:10:00.173000",
+     "exit_time": "2026-11-25 13:58:48.595000",
+     "lots": 10.85,
+     "usd": 311.394999999997,
+     "r": 2.9435897435897154,
+     "pct_of_equity_at_entry": 2.9414275472250595,
+     "exit": "target"
+    },
+    {
+     "rank": 5,
+     "key": "M3:candles:2",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-12-09 08:54:00",
+     "exit_time": "2026-12-09 09:08:23",
+     "lots": 0.46,
+     "usd": 290.0391999999985,
+     "r": 2.194257873673221,
+     "pct_of_equity_at_entry": 2.170820560142333,
+     "exit": "target"
+    }
+   ],
+   "best_by_r": [
+    {
+     "rank": 1,
+     "key": "M10:pivots:1",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-12-05 11:40:00",
+     "exit_time": "2026-12-05 14:49:21",
+     "lots": 0.12,
+     "usd": 351.5292000000004,
+     "r": 3.047025171624736,
+     "pct_of_equity_at_entry": 2.8929015779490417,
+     "exit": "target"
+    },
+    {
+     "rank": 2,
+     "key": "M5:sma:4",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-12-06 10:00:00",
+     "exit_time": "2026-12-06 14:31:06",
+     "lots": 0.21,
+     "usd": 399.70980000000094,
+     "r": 3.0090110029088333,
+     "pct_of_equity_at_entry": 2.992606358297963,
+     "exit": "target"
+    },
+    {
+     "rank": 3,
+     "key": "M2:psar:2",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-12-09 08:54:00",
+     "exit_time": "2026-12-09 09:08:48",
+     "lots": 0.46,
+     "usd": 397.3065999999996,
+     "r": 3.005776927092408,
+     "pct_of_equity_at_entry": 2.9726481593388088,
+     "exit": "target"
+    },
+    {
+     "rank": 4,
+     "key": "M10:atr:2",
+     "symbol": "XAUUSD",
+     "side": "short",
+     "entry_time": "2026-11-25 13:10:00.173000",
+     "exit_time": "2026-11-25 13:58:48.595000",
+     "lots": 10.85,
+     "usd": 311.394999999997,
+     "r": 2.9435897435897154,
+     "pct_of_equity_at_entry": 2.9414275472250595,
+     "exit": "target"
+    },
+    {
+     "rank": 5,
+     "key": "M5:htfcandle:3",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-11-14 14:15:00",
+     "exit_time": "2026-11-14 16:01:49",
+     "lots": 0.26,
+     "usd": 232.09419999999955,
+     "r": 2.477161727161718,
+     "pct_of_equity_at_entry": 2.444278432028554,
+     "exit": "target"
+    }
+   ]
+  },
+  "entries": {
+   "n": 150,
+   "single_preset": {
+    "n": 108,
+    "net_usd": -447.8444999999965
+   },
+   "shared_by_several_presets": {
+    "n": 42,
+    "net_usd": 5173.743617161639
+   },
+   "most_presets_in_one_entry": 7
+  },
+  "weekend": {
+   "entries": 70,
+   "share_of_trades_pct": 28.80658436213992,
+   "net_usd": 3967.3323999999798,
+   "share_of_net_pct": 83.94873232890218,
+   "by_symbol": {
+    "BTCUSD": {
+     "entries": 70,
+     "net_usd": 3967.3323999999798
+    },
+    "XAUUSD": {
+     "entries": 0,
+     "net_usd": 0.0
+    }
+   },
+   "best_days": [
+    {
+     "date": "2026-12-05",
+     "entries": 16,
+     "net_usd": 1209.5875000000003
+    },
+    {
+     "date": "2026-11-28",
+     "entries": 14,
+     "net_usd": 1146.4589999999973
+    },
+    {
+     "date": "2026-11-14",
+     "entries": 19,
+     "net_usd": 620.7117999999815
+    },
+    {
+     "date": "2026-11-21",
+     "entries": 3,
+     "net_usd": 562.8864000000018
+    },
+    {
+     "date": "2026-12-06",
+     "entries": 1,
+     "net_usd": 399.70980000000094
+    }
+   ],
+   "top3_days_net_usd": 2976.758299999979
+  },
+  "weekday": {
+   "entries": 173,
+   "net_usd": 758.5667171616632,
+   "by_symbol": {
+    "BTCUSD": {
+     "entries": 141,
+     "net_usd": 131.10370000001615
+    },
+    "XAUUSD": {
+     "entries": 32,
+     "net_usd": 627.463017161647
+    }
+   }
+  },
+  "start": "2026-11-14 09:41:00",
+  "end": "2026-12-15 23:01:00",
+  "matches_summary_json": null
+ },
+ "since_16_may": {
+  "headline": {
+   "trades": 1573,
+   "skipped_min_lot": 0,
+   "skipped_margin": 0,
+   "cut_for_margin": 0,
+   "end_balance": 70019.40260349603,
+   "return_pct": 600.1940260349603,
+   "max_drawdown_equity_pct": 21.722063496920025,
+   "max_drawdown_closed_pct": 20.215444416025182,
+   "lowest_equity": 9813.74779999998,
+   "peak_exposure_x_equity": 41.16586553713889,
+   "lowest_margin_level_pct": 242.87652440036024
+  },
+  "max_open": 13,
+  "skipped": [],
+  "months": [
+   {
+    "month": "2026-05",
+    "trades_closed": 166,
+    "net_usd": 2250.3708999999394,
+    "win_pct": 53.6144578313253,
+    "start_balance": 10000.0,
+    "end_balance": 12250.37089999994,
+    "return_pct": 22.503708999999404,
+    "equity_at_month_end": 12250.37089999994
+   },
+   {
+    "month": "2026-06",
+    "trades_closed": 207,
+    "net_usd": 10757.693135452053,
+    "win_pct": 57.00483091787439,
+    "start_balance": 12250.37089999994,
+    "end_balance": 23008.064035451993,
+    "return_pct": 87.81524431600765,
+    "equity_at_month_end": 23008.064035451993
+   },
+   {
+    "month": "2026-07",
+    "trades_closed": 242,
+    "net_usd": 9635.439200000044,
+    "win_pct": 53.30578512396694,
+    "start_balance": 23008.064035451993,
+    "end_balance": 32643.503235452037,
+    "return_pct": 41.878530871407825,
+    "equity_at_month_end": 32643.50323545205
+   },
+   {
+    "month": "2026-08",
+    "trades_closed": 151,
+    "net_usd": -1480.1400999999905,
+    "win_pct": 48.34437086092716,
+    "start_balance": 32643.503235452037,
+    "end_balance": 31163.363135452048,
+    "return_pct": -4.534256293890982,
+    "equity_at_month_end": 31163.363135452073
+   },
+   {
+    "month": "2026-09",
+    "trades_closed": 220,
+    "net_usd": 9912.025299999828,
+    "win_pct": 48.18181818181818,
+    "start_balance": 31163.363135452048,
+    "end_balance": 41075.388435451874,
+    "return_pct": 31.806661100462907,
+    "equity_at_month_end": 41075.388435451925
+   },
+   {
+    "month": "2026-10",
+    "trades_closed": 247,
+    "net_usd": 8854.662410970015,
+    "win_pct": 51.012145748987855,
+    "start_balance": 41075.388435451874,
+    "end_balance": 49930.05084642189,
+    "return_pct": 21.557099636159794,
+    "equity_at_month_end": 49930.050846421924
+   },
+   {
+    "month": "2026-11",
+    "trades_closed": 236,
+    "net_usd": 6564.226303830201,
+    "win_pct": 47.03389830508475,
+    "start_balance": 49930.05084642189,
+    "end_balance": 56494.27715025209,
+    "return_pct": 13.146844821009452,
+    "equity_at_month_end": 56494.27715025213
+   },
+   {
+    "month": "2026-12",
+    "trades_closed": 104,
+    "net_usd": 13525.125453243865,
+    "win_pct": 51.92307692307693,
+    "start_balance": 56494.27715025209,
+    "end_balance": 70019.40260349595,
+    "return_pct": 23.940700077058175,
+    "equity_at_month_end": 70019.40260349603
+   }
+  ],
+  "combos": [
+   {
+    "row": 1,
+    "label": "BTC M2 ATR at entry",
+    "trades": 135,
+    "win_pct": 77.03703703703704,
+    "net_usd": 5523.970699999944,
+    "share_of_net_pct": 9.20364158985846,
+    "pf_usd": 1.7271575391347105,
+    "net_r": 12.51191132584021
+   },
+   {
+    "row": 2,
+    "label": "BTC M10 EMA",
+    "trades": 120,
+    "win_pct": 56.666666666666664,
+    "net_usd": 7148.788316054759,
+    "share_of_net_pct": 11.910795519378201,
+    "pf_usd": 1.7034644687827867,
+    "net_r": 22.67406742022033
+   },
+   {
+    "row": 3,
+    "label": "BTC M5 candle lows / highs",
+    "trades": 184,
+    "win_pct": 57.065217391304344,
+    "net_usd": 7319.116300000101,
+    "share_of_net_pct": 12.194583722120859,
+    "pf_usd": 1.3908403504321822,
+    "net_r": 28.28807936150342
+   },
+   {
+    "row": 4,
+    "label": "BTC M5 higher-timeframe candle",
+    "trades": 196,
+    "win_pct": 46.93877551020408,
+    "net_usd": 12591.526799999947,
+    "share_of_net_pct": 20.97909384933886,
+    "pf_usd": 1.5039220612982958,
+    "net_r": 44.40260404467314
+   },
+   {
+    "row": 5,
+    "label": "Gold M10 ATR at entry",
+    "trades": 235,
+    "win_pct": 55.319148936170215,
+    "net_usd": 8904.425105578013,
+    "share_of_net_pct": 14.83591092101166,
+    "pf_usd": 1.3998591388205086,
+    "net_r": 33.40179869455651
+   },
+   {
+    "row": 6,
+    "label": "BTC M10 swing pivots",
+    "trades": 168,
+    "win_pct": 52.976190476190474,
+    "net_usd": 9539.692581863015,
+    "share_of_net_pct": 15.894347774310164,
+    "pf_usd": 1.657750630362118,
+    "net_r": 28.514591967378625
+   },
+   {
+    "row": 7,
+    "label": "BTC M5 SMA",
+    "trades": 241,
+    "win_pct": 32.780082987551864,
+    "net_usd": 6531.543899999995,
+    "share_of_net_pct": 10.882387389206622,
+    "pf_usd": 1.234874166673838,
+    "net_r": 30.87550962296831
+   },
+   {
+    "row": 8,
+    "label": "BTC M3 candle lows / highs",
+    "trades": 168,
+    "win_pct": 45.83333333333333,
+    "net_usd": 13.919100000071012,
+    "share_of_net_pct": 0.02319100057030602,
+    "pf_usd": 1.0007431554203743,
+    "net_r": 3.428666165332193
+   },
+   {
+    "row": 9,
+    "label": "BTC M2 Parabolic SAR",
+    "trades": 126,
+    "win_pct": 49.2063492063492,
+    "net_usd": 2446.419800000108,
+    "share_of_net_pct": 4.076048234204869,
+    "pf_usd": 1.1209438214514307,
+    "net_r": 13.168035536204084
+   }
+  ],
+  "symbols": {
+   "BTCUSD": {
+    "trades": 1338,
+    "net_usd": 51114.977497917935,
+    "median_lots": 1.02,
+    "min_lots": 0.11,
+    "max_lots": 7.33
+   },
+   "XAUUSD": {
+    "trades": 235,
+    "net_usd": 8904.425105578013,
+    "median_lots": 18.68,
+    "min_lots": 2.59,
+    "max_lots": 82.16
+   }
+  },
+  "drawdown_episodes": [
+   {
+    "pct": 21.722063496920025,
+    "usd": 7485.54710000008,
+    "peak_equity": 34460.57093545213,
+    "trough_equity": 26975.02383545205,
+    "peak_time": "2026-08-02 10:45:00",
+    "trough_time": "2026-08-26 12:08:00",
+    "recovered_time": "2026-09-16 17:03:00"
+   },
+   {
+    "pct": 18.287414342394367,
+    "usd": 5262.565300000002,
+    "peak_equity": 28776.978535452025,
+    "trough_equity": 23514.413235452022,
+    "peak_time": "2026-07-17 16:45:00",
+    "trough_time": "2026-07-22 14:44:00",
+    "recovered_time": "2026-07-28 12:58:00"
+   },
+   {
+    "pct": 16.626841145194486,
+    "usd": 8707.296896169864,
+    "peak_equity": 52368.918546421904,
+    "trough_equity": 43661.62165025204,
+    "peak_time": "2026-11-03 08:13:00",
+    "trough_time": "2026-11-14 14:32:00",
+    "recovered_time": "2026-11-25 13:30:00"
+   },
+   {
+    "pct": 14.62782242416234,
+    "usd": 6568.468799999937,
+    "peak_equity": 44903.94133545191,
+    "trough_equity": 38335.472535451976,
+    "peak_time": "2026-09-21 14:52:00",
+    "trough_time": "2026-10-04 08:17:00",
+    "recovered_time": "2026-10-11 18:50:00"
+   },
+   {
+    "pct": 13.275379873376089,
+    "usd": 3899.147100000013,
+    "peak_equity": 29371.265735452078,
+    "trough_equity": 25472.118635452065,
+    "peak_time": "2026-07-28 13:27:00",
+    "trough_time": "2026-07-28 16:09:00",
+    "recovered_time": "2026-07-28 16:40:00"
+   }
+  ],
+  "biggest_drop": {
+   "pct": 21.722063496920025,
+   "peak_equity": 34460.57093545213,
+   "trough_equity": 26975.02383545205,
+   "peak_time": "2026-08-02 10:45:00",
+   "trough_time": "2026-08-26 12:08:00",
+   "recovered_time": "2026-09-16 17:03:00",
+   "usd": 7485.54710000008
+  },
+  "days": {
+   "n": 214,
+   "losing": 110,
+   "winning": 99,
+   "worst_pct": -8.060031801202728,
+   "worst_day": "2026-08-02",
+   "worst_usd": -2727.305799999973,
+   "best_pct": 17.358694051077993,
+   "best_day": "2026-09-21",
+   "best_usd": 6613.727500000008
+  },
+  "trades": {
+   "n": 1573,
+   "win_pct": 51.2396694214876,
+   "pf_usd": 1.363729346809681,
+   "avg_win_usd": 279.19425036445136,
+   "avg_loss_usd": -215.13841354661255,
+   "longest_losing_streak": 15
+  },
+  "extremes": {
+   "note": "each record is ONE position: its dollars, R and share of the equity at entry belong together; the rankings differ because the lots differ",
+   "worst_by_usd": [
+    {
+     "rank": 1,
+     "key": "M10:atr:3",
+     "symbol": "XAUUSD",
+     "side": "short",
+     "entry_time": "2026-12-15 13:20:00.117000",
+     "exit_time": "2026-12-15 14:31:57.670000",
+     "lots": 82.16,
+     "usd": -765.7311999999836,
+     "r": -1.0774566473988094,
+     "pct_of_equity_at_entry": -1.0773621171896053,
+     "exit": "stop"
+    },
+    {
+     "rank": 2,
+     "key": "M5:htfcandle:1",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-12-14 16:25:00",
+     "exit_time": "2026-12-14 17:17:12",
+     "lots": 2.2,
+     "usd": -763.7079999999987,
+     "r": -1.0538874889948087,
+     "pct_of_equity_at_entry": -1.0496372112921326,
+     "exit": "stop"
+    },
+    {
+     "rank": 3,
+     "key": "M2:psar:1",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-07-10 14:48:00",
+     "exit_time": "2026-07-10 15:14:16",
+     "lots": 1.54,
+     "usd": -745.7450000000001,
+     "r": -2.999938049807987,
+     "pct_of_equity_at_entry": -2.9899829784128884,
+     "exit": "stop"
+    },
+    {
+     "rank": 4,
+     "key": "M5:candles:1",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-12-05 17:50:00",
+     "exit_time": "2026-12-05 19:22:24",
+     "lots": 0.43,
+     "usd": -701.3987999999985,
+     "r": -1.0649482920714484,
+     "pct_of_equity_at_entry": -1.048954454598312,
+     "exit": "stop"
+    },
+    {
+     "rank": 5,
+     "key": "M3:candles:1",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-12-05 17:39:00",
+     "exit_time": "2026-12-05 19:22:24",
+     "lots": 0.44,
+     "usd": -701.1179999999987,
+     "r": -1.0665876824835812,
+     "pct_of_equity_at_entry": -1.050041385654886,
+     "exit": "stop"
+    }
+   ],
+   "worst_by_r": [
+    {
+     "rank": 1,
+     "key": "M2:psar:1",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-07-10 14:48:00",
+     "exit_time": "2026-07-10 15:14:16",
+     "lots": 1.54,
+     "usd": -745.7450000000001,
+     "r": -2.999938049807987,
+     "pct_of_equity_at_entry": -2.9899829784128884,
+     "exit": "stop"
+    },
+    {
+     "rank": 2,
+     "key": "M3:candles:1",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-07-08 14:27:00",
+     "exit_time": "2026-07-08 14:43:35",
+     "lots": 1.8,
+     "usd": -361.0619999999937,
+     "r": -1.5416954884328307,
+     "pct_of_equity_at_entry": -1.5373066809233888,
+     "exit": "stop"
+    },
+    {
+     "rank": 3,
+     "key": "M5:candles:1",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-11-13 15:10:00",
+     "exit_time": "2026-11-13 15:30:22",
+     "lots": 1.25,
+     "usd": -596.4624999999978,
+     "r": -1.271571710280885,
+     "pct_of_equity_at_entry": -1.2666638678055664,
+     "exit": "stop"
+    },
+    {
+     "rank": 4,
+     "key": "M2:atr:1",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-10-15 14:38:00",
+     "exit_time": "2026-10-15 15:30:01",
+     "lots": 1.12,
+     "usd": -551.1743999999949,
+     "r": -1.2586511163968568,
+     "pct_of_equity_at_entry": -1.2561213745783264,
+     "exit": "stop"
+    },
+    {
+     "rank": 5,
+     "key": "M5:candles:3",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-07-18 07:00:00",
+     "exit_time": "2026-07-18 12:29:49",
+     "lots": 2.14,
+     "usd": -321.2353999999857,
+     "r": -1.254156571142113,
+     "pct_of_equity_at_entry": -1.2528315359788411,
+     "exit": "stop"
+    }
+   ],
+   "worst_by_pct_of_equity": [
+    {
+     "rank": 1,
+     "key": "M2:psar:1",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-07-10 14:48:00",
+     "exit_time": "2026-07-10 15:14:16",
+     "lots": 1.54,
+     "usd": -745.7450000000001,
+     "r": -2.999938049807987,
+     "pct_of_equity_at_entry": -2.9899829784128884,
+     "exit": "stop"
+    },
+    {
+     "rank": 2,
+     "key": "M3:candles:1",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-07-08 14:27:00",
+     "exit_time": "2026-07-08 14:43:35",
+     "lots": 1.8,
+     "usd": -361.0619999999937,
+     "r": -1.5416954884328307,
+     "pct_of_equity_at_entry": -1.5373066809233888,
+     "exit": "stop"
+    },
+    {
+     "rank": 3,
+     "key": "M5:candles:1",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-11-13 15:10:00",
+     "exit_time": "2026-11-13 15:30:22",
+     "lots": 1.25,
+     "usd": -596.4624999999978,
+     "r": -1.271571710280885,
+     "pct_of_equity_at_entry": -1.2666638678055664,
+     "exit": "stop"
+    },
+    {
+     "rank": 4,
+     "key": "M2:atr:1",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-10-15 14:38:00",
+     "exit_time": "2026-10-15 15:30:01",
+     "lots": 1.12,
+     "usd": -551.1743999999949,
+     "r": -1.2586511163968568,
+     "pct_of_equity_at_entry": -1.2561213745783264,
+     "exit": "stop"
+    },
+    {
+     "rank": 5,
+     "key": "M5:candles:3",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-07-18 07:00:00",
+     "exit_time": "2026-07-18 12:29:49",
+     "lots": 2.14,
+     "usd": -321.2353999999857,
+     "r": -1.254156571142113,
+     "pct_of_equity_at_entry": -1.2528315359788411,
+     "exit": "stop"
+    }
+   ],
+   "best_by_usd": [
+    {
+     "rank": 1,
+     "key": "M5:sma:4",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-12-06 10:00:00",
+     "exit_time": "2026-12-06 14:31:06",
+     "lots": 1.0,
+     "usd": 1903.3800000000047,
+     "r": 3.0090110029088333,
+     "pct_of_equity_at_entry": 3.000449740985211,
+     "exit": "target"
+    },
+    {
+     "rank": 2,
+     "key": "M2:psar:2",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-12-09 08:54:00",
+     "exit_time": "2026-12-09 09:08:48",
+     "lots": 2.2,
+     "usd": 1900.1619999999982,
+     "r": 3.005776927092408,
+     "pct_of_equity_at_entry": 2.993855177477381,
+     "exit": "target"
+    },
+    {
+     "rank": 3,
+     "key": "M10:pivots:1",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-12-05 11:40:00",
+     "exit_time": "2026-12-05 14:49:21",
+     "lots": 0.59,
+     "usd": 1728.351900000002,
+     "r": 3.047025171624736,
+     "pct_of_equity_at_entry": 2.998473671095272,
+     "exit": "target"
+    },
+    {
+     "rank": 4,
+     "key": "M5:sma:6",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-10-11 17:40:00",
+     "exit_time": "2026-10-11 18:56:55",
+     "lots": 2.88,
+     "usd": 1679.04,
+     "r": 3.8325006573758733,
+     "pct_of_equity_at_entry": 3.8193103755104056,
+     "exit": "target"
+    },
+    {
+     "rank": 5,
+     "key": "M2:psar:2",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-11-01 09:36:00",
+     "exit_time": "2026-11-01 10:49:50",
+     "lots": 4.65,
+     "usd": 1543.8000000000002,
+     "r": 3.096726051674099,
+     "pct_of_equity_at_entry": 3.0919255515050845,
+     "exit": "target"
+    }
+   ],
+   "best_by_r": [
+    {
+     "rank": 1,
+     "key": "M5:sma:6",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-10-11 17:40:00",
+     "exit_time": "2026-10-11 18:56:55",
+     "lots": 2.88,
+     "usd": 1679.04,
+     "r": 3.8325006573758733,
+     "pct_of_equity_at_entry": 3.8193103755104056,
+     "exit": "target"
+    },
+    {
+     "rank": 2,
+     "key": "M5:sma:6",
+     "symbol": "BTCUSD",
+     "side": "short",
+     "entry_time": "2026-06-01 13:00:00",
+     "exit_time": "2026-06-01 15:09:26",
+     "lots": 0.47000000000000003,
+     "usd": 380.23,
+     "r": 3.164606477859497,
+     "pct_of_equity_at_entry": 3.105091737155972,
+     "exit": "target"
+    },
+    {
+     "rank": 3,
+     "key": "M2:psar:1",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-07-02 15:30:00",
+     "exit_time": "2026-07-02 16:25:12",
+     "lots": 1.21,
+     "usd": 732.0378999999975,
+     "r": 3.130770026909447,
+     "pct_of_equity_at_entry": 3.1088080368289037,
+     "exit": "target"
+    },
+    {
+     "rank": 4,
+     "key": "M10:pivots:1",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-09-21 07:50:00",
+     "exit_time": "2026-09-21 11:32:33",
+     "lots": 1.22,
+     "usd": 1184.9981999999973,
+     "r": 3.127809621948774,
+     "pct_of_equity_at_entry": 3.1102008972819117,
+     "exit": "target"
+    },
+    {
+     "rank": 5,
+     "key": "M5:sma:3",
+     "symbol": "BTCUSD",
+     "side": "long",
+     "entry_time": "2026-06-25 07:00:00",
+     "exit_time": "2026-06-25 08:07:48",
+     "lots": 0.7000000000000001,
+     "usd": 585.4379999999976,
+     "r": 3.1123102113724057,
+     "pct_of_equity_at_entry": 3.09973527046278,
+     "exit": "target"
+    }
+   ]
+  },
+  "entries": {
+   "n": 1031,
+   "single_preset": {
+    "n": 745,
+    "net_usd": 6374.813700148252
+   },
+   "shared_by_several_presets": {
+    "n": 286,
+    "net_usd": 53644.5889033477
+   },
+   "most_presets_in_one_entry": 8
+  },
+  "weekend": {
+   "entries": 321,
+   "share_of_trades_pct": 20.406865861411315,
+   "net_usd": 20614.585034191583,
+   "share_of_net_pct": 34.34653485369887,
+   "by_symbol": {
+    "BTCUSD": {
+     "entries": 321,
+     "net_usd": 20614.585034191583
+    },
+    "XAUUSD": {
+     "entries": 0,
+     "net_usd": 0.0
+    }
+   },
+   "best_days": [
+    {
+     "date": "2026-12-05",
+     "entries": 16,
+     "net_usd": 5820.147600000002
+    },
+    {
+     "date": "2026-11-28",
+     "entries": 14,
+     "net_usd": 5466.925099999988
+    },
+    {
+     "date": "2026-11-14",
+     "entries": 19,
+     "net_usd": 2944.7717999999113
+    },
+    {
+     "date": "2026-10-24",
+     "entries": 16,
+     "net_usd": 2730.1601000000405
+    },
+    {
+     "date": "2026-11-21",
+     "entries": 3,
+     "net_usd": 2711.7564000000093
+    }
+   ],
+   "top3_days_net_usd": 14231.844499999901
+  },
+  "weekday": {
+   "entries": 1252,
+   "net_usd": 39404.81756930437,
+   "by_symbol": {
+    "BTCUSD": {
+     "entries": 1017,
+     "net_usd": 30500.39246372636
+    },
+    "XAUUSD": {
+     "entries": 235,
+     "net_usd": 8904.425105578013
+    }
+   }
+  },
+  "start": "2026-05-16 04:01:00",
+  "end": "2026-12-15 23:01:00",
+  "matches_summary_json": null
+ },
+ "new_month_two_ways": {
+  "note": "the same trades once on a fresh account on 14 Nov (separate run) and once inside the 16 May run, whose account had grown by then: same signals, larger lots",
+  "trades": 243,
+  "separate_run": {
+   "net_usd": 4725.8991171616435,
+   "return_pct": 47.25899117161643,
+   "median_lots": {
+    "BTCUSD": 0.27,
+    "XAUUSD": 7.460000000000001
+   },
+   "mean_equity_at_entry": 11875.346604745648
+  },
+  "inside_16_may_run": {
+   "equity_before": 47387.457986526155,
+   "equity_before_time": "2026-11-14 00:00:00",
+   "result_on_equity_usd": 22631.94461696987,
+   "result_on_equity_pct": 47.75935569999321,
+   "closed_balance_before": 46967.656786526095,
+   "closed_result_usd": 23051.74581696993,
+   "closed_result_pct": 49.08004229749636,
+   "trades_entered": 243,
+   "their_net_usd": 22604.04355324383,
+   "median_lots": {
+    "BTCUSD": 1.29,
+    "XAUUSD": 35.36
+   },
+   "mean_equity_at_entry": 56329.46165953162
+  },
+  "lot_ratio": 4.743395164316395
+ }
+}
