@@ -1,0 +1,4 @@
+# Keep the MQL5 sources byte for byte in every checkout (no line-ending conversion on Windows):
+# the sha256 values in AGENTS.md are those of the files with LF line endings.
+*.mq5 -text
+*.mqh -text
