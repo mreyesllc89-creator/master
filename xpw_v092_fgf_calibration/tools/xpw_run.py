@@ -1,4 +1,9 @@
-"""Glue: parameter dict -> backtest run with caching of indicator/FGF stages."""
+"""Glue: parameter dict -> backtest run with caching of indicator/FGF stages.
+
+Data source: XPW_SOURCE=broker (or Market(..., source="broker")) uses the broker's own MT5 history
+imported by xpw_mt5_import.py, with its per-minute spread and the costs in data/broker/<SYMBOL>_spec.json.
+The default "binance" source is the proxy data used for calibration runs 1 and 2."""
+import json, os
 import numpy as np
 import xpw_data, xpw_engine as E
 
@@ -47,20 +52,30 @@ FGF_KEYS = ("fgfOn", "fgfTf", "fgfLvMode", "fgfLast", "fgfMinutes", "fgfBars", "
 class Market:
     """Holds resampled bars for one symbol at every timeframe needed."""
 
-    def __init__(self, symbol, start=None, end=None):
+    def __init__(self, symbol, start=None, end=None, source=None):
         self.symbol = symbol
-        self.spec = SYMBOLS[symbol]
-        t, o, h, l, c = xpw_data.load_1m(self.spec["data"])
-        if self.spec["gold"]:
-            m = xpw_data.gold_session_mask(t)
-            t, o, h, l, c = t[m], o[m], h[m], l[m], c[m]
+        self.source = source or os.environ.get("XPW_SOURCE", "binance")
+        if self.source == "broker":
+            self.spec = broker_spec(symbol)
+            t, o, h, l, c, spread = xpw_data.load_broker(symbol)
+            msp = spread / self.spec["tick"]            # broker spread of each minute, in ticks
+            self.offset = 0                              # broker history is already on the server clock
+        else:
+            self.spec = SYMBOLS[symbol]
+            t, o, h, l, c = xpw_data.load_1m(self.spec["data"])
+            msp = np.full(len(t), float(self.spec["spreadPts"]))
+            self.offset = xpw_data.SERVER_OFFSET_SEC
+            if self.spec["gold"]:
+                m = xpw_data.gold_session_mask(t)
+                t, o, h, l, c, msp = t[m], o[m], h[m], l[m], c[m], msp[m]
         if start is not None:
             m = t >= start
-            t, o, h, l, c = t[m], o[m], h[m], l[m], c[m]
+            t, o, h, l, c, msp = t[m], o[m], h[m], l[m], c[m], msp[m]
         if end is not None:
             m = t < end
-            t, o, h, l, c = t[m], o[m], h[m], l[m], c[m]
+            t, o, h, l, c, msp = t[m], o[m], h[m], l[m], c[m], msp[m]
         self.m1 = (t, o, h, l, c)
+        self.msp = np.ascontiguousarray(msp, dtype=np.float64)
         self._bars = {}
         self._tdi = {}
         self._ind = {}
@@ -69,7 +84,7 @@ class Market:
 
     def bars(self, minutes):
         if minutes not in self._bars:
-            self._bars[minutes] = xpw_data.resample(*self.m1, minutes)
+            self._bars[minutes] = xpw_data.resample(*self.m1, minutes, offset=self.offset)
         return self._bars[minutes][:5]
 
     def subranges(self, minutes):
@@ -164,10 +179,27 @@ class Market:
                          int(p["ExitUnit"]), float(p["SlPts"]), float(p["TpPts"]), float(p["SlAtrM"]), float(p["TpR"]), bool(p["TrailOn"]),
                          float(p["TrActPts"]), float(p["TrDisPts"]), float(p["TrActAtr"]), float(p["TrDisAtr"]), int(p["TimeStop"]), int(p["TurnHold"]),
                          bool(p["LossRevOn"]), int(p["LossRevWhat"]), int(p["LossRevMax"]), bool(p["LossRevTiny"]), float(p["LossRevTinyPts"]),
-                         s["tick"], s["spreadPts"] * cost_mult, s["spreadPct"] * cost_mult, s["commPts"] * cost_mult, s["commPct"] * cost_mult, 400000)
+                         s["tick"], self.msp, float(cost_mult), s["spreadPct"] * cost_mult, s["commPts"] * cost_mult, s["commPct"] * cost_mult, 400000)
         nt, ei, xi, side, epx, xpx, pnl, reason, kind, equity = res
         return dict(n=nt, entry_i=ei, exit_i=xi, side=side, entry_px=epx, exit_px=xpx, pnl=pnl, reason=reason, kind=kind,
                     equity=equity, time=bt)
+
+
+def broker_spec(symbol):
+    """Costs and sizes for the broker source, from data/broker/<SYMBOL>_spec.json (see xpw_mt5_import.py).
+    Profit is reported in USD per 0.01 lot, as for the proxy source."""
+    path = os.path.join(xpw_data.BROKER_DIR, f"{symbol}_spec.json")
+    j = json.load(open(path))
+    missing = [k for k in ("tick_size", "contract_size", "commission_per_lot_round_trip", "account_currency") if j.get(k) is None]
+    if missing:
+        raise ValueError(f"{path}: fill in {', '.join(missing)}")
+    to_usd = {"USD": 1.0, "USC": 0.01}[j["account_currency"]]
+    usd_per_unit = float(j["contract_size"]) * 0.01                     # USD per 1.0 price move per 0.01 lot
+    comm_usd = float(j["commission_per_lot_round_trip"]) * to_usd / 100.0  # per 0.01 lot
+    tick = float(j["tick_size"])
+    return dict(data=f"broker:{symbol}", gold=False, tick=tick, spreadPts=0.0, spreadPct=0.0,
+                commPts=comm_usd / usd_per_unit / tick, commPct=float(j.get("commission_percent_round_trip", 0.0)) / 100.0,
+                usd_per_unit=usd_per_unit, lot_desc=f"0.01 lot = {usd_per_unit:g} units of {symbol}", broker=j)
 
 
 def metrics(r, t_lo=None, t_hi=None):

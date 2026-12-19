@@ -27,3 +27,21 @@ and a check on 12 days of data published after run 1.
 - `run2_20261113/TOP20.md` and `top20/` - ten gold and ten BTC presets across timeframes.
 - `run2_20261113/presets/` - up to three presets per symbol and timeframe.
 - `run2_20261113/data/` - tables, including how the run-1 presets did on the unseen days.
+
+## Using your broker's own data (closest to real trading)
+
+Runs 1 and 2 used Binance data as a stand-in (PAX Gold for XAUUSD). The tools now also read your
+broker's MetaTrader 5 history, with the broker's real spread for every minute and its own costs.
+
+1. In MT5 on your broker (demo is fine): View > Symbols (Ctrl+U), pick `XAUUSD-ECNc` / `BTCUSD.c`.
+   - Ticks tab: set the dates, Request, Export Ticks (best).
+   - Bars tab: M1, set the dates, Request, Export Bars (smaller; one spread value per minute).
+2. Import: `python3 tools/xpw_mt5_import.py XAUUSD <exported files...> --point 0.01`
+   This writes `data/broker/XAUUSD_1m.npz`, an import summary, and `XAUUSD_spec.json`.
+3. Fill in `data/broker/XAUUSD_spec.json` from Market Watch > right-click > Specification:
+   contract size, commission per lot (open plus close) and the account currency (USD or USC).
+4. Run any tool with `XPW_SOURCE=broker` to use the broker data.
+
+`tools/test_broker_import.py` tests the import and the broker source on synthetic MT5-format files.
+Swaps are recorded in the spec file but not modeled yet. The search windows were set for the
+Binance history and will be adapted to whatever span your broker's history covers.

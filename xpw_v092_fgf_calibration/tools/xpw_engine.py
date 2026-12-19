@@ -511,6 +511,7 @@ def fgf_permissions(ct, cc, cperiod, ft, fperiod, armedAtA, armedBarA, armedPric
 # --------------------------------------------------------------------------
 @njit(cache=True)
 def _half_spread(price, spreadPts, spreadPct, tick):
+    """Half of the bid/ask spread in price units: spreadPts ticks, or spreadPct of the price if larger."""
     s = spreadPts * tick
     if spreadPct * price > s: s = spreadPct * price
     return s * 0.5
@@ -525,7 +526,10 @@ def simulate(o, h, l, c, sub_start, sub_end, so, sh, sl_, sc,
              contEntry, contStopBuf, contStopBars, exitUnit, slPts, tpPts, slAtrM, tpR, trailOn,
              trActPts, trDisPts, trActAtr, trDisAtr, timeStop, turnHold,
              lossRevOn, lossRevWhat, lossRevMax, lossRevTiny, lossRevTinyPts,
-             tick, spreadPts, spreadPct, commPts, commPct, maxTrades):
+             tick, msp, spreadMult, spreadPct, commPts, commPct, maxTrades):
+    """msp: spread of each 1-minute bar in ticks (constant for proxy data, the broker's own spread for
+    MT5 exports); spreadMult scales it (2.0 = doubled-cost stress); spreadPct is a spread floor as a
+    fraction of price, already scaled by the caller."""
     n = len(c)
     tEntryI = np.zeros(maxTrades, np.int64); tExitI = np.zeros(maxTrades, np.int64)
     tSide = np.zeros(maxTrades, np.int64); tEntryPx = np.zeros(maxTrades); tExitPx = np.zeros(maxTrades)
@@ -553,7 +557,7 @@ def simulate(o, h, l, c, sub_start, sub_end, so, sh, sl_, sc,
         enteredThisBar = False
         k0 = sub_start[i]; k1 = sub_end[i]
         px_o = o[i]
-        half = _half_spread(px_o, spreadPts, spreadPct, tick)
+        half = _half_spread(px_o, msp[k0] * spreadMult, spreadPct, tick)
         comm = commPts * tick + commPct * px_o
         # ---- pending market orders from the previous close fill at the chart open
         if qClose and pos != 0:
@@ -594,7 +598,7 @@ def simulate(o, h, l, c, sub_start, sub_end, so, sh, sl_, sc,
             qEntrySide = 0
         # ---- sub-bar loop: stop fills and exit management
         for k in range(k0, k1):
-            hk = _half_spread(so[k], spreadPts, spreadPct, tick)
+            hk = _half_spread(so[k], msp[k] * spreadMult, spreadPct, tick)
             ck = commPts * tick + commPct * so[k]
             filledNow = False
             if pendL or pendS:
@@ -768,7 +772,7 @@ def simulate(o, h, l, c, sub_start, sub_end, so, sh, sl_, sc,
                     qEntrySide = side; qEntryKind = 4 if tiny else 3
                     lossRevChain += 1
     if pos != 0:
-        half = _half_spread(c[n - 1], spreadPts, spreadPct, tick)
+        half = _half_spread(c[n - 1], msp[len(msp) - 1] * spreadMult, spreadPct, tick)
         ex = c[n - 1] - half if pos > 0 else c[n - 1] + half
         pnl = (ex - entryPx) * pos - (commPts * tick + commPct * c[n - 1])
         if nt < maxTrades:

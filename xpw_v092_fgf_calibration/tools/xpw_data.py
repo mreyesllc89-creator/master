@@ -1,7 +1,11 @@
-"""Load Binance Vision monthly 1m klines into numpy arrays and resample.
+"""Load 1-minute history and resample it.
 
-Server clock: timestamps are shifted by SERVER_OFFSET_SEC so that H1/H4 bar
-boundaries mimic an EET (UTC+2) MetaTrader server.
+Two sources:
+  * Binance Vision monthly 1m klines (proxy data). Timestamps are UTC and are shifted by
+    SERVER_OFFSET_SEC so that H1/H4 bar boundaries mimic an EET (UTC+2) MetaTrader server.
+  * The broker's own MetaTrader 5 history, converted by xpw_mt5_import.py into
+    data/broker/<SYMBOL>_1m.npz. Those timestamps are already on the broker's server clock
+    (offset 0) and carry the broker's spread for every minute.
 """
 import glob, io, os, zipfile
 import numpy as np
@@ -50,10 +54,19 @@ def gold_session_mask(t_utc):
     return keep
 
 
-def resample(t, o, h, l, c, minutes):
+BROKER_DIR = os.environ.get("XPW_BROKER_DIR") or os.path.join(DATA_DIR, "broker")
+
+
+def load_broker(symbol):
+    """Broker 1m bars written by xpw_mt5_import.py: server-clock times, bid OHLC, spread in price units."""
+    z = np.load(os.path.join(BROKER_DIR, f"{symbol}_1m.npz"))
+    return z["t"], z["o"], z["h"], z["l"], z["c"], z["spread"]
+
+
+def resample(t, o, h, l, c, minutes, offset=SERVER_OFFSET_SEC):
     """Resample 1m bars (already session-filtered) to `minutes` bars aligned to
     the server clock. Returns server-clock bar open time (seconds)."""
-    ts = t + SERVER_OFFSET_SEC
+    ts = t + offset
     key = ts // (minutes * 60)
     # boundaries where key changes
     idx = np.flatnonzero(np.diff(key)) + 1
