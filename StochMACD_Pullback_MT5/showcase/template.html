@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold pullback entry</title>
+<meta name="claude:search" content="A visual overview of a gold one-minute pullback entry for MetaTrader 5: price returns to the 20-period average inside a trend while the Stochastic turns out of its zone and MACD rolls over. A large trading chart switches between six real example setups shown as thumbnails, followed by the entry steps drawn as small diagrams and bars of results by quarter. Also called a strategy one-pager or trade setup showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3d5a66,#9fc3d0);--card:light-dark(#ffffff,#0b3342);--pane:#06222e;--paneink:#dff1f7;--grid:#1c4352;--pink:#ff2e7e;--up:#35d4a7;--dn:#ff2e7e;--ma:#c4a6ff;--band:#6f97a6;--macd:#2f6bff;--ice:#8fd3ff;--deep:light-dark(#06222e,#0b3342)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);max-width:16ch}
+h2{font-size:clamp(28px,3.6vw,40px);max-width:22ch}
+h3{font-size:19px;font-weight:600;line-height:1.2}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;max-width:62ch;color:var(--soft);margin-top:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:end}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;border-radius:14px;overflow:hidden}
+@media(max-width:560px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fig{background:var(--card);padding:14px 14px 12px}
+.fig b{display:block;font:600 clamp(26px,3vw,34px)/1 "Space Grotesk",sans-serif}
+.fig span{display:block;font-size:13px;color:var(--soft);margin-top:6px;line-height:1.35}
+.fig.hot{background:var(--pink);color:#fff}.fig.hot span{color:#ffe3ee}
+.note{font-size:13px;color:var(--soft);margin-top:10px;max-width:80ch}
+.stage{margin-top:28px;background:var(--pane);color:var(--paneink);border-radius:18px;overflow:hidden}
+.stagehead{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;padding:16px 18px 0}
+.stagehead h3{font-size:20px}
+.stagehead p{font-size:14px;color:#9fc3d0}
+#big{display:block;width:100%;height:clamp(420px,58vw,600px)}
+.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:900px){.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.thumb{all:unset;cursor:pointer;background:var(--pane);color:var(--paneink);border-radius:12px;padding:10px 10px 8px;display:block;outline:2px solid transparent;transition:outline-color .15s}
+.thumb:focus-visible{outline-color:var(--ice)}
+.thumb[aria-pressed=true]{outline-color:var(--pink)}
+.thumb svg{display:block;width:100%;height:56px}
+.thumb b{display:block;font:600 14px/1.2 "Space Grotesk",sans-serif;margin-top:6px}
+.thumb span{display:block;font-size:13px;color:#9fc3d0}
+.dark{background:var(--deep);color:#dff1f7}
+.dark .lede{color:#9fc3d0}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:#0e3a4a;border-radius:14px;padding:16px}
+.step svg{display:block;width:100%;height:84px;margin-bottom:12px}
+.step p{font-size:15px;color:#bcd9e3;margin-top:6px}
+.step.skip{background:var(--pink);color:#fff}.step.skip p{color:#ffe3ee}
+.mirror{margin-top:16px;font-size:15px;color:#9fc3d0}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start;margin-top:8px}
+@media(max-width:860px){.res{grid-template-columns:minmax(0,1fr)}}
+.rows{display:grid;gap:10px;margin-top:6px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.2em;gap:12px;align-items:center;font-size:15px}
+.bar{height:30px;background:var(--card);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:8px}
+.row.best .bar i{background:var(--pink)}
+.row small{font-size:13px;color:var(--soft)}
+.side{display:grid;gap:14px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pill{background:var(--card);border-radius:14px;padding:16px}
+.pill b{display:block;font:600 34px/1 "Space Grotesk",sans-serif}
+.pill span{font-size:14px;color:var(--soft)}
+.status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+@media(max-width:860px){.status{grid-template-columns:minmax(0,1fr)}}
+.st{background:var(--bg);border-radius:14px;padding:18px}
+.st em{font-style:normal;font-size:13px;font-weight:600;display:inline-block;padding:3px 10px;border-radius:99px;background:var(--ink);color:var(--bg);margin-bottom:10px}
+.st.next em{background:var(--pink);color:#fff}
+.st p{font-size:15px;color:var(--soft);margin-top:6px}
+footer{font-size:13px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+ <div class="top">
+  <div>
+   <h1>Gold one-minute pullback entry</h1>
+   <p class="lede">Sells the rally back into the 20-period average in a downtrend, and buys the dip in an uptrend, at the moment the Stochastic turns out of its zone and MACD rolls over. Built for MetaTrader 5 from the trader's own chart.</p>
+  </div>
+  <div>
+   <div class="figs" id="figs"></div>
+   <p class="note">Entry test on 18 months of real gold ticks, January 2017 to June 2018, with the spread paid. The exit is a placeholder and there is no stop loss yet, so these figures show where the entry points, not a trading record.</p>
+  </div>
+ </div>
+
+ <div class="stage">
+  <div class="stagehead"><h3 id="sh">Example setup</h3><p id="sp"></p></div>
+  <svg id="big" role="img" aria-label="Candlestick chart of the selected setup with indicators"></svg>
+ </div>
+ <div class="thumbs" id="thumbs" role="group" aria-label="Choose an example setup"></div>
+ <p class="note">Six setups picked at random from 2018 by the test, wins and losses alike. Price move shown without spread.</p>
+</div>
+</section>
+
+<section class="band dark">
+<div class="wrap">
+ <h2>Four things line up, one thing stops it</h2>
+ <p class="lede">Every condition is read on the bar that just closed. The order goes out on the first tick of the next bar, two positions at a time, as on the trader's charts.</p>
+ <div class="steps" id="steps"></div>
+ <p class="mirror">Shown for a sell. The buy is the exact mirror: rising average, dip to it, Stochastic back above 20, MACD turning up, and a higher low.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+ <h2 id="rh">Every quarter closed positive</h2>
+ <p class="lede">Total price move per quarter with the placeholder exit, closing when the Stochastic reaches the opposite zone. Win rate beside each bar.</p>
+ <div class="res">
+  <div class="rows" id="rows"></div>
+  <div class="side">
+   <div class="split" id="split"></div>
+   <div class="pill"><b id="mv"></b><span>Median move in the 30 minutes after entry: the best point in the trade's favour, then the worst point against it.</span></div>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" style="background:var(--card)">
+<div class="wrap">
+ <h2>Where the build stands</h2>
+ <div class="status">
+  <div class="st"><em>Done</em><h3>MT5 expert advisor</h3><p>All chart settings are inputs: MA 20, Bollinger 20/2, Stochastic 7,1,7 with 80 and 20, MACD 12,26,1, RSI 12. Longs and shorts can be switched on and off.</p></div>
+  <div class="st"><em>Done</em><h3>Independent check</h3><p>The same entry rebuilt in Python and run on 494,000 one-minute gold bars to count setups and measure what price did next.</p></div>
+  <div class="st next"><em>Next</em><h3>Compile, test, then exits</h3><p>Compile in MetaEditor and run the Strategy Tester on the broker's own XAUUSD feed. Then set the stop loss and the exit at the next support or resistance.</p></div>
+ </div>
+ <footer style="margin-top:22px">Gold traded near $1,280 in the test window, about a third of today's price, so dollar moves today are larger. Past behaviour does not guarantee future results.</footer>
+</div>
+</section>
+
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const S = D.summary, EX = D.examples;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
+const NS = 'http://www.w3.org/2000/svg';
+
+// key figures
+const pos = S.quarters.filter(q => q.tot > 0).length;
+document.getElementById('figs').innerHTML = [
+  [S.per_day, 'setups a day', 'hot'],
+  [S.win_s + '%', 'of sells closed positive', ''],
+  [S.win_l + '%', 'of buys closed positive', ''],
+  [pos + ' of ' + S.quarters.length, 'quarters positive', '']
+].map(([b, s, c]) => `<div class="fig ${c}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+document.getElementById('rh').textContent = pos === S.quarters.length ? 'Every quarter closed positive' : pos + ' of ' + S.quarters.length + ' quarters closed positive';
+
+// quarters
+const mx = Math.max(...S.quarters.map(q => Math.abs(q.tot)));
+const best = S.quarters.reduce((a, q) => q.tot > a.tot ? q : a, S.quarters[0]);
+document.getElementById('rows').innerHTML = S.quarters.map(q =>
+  `<div class="row${q === best ? ' best' : ''}"><span>${esc(q.q)}<br><small>${esc(q.n)} trades</small></span><div class="bar"><i style="width:${(Math.abs(q.tot) / mx * 100).toFixed(1)}%"></i></div><span><b>+$${esc(q.tot.toFixed(0))}</b><br><small>${esc(q.win)}% won</small></span></div>`).join('');
+document.getElementById('split').innerHTML =
+  `<div class="pill"><b>${esc(S.short.toLocaleString('en-US'))}</b><span>sells</span></div><div class="pill"><b>${esc(S.long.toLocaleString('en-US'))}</b><span>buys</span></div>`;
+document.getElementById('mv').textContent = '+$' + S.mfe30.toFixed(2) + ' / −$' + S.mae30.toFixed(2);
+
+// step glyphs, 160 x 84 viewBox
+const P = '#ff2e7e', I = '#8fd3ff', W = '#dff1f7', G = '#c4a6ff', M = '#2f6bff';
+const glyph = {
+  trend: `<polyline points="6,14 40,26 62,20 96,40 120,34 154,62" fill="none" stroke="${G}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M146 50 l10 13 -16 1z" fill="${G}"/>`,
+  pull: `<path d="M6 22 C50 34 80 52 154 66" fill="none" stroke="${G}" stroke-width="4"/>${[[22,40,56],[40,30,48],[58,26,42],[76,30,44],[94,40,54]].map(([x,a,b],k)=>`<line x1="${x}" x2="${x}" y1="${a-6}" y2="${b+6}" stroke="${W}" stroke-width="2"/><rect x="${x-6}" y="${a}" width="12" height="${b-a}" rx="2" fill="${k<3?'#35d4a7':P}"/>`).join('')}<circle cx="58" cy="20" r="7" fill="none" stroke="${I}" stroke-width="3"/>`,
+  stoch: `<line x1="4" x2="156" y1="22" y2="22" stroke="${W}" stroke-dasharray="5 5" opacity=".6"/><text x="150" y="16" fill="${W}" font-size="12" text-anchor="end">80</text><path d="M6 70 C30 70 40 6 70 8 C88 10 92 30 110 44 C126 56 140 62 156 64" fill="none" stroke="${P}" stroke-width="4"/><circle cx="96" cy="22" r="6" fill="${I}"/>`,
+  macd: [10,26,42,58,74,90,106,122,138].map((x,k)=>{const h=[14,24,34,40,34,24,14,6,0][k];return `<rect x="${x}" y="${54-h}" width="12" height="${h}" fill="${M}" opacity="${k>3?1:.55}"/>`}).join('') + `<line x1="4" x2="156" y1="54" y2="54" stroke="${W}" opacity=".6"/><path d="M80 10 l12 0 -6 9z" fill="${P}"/>`,
+  skip: `<polyline points="6,60 40,36 66,48 100,22 128,34 154,6" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><line x1="4" x2="156" y1="22" y2="22" stroke="#fff" stroke-dasharray="5 5"/><circle cx="154" cy="6" r="6" fill="#fff"/>`
+};
+const steps = [
+  ['trend', 'Trend is down', 'The 20-period average is lower than it was 10 bars ago.', ''],
+  ['pull', 'Price rallies into the average', 'A high touched the 20 average within the last 5 bars.', ''],
+  ['stoch', 'Stochastic turns from 80', 'Stochastic 7,1,7 was at or above 80 and has just closed below it.', ''],
+  ['macd', 'MACD rolls over', 'MACD 12,26,1 is lower than on the bar before, and RSI 12 is falling.', ''],
+  ['skip', 'Skip if the high breaks', 'If the rally beats the previous high of the last hour, the trend may be turning. No trade.', 'skip']
+];
+document.getElementById('steps').innerHTML = steps.map(([g, h, p, c]) =>
+  `<div class="step ${c}"><svg viewBox="0 0 160 84" aria-hidden="true">${glyph[g]}</svg><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+// helpers
+const el = (n, a, kids) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (kids) e.textContent = kids; return e; };
+const path = (vals, x, y) => { let d = '', on = false; vals.forEach((v, i) => { if (v == null) { on = false; return; } d += (on ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); on = true; }); return d; };
+const ext = arrs => { let lo = Infinity, hi = -Infinity; for (const a of arrs) for (const v of a) if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } return [lo, hi]; };
+
+// big chart
+const big = document.getElementById('big');
+let cur = 0;
+function draw() {
+  const d = EX[cur], w = big.clientWidth, h = big.clientHeight;
+  if (!w || !h) return;
+  big.replaceChildren();
+  big.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  const n = d.c.length, L = 12, R = 64, pw = w - L - R;
+  const x = i => L + (i + 0.5) * pw / n, bw = Math.max(1.5, pw / n * 0.62);
+  const p1 = [34, h * 0.56], p2 = [h * 0.61, h * 0.83], p3 = [h * 0.87, h - 26];
+  const [lo, hi] = ext([d.l, d.h, d.bl, d.bu]), pad = (hi - lo) * 0.08;
+  const yP = v => p1[0] + (hi + pad - v) / (hi - lo + 2 * pad) * (p1[1] - p1[0]);
+  const yS = v => p2[0] + (100 - v) / 100 * (p2[1] - p2[0]);
+  const yR = v => p3[0] + (100 - v) / 100 * (p3[1] - p3[0]);
+  const g = (a) => big.appendChild(el('g', a || {}));
+  const txt = (gg, xx, yy, s, a) => gg.appendChild(el('text', Object.assign({x: xx, y: yy, fill: '#9fc3d0', 'font-size': 13, 'font-family': 'Inter,sans-serif'}, a || {}), s));
+  // hold region
+  const hold = g();
+  hold.appendChild(el('rect', {x: x(d.e) - pw / n / 2, y: p1[0] - 8, width: x(d.x) - x(d.e) + pw / n, height: p3[1] - p1[0] + 8, fill: d.pnl >= 0 ? '#35d4a7' : '#ff2e7e', opacity: .08}));
+  // grid + price axis
+  const ax = g();
+  for (let k = 0; k <= 4; k++) { const v = lo - pad + (hi - lo + 2 * pad) * k / 4, yy = yP(v); if (yy < p1[0] + 6 || yy > p1[1] - 2) continue;
+    ax.appendChild(el('line', {x1: L, x2: L + pw, y1: yy, y2: yy, stroke: '#1c4352'})); txt(ax, w - R + 8, yy + 4, v.toFixed(2)); }
+  [[80, '80'], [20, '20']].forEach(([v, s]) => { ax.appendChild(el('line', {x1: L, x2: L + pw, y1: yS(v), y2: yS(v), stroke: '#6f97a6', 'stroke-dasharray': '5 5'})); txt(ax, w - R + 8, yS(v) + 4, s); });
+  ax.appendChild(el('line', {x1: L, x2: L + pw, y1: yR(50), y2: yR(50), stroke: '#1c4352', 'stroke-dasharray': '4 4'})); txt(ax, w - R + 8, yR(50) + 4, '50');
+  // bollinger + ma
+  const bands = g({fill: 'none', 'stroke-width': 1.2});
+  bands.appendChild(el('path', {d: path(d.bu, x, yP), stroke: '#6f97a6', 'stroke-dasharray': '4 4'}));
+  bands.appendChild(el('path', {d: path(d.bl, x, yP), stroke: '#6f97a6', 'stroke-dasharray': '4 4'}));
+  // candles
+  const cs = g();
+  for (let i = 0; i < n; i++) { const up = d.c[i] >= d.o[i], col = up ? '#35d4a7' : '#ff2e7e';
+    cs.appendChild(el('line', {x1: x(i), x2: x(i), y1: yP(d.h[i]), y2: yP(d.l[i]), stroke: col, 'stroke-width': 1}));
+    const top = yP(Math.max(d.o[i], d.c[i])), bot = yP(Math.min(d.o[i], d.c[i]));
+    cs.appendChild(el('rect', {x: x(i) - bw / 2, y: top, width: bw, height: Math.max(1, bot - top), fill: col})); }
+  g().appendChild(el('path', {d: path(d.ma, x, yP), stroke: '#c4a6ff', 'stroke-width': 2.6, fill: 'none'}));
+  // macd bars behind stochastic, own scale around the pane middle
+  const mm = Math.max(...d.md.filter(v => v != null).map(Math.abs)) || 1, mid = yS(50), half = (p2[1] - p2[0]) / 2;
+  const mb = g();
+  d.md.forEach((v, i) => { if (v == null) return; const yy = mid - v / mm * half * 0.95; mb.appendChild(el('rect', {x: x(i) - bw / 2, y: Math.min(yy, mid), width: bw, height: Math.max(1, Math.abs(yy - mid)), fill: '#2f6bff', opacity: .85})); });
+  g().appendChild(el('path', {d: path(d.st, x, yS), stroke: '#ff2e7e', 'stroke-width': 2.6, fill: 'none'}));
+  g().appendChild(el('path', {d: path(d.rsi, x, yR), stroke: '#8fd3ff', 'stroke-width': 1.8, fill: 'none'}));
+  // entry / exit
+  const sh = d.side === 'short', mk = g();
+  const ex = x(d.e), xx = x(d.x), ey = yP(d.ep), xy = yP(d.xp);
+  mk.appendChild(el('line', {x1: ex, x2: ex, y1: p1[0] - 8, y2: p3[1], stroke: '#dff1f7', opacity: .35}));
+  mk.appendChild(el('line', {x1: ex, x2: xx, y1: ey, y2: xy, stroke: '#dff1f7', 'stroke-width': 1.5, 'stroke-dasharray': '6 4'}));
+  const tri = (cx, cy, down, col) => mk.appendChild(el('path', {d: down ? `M${cx - 9} ${cy - 18}h18l-9 14z` : `M${cx - 9} ${cy + 18}h18l-9 -14z`, fill: col}));
+  const eh = sh ? yP(d.h[d.e]) - 4 : yP(d.l[d.e]) + 4;
+  tri(ex, eh, sh, sh ? '#ff2e7e' : '#35d4a7');
+  const lab = (cx, cy, s, anchor) => { const t = txt(mk, cx, cy, s, {fill: '#dff1f7', 'font-weight': 600, 'text-anchor': anchor}); };
+  lab(ex, sh ? eh - 24 : eh + 34, (sh ? 'Sell ' : 'Buy ') + d.ep.toFixed(2), ex > w * 0.7 ? 'end' : 'middle');
+  mk.appendChild(el('circle', {cx: xx, cy: xy, r: 6, fill: '#dff1f7'}));
+  lab(Math.min(xx, w - R - 4), sh ? xy + 26 : xy - 14, 'Exit ' + d.xp.toFixed(2), xx > w * 0.7 ? 'end' : 'middle');
+  // stochastic cross marker
+  mk.appendChild(el('circle', {cx: x(d.e - 1), cy: yS(d.st[d.e - 1]), r: 5, fill: 'none', stroke: '#dff1f7', 'stroke-width': 2}));
+  // pane labels
+  const pl = g();
+  txt(pl, L + 4, 22, 'XAUUSD M1 · MA 20 · Bollinger 20/2', {fill: '#dff1f7'});
+  txt(pl, L + 4, p2[0] - 8, 'Stochastic 7,1,7 over MACD 12,26,1', {fill: '#dff1f7'});
+  txt(pl, L + 4, p3[0] - 6, 'RSI 12', {fill: '#dff1f7'});
+  // time axis
+  const step = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(pw / 80))));
+  for (let i = 0; i < n; i += step) txt(pl, x(i), h - 8, d.t[i], {'text-anchor': 'middle'});
+  document.getElementById('sh').textContent = (sh ? 'Sell' : 'Buy') + ' setup, ' + d.time + ' UTC';
+  document.getElementById('sp').textContent = 'Price move ' + sgn(d.pnl) + ' in ' + d.held + ' minutes · exit when the Stochastic reached ' + (sh ? '20' : '80');
+}
+
+// thumbnails
+const th = document.getElementById('thumbs');
+th.innerHTML = EX.map((d, k) => `<button class="thumb" id="t${k}" aria-pressed="${k === cur}"><svg viewBox="0 0 120 56" preserveAspectRatio="none" aria-hidden="true"></svg><b>${d.side === 'short' ? 'Sell' : 'Buy'} ${esc(d.time.slice(5, 10).replace('-', '/'))}</b><span>${esc(sgn(d.pnl))} in ${esc(d.held)} min</span></button>`).join('');
+EX.forEach((d, k) => {
+  const s = th.children[k].querySelector('svg'), n = d.c.length, [lo, hi] = ext([d.c, d.ma]);
+  const x = i => i / (n - 1) * 120, y = v => 4 + (hi - v) / (hi - lo || 1) * 48;
+  s.appendChild(el('rect', {x: x(d.e), y: 0, width: Math.max(1, x(d.x) - x(d.e)), height: 56, fill: d.pnl >= 0 ? '#35d4a7' : '#ff2e7e', opacity: .16}));
+  s.appendChild(el('path', {d: path(d.ma, x, y), stroke: '#c4a6ff', 'stroke-width': 1.6, fill: 'none', 'vector-effect': 'non-scaling-stroke'}));
+  s.appendChild(el('path', {d: path(d.c, x, y), stroke: '#dff1f7', 'stroke-width': 1.4, fill: 'none', 'vector-effect': 'non-scaling-stroke'}));
+  th.children[k].addEventListener('click', () => { cur = k; [...th.children].forEach((b, j) => b.setAttribute('aria-pressed', j === k)); draw(); });
+});
+th.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const k = (cur + (e.key === 'ArrowRight' ? 1 : EX.length - 1)) % EX.length;
+  th.children[k].click(); th.children[k].focus();
+});
+// start on the cleanest win
+cur = EX.reduce((b, d, k) => d.pnl > EX[b].pnl ? k : b, 0);
+[...th.children].forEach((b, j) => b.setAttribute('aria-pressed', j === cur));
+const ro = new ResizeObserver(draw); ro.observe(big);
+}
+</script>
+</body>
+</html>
