@@ -60,7 +60,7 @@ def stoch_mt5(h, l, c, k, slowing):
     num = pd.Series(c - ll).rolling(slowing).sum().to_numpy()
     den = pd.Series(hh - ll).rolling(slowing).sum().to_numpy()
     with np.errstate(divide='ignore', invalid='ignore'):
-        st = np.where(den == 0, 0.0, 100.0 * num / den)
+        st = np.where(den == 0, 100.0, 100.0 * num / den)     # MT5 iStochastic returns 100 on a zero-range window
     return st
 
 

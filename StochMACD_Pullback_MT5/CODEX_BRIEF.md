@@ -1,7 +1,11 @@
 # Task for Codex: compile, test and finish an MT5 expert advisor (XAUUSD M1 pullback)
 
-You are given a complete MQL5 expert advisor source below. It was written without access to
-MetaEditor, so it has never been compiled. Do the following, in order:
+You are given a complete MQL5 expert advisor source below (version 0.11). It was written without
+access to MetaEditor, so it has never been compiled. It has been reviewed line by line for compile
+errors (none found), for trade-request errors and against these rules; version 0.11 already
+contains the order-handling fixes from that review (spread limit in price units, checked closes
+and orders, stop validation against the stop level, retry when data is not ready, no mid-bar entry
+on attach). Keep those. Do the following, in order:
 
 1. Save the source as `StochMACD_Pullback.mq5` under `MQL5/Experts/` and compile it with
    MetaEditor (`metaeditor64.exe /compile:"<path>\StochMACD_Pullback.mq5" /log`). Fix any
@@ -13,8 +17,9 @@ MetaEditor, so it has never been compiled. Do the following, in order:
    appear in the Journal (invalid stops, invalid volume, filling mode).
 3. Do NOT change the entry rules. Stops and exits are deliberate placeholders.
 4. Deliver: the compiled-clean `.mq5`, the compile log, the tester report summary (number of
-   trades, trades per day, win rate with the placeholder exit), and three screenshots of
-   entries from Visual mode.
+   entries, i.e. signal groups, entries per day, number of trades, win rate with the placeholder
+   exit), any Journal lines the EA printed ("signal skipped", "order failed", "close failed"),
+   and three screenshots of entries from Visual mode.
 
 ## The strategy (what the code must keep doing)
 
@@ -40,13 +45,19 @@ MACD rising, RSI rising, pullback made a higher low).
 Placeholders (keep as inputs): `InpOrders` (2) market orders of `InpLots` (0.1) per signal;
 stop = beyond the pullback extreme + `InpStopBuffer` (0.50) by default, or fixed, or none;
 close all when the Stochastic reaches the opposite zone (`InpExitOnStoch`) or on an opposite
-signal (`InpExitOnOpposite`). One position group at a time. Max spread filter in points.
+signal (`InpExitOnOpposite`). One position group at a time. Spread limit `InpMaxSpread` in price
+units (0 = off, the default; e.g. 0.50 = 50 cents on gold whatever the symbol's digits).
 
 Verified elsewhere: a Python replica of these exact entry conditions on Dukascopy 1-minute
 XAUUSD, Jan 2017 to Jun 2018, gives about 4.5 signals per day, half short half long, and a
 72-74% win rate with the placeholder exit, spread included. Use that as a sanity check for
 the tester: if the EA fires an order of magnitude more or fewer signals per day, something
 in the indicator wiring is wrong (buffer index, shift, or the Stochastic parameter order).
+Compare like with like: the Python figure counts every signal bar, while the EA enters only when
+flat, so expect somewhat fewer EA entries than 4.5 per day; and the tester's trade count is about
+`InpOrders` (2) times the number of entries. Run this check with `InpMaxSpread` = 0 (the Python
+count has no spread filter). Zero trades with signals in the data usually means a spread limit or
+a stop-level skip: the EA prints the reason in the Journal.
 
 MT5 indicator wiring that must stay as is:
 - `iBands(..., 20, 0, 2.0, PRICE_CLOSE)`: buffer 1 = upper, 2 = lower.
@@ -66,8 +77,11 @@ MT5 indicator wiring that must stay as is:
 //|    MACD(12,26,1) rolls over, RSI(12) confirms.                   |
 //|  Version 0.1: ENTRY ONLY. Stops and exits are simple placeholders|
 //|  (inputs) to be refined once the entry is agreed.                |
+//|  0.11: order handling only (entry rules unchanged): spread limit |
+//|  in price units, checked closes and orders, stop validation,     |
+//|  data-not-ready retry, no mid-bar entry on attach.               |
 //+------------------------------------------------------------------+
-#property version   "0.10"
+#property version   "0.11"
 #property description "Stoch(7,1,7) + MACD(12,26,1) pullback entry on the 20 MA. Entry-only build."
 
 #include <Trade/Trade.mqh>
@@ -120,7 +134,7 @@ input double           InpStopBuffer   = 0.50;        // Swing stop buffer (pric
 input double           InpStopFixed    = 5.0;         // Fixed stop distance (price units)
 input bool             InpExitOnStoch  = true;        // Close when Stochastic reaches the opposite zone
 input bool             InpExitOnOpposite= true;       // Close on an opposite entry signal
-input int              InpMaxSpreadPts = 50;          // Max spread in points (0 = ignore)
+input double           InpMaxSpread    = 0.0;         // Max spread in price units, e.g. 0.50 (0 = ignore)
 input ulong            InpMagic        = 71717;       // Magic number
 input string           InpComment      = "StochMACD";  // Order comment
 
@@ -129,6 +143,7 @@ int      hMA = INVALID_HANDLE, hBB = INVALID_HANDLE, hSto = INVALID_HANDLE, hMac
 CTrade   trade;
 datetime lastBar = 0;
 int      need = 0;   // bars to copy
+bool     closePending = false;   // a close failed: retry it on every new bar until flat
 
 //--- Buffers (index 0 = shift 1, the last closed bar)
 double ma[], bbUp[], bbLo[], sto[], macd[], rsi[], hi[], lo[], cl[];
@@ -146,10 +161,12 @@ int OnInit()
       Print("Indicator handle failed: ", GetLastError());
       return INIT_FAILED;
      }
-   need = MathMax(InpStructureBars, MathMax(InpPullbackBars, InpSlopeBars)) + 3;
+   need = (int)MathMax(InpStructureBars, MathMax(InpPullbackBars, InpSlopeBars)) + 3;
    trade.SetExpertMagicNumber(InpMagic);
    trade.SetDeviationInPoints(20);
-   trade.SetTypeFillingBySymbol(_Symbol);
+   if(!trade.SetTypeFillingBySymbol(_Symbol))      // neither FOK nor IOC allowed: Return is the remaining policy
+      trade.SetTypeFilling(ORDER_FILLING_RETURN);
+   lastBar = iTime(_Symbol, _Period, 0);           // first evaluation at the next bar open, never mid-bar after attach
    ArraySetAsSeries(ma, true);   ArraySetAsSeries(bbUp, true); ArraySetAsSeries(bbLo, true);
    ArraySetAsSeries(sto, true);  ArraySetAsSeries(macd, true); ArraySetAsSeries(rsi, true);
    ArraySetAsSeries(hi, true);   ArraySetAsSeries(lo, true);   ArraySetAsSeries(cl, true);
@@ -258,18 +275,27 @@ int NetPositions()
    return n;
   }
 
-void CloseAll()
+//--- Close every position of this EA on this symbol. Returns true only if every close was done.
+bool CloseAll()
   {
+   bool ok = true;
    for(int i = PositionsTotal() - 1; i >= 0; i--)
      {
       ulong ticket = PositionGetTicket(i);
       if(ticket == 0) continue;
       if(PositionGetString(POSITION_SYMBOL) != _Symbol) continue;
       if(PositionGetInteger(POSITION_MAGIC) != (long)InpMagic) continue;
-      trade.PositionClose(ticket);
+      if(!trade.PositionClose(ticket) || trade.ResultRetcode() != TRADE_RETCODE_DONE)
+        {
+         ok = false;
+         PrintFormat("Close of position %I64u failed: %u %s", ticket, trade.ResultRetcode(), trade.ResultRetcodeDescription());
+        }
      }
+   closePending = !ok;
+   return ok;
   }
 
+//--- Stop price for a new order: 0 = no stop, -1 = the stop would be rejected, so skip the trade.
 double StopFor(bool isShort, double price)
   {
    if(InpStopMode == STOP_NONE) return 0.0;
@@ -279,23 +305,54 @@ double StopFor(bool isShort, double price)
    else
       sl = isShort ? HighestHigh(0, InpPullbackBars - 1) + InpStopBuffer
                    : LowestLow(0, InpPullbackBars - 1)   - InpStopBuffer;
-   return NormalizeDouble(sl, _Digits);
+   sl = NormalizeDouble(sl, _Digits);
+   // The stop must be beyond the closing price by more than the broker's stop level
+   // (a short closes at the ask, a long at the bid).
+   double gap = (double)(SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL) + 1) * _Point;
+   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+   double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   if(isShort ? (sl < ask + gap) : (sl > bid - gap))
+     {
+      PrintFormat("%s signal skipped: stop %s is too close to the price (bid %s, ask %s, stop level %I64d points)",
+                  isShort ? "Short" : "Long", DoubleToString(sl, _Digits), DoubleToString(bid, _Digits), DoubleToString(ask, _Digits),
+                  SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL));
+      return -1.0;
+     }
+   return sl;
   }
 
+//--- Spread limit in price units, so it means the same on 2- and 3-digit gold symbols.
 bool SpreadOk()
   {
-   if(InpMaxSpreadPts <= 0) return true;
-   long spread = SymbolInfoInteger(_Symbol, SYMBOL_SPREAD);
-   return spread <= InpMaxSpreadPts;
+   if(InpMaxSpread <= 0) return true;
+   double spread = SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   if(spread <= InpMaxSpread + _Point * 0.5) return true;
+   PrintFormat("Signal skipped: spread %s is above the limit %s", DoubleToString(spread, _Digits), DoubleToString(InpMaxSpread, _Digits));
+   return false;
+  }
+
+//--- Send one market order and report a failure in the Journal.
+void Send(bool isShort, double sl)
+  {
+   bool sent = isShort ? trade.Sell(InpLots, _Symbol, 0.0, sl, 0.0, InpComment)
+                       : trade.Buy(InpLots, _Symbol, 0.0, sl, 0.0, InpComment);
+   uint rc = trade.ResultRetcode();
+   if(sent && rc == TRADE_RETCODE_DONE_PARTIAL)
+      PrintFormat("%s order only partly filled: %u %s", isShort ? "Sell" : "Buy", rc, trade.ResultRetcodeDescription());
+   else if(!sent || (rc != TRADE_RETCODE_DONE && rc != TRADE_RETCODE_PLACED))
+      PrintFormat("%s order failed: %u %s", isShort ? "Sell" : "Buy", rc, trade.ResultRetcodeDescription());
   }
 
 //+------------------------------------------------------------------+
 void OnTick()
   {
    datetime t0 = iTime(_Symbol, _Period, 0);
-   if(t0 == lastBar) return;          // act once per bar, on the first tick of the new bar
+   if(t0 == 0 || t0 == lastBar) return;   // act once per bar, on the first tick of the new bar
+   if(!LoadData()) return;                // data not ready yet: try again on the next tick of this bar
    lastBar = t0;
-   if(!LoadData()) return;
+
+   //--- A close that failed earlier is retried on every new bar; no new entries until flat
+   if(closePending && !CloseAll()) return;
 
    int net = NetPositions();
    bool shortSig = InpTradeShorts && ShortSignal();
@@ -305,12 +362,12 @@ void OnTick()
    if(net < 0)
      {
       bool stochExit = InpExitOnStoch && (sto[1] > InpOversold && sto[0] <= InpOversold);
-      if(stochExit || (InpExitOnOpposite && longSig)) { CloseAll(); net = 0; }
+      if(stochExit || (InpExitOnOpposite && longSig)) { if(!CloseAll()) return; net = 0; }
      }
    else if(net > 0)
      {
       bool stochExit = InpExitOnStoch && (sto[1] < InpOverbought && sto[0] >= InpOverbought);
-      if(stochExit || (InpExitOnOpposite && shortSig)) { CloseAll(); net = 0; }
+      if(stochExit || (InpExitOnOpposite && shortSig)) { if(!CloseAll()) return; net = 0; }
      }
 
    //--- Entries: only when flat
@@ -319,15 +376,17 @@ void OnTick()
      {
       double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
       double sl  = StopFor(true, bid);
+      if(sl < 0) return;
       for(int k = 0; k < InpOrders; k++)
-         trade.Sell(InpLots, _Symbol, 0.0, sl, 0.0, InpComment);
+         Send(true, sl);
      }
    else if(longSig && !shortSig)
      {
       double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
       double sl  = StopFor(false, ask);
+      if(sl < 0) return;
       for(int k = 0; k < InpOrders; k++)
-         trade.Buy(InpLots, _Symbol, 0.0, sl, 0.0, InpComment);
+         Send(false, sl);
      }
   }
 //+------------------------------------------------------------------+

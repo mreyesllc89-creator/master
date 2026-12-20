@@ -1,4 +1,4 @@
-# StochMACD Pullback (MT5) — entry-only build, v0.1
+# StochMACD Pullback (MT5) — entry-only build, v0.11
 
 An MT5 expert advisor for the gold M1 setup seen in the chart screenshots:
 MACD(12,26,1) histogram with Stochastic(7,1,7) drawn on top of it (80 / 20 zones),
@@ -50,6 +50,29 @@ Red horizontal support lines are not modelled yet; they belong to the exit discu
 - Exit: close all when the Stochastic reaches the opposite zone (`InpExitOnStoch`), or on an
   opposite entry signal (`InpExitOnOpposite`). No take-profit, no trailing, no time stop.
 - One position group at a time; no entry while a position is open.
+- Spread limit `InpMaxSpread` in price units, off by default (0). 0.50 means 50 cents on gold on a
+  2- or 3-digit symbol alike.
+
+## Version 0.11: order handling (entry rules unchanged)
+
+A line-by-line review found no compile errors and confirmed the entry rules match this README and
+`python/entry_check.py`. It found order-handling gaps, fixed in 0.11:
+
+- The spread limit was in points (50), which is $0.05 on a 3-digit gold symbol and would have
+  blocked every trade. It is now in price units and off by default.
+- A failed close no longer lets the EA open the opposite trade; the close is retried on each new
+  bar and no new entry is taken until flat.
+- A stop on the wrong side of the price, or inside the broker's stop level, would be rejected; the
+  EA now skips that signal and says why in the Journal.
+- Every order and close result is checked; failures are printed to the Journal.
+- If indicator data is not ready on the first tick of a bar, the bar is retried on the next tick
+  instead of being skipped.
+- No entry in the middle of a bar right after the EA is attached.
+- If the symbol allows neither FOK nor IOC filling, Return filling is used.
+
+`python/entry_check.py` now gives the Stochastic 100 on a zero-range window, as MT5 does. The
+statistics below were produced before that change and were not re-run; such windows are rare on
+gold M1.
 
 ## Indicator math (MT5 conventions, replicated in Python)
 
@@ -109,7 +132,9 @@ sandbox), so the EA has **not been compiled**. Steps on your own MT5:
 1. In MT5: File > Open Data Folder, then put `StochMACD_Pullback.mq5` in `MQL5\Experts\`.
 2. Open MetaEditor (F4), open the file, press F7 to compile. Send me any error line; the
    fix will be small (the code uses only standard `iMA`, `iBands`, `iStochastic`, `iMACD`,
-   `iRSI` and `CTrade`).
+   `iRSI` and `CTrade`). MetaEditor cannot run in the cloud sandbox either: its installer stops
+   with "A debugger has been found running in your system", so the compile has to happen on a
+   Windows machine with MT5.
 3. To watch entries without risking anything: View > Strategy Tester (Ctrl+R), expert
    `StochMACD_Pullback`, symbol XAUUSD, period M1, modelling "Every tick based on real
    ticks", tick "Visual mode", then Start. The arrows it places should match the
@@ -131,4 +156,5 @@ so a longer MA for the trend is a candidate for the next version.
    definition (recent swing lows / highs, session levels).
 3. Whether the stacked orders scale out separately.
 4. Validation in the MT5 Strategy Tester on the broker's own XAUUSD feed; this EA has not
-   been compiled here (no MetaEditor on this machine), so the first compile may need small fixes.
+   been compiled yet (MetaEditor does not run where it was written), so the first compile may
+   still need small fixes.
