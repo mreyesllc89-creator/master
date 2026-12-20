@@ -73,6 +73,7 @@ CTrade   trade;
 datetime lastBar = 0;
 int      need = 0;   // bars to copy
 bool     closePending = false;   // a close failed: retry it on every new bar until flat
+datetime loadWarned = 0;        // bar for which "data not ready" was already printed
 
 //--- Buffers (index 0 = shift 1, the last closed bar)
 double ma[], bbUp[], bbLo[], sto[], macd[], rsi[], hi[], lo[], cl[];
@@ -278,7 +279,11 @@ void OnTick()
    datetime t0 = iTime(_Symbol, _Period, 0);
    if(t0 == 0 || t0 == lastBar) return;   // act once per bar, on the first tick of the new bar
    if(lastBar == 0) { lastBar = t0; return; }   // first tick after attach or restart: wait for the next bar open
-   if(!LoadData()) return;                // data not ready yet: try again on the next tick of this bar
+   if(!LoadData())                        // data not ready yet: try again on the next tick of this bar
+     {
+      if(loadWarned != t0) { Print("Indicator or price data not ready yet; retrying on the next tick of this bar"); loadWarned = t0; }
+      return;
+     }
    lastBar = t0;
 
    //--- A close that failed earlier is retried on every new bar; no new entries until flat
