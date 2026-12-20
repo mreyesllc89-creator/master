@@ -95,7 +95,7 @@ int OnInit()
    trade.SetDeviationInPoints(20);
    if(!trade.SetTypeFillingBySymbol(_Symbol))      // neither FOK nor IOC allowed: Return is the remaining policy
       trade.SetTypeFilling(ORDER_FILLING_RETURN);
-   lastBar = iTime(_Symbol, _Period, 0);           // first evaluation at the next bar open, never mid-bar after attach
+   lastBar = 0;                                    // armed on the first tick, so the first evaluation is at the next bar open
    ArraySetAsSeries(ma, true);   ArraySetAsSeries(bbUp, true); ArraySetAsSeries(bbLo, true);
    ArraySetAsSeries(sto, true);  ArraySetAsSeries(macd, true); ArraySetAsSeries(rsi, true);
    ArraySetAsSeries(hi, true);   ArraySetAsSeries(lo, true);   ArraySetAsSeries(cl, true);
@@ -277,6 +277,7 @@ void OnTick()
   {
    datetime t0 = iTime(_Symbol, _Period, 0);
    if(t0 == 0 || t0 == lastBar) return;   // act once per bar, on the first tick of the new bar
+   if(lastBar == 0) { lastBar = t0; return; }   // first tick after attach or restart: wait for the next bar open
    if(!LoadData()) return;                // data not ready yet: try again on the next tick of this bar
    lastBar = t0;
 
@@ -300,7 +301,7 @@ void OnTick()
      }
 
    //--- Entries: only when flat
-   if(net != 0 || !SpreadOk()) return;
+   if(net != 0 || shortSig == longSig || !SpreadOk()) return;   // flat, exactly one signal, spread acceptable
    if(shortSig && !longSig)
      {
       double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);

@@ -20,7 +20,8 @@ Files:
 
 Every trade marked on the screenshots was a short taken on a pullback inside a downtrend.
 The long is the mirror image (confirmed by the user). All conditions are evaluated on the
-last **closed** bar; orders go out on the first tick of the next bar.
+last **closed** bar; orders go out on the first tick of the next bar (or a later tick of that bar if
+the indicator data was not ready yet).
 
 Short:
 
@@ -67,7 +68,9 @@ A line-by-line review found no compile errors and confirmed the entry rules matc
 - Every order and close result is checked; failures are printed to the Journal.
 - If indicator data is not ready on the first tick of a bar, the bar is retried on the next tick
   instead of being skipped.
-- No entry in the middle of a bar right after the EA is attached.
+- No entry in the middle of a bar right after the EA is attached or the terminal restarts: the
+  first tick only arms the EA, and the first evaluation is at the next bar open.
+- A "Signal skipped" line for the spread limit is printed only when there was a signal to skip.
 - If the symbol allows neither FOK nor IOC filling, Return filling is used.
 
 `python/entry_check.py` now gives the Stochastic 100 on a zero-range window, as MT5 does. The

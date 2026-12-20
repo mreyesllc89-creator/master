@@ -13,7 +13,8 @@ on attach). Keep those. Do the following, in order:
    Report every line you changed and why.
 2. Run it in the MT5 Strategy Tester: symbol XAUUSD, period M1, modelling "Every tick based
    on real ticks", at least 3 months of history, default inputs. Confirm orders are placed,
-   that entries happen only on the first tick of a new M1 bar, and that no runtime errors
+   that entries happen only on the first tick of a new M1 bar (a later tick of that bar only when
+   the Journal shows the data was not ready), and that no runtime errors
    appear in the Journal (invalid stops, invalid volume, filling mode).
 3. Do NOT change the entry rules. Stops and exits are deliberate placeholders.
 4. Deliver: the compiled-clean `.mq5`, the compile log, the tester report summary (number of
@@ -26,7 +27,8 @@ on attach). Keep those. Do the following, in order:
 Setup from a trader's MT5 gold M1 chart: MACD(12,26,1) histogram with Stochastic(7,1,7)
 drawn over it (80 / 20 zones), a 20-period SMA on price (Bollinger 20/2 middle line),
 RSI(12). All conditions evaluated on the last closed bar (shift 1); orders go out on the
-first tick of the next bar.
+first tick of the next bar (on a later tick of that bar only if the indicator data was not ready
+yet). Right after the EA is attached or the terminal restarts, it waits for the next bar open.
 
 SHORT entry, all six required:
 1. Trend down: SMA(20) now < SMA(20) ten bars earlier (`InpSlopeBars`).
@@ -55,7 +57,8 @@ the tester: if the EA fires an order of magnitude more or fewer signals per day,
 in the indicator wiring is wrong (buffer index, shift, or the Stochastic parameter order).
 Compare like with like: the Python figure counts every signal bar, while the EA enters only when
 flat, so expect somewhat fewer EA entries than 4.5 per day; and the tester's trade count is about
-`InpOrders` (2) times the number of entries. Run this check with `InpMaxSpread` = 0 (the Python
+`InpOrders` (2) times the number of entries on a hedging account, and about equal to it on a
+netting account (the orders merge into one position). Run this check with `InpMaxSpread` = 0 (the Python
 count has no spread filter). Zero trades with signals in the data usually means a spread limit or
 a stop-level skip: the EA prints the reason in the Journal.
 
@@ -166,7 +169,7 @@ int OnInit()
    trade.SetDeviationInPoints(20);
    if(!trade.SetTypeFillingBySymbol(_Symbol))      // neither FOK nor IOC allowed: Return is the remaining policy
       trade.SetTypeFilling(ORDER_FILLING_RETURN);
-   lastBar = iTime(_Symbol, _Period, 0);           // first evaluation at the next bar open, never mid-bar after attach
+   lastBar = 0;                                    // armed on the first tick, so the first evaluation is at the next bar open
    ArraySetAsSeries(ma, true);   ArraySetAsSeries(bbUp, true); ArraySetAsSeries(bbLo, true);
    ArraySetAsSeries(sto, true);  ArraySetAsSeries(macd, true); ArraySetAsSeries(rsi, true);
    ArraySetAsSeries(hi, true);   ArraySetAsSeries(lo, true);   ArraySetAsSeries(cl, true);
@@ -348,6 +351,7 @@ void OnTick()
   {
    datetime t0 = iTime(_Symbol, _Period, 0);
    if(t0 == 0 || t0 == lastBar) return;   // act once per bar, on the first tick of the new bar
+   if(lastBar == 0) { lastBar = t0; return; }   // first tick after attach or restart: wait for the next bar open
    if(!LoadData()) return;                // data not ready yet: try again on the next tick of this bar
    lastBar = t0;
 
@@ -371,7 +375,7 @@ void OnTick()
      }
 
    //--- Entries: only when flat
-   if(net != 0 || !SpreadOk()) return;
+   if(net != 0 || shortSig == longSig || !SpreadOk()) return;   // flat, exactly one signal, spread acceptable
    if(shortSig && !longSig)
      {
       double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
