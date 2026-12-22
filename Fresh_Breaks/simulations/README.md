@@ -1,5 +1,7 @@
 # Simulations: fresh breaks on and off
 
+The wider search over input settings, with gold and all charts from 1m to 4h, is in [all_inputs](all_inputs/README.md).
+
 Result: no strategy is ready to trade, with the switch on or off.
 
 Python copies of the strategies, default settings, "With the break", BTC / ETH / SOL futures, 2024-01-01 to
