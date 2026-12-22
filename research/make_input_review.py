@@ -124,6 +124,11 @@ def moved(k, n):
         if r["input"] == k and r["per"][n][0]:
             moves[r["preset"]].append(avg(r["per"][n]))
     assert len(moves) == 28, (k, n)
+    if (k, n) == ("sides", "forward"):                                 # unchanged average: the same trades, or no trade with buys only
+        same = [p for p, v in moves.items() if abs(sum(v) / len(v) - avg(BASE[p][n])) <= 1e-9]
+        for r in RUNS:
+            if r["input"] == k and r["preset"] in same:
+                assert r["per"][n] == BASE[r["preset"]][n] or (str(r["value"]) == "1" and r["per"][n][0] == 0), r
     d = [sum(v) / len(v) - avg(BASE[p][n]) for p, v in moves.items()]
     return sum(x < -1e-9 for x in d), sum(x > 1e-9 for x in d), sum(abs(x) <= 1e-9 for x in d)
 
@@ -180,7 +185,7 @@ GROUPS = [
         (["MaxSignalsPerBigHump"], used("MaxSignalsPerBigHump"), "MaxSignalsPerBigHump", "99 is no limit in practice. No value is better in general."),
         (["TrailMode"], "7 of the 14 systems", ("TrailMode", None), "No system stands out. See the trailing stop section below."),
         (["TrailStartR", "TrailDistanceR", "TrailParam"], "depends on the system", "TrailStartR",
-         "The figures are for TrailStartR. One step lower, so that the trailing starts sooner, cost {START_CALIB} in January 2025 to May 2026 and {START_LAST} in the last month. One step higher cost next to nothing. In 2023 and 2024 neither mattered."),
+         "The figures are for TrailStartR. One step lower, so that the trailing starts sooner, cost {START_CALIB} in January 2025 to May 2026 and {START_LAST} in the last month. One step higher cost next to nothing in January 2025 to May 2026 and gained {START_GAIN} in the last month. In 2023 and 2024 neither mattered."),
     ]),
     ("Almost no effect", "You can stop tuning these.", [
         (["RequireStochLevel", "StochLow", "StochHigh"], used("", "RequireStochLevel", lambda r: f"{float(r['StochLow']):.0f}/{float(r['StochHigh']):.0f}"), "RequireStochLevel",
@@ -191,7 +196,7 @@ GROUPS = [
         (["CloseAtEndOfDay", "EndOfDayTime"], used("EndOfDayTime", "CloseAtEndOfDay"), "EndOfDayTime / CloseAtEndOfDay", "Only {EOD} of the trades of the last month ended this way."),
     ]),
     ("No effect in these 32 presets", "Switched off, or made idle by another input.", [
-        (["TP_Anticipation", "MinRewardRisk"], "idle", None, "They only matter with the previous-hump target. With a fixed target keep MinRewardRisk below TP_RR. If it is above, the EA never trades. If the two are equal, rounding decides, and the EA skips trades at random."),
+        (["TP_Anticipation", "MinRewardRisk"], "idle", None, "TP_Anticipation only works with the previous-hump target. MinRewardRisk is 0.3 to 1.5 in your presets and does nothing as long as it is below TP_RR, so look at it before you lower TP_RR. If it is above, the EA never trades. If the two are equal, rounding decides, and the EA skips trades at random."),
         (["UseStochTurnFilter", "StochTurnBars", "StochTurnHigh", "StochTurnLow"], "off", None, "The Stochastic turn filter is not used by the nine."),
         (["ScaleWithPrice", "ReferencePrice"], "off", None, "The buffer and the smallest stop stay in fixed dollars when the price moves."),
         (["Stoch_D", "MACD_Signal", "TrailStep_Points", "MaxSL_Points", "MaxLotSize"], "idle, or 0 = off", None, "Stoch_D and MACD_Signal are used by no rule. TrailStep_Points only works with trailing systems 0 and 4."),
@@ -249,7 +254,7 @@ def check_inputs():
     assert all(0.0095 < luck.pop(k) < 0.0125 for k in (tf, "TrailMode")) and 0.0065 < max(luck.values()) <= 0.00705
     assert ALONE["MinSL_Points"]["gap_r"] > 2 * ALONE["MinSL_Points"]["gap_by_luck_95"]
     assert [moved(k, "calib")[0] for k in ("session", "sides", "macd")] == [23, 24, 28]
-    assert all(abs(one_way("TrailStartR", w, n)) < 0.02 for w in (-1, 1) for n in ("2023", "2024")) and all(one_way("TrailStartR", 1, n) > -0.005 for n in ("calib", "forward"))
+    assert all(abs(one_way("TrailStartR", w, n)) < 0.02 for w in (-1, 1) for n in ("2023", "2024")) and -0.005 < one_way("TrailStartR", 1, "calib") < 0 and one_way("TrailStartR", 1, "forward") > 0.03
     r = CHECKS["h1"]["r_per_trade"]; assert sum(r[n] for n in LONG) / 4 < -0.02
 
 
@@ -272,11 +277,11 @@ def inputs_table():
     eod = SET["exits"]["forward"]["end of day"]["share"]
     out = []; (hw, hb, hs), (dw, db, ds), (mw, mb, ms) = (moved(k, "forward") for k in ("session", "sides", "macd")); assert hs == ms == 0
     fill = {"{EOD}": pc(eod), "{H1}": f"{CHECKS['h1']['median_trades_a_year']:.0f}", "{MACD_LOW}": f"{-one_way('MACD_Fast / MACD_Slow', -1, 'forward'):.2f}R", "{MACD_HIGH}": f"{one_way('MACD_Fast / MACD_Slow', 1, 'forward'):.2f}R",
-            "{START_CALIB}": f"{-one_way('TrailStartR', -1, 'calib'):.2f}R", "{START_LAST}": f"{-one_way('TrailStartR', -1, 'forward'):.2f}R"}
+            "{START_CALIB}": f"{-one_way('TrailStartR', -1, 'calib'):.2f}R", "{START_LAST}": f"{-one_way('TrailStartR', -1, 'forward'):.2f}R", "{START_GAIN}": f"{one_way('TrailStartR', 1, 'forward'):.2f}R"}
     for title, note, rows in GROUPS:
         note = note.replace("LOSS", random_loss()).replace("LAST", f"{-PAIRS['costs']['average_r_per_trade']['forward']:.2f}R").replace(
             "WORSE", "Change one of these in your presets and January 2025 to May 2026 gets clearly worse. In 2023 and 2024 the same change made almost no difference. "
-            f"The last month is mixed. On average it got worse, but for hours only in {hw} of the 28 presets and for MACD in {mw}. For direction {dw} got worse, {db} got better and {ds} stayed the same. "
+            f"The last month is mixed. On average it got worse, but for hours only in {hw} of the 28 presets and for MACD in {mw}. For direction {dw} got worse and {db} got better. The other {ds} made the same trades, or none at all with buys only. "
             "16 May to 13 November 2026 is left out, because the nine were picked on it.")
         out.append(f'<tbody><tr class="g"><th colspan="7">{title}' + (f"<span>{note}</span>" if note else "") + "</th></tr>")
         for nm, val, key, text in rows:
@@ -321,7 +326,7 @@ def combos_table():
     # what the text under the table says
     a, b = ch["best 1%"], ch["best 20%"]; test = [n for n in PER if n != "calib"]
     assert all(abs(a[n]["pf"] - sel["best 1%"][f"{n}_pf"]) < 1e-9 for n in PER) and all(a[n]["groups_as_good"] > 0.3 for n in ("2023", "2024", "picked"))
-    assert all(b[n]["groups_as_good"] < 0.01 and 0 < b[n]["pf"] - b[n]["like_them_pf"] < 0.11 for n in test) and all(b[n]["pf"] < 1 for n in ("2023", "2024", "picked"))
+    assert all(b[n]["groups_as_good"] < 0.01 and 0 < b[n]["pf"] - b[n]["like_them_pf"] < 0.11 for n in test) and all(b[n]["pf"] < 1 for n in ("2023", "2024", "picked")) and 0.05 < a["forward"]["groups_as_good"] < 0.15
     assert ASM["calib"]["pooled"]["calib"]["pf"] < 1 and all(ASM["2023+2024"]["pooled"][n]["pf"] < 1 for n in ("2023", "2024"))
     assert ASM["calib"]["pooled"]["picked"]["pf"] < 1 < ASM["2023+2024"]["pooled"]["picked"]["pf"]
     p_ = CHECKS["best_pairs"]; assert all(p_["average"][n] <= p_["average_by_luck"][n] + 0.0001 for n in test)
@@ -374,6 +379,10 @@ def families_table():
     assert sum(v["periods"]["forward"]["net_r"] > 0 for v in fam.values()) == 10 and abs(fam["presets/btc_wf"]["periods"]["forward"]["net_r"]) < 0.1
     assert all(CHECKS["sets"][k]["forward"]["copies"]["pf"] > 1.1 for k in ("BTCUSD", "XAUUSD"))
     w = fam["presets/btc_withdrawn"]["periods"]; assert all(0.99 < w[n]["pf"] < 1.03 for n in ("2024", "picked"))
+    twin = {b[:19]: ALL["by_preset"][f"{a}/{b}"] for a, b in files if b.startswith(("Loma_Top07_Gold_M5_", "Loma_Gold_M5_Buy_H1"))}
+    assert len(twin) == 2 and twin["Loma_Top07_Gold_M5_"] == twin["Loma_Gold_M5_Buy_H1"], twin
+    for x, want in (("trailing15/btc", 38), ("trailing15/gold", 16), ("btc", 4)):   # files whose header calls 16 May - 13 Nov 2026 unseen
+        assert sum("UNSEEN May 16 - Nov 13 2026" in open(os.path.join(ROOT, a, b), encoding="latin-1").read() for a, b in files if a == "presets/" + x) == want, x
     assert [f.split("/")[-1][:30] for f in ALL["btc_setups_with_a_gain_in_every_period"]] == ["Loma_BT_BTC_M10_EMA_1of2_Sell_", "Loma_WF_BTC_M30_xlzc_stoch_01_"]
     return "\n".join(out)
 
@@ -390,8 +399,8 @@ def presets_table():
     star = BTC["pass_every_other_period"]["presets"]
 
     def cells(r, keys):
-        def cell(text, gain, lab):
-            return f'<td class="n" data-l="{lab}">' + (f"<b>{text}</b>" if gain else f'<span class="soft">{text}</span>') + "</td>"
+        def cell(text, gain, lab, own=False):
+            return f'<td class="n{" own" if own else ""}" data-l="{lab}">' + (text if own else f"<b>{text}</b>" if gain else f'<span class="soft">{text}</span>') + "</td>"
         old = ""
         for n in ("2023", "2024"):
             if r["symbol"] == "BTCUSD":
@@ -401,7 +410,7 @@ def presets_table():
             else:
                 old += f'<td class="n" data-l="{n}">–</td>'
         x, y = float(r["may_nov_2026_realistic_net_r"]), float(r["forward_realistic_net_r"])
-        return old + cell(pf(r["may_nov_2026_realistic_pf"]), x > 0, "May–Nov") + cell(f'{sg(y)} ({r["forward_realistic_trades"]})', y > 0, "Last month")
+        return old + cell(pf(r["may_nov_2026_realistic_pf"]), x > 0, "May–Nov", True) + cell(f'{sg(y)} ({r["forward_realistic_trades"]})', y > 0, "Last month")
     for r in NINE:
         if r["combination"] != last:
             last = r["combination"]; c = COMBOS[last]
@@ -424,8 +433,8 @@ def check_presets():
         assert not on(r, "UseTradingHours") or r["TradingHoursStart"] != r["TradingHoursEnd"], r["file"]
         assert not on(r, "CloseAtEndOfDay") or minute(r["EndOfDayTime"]) <= 23 * 60, r["file"]
         assert r["MaxEntryDelaySeconds"] == "0", r["file"]
-    nine = USED
-    assert len(rows) == 158 and len(nine) == 32
+    nine = USED; mrr = [f(r, "MinRewardRisk") for r in nine]
+    assert len(rows) == 158 and len(nine) == 32 and min(mrr) == 0.3 and max(mrr) == 1.5 and all(f(r, "TP_RR") > f(r, "MinRewardRisk") for r in nine)
     assert sum(f(r, "TrailMode") >= 5 and f(r, "TrailStartR") == 0 for r in nine) == 9
     assert sum(f(r, "PullbackMaxRatio") >= 1 for r in nine) == 8 and sum(f(r, "TrendBreakRatio") < f(r, "PullbackMaxRatio") for r in nine) == 3
     idle = sorted(x["file"].split("/")[-1] for x in AUDIT["findings"] if x["step"] == "EFFECT")
@@ -473,7 +482,11 @@ def main():
     assert 0.5 < every["by_luck"] < 1.5                                 # "luck alone gives about one"
     chance = [v["chance"] for v in CHECKS["one_in_28"].values()] + [x for v in CHECKS["one_in_28"].values() for x in v["limits_90"]]
     loser = [1 - TRAIL[n]["on"]["average_loss_r"] / TRAIL[n]["off"]["average_loss_r"] for n in PER]
-    gsel = {r["group"]: r for r in GOLD["selection"]["rows"]}; best = CHECKS["choosing"]["best 20%"]["2024"]
+    gsel = {r["group"]: r for r in GOLD["selection"]["rows"]}; best, top = CHECKS["choosing"]["best 20%"]["2024"], CHECKS["choosing"]["best 1%"]["forward"]
+    steady_gold, head = CHECKS["same_sign_gold"], ALL["header_figures"]; far = head["other"][0]; assert head["within_010"] + head["same"] < head["compared"] == head["same"] + len(head["other"])
+    # the account simulation at low leverage is only in the guide of the nine
+    low = re.search(r"At leverage 1:2 on BTC and 1:20 on gold .*?\((\d+) skipped, (\d+) cut\)", open(os.path.join(ROOT, "packages", "loma_nine2026", "START_HERE.md"), encoding="utf-8").read()).groups()
+    low = sum(map(int, low)) / (ov["picked"]["trades"] + ov["forward"]["trades"]); assert 0.47 < low < 0.5
     # facts the fixed text relies on
     assert AUDIT["findings_by_step"] == {"FILE": 4, "EFFECT": 4}
     assert one["presets"] == ["M10:ema:1"] and one["of_these_profitable_in_all_others"] == 2 and BTC["combinations"] + GOLD["combinations"] == 24000 and round(CTX["btc_change_pct"]) == -35
@@ -498,14 +511,14 @@ def main():
         SHARES_GOLD=shares(GOLD, ["picked", "forward"]), INPUTS=inputs_table(), PRESETS=presets_table(), TRAILING=trailing_rows(), COMBOS=combos_table(), SPREADS=spreads_table(), FAMILIES=families_table(),
         DIFFERENT=ALL["different_setups"], OLD5=pf(old("presets")["pf"]), OLD5_N=old("presets")["trades"], TOP10=pf(old("presets/top10")["pf"]), TOP10_N=old("presets/top10")["trades"],
         WF1_N=ALL["by_preset"][ALL["btc_setups_with_a_gain_in_every_period"][1]]["forward"][0], BTC_DIFFERENT=ALL["different"]["BTCUSD"]["presets"],
-        HEAD_SAME=ALL["header_figures"]["same"], HEAD_N=ALL["header_figures"]["compared"], LIKE_BTC=pf(luck["pf"]), LIKE_GOLD=pf(CHECKS["sets"]["XAUUSD"]["forward"]["copies"]["pf"]),
+        HEAD_SAME=head["same"], HEAD_N=head["compared"], HEAD_NEAR=head["within_010"], HEAD_WAS=pf(far["header"][1]), HEAD_IS=pf(far["here"][1]), LIKE_BTC=pf(luck["pf"]), LIKE_GOLD=pf(CHECKS["sets"]["XAUUSD"]["forward"]["copies"]["pf"]),
         GROUPS=CHECKS["sets"]["BTCUSD"]["groups"], GROUPS_GOLD=CHECKS["sets"]["XAUUSD"]["groups"], LOOSE=f"{100 * CHECKS['sets']['BTCUSD']['forward']['unrelated']['as_good_pf']:.0f}",
         LOOSE_R=f"{100 * CHECKS['sets']['BTCUSD']['forward']['unrelated']['as_good_net']:.0f}",
         VALUES=steady["values"], STEADY=steady["in_all_periods"], STEADY_LUCK=f"{steady['by_luck']:.0f}",
         TEN_IN=f"{bp['ten_best']['calib']:.2f}R", TEN_LOW=sg(min(bp["ten_best"][n] for n in PER if n != "calib"), 2), TEN_HIGH=sg(max(bp["ten_best"][n] for n in PER if n != "calib"), 2),
-        TOP20=pf(best["pf"]), TOP20_LIKE=pf(best["like_them_pf"]), OFF_R=f"{-off['average_of_long_periods']:.3f}R", LOSER_LOW=pc(min(loser)), LOSER_HIGH=pc(max(loser)),
+        TOP20=pf(best["pf"]), TOP20_LIKE=pf(best["like_them_pf"]), TOP1=pf(top["pf"]), TOP1_LIKE=pf(top["like_them_pf"]), TOP1_GOOD=often(top["groups_as_good"]), OFF_R=f"{-off['average_of_long_periods']:.3f}R", LOSER_LOW=pc(min(loser)), LOSER_HIGH=pc(max(loser)),
         ALL5_LOW=f"{min(r['2023'] for r in every['net_r']):.1f}R", ALL5_HIGH=f"{max(r['2023'] for r in every['net_r']):.1f}R",
-        GOLD_VALUES=GOLD["values"], GOLD_SAME=GOLD["values_same_sign"], GOLD_LUCK=f"{GOLD['values_same_sign_by_chance']:.0f}", GOLD_TOP=pf(gsel["best 1%"]["picked_pf"]), GOLD_TOP_LAST=pf(gsel["best 1%"]["forward_pf"]),
+        GOLD_VALUES=steady_gold["values"], GOLD_SAME=steady_gold["in_both_periods"], GOLD_LUCK=f"{steady_gold['by_luck']:.0f}", GOLD_TOP=pf(gsel["best 1%"]["picked_pf"]), GOLD_TOP_LAST=pf(gsel["best 1%"]["forward_pf"]),
         LOST_200=pc(lost_after_restart(200)), LOST_500=pc(lost_after_restart(500)), THIRD=check_presets(),
         FIRST_BAR=pc(sum(v["on_first_bar"] for v in SET["first_bar"].values()) / sum(v["trades"] for v in SET["first_bar"].values())),
         PORT_N=f"{PORT['signals']:,}",
@@ -516,7 +529,7 @@ def main():
         SELLS_R=sg(side["BTCUSD sells"]["net_r"], 0), BUYS_R=sg(side["BTCUSD buys"]["net_r"], 0),
         PF23=f"{tot['2023']['base_pf']:.2f}", PF24=f"{tot['2024']['base_pf']:.2f}", PF23_FREE=f"{tot['2023']['no_costs_pf']:.2f}", PF24_FREE=f"{tot['2024']['no_costs_pf']:.2f}",
         AU24=pf(au["earlier_15_jul_31_dec_2024_pf"]), AU24_N=au["earlier_15_jul_31_dec_2024_trades"],
-        SKIP_1000=skip("1000"), SKIP_500=skip("500"), SKIP_10000=skip("10000", "0.1"),
+        SKIP_1000=skip("1000"), SKIP_500=skip("500"), SKIP_10000=skip("10000", "0.1"), SKIP_GOLD=pc(acc["gold_below_min_lot_at_100_ounces"]["5000"]), MARGIN=pc(low),
         COMM=f"{0.5 * (1 + acc['gold_commission_share_of_risk']):.2f}%", ALL5=every["gained"], ALL5_N=f"{every['counted']:,}",
         PAIR_IN=f"{add['calib']:.3f}R", PAIR_OUT=f"{rest[0]:.3f}R to {rest[-1]:.3f}R",
         TRAIL_SPREAD=f"{trailing_gap():.2f}R", ENG_1M=sg(f["net_r"] + gf["net_r"]), ENG_TICK=sg(CTX["all_real_net_r"]),

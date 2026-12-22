@@ -187,14 +187,15 @@ def report(btc, gold, nine_btc, nine_gold, headers_btc, headers_gold, out):
     res = {g: pooled(sorted(fs), CHOSEN[g]) for g, fs in sorted(fam.items())}
     one = {m: pooled(sorted(f for f in allp if is_btc(f) == (m == "BTCUSD") and f not in again)) for m in ("BTCUSD", "XAUUSD")}
     every = sorted(f for f, x in allp.items() if f not in again and is_btc(f) and all(v[1] > v[2] for v in x.values()))
-    H_ = [json.load(open(p)) for p in (headers_btc, headers_gold)]
+    H_ = [json.load(open(p)) for p in (headers_btc, headers_gold)]; other = sorted((x for h in H_ for x in h["other"]), key=lambda x: -abs(x["header"][1] - x["here"][1]))
     d = dict(files=len(allp), different_setups=len(allp) - len(again), families=res, different=one, btc_setups_with_a_gain_in_every_period=every,
-             header_figures=dict(compared=sum(h["compared"] for h in H_), same=sum(h["same"] for h in H_), by_family={k: v for h in H_ for k, v in h["by_family"].items()}),
+             header_figures=dict(compared=sum(h["compared"] for h in H_), same=sum(h["same"] for h in H_), by_family={k: v for h in H_ for k, v in h["by_family"].items()},
+                                 within_010=sum(abs(x["header"][1] - x["here"][1]) <= 0.10 for x in other), other=other),
              by_preset={f: {n: [v[0], round(v[1], 4), round(v[2], 4)] for n, v in allp[f].items()} for f in sorted(allp)})
     json.dump(d, open(out, "w"), separators=(",", ":"))
     for g, x in list(res.items()) + [(f"{m}, each setup once", v) for m, v in one.items()]:
         print(f"{g:28s} {x['presets']:3d}  " + "  ".join(f"{n} {v['pf']:.2f}{'*' if v['chosen_on'] else ' '}({v['trades']}, {v['net_r']:+.1f}R, {v['made_money']}/{x['presets']})" for n, v in x["periods"].items()))
-    print(d["files"], "files,", d["different_setups"], "different setups; figures in the headers:", d["header_figures"]); print("Bitcoin setups with a gain in every period:", every)
+    print(d["files"], "files,", d["different_setups"], "different setups; figures in the headers:", {k: v for k, v in d["header_figures"].items() if k != "other"}); print("Bitcoin setups with a gain in every period:", every)
 
 
 if __name__ == "__main__":

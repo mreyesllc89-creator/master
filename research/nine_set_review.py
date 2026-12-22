@@ -9,7 +9,8 @@ each other. Read from the stored one-second / tick replays at realistic costs (f
   overlap    distinct entries, presets per entry, positions and risk open at once, same-direction share, trades opened while
              another preset held the opposite position in that market, average correlation of the presets' daily results
   account    how many of the BTC trades since 16 May 2026 (and in the last month alone, at 0.5% risk) would need less than 0.01 lot (1 BTC per
-             lot is an assumption), by equity: the EA skips them; gold: 0.60 USD commission per ounce (per lot at VT) as a share of the trade's risk. The worst and best days of the 32 presets together
+             lot is an assumption), by equity: the EA skips them; gold: the same at 0.5% risk where a lot is 100 ounces (0.01 lot = 1 ounce), and
+             0.60 USD commission per ounce (per lot at VT) as a share of the trade's risk. The worst and best days of the 32 presets together
   sides_forward   the last month's sells and buys, per market
   first_bar  trades that opened on the first bar of their preset's trading hours: the EA would miss them on a PC whose clock runs slow
              (SessionOK() asks TimeTradeServer(), the terminal's own estimate)
@@ -92,7 +93,7 @@ def main(btc, gold, changed, out):
     res["sides_forward"] = {f"{q.symbol.iloc[0]} {'sells' if s < 0 else 'buys'}": dict(trades=len(q), pf=F.pf(q.r), net_r=float(q.r.sum()))
                             for x in (b, g) for s, q in x[x.period == "forward"].groupby("side")}
     t = g[g.period.isin(["unseen", "forward"])]
-    res["account"].update(gold_trades=len(t), gold_median_risk_usd_per_ounce=float(t.risk.median()), gold_commission_share_of_risk=float((0.60 / t.risk).median()))
+    res["account"].update(gold_below_min_lot_at_100_ounces={str(eq): float((eq * 0.5 / 100 / t.risk < 1).mean()) for eq in (1000, 5000, 10000)}, gold_trades=len(t), gold_median_risk_usd_per_ounce=float(t.risk.median()), gold_commission_share_of_risk=float((0.60 / t.risk).median()))
     t = pd.concat([x[x.period.isin(["unseen", "forward"])] for x in (b, g)])
     day = t.groupby(pd.to_datetime(t.exit_ms, unit="ms").dt.strftime("%Y-%m-%d")).r.sum()
     start = {(r["symbol"], r["key"]): r["session"][:5] for r in csv.DictReader(open(os.path.join(ROOT, "presets", "nine2026", "NINE_PRESETS.csv"), encoding="utf-8"))}

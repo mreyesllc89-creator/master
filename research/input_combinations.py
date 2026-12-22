@@ -31,18 +31,25 @@ no preset is changed: the draw gives the base rates the chosen presets have to b
                one-minute engine as fair to random settings as it is to the presets?
 
   checks       what the report's sentences rest on. choosing: the best combinations of the calibration months against random groups
-               like them (same timeframe, half to twice the trades). same_sign and best_pairs: how many single values keep their sign
+               like them (same timeframe, half to twice the trades). same_sign (and same_sign_gold, two periods) and best_pairs: how many single values keep their sign
                in all five periods, and what the best pairs of the calibration months add elsewhere, by luck (shuffled as above).
                no_trailing: all combinations without a trailing stop against those with one. sets: the random sets again, once with
                unrelated settings and once with one setting for all presets of a cell and direction (copies): the presets are in
                between. all_periods, one_in_28, h1: the few combinations that gained in every period; the limits of the chance that
                one of 28 presets does; how an average H1 combination does and how often it trades
 
+  walk         choosing in the order of time: the best 1% of the combinations (at least MIN_N trades in every period they are chosen on)
+               by four rankings, chosen on all periods before or only on the last one before, then the next period. Against random
+               groups like them, as in checks. And a model instead of a ranking: a shrunken additive model of the R per trade with
+               all inputs (and one with all pairs of inputs too), fitted on the periods before; it scores only combinations it has
+               not seen (five folds). The shrinkage was set once and not tuned
+
 Usage (repository root; environment as for nine_sensitivity.py):
   HUMP_SYMBOL=BTCUSD python3 research/input_combinations.py run <folder of BTC one-minute zips from 2022> <out.csv.gz> <TF,TF,...> <N> [workers]
   HUMP_SYMBOL=XAUUSD python3 research/input_combinations.py run span <out.csv.gz> <TF,TF,...> <N> [workers]
   HUMP_SYMBOL=... python3 research/input_combinations.py assembled <folder of zips, or span> <the symbol's csv.gz> <out.json>
   python3 research/input_combinations.py pairs <btc.csv.gz> <out.json> [shuffles, 200]                       # Bitcoin only: gold has two periods
+  python3 research/input_combinations.py walk <btc.csv.gz> <out.json>                                        # Bitcoin only; about 6 minutes
   python3 research/input_combinations.py checks <btc.csv.gz> <gold.csv.gz> <btc.json> <gold.json> <out.json> [shuffles, 200]
   python3 research/input_combinations.py sample <btc.csv.gz> <btc.json> <dir> <combinations per preset>      # then, for the one-second prices:
       TICK_BTC_HALF=10 HUMP_SYMBOL=BTCUSD python3 research/tick_replay.py run <dir> fwd all vt     and     input_combinations.py seconds <dir> <out.json>
@@ -310,6 +317,10 @@ def sets(d, sens, per, draws=200_000):
     return dict(presets=len(kin), groups=len(set(kin)), **out)
 
 
+def _luck_steady(seed):
+    return _steady(_tables(_shuffle(np.random.default_rng(seed)), False)[0])
+
+
 def checks(table, gold, sens, sens_gold, out, shuffles=200):
     t0 = time.time(); d = pd.read_csv(table, low_memory=False); s = json.load(open(sens)); per = LONG + ["forward"]
     W, L, C = ({n: d[f"{n}_{x}"].to_numpy(float) for n in per} for x in ("win", "loss", "n"))
@@ -344,7 +355,13 @@ def checks(table, gold, sens, sens_gold, out, shuffles=200):
     m = gap(one["trail_on"]); x = np.array([gap(v[2])[: len(LONG)].mean() for v in luck])
     res["no_trailing"] = dict(combinations=int(off.sum()), more_r_per_trade_without=by(m), average_of_long_periods=float(m[: len(LONG)].mean()), luck_as_low=share(x <= m[: len(LONG)].mean()),
                               pf_without={n: pf(W[n][off].sum(), L[n][off].sum()) for n in per}, pf_with={n: pf(W[n][~off].sum(), L[n][~off].sum()) for n in per})
-    res["sets"] = dict(BTCUSD=sets(d, s, per), XAUUSD=sets(pd.read_csv(gold, low_memory=False), json.load(open(sens_gold)), ["picked", "forward"]))
+    x = pd.read_csv(gold, low_memory=False); two_ = ["picked", "forward"]
+    res["sets"] = dict(BTCUSD=sets(d, s, per), XAUUSD=sets(x, json.load(open(sens_gold)), two_))
+    names = {k: sorted(x[k].astype(str).unique()) for k in FACTORS}; codes = {k: x[k].astype(str).map({v: i for i, v in enumerate(names[k])}).to_numpy(np.int64) for k in FACTORS}
+    _P.update(names=names, codes=codes, R=np.stack([(x[f"{n}_win"] - x[f"{n}_loss"]).to_numpy(float) for n in two_]), n=np.stack([x[f"{n}_n"].to_numpy(float) for n in two_]))
+    with mp.get_context("fork").Pool(4) as p:
+        g = np.array(p.map(_luck_steady, range(1, int(shuffles) + 1), chunksize=4))
+    res["same_sign_gold"] = dict(values=sum(len(v) for k, v in names.items() if k != "tf"), in_both_periods=_steady(_tables(codes, False)[0]), by_luck=float(g.mean()), by_luck_5_95=[float(v) for v in np.percentile(g, [5, 95])])
     # gains in every period
     cnt = np.all([C[n] >= (5 if n == "forward" else MIN_N) for n in per], axis=0); good = np.all([W[n] > L[n] for n in per], axis=0)
     res["all_periods"] = dict(counted=int(cnt.sum()), gained=int((cnt & good).sum()), by_luck=float(sum(((tf == t) & cnt).sum() * np.prod([share((W[n] > L[n])[(tf == t) & cnt]) for n in per]) for t in TFS if ((tf == t) & cnt).any())),
@@ -356,6 +373,43 @@ def checks(table, gold, sens, sens_gold, out, shuffles=200):
     h = tf == "H1"; days = {n: (pd.Timestamp(b) - pd.Timestamp(a)).days for n, a, b in N.PERIODS}
     res["h1"] = dict(r_per_trade={n: float((W[n] - L[n])[h].sum() / C[n][h].sum()) for n in per}, median_trades_a_year=float(np.median(sum(C[n][h] for n in LONG) / sum(days[n] for n in LONG) * 365.25)))
     json.dump(res, open(out, "w"), indent=1); print(json.dumps(res, indent=1)); print(f"({time.time() - t0:.0f}s) -> {out}")
+
+
+def walk(table, out, draws=2000):
+    t0 = time.time(); d = pd.read_csv(table, low_memory=False); per = LONG + ["forward"]; tf = d.tf.to_numpy()
+    W, L, C = ({n: d[f"{n}_{x}"].to_numpy(float) for n in per} for x in ("win", "loss", "n"))
+    rng = np.random.default_rng(20261222); res = dict(combinations=len(d), ranked=[], model=[])
+
+    def result(best, pool, c, to):
+        w, l = np.zeros(draws), np.zeros(draws)
+        for i in best:
+            like = pool[(tf[pool] == tf[i]) & (c[pool] >= c[i] / 2) & (c[pool] <= 2 * c[i])]; q = like[rng.integers(len(like), size=draws)]; w += W[to][q]; l += L[to][q]
+        a, b = W[to][best].sum(), L[to][best].sum()
+        return dict(combinations=len(best), trades=int(C[to][best].sum()), net_r=float(a - b), pf=pf(a, b), like_them_pf=float(np.median(w / l)), groups_as_good=float(np.mean(w / l >= a / b)))
+    cuts = [(per[:k], per[k]) for k in range(1, 5)] + [(per[k - 1:k], per[k]) for k in range(2, 5)]
+    for on, to in cuts:
+        ok = np.flatnonzero(np.all([C[n] >= MIN_N for n in on], axis=0)); w, l, c = (sum(x[n] for n in on) for x in (W, L, C))
+        rank = {"profit factor": w / np.maximum(l, 1e-9), "lowest profit factor of the periods": np.min([W[n] / np.maximum(L[n], 1e-9) for n in on], axis=0),
+                "R per trade": (w - l) / np.maximum(c, 1), "net R / root of trades": (w - l) / np.sqrt(np.maximum(c, 1))}
+        for name, x in rank.items():
+            best = ok[np.argsort(-x[ok], kind="stable")][: len(ok) // 100]
+            res["ranked"].append(dict(chosen_on=on, next=to, by=name, chosen_on_pf=pf(w[best].sum(), l[best].sum()), **result(best, ok, c, to)))
+    keys = list(FACTORS); code = {k: pd.factorize(d[k].astype(str))[0] for k in keys}; fold = np.random.default_rng(11).integers(5, size=len(d))
+    one = [code[k] == v for k in keys for v in range(code[k].max() + 1)]
+    two = [c == v for a, b in itertools.combinations(keys, 2) for c in [code[a] * (code[b].max() + 1) + code[b]] for v in np.unique(c)]
+    for name, cols, shrink in (("all inputs", one, 3000.0), ("all inputs and all pairs", one + two, 20000.0)):
+        X = np.stack(cols, 1).astype(np.float32)
+        for on, to in cuts[:4]:
+            w, l, c = (sum(x[n] for n in on) for x in (W, L, C)); y = (w - l) / np.maximum(c, 1); weight = np.minimum(c, 400.0); score = np.zeros(len(d))
+            for f in range(5):
+                t = (fold != f) & (weight > 0); m = np.average(y[t], weights=weight[t]); A = X[t] * np.sqrt(weight[t])[:, None].astype(np.float32); G = (A.T @ A).astype(float); G[np.diag_indices_from(G)] += shrink
+                score[fold == f] = X[fold == f] @ np.linalg.solve(G, A.T @ ((y[t] - m) * np.sqrt(weight[t]))) + m
+            best = np.argsort(-score, kind="stable")[: len(d) // 100]
+            res["model"].append(dict(chosen_on=on, next=to, by=name, chosen_on_pf=pf(w[best].sum(), l[best].sum()), timeframes=dict(collections.Counter(tf[best]).most_common()), **result(best, np.arange(len(d)), c, to)))
+    json.dump(res, open(out, "w"), indent=1)
+    for r in res["ranked"] + res["model"]:
+        print(f"{'+'.join(r['chosen_on']):25s} -> {r['next']:8s} {r['by']:36s} {r['chosen_on_pf']:.2f} -> {r['pf']:.2f} ({r['trades']} trades, {r['net_r']:+.0f}R); like them {r['like_them_pf']:.2f}, as good {100 * r['groups_as_good']:.0f}%", r.get("timeframes", ""))
+    print(f"({time.time() - t0:.0f}s) -> {out}")
 
 
 def alike(d, i, base, ref):
@@ -509,6 +563,8 @@ if __name__ == "__main__":
         assembled(*sys.argv[2:5])
     elif len(sys.argv) in (4, 5) and sys.argv[1] == "pairs":
         pairs(*sys.argv[2:5])
+    elif len(sys.argv) == 4 and sys.argv[1] == "walk":
+        walk(*sys.argv[2:4])
     elif len(sys.argv) in (7, 8) and sys.argv[1] == "checks":
         checks(*sys.argv[2:8])
     elif len(sys.argv) == 6 and sys.argv[1] == "sample":

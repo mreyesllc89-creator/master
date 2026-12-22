@@ -299,6 +299,15 @@
    }
   }
  },
+ "same_sign_gold": {
+  "values": 118,
+  "in_both_periods": 64,
+  "by_luck": 59.86,
+  "by_luck_5_95": [
+   50.95,
+   69.04999999999998
+  ]
+ },
  "all_periods": {
   "counted": 4285,
   "gained": 3,
