@@ -425,19 +425,19 @@
    ],
    "next": "2024",
    "by": "all inputs",
-   "chosen_on_pf": 0.8560951415568377,
+   "chosen_on_pf": 0.7969961089186168,
    "timeframes": {
-    "H1": 92,
-    "M30": 16,
-    "M15": 9,
-    "M10": 3
+    "H1": 38,
+    "M30": 15,
+    "M15": 13,
+    "M10": 7
    },
-   "combinations": 120,
-   "trades": 2983,
-   "net_r": 18.718932999999993,
-   "pf": 1.0280792911438505,
-   "like_them_pf": 1.0638463163113925,
-   "groups_as_good": 0.757
+   "combinations": 73,
+   "trades": 3415,
+   "net_r": -62.50615000000005,
+   "pf": 0.9263087226325735,
+   "like_them_pf": 0.9931408171734437,
+   "groups_as_good": 0.9435
   },
   {
    "chosen_on": [
@@ -446,17 +446,17 @@
    ],
    "next": "calib",
    "by": "all inputs",
-   "chosen_on_pf": 1.0255905887687855,
+   "chosen_on_pf": 0.9710433916562491,
    "timeframes": {
-    "H1": 117,
-    "M30": 3
+    "H1": 66,
+    "M30": 4
    },
-   "combinations": 120,
-   "trades": 2265,
-   "net_r": -183.62158599999998,
-   "pf": 0.7035297137086801,
-   "like_them_pf": 0.8145743765467701,
-   "groups_as_good": 0.9985
+   "combinations": 70,
+   "trades": 2732,
+   "net_r": -118.79210000000012,
+   "pf": 0.8375132678966142,
+   "like_them_pf": 0.8516761607885238,
+   "groups_as_good": 0.6445
   },
   {
    "chosen_on": [
@@ -466,17 +466,17 @@
    ],
    "next": "picked",
    "by": "all inputs",
-   "chosen_on_pf": 0.9344197327513645,
+   "chosen_on_pf": 0.9505643858199057,
    "timeframes": {
-    "M30": 71,
-    "H1": 49
+    "M30": 54,
+    "H1": 16
    },
-   "combinations": 120,
-   "trades": 1013,
-   "net_r": -62.47519999999997,
-   "pf": 0.8063592365389192,
-   "like_them_pf": 0.7970368427933758,
-   "groups_as_good": 0.4405
+   "combinations": 70,
+   "trades": 1255,
+   "net_r": -60.63859999999994,
+   "pf": 0.8438843540474625,
+   "like_them_pf": 0.7556499190058423,
+   "groups_as_good": 0.051
   },
   {
    "chosen_on": [
@@ -487,17 +487,19 @@
    ],
    "next": "forward",
    "by": "all inputs",
-   "chosen_on_pf": 0.8686786811664285,
+   "chosen_on_pf": 0.9300538070186073,
    "timeframes": {
-    "H1": 92,
-    "M30": 28
+    "M30": 30,
+    "H1": 17,
+    "M15": 4,
+    "M10": 3
    },
-   "combinations": 120,
-   "trades": 85,
-   "net_r": 2.014700000000005,
-   "pf": 1.084669393273005,
-   "like_them_pf": 1.703526823289116,
-   "groups_as_good": 0.956
+   "combinations": 54,
+   "trades": 227,
+   "net_r": 27.0408536,
+   "pf": 1.6918032326883166,
+   "like_them_pf": 1.4239475158666268,
+   "groups_as_good": 0.172
   },
   {
    "chosen_on": [
@@ -505,20 +507,21 @@
    ],
    "next": "2024",
    "by": "all inputs and all pairs",
-   "chosen_on_pf": 0.9497059979440616,
+   "chosen_on_pf": 0.8224937546176476,
    "timeframes": {
-    "H1": 69,
-    "M30": 32,
-    "M15": 16,
+    "M15": 23,
+    "H1": 22,
+    "M30": 20,
+    "M10": 5,
     "M2": 2,
-    "M10": 1
+    "M1": 1
    },
-   "combinations": 120,
-   "trades": 3689,
-   "net_r": -70.18123400000013,
-   "pf": 0.9277181238488517,
-   "like_them_pf": 0.976814365148742,
-   "groups_as_good": 0.879
+   "combinations": 73,
+   "trades": 4946,
+   "net_r": -123.08658000000014,
+   "pf": 0.9172808410612943,
+   "like_them_pf": 0.9114094780401187,
+   "groups_as_good": 0.432
   },
   {
    "chosen_on": [
@@ -527,20 +530,20 @@
    ],
    "next": "calib",
    "by": "all inputs and all pairs",
-   "chosen_on_pf": 1.06809768294414,
+   "chosen_on_pf": 0.9947324106605411,
    "timeframes": {
-    "H1": 84,
-    "M30": 30,
-    "M15": 3,
-    "M10": 2,
-    "M2": 1
+    "H1": 36,
+    "M30": 28,
+    "M15": 4,
+    "M2": 1,
+    "M10": 1
    },
-   "combinations": 120,
-   "trades": 2787,
-   "net_r": -76.39728000000014,
-   "pf": 0.9206695561698229,
-   "like_them_pf": 0.9070801367062545,
-   "groups_as_good": 0.3845
+   "combinations": 70,
+   "trades": 3225,
+   "net_r": -35.98806999999988,
+   "pf": 0.9665306959458958,
+   "like_them_pf": 0.9288713051401951,
+   "groups_as_good": 0.1705
   },
   {
    "chosen_on": [
@@ -550,21 +553,21 @@
    ],
    "next": "picked",
    "by": "all inputs and all pairs",
-   "chosen_on_pf": 0.9912721387221326,
+   "chosen_on_pf": 0.9820773758803715,
    "timeframes": {
-    "M30": 67,
-    "H1": 34,
-    "M15": 10,
-    "M10": 6,
-    "M5": 2,
+    "M30": 38,
+    "H1": 15,
+    "M15": 8,
+    "M10": 5,
+    "M5": 3,
     "M2": 1
    },
-   "combinations": 120,
-   "trades": 1310,
-   "net_r": -62.407045252000046,
-   "pf": 0.8698609075897836,
-   "like_them_pf": 0.8412354207136294,
-   "groups_as_good": 0.3
+   "combinations": 70,
+   "trades": 1362,
+   "net_r": -47.32575000000003,
+   "pf": 0.9009821577383523,
+   "like_them_pf": 0.8393701285756687,
+   "groups_as_good": 0.129
   },
   {
    "chosen_on": [
@@ -575,21 +578,21 @@
    ],
    "next": "forward",
    "by": "all inputs and all pairs",
-   "chosen_on_pf": 0.9998815549188049,
+   "chosen_on_pf": 0.9404023564370874,
    "timeframes": {
-    "M30": 45,
-    "H1": 45,
-    "M15": 11,
-    "M10": 9,
-    "M5": 9,
+    "M10": 19,
+    "M15": 13,
+    "M30": 11,
+    "M5": 6,
+    "H1": 4,
     "M2": 1
    },
-   "combinations": 120,
-   "trades": 122,
-   "net_r": -6.719055000000004,
-   "pf": 0.841891824255271,
-   "like_them_pf": 1.4218270717403771,
-   "groups_as_good": 0.997
+   "combinations": 54,
+   "trades": 321,
+   "net_r": 32.05769999999998,
+   "pf": 1.3160335437581607,
+   "like_them_pf": 1.5758607026554228,
+   "groups_as_good": 0.9095
   }
  ]
 }

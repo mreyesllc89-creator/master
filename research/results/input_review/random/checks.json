@@ -248,6 +248,24 @@
      ],
      "net_r": 15.735214999999997
     }
+   },
+   "no_choice_months": {
+    "periods": [
+     "2023",
+     "2024",
+     "forward"
+    ],
+    "net_r": -392.34783759289536,
+    "unrelated": {
+     "net_r": -514.9300535000004,
+     "as_good_net": 0.035515,
+     "made_money": 0.0
+    },
+    "copies": {
+     "net_r": -534.1719699999998,
+     "as_good_net": 0.0623,
+     "made_money": 0.0
+    }
    }
   },
   "XAUUSD": {
@@ -298,6 +316,14 @@
     }
    }
   }
+ },
+ "choosing_gold": {
+  "combinations": 23,
+  "of": 2376,
+  "picked_pf": 1.5221124808618458,
+  "forward_pf": 1.0800387247201348,
+  "like_them_pf": 0.9753397346140358,
+  "groups_as_good": 0.194
  },
  "same_sign_gold": {
   "values": 118,

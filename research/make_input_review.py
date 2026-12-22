@@ -27,6 +27,7 @@ PAIRS = load("random/pairs_btc.json")
 ALONE = PAIRS["costs"]["inputs"]
 CHECKS = load("random/checks.json")                                     # input_combinations.py checks: what the sentences below rest on
 WALK = load("random/walk_btc.json")                                      # input_combinations.py walk: choosing in the order of time
+GROUPED = load("random/regions.json")                                    # input_combinations.py regions: groups of settings
 SPREADS = load("nine/spread_btc.json")["all"]
 TRAIL = load("nine/trailing_btc.json")
 ALL = load("presets/all_presets.json")
@@ -313,7 +314,7 @@ def combos_table():
     sel = {r["group"]: r for r in BTC["selection"]["rows"]}; nine = BTC["the_nine_against_random"]; ch = CHECKS["choosing"]
     group = lambda g: {n: (sel[g][f"{n}_pf"], None) for n in PER}
     built = lambda k: {n: (v["pf"], v["trades"]) for n, v in ASM[k]["pooled"].items()}
-    rows = [(f"All {sel['all']['combinations']:,} random combinations that trade often enough", group("all"), ()),
+    rows = [(f"All {sel['all']['combinations']:,} random combinations with at least 60 trades from January 2025 to May 2026", group("all"), ()),
             ("The best 1% of them, ranked on January 2025 to May 2026", group("best 1%"), ("calib",)),
             ("For comparison: random ones on the same timeframes with about as many trades", {n: (ch["best 1%"][n]["like_them_pf"], None) for n in PER}, ()),
             ("Every input at its best value, on all eight timeframes. Values from January 2025 to May 2026", built("calib"), ("calib",)),
@@ -344,11 +345,25 @@ def walk_table():
     main_, last = by(every, "profit factor"), by([r for r in WALK["ranked"] if r["chosen_on"][0] != "2023"], "profit factor")
     assert [r["next"] for r in main_] == PER[1:] and [r["next"] for r in last] == PER[2:]
     assert all(r["pf"] > r["like_them_pf"] and r["pf"] < 1.005 for r in main_[:3]) and main_[3]["pf"] < main_[3]["like_them_pf"]
-    assert all(a["pf"] < b["pf"] for a, b in zip(last[:2], main_[1:3]))
+    assert all(a["pf"] < b["pf"] for a, b in zip(last[:2], main_[1:3])) and last[2]["pf"] > main_[3]["pf"] and 0.92 < min(r["pf"] for r in main_[:3])
     other = [r["pf"] for r in every if r["by"] != "profit factor" and r["next"] != "forward"]; model = [r for r in WALK["model"] if r["next"] != "forward"]
-    assert len(other) == 9 and len(model) == 6 and all(r["groups_as_good"] > 0.25 for r in WALK["model"])
-    return dict(WALK="\n".join(out), WALK_OTHER=f"{min(other):.2f} to {max(other):.2f}", WALK_LAST=f"{last[0]['pf']:.2f} and {last[1]['pf']:.2f}",
+    assert len(other) == 9 and len(model) == 6 and max(r["pf"] for r in model) < 0.995, [r["pf"] for r in model]
+    return dict(WALK="\n".join(out), WALK_OTHER=f"{min(other):.2f} to {max(other):.2f}", WALK_LAST=f"{last[0]['pf']:.2f} and {last[1]['pf']:.2f}", WALK_LAST_MONTH=pf(last[2]["pf"]), WALK_ALL_MONTH=pf(main_[3]["pf"]),
                 WALK_MODEL=f"{min(r['pf'] for r in model):.2f} to {max(r['pf'] for r in model):.2f}")
+
+
+def groups_text():
+    """What the page says about whole groups of settings."""
+    b, g = GROUPED["BTCUSD"], GROUPED["XAUUSD"]["chosen"][0]; c = {r["next"]: r for r in b["chosen"]}; every = b["gain_in_all_four_long_periods"]
+    has = lambda r, *w: sum(all(x in q["group"] + "," for x in w) for q in r["best"])
+    assert has(c["2024"], "TriggerTimeframe=H1,", "TradeDirection=1,") == has(c["calib"], "TriggerTimeframe=H1,", "TradeDirection=1,") == 10
+    assert c["2024"]["pf"] > 1 and c["calib"]["pf"] < 1 and c["picked"]["pf"] < 1 < c["forward"]["pf"] and g["pf"] < 1
+    sells = [q for q in c["forward"]["best"] if "TriggerTimeframe=M10," in q["group"] and "TradeDirection=-1," in q["group"]]; assert len(sells) == 2 and all(q["pf"][n] < 1 for q in sells for n in ("2023", "2024"))
+    s, a = sum(q["net_r_next"] for q in sells), sum(q["net_r_next"] for q in c["forward"]["best"]); assert s > 0.95 * a > 200
+    assert every["groups"] == 1 and every["found"][0]["group"] == "TriggerTimeframe=M30, MACD_Fast / MACD_Slow=12-26, TradingHoursStart / End=ny_12-1630"
+    near = every["found"][0]["neighbours"]["MACD_Fast / MACD_Slow"]; assert max(near["10-22"]["2023"], near["16-35"]["calib"]) < 0.6
+    return dict(REG_24=pf(c["2024"]["pf"]), REG_CALIB=pf(c["calib"]["pf"]), REG_PICKED=pf(c["picked"]["pf"]), REG_SELLS=sg(s, 0), REG_ALL=sg(a, 0), REG_GOLD=pf(g["chosen_on_pf"]), REG_GOLD_NEXT=pf(g["pf"]),
+                REG_N="one million" if 0.95e6 < every["of"] < 1.05e6 else None, REG_NEAR_1=pf(near["10-22"]["2023"]), REG_NEAR_2=pf(near["16-35"]["calib"]))
 
 
 SHORT = {"2023": "2023", "2024": "2024", "calib": "Jan 25 – May 26", "picked": "May–Nov 26", "forward": "Last month"}
@@ -502,9 +517,11 @@ def main():
     loser = [1 - TRAIL[n]["on"]["average_loss_r"] / TRAIL[n]["off"]["average_loss_r"] for n in PER]
     gsel = {r["group"]: r for r in GOLD["selection"]["rows"]}; best, top = CHECKS["choosing"]["best 20%"]["2024"], CHECKS["choosing"]["best 1%"]["forward"]
     steady_gold, head = CHECKS["same_sign_gold"], ALL["header_figures"]; far = head["other"][0]; assert head["within_010"] + head["same"] < head["compared"] == head["same"] + len(head["other"])
-    # the account simulation at low leverage is only in the guide of the nine
-    low = re.search(r"At leverage 1:2 on BTC and 1:20 on gold .*?\((\d+) skipped, (\d+) cut\)", open(os.path.join(ROOT, "packages", "loma_nine2026", "START_HERE.md"), encoding="utf-8").read()).groups()
-    low = sum(map(int, low)) / (ov["picked"]["trades"] + ov["forward"]["trades"]); assert 0.47 < low < 0.5
+    lev = json.load(open(os.path.join(ROOT, "research", "results", "tick", "forward2026", "summary.json"), encoding="utf-8"))     # the account simulation at low leverage
+    assert lev["assumptions"]["leverage"]["retail_eu_au"] == {"BTCUSD": 2.0, "XAUUSD": 20.0}; all_ = ov["picked"]["trades"] + ov["forward"]["trades"]
+    low = {r: sum(lev["account"][f"since_16_may_{r}_retail_eu_au"][k] for k in ("skipped_margin", "cut_for_margin")) / all_ for r in ("0.5", "0.1")}
+    free, cg = CHECKS["sets"]["BTCUSD"]["no_choice_months"], CHECKS["choosing_gold"]; assert free["copies"]["made_money"] == 0 and free["copies"]["as_good_net"] < 0.1 and 0.1 < cg["groups_as_good"] < 0.3
+    all_day = [r for r in USED if "XAU" in r["file"].upper() or "gold" in r["file"].lower()]; assert len(all_day) == 4 and sum(not on(r, "UseTradingHours") for r in all_day) == 2
     # facts the fixed text relies on
     assert AUDIT["findings_by_step"] == {"FILE": 4, "EFFECT": 4}
     assert one["presets"] == ["M10:ema:1"] and one["of_these_profitable_in_all_others"] == 2 and BTC["combinations"] + GOLD["combinations"] == 24000 and round(CTX["btc_change_pct"]) == -35
@@ -547,7 +564,8 @@ def main():
         SELLS_R=sg(side["BTCUSD sells"]["net_r"], 0), BUYS_R=sg(side["BTCUSD buys"]["net_r"], 0),
         PF23=f"{tot['2023']['base_pf']:.2f}", PF24=f"{tot['2024']['base_pf']:.2f}", PF23_FREE=f"{tot['2023']['no_costs_pf']:.2f}", PF24_FREE=f"{tot['2024']['no_costs_pf']:.2f}",
         AU24=pf(au["earlier_15_jul_31_dec_2024_pf"]), AU24_N=au["earlier_15_jul_31_dec_2024_trades"],
-        SKIP_1000=skip("1000"), SKIP_500=skip("500"), SKIP_10000=skip("10000", "0.1"), SKIP_GOLD=pc(acc["gold_below_min_lot_at_100_ounces"]["5000"]), MARGIN=pc(low),
+        SKIP_1000=skip("1000"), SKIP_500=skip("500"), SKIP_10000=skip("10000", "0.1"), SKIP_GOLD=pc(acc["gold_below_min_lot_at_100_ounces"]["5000"]), MARGIN=pc(low["0.5"]), MARGIN_01=pc(low["0.1"]), FREE_R=f"{-free['net_r']:.0f}R", FREE_RANDOM=f"{-free['copies']['net_r']:.0f}R", FREE_GOOD=often(free["copies"]["as_good_net"]),
+        GOLD_LIKE=pf(cg["like_them_pf"]), GOLD_GOOD=often(cg["groups_as_good"]), **groups_text(),
         COMM=f"{0.5 * (1 + acc['gold_commission_share_of_risk']):.2f}%", ALL5=every["gained"], ALL5_N=f"{every['counted']:,}",
         PAIR_IN=f"{add['calib']:.3f}R", PAIR_OUT=f"{rest[0]:.3f}R to {rest[-1]:.3f}R",
         TRAIL_SPREAD=f"{trailing_gap():.2f}R", ENG_1M=sg(f["net_r"] + gf["net_r"]), ENG_TICK=sg(CTX["all_real_net_r"]),

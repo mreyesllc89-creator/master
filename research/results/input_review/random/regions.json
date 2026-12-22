@@ -1,0 +1,1075 @@
+{
+ "BTCUSD": {
+  "groups": 1306777,
+  "chosen": [
+   {
+    "chosen_on": [
+     "2023"
+    ],
+    "next": "2024",
+    "groups": 1183244,
+    "chosen_on_pf": 1.6717438634754542,
+    "pf": 1.3393500508544194,
+    "trades": 3431,
+    "different_combinations": 244,
+    "like_them_pf": 1.2319589006087162,
+    "as_good": 0.007,
+    "net_r": 226.56203499999992,
+    "best": [
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, StochLow / StochHigh=20-80, TradingHoursStart / End=ny_12-20",
+      "pf": {
+       "2023": 1.808059210918675,
+       "2024": 1.2253757748612955,
+       "calib": 0.5556922799707692,
+       "picked": 1.399606058942938,
+       "forward": 10.470716737750962
+      },
+      "trades": {
+       "2023": 344,
+       "2024": 354,
+       "calib": 288,
+       "picked": 89,
+       "forward": 2
+      },
+      "net_r_next": 14.76010199999999
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, Stoch_K=10, MACD_Fast / MACD_Slow=16-35",
+      "pf": {
+       "2023": 1.7928536572391993,
+       "2024": 1.2333557772199157,
+       "calib": 0.9034591734041996,
+       "picked": 3.3117350949498574,
+       "forward": 346412999.99999994
+      },
+      "trades": {
+       "2023": 344,
+       "2024": 267,
+       "calib": 216,
+       "picked": 113,
+       "forward": 2
+      },
+      "net_r_next": 9.248049999999992
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, TradingHoursStart / End=ny_12-20, TP_RR=3.0",
+      "pf": {
+       "2023": 1.7233015385876618,
+       "2024": 1.376315643466742,
+       "calib": 0.5645229816962407,
+       "picked": 1.980024413366944,
+       "forward": 0.0
+      },
+      "trades": {
+       "2023": 303,
+       "2024": 293,
+       "calib": 230,
+       "picked": 72,
+       "forward": 1
+      },
+      "net_r_next": 26.370685999999978
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, SL_Buffer_Points=20, TP_Mode=0",
+      "pf": {
+       "2023": 1.7096584365608192,
+       "2024": 1.2300489877762308,
+       "calib": 0.7459143117891498,
+       "picked": 0.8227984869937119,
+       "forward": 7.149118279569893
+      },
+      "trades": {
+       "2023": 305,
+       "2024": 270,
+       "calib": 211,
+       "picked": 83,
+       "forward": 4
+      },
+      "net_r_next": 12.433023999999989
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, Stoch_K=10, TP_Mode=0",
+      "pf": {
+       "2023": 1.6959645467884408,
+       "2024": 1.2394973080573204,
+       "calib": 0.7174314832746411,
+       "picked": 2.1711544495201847,
+       "forward": 487571399.9999999
+      },
+      "trades": {
+       "2023": 370,
+       "2024": 323,
+       "calib": 304,
+       "picked": 92,
+       "forward": 5
+      },
+      "net_r_next": 15.80551299999999
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, TradingHoursStart / End=ny_12-20, MinRewardRisk=0.3",
+      "pf": {
+       "2023": 1.6533564363465005,
+       "2024": 1.4327901841758361,
+       "calib": 0.4723894738114619,
+       "picked": 1.268745857712229,
+       "forward": 1.1155380693782555
+      },
+      "trades": {
+       "2023": 313,
+       "2024": 359,
+       "calib": 290,
+       "picked": 68,
+       "forward": 2
+      },
+      "net_r_next": 30.884101
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, RequireStochLevel=0, TradingHoursStart / End=ny_12-20",
+      "pf": {
+       "2023": 1.6371289946732364,
+       "2024": 1.4338849147677977,
+       "calib": 0.45817641895782757,
+       "picked": 1.5861079184662084,
+       "forward": 0.0
+      },
+      "trades": {
+       "2023": 427,
+       "2024": 469,
+       "calib": 384,
+       "picked": 104,
+       "forward": 2
+      },
+      "net_r_next": 42.667022
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, TrendMaxBars=40, TP_Mode=0",
+      "pf": {
+       "2023": 1.599930044642788,
+       "2024": 1.3977269856153298,
+       "calib": 0.6306345424979277,
+       "picked": 1.3516056053378556,
+       "forward": 0.016605767309698757
+      },
+      "trades": {
+       "2023": 342,
+       "2024": 273,
+       "calib": 286,
+       "picked": 74,
+       "forward": 3
+      },
+      "net_r_next": 18.748342999999984
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, MaxSignalsPerBigHump=3, TP_Mode=0",
+      "pf": {
+       "2023": 1.5935482756126542,
+       "2024": 1.614008307452975,
+       "calib": 0.6364040778584902,
+       "picked": 1.2593594037630054,
+       "forward": 8.556602150537634
+      },
+      "trades": {
+       "2023": 344,
+       "2024": 320,
+       "calib": 293,
+       "picked": 89,
+       "forward": 4
+      },
+      "net_r_next": 36.18142500000002
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, BigHumpHistory=20, HTF_Timeframe / UseHTFFilter=H4",
+      "pf": {
+       "2023": 1.5847192269422317,
+       "2024": 1.2014156571859864,
+       "calib": 0.7991185408319689,
+       "picked": 2.012987871104004,
+       "forward": 0.12214778725131953
+      },
+      "trades": {
+       "2023": 439,
+       "2024": 503,
+       "calib": 383,
+       "picked": 123,
+       "forward": 3
+      },
+      "net_r_next": 19.463769000000013
+     }
+    ]
+   },
+   {
+    "chosen_on": [
+     "2023",
+     "2024"
+    ],
+    "next": "calib",
+    "groups": 1178005,
+    "chosen_on_pf": 1.5786311080308626,
+    "pf": 0.8245976750220383,
+    "trades": 3373,
+    "different_combinations": 224,
+    "like_them_pf": 0.7228143238773364,
+    "as_good": 0.001,
+    "net_r": -187.06482959999983,
+    "best": [
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, RequireStochLevel=0, MaxHoldMinutes=0",
+      "pf": {
+       "2023": 1.392417036307162,
+       "2024": 2.043198289993011,
+       "calib": 0.8272100599305097,
+       "picked": 1.3158385086110713,
+       "forward": 4.50715099354512
+      },
+      "trades": {
+       "2023": 334,
+       "2024": 360,
+       "calib": 324,
+       "picked": 98,
+       "forward": 8
+      },
+      "net_r_next": -24.194825999999992
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, BigHumpMinBars=3, Stoch_K=10",
+      "pf": {
+       "2023": 1.5212660283527895,
+       "2024": 1.6805820654478816,
+       "calib": 0.9943197411704446,
+       "picked": 1.5313892631992212,
+       "forward": 2.5164248623691186
+      },
+      "trades": {
+       "2023": 388,
+       "2024": 455,
+       "calib": 405,
+       "picked": 105,
+       "forward": 7
+      },
+      "net_r_next": -0.65225099999995
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, MaxSignalsPerBigHump=3, TP_Mode=0",
+      "pf": {
+       "2023": 1.5935482756126542,
+       "2024": 1.614008307452975,
+       "calib": 0.6364040778584902,
+       "picked": 1.2593594037630054,
+       "forward": 8.556602150537634
+      },
+      "trades": {
+       "2023": 344,
+       "2024": 320,
+       "calib": 293,
+       "picked": 89,
+       "forward": 4
+      },
+      "net_r_next": -32.02123330000001
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, BigHumpHistory=20, MaxHoldMinutes=0",
+      "pf": {
+       "2023": 1.2564165188569505,
+       "2024": 1.9447664579607946,
+       "calib": 0.8186450330155155,
+       "picked": 1.2601435921786865,
+       "forward": 5.720799469232045
+      },
+      "trades": {
+       "2023": 305,
+       "2024": 340,
+       "calib": 318,
+       "picked": 94,
+       "forward": 4
+      },
+      "net_r_next": -22.053825999999972
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, BigHumpHistory=20, TP_Anticipation=0.0",
+      "pf": {
+       "2023": 1.4363266660775977,
+       "2024": 1.664143923729167,
+       "calib": 0.8436506430698407,
+       "picked": 2.3181227473584194,
+       "forward": 0.14073087847433555
+      },
+      "trades": {
+       "2023": 344,
+       "2024": 399,
+       "calib": 281,
+       "picked": 74,
+       "forward": 5
+      },
+      "net_r_next": -12.107821000000001
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, TrendBreakRatio=1.5, TrendMaxBars=240",
+      "pf": {
+       "2023": 1.5318342604426851,
+       "2024": 1.574173009286384,
+       "calib": 0.7945417612750364,
+       "picked": 1.1131818431632925,
+       "forward": 1.7093539510061
+      },
+      "trades": {
+       "2023": 308,
+       "2024": 359,
+       "calib": 330,
+       "picked": 84,
+       "forward": 10
+      },
+      "net_r_next": -21.885013
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, Stoch_K=10, MaxSignalsPerBigHump=3",
+      "pf": {
+       "2023": 1.4735899196183344,
+       "2024": 1.6273425851276393,
+       "calib": 0.7478580227041289,
+       "picked": 0.7937098085983263,
+       "forward": 3.3544947383595214
+      },
+      "trades": {
+       "2023": 340,
+       "2024": 371,
+       "calib": 331,
+       "picked": 88,
+       "forward": 8
+      },
+      "net_r_next": -23.389211999999972
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, TradingHoursStart / End=all, MaxHoldMinutes=0",
+      "pf": {
+       "2023": 1.2171451681234242,
+       "2024": 1.9186148013852895,
+       "calib": 0.8531179423317883,
+       "picked": 0.6954776495275615,
+       "forward": 5.876860901347674
+      },
+      "trades": {
+       "2023": 369,
+       "2024": 371,
+       "calib": 361,
+       "picked": 110,
+       "forward": 8
+      },
+      "net_r_next": -19.107739999999993
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, BigHumpHistory=20, Stoch_K=10",
+      "pf": {
+       "2023": 1.4093182092724366,
+       "2024": 1.6458098957151417,
+       "calib": 0.9809136172351359,
+       "picked": 1.881076057867889,
+       "forward": 8.51830483629243
+      },
+      "trades": {
+       "2023": 389,
+       "2024": 409,
+       "calib": 340,
+       "picked": 116,
+       "forward": 6
+      },
+      "net_r_next": -1.766265999999959
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, BigHumpMinBars=3, TP_Mode=0",
+      "pf": {
+       "2023": 1.4804868154594315,
+       "2024": 1.5772539117039026,
+       "calib": 0.708744691119536,
+       "picked": 1.4330674900571538,
+       "forward": 1.184961934617107
+      },
+      "trades": {
+       "2023": 467,
+       "2024": 389,
+       "calib": 390,
+       "picked": 124,
+       "forward": 3
+      },
+      "net_r_next": -29.886641299999994
+     }
+    ]
+   },
+   {
+    "chosen_on": [
+     "2023",
+     "2024",
+     "calib"
+    ],
+    "next": "picked",
+    "groups": 1177719,
+    "chosen_on_pf": 1.3092692948294131,
+    "pf": 0.7599268944843438,
+    "trades": 1282,
+    "different_combinations": 257,
+    "like_them_pf": 0.8481668712649952,
+    "as_good": 0.905,
+    "net_r": -107.64642994400003,
+    "best": [
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, BigHumpMinBars=3, Stoch_K=10",
+      "pf": {
+       "2023": 1.5212660283527895,
+       "2024": 1.6805820654478816,
+       "calib": 0.9943197411704446,
+       "picked": 1.5313892631992212,
+       "forward": 2.5164248623691186
+      },
+      "trades": {
+       "2023": 388,
+       "2024": 455,
+       "calib": 405,
+       "picked": 105,
+       "forward": 7
+      },
+      "net_r_next": 11.992090000000001
+     },
+     {
+      "group": "TriggerTimeframe=M30, TradeDirection=1, BigHumpHistory=40, TradingHoursStart / End=london_07-12",
+      "pf": {
+       "2023": 0.8169886208102605,
+       "2024": 1.442906277157764,
+       "calib": 1.7908143398689915,
+       "picked": 0.6431178829100508,
+       "forward": 1.3316523206602966
+      },
+      "trades": {
+       "2023": 305,
+       "2024": 471,
+       "calib": 343,
+       "picked": 136,
+       "forward": 15
+      },
+      "net_r_next": -19.50271299300001
+     },
+     {
+      "group": "TriggerTimeframe=M30, TradeDirection=1, StochLow / StochHigh=20-80, TradingHoursStart / End=london_07-12",
+      "pf": {
+       "2023": 0.8346017617816406,
+       "2024": 1.6116591691310447,
+       "calib": 1.440149359879913,
+       "picked": 0.6142394573609398,
+       "forward": 0.010994845494401426
+      },
+      "trades": {
+       "2023": 307,
+       "2024": 524,
+       "calib": 360,
+       "picked": 146,
+       "forward": 9
+      },
+      "net_r_next": -21.421824251999993
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, RequireStochLevel=0, MaxHoldMinutes=0",
+      "pf": {
+       "2023": 1.392417036307162,
+       "2024": 2.043198289993011,
+       "calib": 0.8272100599305097,
+       "picked": 1.3158385086110713,
+       "forward": 4.50715099354512
+      },
+      "trades": {
+       "2023": 334,
+       "2024": 360,
+       "calib": 324,
+       "picked": 98,
+       "forward": 8
+      },
+      "net_r_next": 9.72944
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, BigHumpHistory=20, Stoch_K=10",
+      "pf": {
+       "2023": 1.4093182092724366,
+       "2024": 1.6458098957151417,
+       "calib": 0.9809136172351359,
+       "picked": 1.881076057867889,
+       "forward": 8.51830483629243
+      },
+      "trades": {
+       "2023": 389,
+       "2024": 409,
+       "calib": 340,
+       "picked": 116,
+       "forward": 6
+      },
+      "net_r_next": 18.137400000000007
+     },
+     {
+      "group": "TriggerTimeframe=H1, MACD_Fast / MACD_Slow=8-17, PullbackMinBars=1, TrendMaxBars=40",
+      "pf": {
+       "2023": 1.1354070899322168,
+       "2024": 1.4535155052446755,
+       "calib": 1.2873746088089872,
+       "picked": 0.7049607541928068,
+       "forward": 0.38540941833777026
+      },
+      "trades": {
+       "2023": 325,
+       "2024": 356,
+       "calib": 391,
+       "picked": 131,
+       "forward": 19
+      },
+      "net_r_next": -16.265729
+     },
+     {
+      "group": "TriggerTimeframe=H1, MACD_Fast / MACD_Slow=8-17, MaxHoldMinutes=1440, TP_Mode=0",
+      "pf": {
+       "2023": 0.9825664497421159,
+       "2024": 1.953708589777174,
+       "calib": 1.1624837337301546,
+       "picked": 0.35861076648652346,
+       "forward": 0.8691724935800597
+      },
+      "trades": {
+       "2023": 481,
+       "2024": 466,
+       "calib": 545,
+       "picked": 174,
+       "forward": 21
+      },
+      "net_r_next": -55.54732599999997
+     },
+     {
+      "group": "TriggerTimeframe=M30, TradeDirection=1, RequireStochLevel=1, TradingHoursStart / End=london_07-12",
+      "pf": {
+       "2023": 0.8255038899410436,
+       "2024": 1.326731112123561,
+       "calib": 1.6317851470780496,
+       "picked": 0.48778969512877524,
+       "forward": 0.0736174134726574
+      },
+      "trades": {
+       "2023": 397,
+       "2024": 662,
+       "calib": 434,
+       "picked": 172,
+       "forward": 16
+      },
+      "net_r_next": -31.388409698999993
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, BigHumpHistory=20, MaxHoldMinutes=0",
+      "pf": {
+       "2023": 1.2564165188569505,
+       "2024": 1.9447664579607946,
+       "calib": 0.8186450330155155,
+       "picked": 1.2601435921786865,
+       "forward": 5.720799469232045
+      },
+      "trades": {
+       "2023": 305,
+       "2024": 340,
+       "calib": 318,
+       "picked": 94,
+       "forward": 4
+      },
+      "net_r_next": 7.034405000000007
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, TradingHoursStart / End=all, MaxHoldMinutes=0",
+      "pf": {
+       "2023": 1.2171451681234242,
+       "2024": 1.9186148013852895,
+       "calib": 0.8531179423317883,
+       "picked": 0.6954776495275615,
+       "forward": 5.876860901347674
+      },
+      "trades": {
+       "2023": 369,
+       "2024": 371,
+       "calib": 361,
+       "picked": 110,
+       "forward": 8
+      },
+      "net_r_next": -10.413762999999996
+     }
+    ]
+   },
+   {
+    "chosen_on": [
+     "2023",
+     "2024",
+     "calib",
+     "picked"
+    ],
+    "next": "forward",
+    "groups": 1021613,
+    "chosen_on_pf": 1.123291145794956,
+    "pf": 6.118704675128876,
+    "trades": 391,
+    "different_combinations": 613,
+    "like_them_pf": 1.9719315052072197,
+    "as_good": 0.0015,
+    "net_r": 230.97761730000002,
+    "best": [
+     {
+      "group": "TriggerTimeframe=M30, TradeDirection=1, TradingHoursStart / End=london_07-12",
+      "pf": {
+       "2023": 0.8240280317794287,
+       "2024": 1.3845611063253715,
+       "calib": 1.511635845782644,
+       "picked": 0.6140172554032536,
+       "forward": 0.5283730705988438
+      },
+      "trades": {
+       "2023": 799,
+       "2024": 1212,
+       "calib": 873,
+       "picked": 344,
+       "forward": 29
+      },
+      "net_r_next": -3.556632999999999
+     },
+     {
+      "group": "TriggerTimeframe=M30, MACD_Fast / MACD_Slow=12-26, TradingHoursStart / End=ny_12-1630",
+      "pf": {
+       "2023": 1.030308366328808,
+       "2024": 1.0130746674663862,
+       "calib": 1.2555592497211008,
+       "picked": 1.1506145442999167,
+       "forward": 3.557039263061394
+      },
+      "trades": {
+       "2023": 493,
+       "2024": 374,
+       "calib": 717,
+       "picked": 313,
+       "forward": 23
+      },
+      "net_r_next": 4.80583
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, Stoch_K=10",
+      "pf": {
+       "2023": 1.291624525112821,
+       "2024": 1.2890159427038097,
+       "calib": 0.7913636486403902,
+       "picked": 1.493256708660046,
+       "forward": 2.0405192502964673
+      },
+      "trades": {
+       "2023": 1269,
+       "2024": 1374,
+       "calib": 1134,
+       "picked": 339,
+       "forward": 19
+      },
+      "net_r_next": 1.2819269999999996
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, MinRewardRisk=1.0",
+      "pf": {
+       "2023": 1.127721097179304,
+       "2024": 1.390421629277421,
+       "calib": 0.8024021676801273,
+       "picked": 1.6191808473935114,
+       "forward": 1.8744065858018877
+      },
+      "trades": {
+       "2023": 1015,
+       "2024": 1066,
+       "calib": 930,
+       "picked": 303,
+       "forward": 19
+      },
+      "net_r_next": 1.8195001999999998
+     },
+     {
+      "group": "TriggerTimeframe=M30, TradeDirection=1, MACD_Fast / MACD_Slow=10-22, TP_Mode=1",
+      "pf": {
+       "2023": 0.8985600832954947,
+       "2024": 1.2195977149359847,
+       "calib": 1.3380557822919419,
+       "picked": 0.8176855706706961,
+       "forward": 1.17687509538273
+      },
+      "trades": {
+       "2023": 1332,
+       "2024": 1699,
+       "calib": 1897,
+       "picked": 495,
+       "forward": 14
+      },
+      "net_r_next": 0.4624341000000003
+     },
+     {
+      "group": "TriggerTimeframe=M10, TradeDirection=-1, MACD_Fast / MACD_Slow=12-26, TradingHoursStart / End=ny_12-20",
+      "pf": {
+       "2023": 0.7444603398732865,
+       "2024": 0.8674799655346955,
+       "calib": 1.7265940580571213,
+       "picked": 1.293351262605433,
+       "forward": 12.74143056780263
+      },
+      "trades": {
+       "2023": 987,
+       "2024": 817,
+       "calib": 1097,
+       "picked": 508,
+       "forward": 143
+      },
+      "net_r_next": 133.70052700000002
+     },
+     {
+      "group": "TriggerTimeframe=M10, TradeDirection=-1, MACD_Fast / MACD_Slow=12-26, TrendMaxBars=40",
+      "pf": {
+       "2023": 0.8603169836516116,
+       "2024": 0.7137564928688963,
+       "calib": 1.6077058913696292,
+       "picked": 1.4366257501079631,
+       "forward": 9.720973925004625
+      },
+      "trades": {
+       "2023": 614,
+       "2024": 550,
+       "calib": 785,
+       "picked": 350,
+       "forward": 102
+      },
+      "net_r_next": 93.579495
+     },
+     {
+      "group": "TriggerTimeframe=M30, TradeDirection=1, RequireStochLevel=1, MACD_Fast / MACD_Slow=12-26",
+      "pf": {
+       "2023": 0.9636482602841646,
+       "2024": 1.0119062283704743,
+       "calib": 1.4070650848125648,
+       "picked": 0.9169860557820725,
+       "forward": 0.3755923205288802
+      },
+      "trades": {
+       "2023": 857,
+       "2024": 1134,
+       "calib": 1060,
+       "picked": 312,
+       "forward": 18
+      },
+      "net_r_next": -3.433438
+     },
+     {
+      "group": "TriggerTimeframe=H1, TradeDirection=1, BigHumpMinBars=3",
+      "pf": {
+       "2023": 1.2113388984181312,
+       "2024": 1.304184475334578,
+       "calib": 0.8056306175500467,
+       "picked": 1.3849665889069136,
+       "forward": 1.3476733449892935
+      },
+      "trades": {
+       "2023": 1507,
+       "2024": 1697,
+       "calib": 1479,
+       "picked": 411,
+       "forward": 20
+      },
+      "net_r_next": 0.619427
+     },
+     {
+      "group": "TriggerTimeframe=M30, TradeDirection=1, RequireStochLevel=0, MACD_Fast / MACD_Slow=10-22",
+      "pf": {
+       "2023": 0.8790120914260393,
+       "2024": 1.283211932604398,
+       "calib": 1.1985325297465332,
+       "picked": 0.8912544953234586,
+       "forward": 5.488146449219451
+      },
+      "trades": {
+       "2023": 1053,
+       "2024": 1250,
+       "calib": 1501,
+       "picked": 347,
+       "forward": 4
+      },
+      "net_r_next": 1.698548
+     }
+    ]
+   }
+  ],
+  "gain_in_all_four_long_periods": {
+   "of": 1021613,
+   "groups": 1,
+   "found": [
+    {
+     "group": "TriggerTimeframe=M30, MACD_Fast / MACD_Slow=12-26, TradingHoursStart / End=ny_12-1630",
+     "combinations": 62,
+     "neighbours": {
+      "TriggerTimeframe": {
+       "H1": {
+        "2023": 0.6229329940906392,
+        "2024": 1.2825442228598296,
+        "calib": 0.6052730701433328,
+        "picked": 0.6025635612929066,
+        "forward": 85.12894045691671
+       },
+       "M1": {
+        "2023": 0.5457066108837282,
+        "2024": 0.7457450269871457,
+        "calib": 0.7491433333104206,
+        "picked": 0.8664584791397818,
+        "forward": 0.8742930872566715
+       },
+       "M10": {
+        "2023": 0.5398777937518957,
+        "2024": 0.594685048664067,
+        "calib": 0.8628445154710953,
+        "picked": 0.9949077587047815,
+        "forward": 8.871013073355119
+       },
+       "M15": {
+        "2023": 0.5652576727122148,
+        "2024": 0.5373141968164515,
+        "calib": 0.9253487154062253,
+        "picked": 0.9106057616134917,
+        "forward": 5.008119911904904
+       },
+       "M2": {
+        "2023": 0.6896075452680028,
+        "2024": 0.7633476247451831,
+        "calib": 0.9166848952142894,
+        "picked": 0.6847743819895327,
+        "forward": 0.8026919625539429
+       },
+       "M3": {
+        "2023": 0.5676470866345373,
+        "2024": 0.7685304219701206,
+        "calib": 0.8806685880631965,
+        "picked": 0.8790576012503035,
+        "forward": 0.8338889412152807
+       },
+       "M30": {
+        "2023": 1.0303083663288086,
+        "2024": 1.013074667466386,
+        "calib": 1.2555592497211008,
+        "picked": 1.1506145442999167,
+        "forward": 3.557039263061394
+       },
+       "M5": {
+        "2023": 0.6107307750116931,
+        "2024": 0.7750622960827702,
+        "calib": 0.7145552290875862,
+        "picked": 1.0485709483625834,
+        "forward": 0.7514730365214535
+       }
+      },
+      "MACD_Fast / MACD_Slow": {
+       "10-22": {
+        "2023": 0.47366257779461146,
+        "2024": 1.2471246657353734,
+        "calib": 1.0969673069982375,
+        "picked": 1.093666248476827,
+        "forward": 2.4886875566136233
+       },
+       "12-26": {
+        "2023": 1.0303083663288086,
+        "2024": 1.013074667466386,
+        "calib": 1.2555592497211008,
+        "picked": 1.1506145442999167,
+        "forward": 3.557039263061394
+       },
+       "16-35": {
+        "2023": 1.0729765228776256,
+        "2024": 1.9291400351012156,
+        "calib": 0.5511440217106318,
+        "picked": 1.1181774497209298,
+        "forward": 0.15633457763179928
+       },
+       "8-17": {
+        "2023": 0.38703665423957234,
+        "2024": 0.7123457719788944,
+        "calib": 1.0579721090250915,
+        "picked": 0.6162023713789727,
+        "forward": 2.8419069542770736
+       }
+      },
+      "TradingHoursStart / End": {
+       "all": {
+        "2023": 0.6611522576875452,
+        "2024": 0.9090716041748598,
+        "calib": 1.1507348189280722,
+        "picked": 0.589614352164817,
+        "forward": 1.0928468598868801
+       },
+       "ldn_ny_07-20": {
+        "2023": 0.6184343287570728,
+        "2024": 0.879238570547734,
+        "calib": 1.2120197636628884,
+        "picked": 0.5953434902559063,
+        "forward": 0.7406039405359459
+       },
+       "london_07-12": {
+        "2023": 0.5984447628914584,
+        "2024": 1.0596932293939945,
+        "calib": 1.127607549293581,
+        "picked": 0.45561033034213,
+        "forward": 0.4693135795820095
+       },
+       "ny_12-1630": {
+        "2023": 1.0303083663288086,
+        "2024": 1.013074667466386,
+        "calib": 1.2555592497211008,
+        "picked": 1.1506145442999167,
+        "forward": 3.557039263061394
+       },
+       "ny_12-20": {
+        "2023": 0.6579998617996814,
+        "2024": 0.8608689751825728,
+        "calib": 1.221082626473489,
+        "picked": 0.7351348669619695,
+        "forward": 0.6828951385771376
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "XAUUSD": {
+  "groups": 1306413,
+  "chosen": [
+   {
+    "chosen_on": [
+     "picked"
+    ],
+    "next": "forward",
+    "groups": 913711,
+    "chosen_on_pf": 1.8514016324025804,
+    "pf": 0.8958080292300957,
+    "trades": 782,
+    "different_combinations": 314,
+    "like_them_pf": 1.0052898114447375,
+    "as_good": 0.871,
+    "net_r": -32.62510470000001,
+    "best": [
+     {
+      "group": "TriggerTimeframe=M5, TradeDirection=-1, MACD_Fast / MACD_Slow=16-35, PullbackMaxRatio=0.25",
+      "pf": {
+       "picked": 1.9153518079232865,
+       "forward": 1.3974168430384306
+      },
+      "trades": {
+       "picked": 448,
+       "forward": 94
+      },
+      "net_r_next": 15.432975300000003
+     },
+     {
+      "group": "TriggerTimeframe=M30, RequireStochLevel=1, MACD_Fast / MACD_Slow=12-26, TP_Mode=0",
+      "pf": {
+       "picked": 1.8630153682174302,
+       "forward": 0.35163360156141243
+      },
+      "trades": {
+       "picked": 350,
+       "forward": 27
+      },
+      "net_r_next": -8.896177000000002
+     },
+     {
+      "group": "TriggerTimeframe=M10, MACD_Fast / MACD_Slow=8-17, PullbackMaxRatio=0.25, EndOfDayTime / CloseAtEndOfDay=1260",
+      "pf": {
+       "picked": 1.8603418799374014,
+       "forward": 1.155248638916048
+      },
+      "trades": {
+       "picked": 332,
+       "forward": 70
+      },
+      "net_r_next": 3.915509
+     },
+     {
+      "group": "TriggerTimeframe=M10, TradeDirection=-1, MACD_Fast / MACD_Slow=8-17, TP_Anticipation=0.35",
+      "pf": {
+       "picked": 1.8552985741422414,
+       "forward": 0.8369166692624573
+      },
+      "trades": {
+       "picked": 514,
+       "forward": 92
+      },
+      "net_r_next": -6.125541999999999
+     },
+     {
+      "group": "TriggerTimeframe=M30, MACD_Fast / MACD_Slow=12-26, TrendBreakRatio=99.0",
+      "pf": {
+       "picked": 1.8532810796084758,
+       "forward": 0.32621887261108523
+      },
+      "trades": {
+       "picked": 400,
+       "forward": 45
+      },
+      "net_r_next": -11.414708000000001
+     },
+     {
+      "group": "TriggerTimeframe=M5, TradeDirection=-1, MACD_Fast / MACD_Slow=16-35, MaxSignalsPerBigHump=1",
+      "pf": {
+       "picked": 1.8525628796950013,
+       "forward": 1.0893382766183197
+      },
+      "trades": {
+       "picked": 479,
+       "forward": 113
+      },
+      "net_r_next": 3.978032000000006
+     },
+     {
+      "group": "TriggerTimeframe=M5, TradeDirection=-1, MACD_Fast / MACD_Slow=16-35, TrendMaxBars=40",
+      "pf": {
+       "picked": 1.833793635829526,
+       "forward": 0.8819261467362578
+      },
+      "trades": {
+       "picked": 327,
+       "forward": 63
+      },
+      "net_r_next": -2.963194999999999
+     },
+     {
+      "group": "TriggerTimeframe=M10, TradeDirection=-1, MACD_Fast / MACD_Slow=8-17, EndOfDayTime / CloseAtEndOfDay=1260",
+      "pf": {
+       "picked": 1.830301020807516,
+       "forward": 0.990875573627798
+      },
+      "trades": {
+       "picked": 515,
+       "forward": 112
+      },
+      "net_r_next": -0.3944620000000043
+     },
+     {
+      "group": "TriggerTimeframe=M30, MACD_Fast / MACD_Slow=12-26, TradingHoursStart / End=ldn_ny_07-20",
+      "pf": {
+       "picked": 1.8214879391658045,
+       "forward": 0.1362618575971596
+      },
+      "trades": {
+       "picked": 496,
+       "forward": 63
+      },
+      "net_r_next": -24.030863
+     },
+     {
+      "group": "TriggerTimeframe=M10, TradeDirection=-1, Stoch_K=7, MACD_Fast / MACD_Slow=8-17",
+      "pf": {
+       "picked": 1.8182982431680448,
+       "forward": 0.9470589699636205
+      },
+      "trades": {
+       "picked": 452,
+       "forward": 103
+      },
+      "net_r_next": -2.126673999999987
+     }
+    ]
+   }
+  ]
+ }
+}

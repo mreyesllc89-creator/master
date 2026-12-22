@@ -16,7 +16,7 @@ no preset is changed: the draw gives the base rates the chosen presets have to b
                about as often (half to twice its trades in the calibration months; gold: in the picked months). The share of them
                it beats (average R per trade; 50% = no better than a random draw), and the whole set against SETS random sets,
                one like combination per preset. The presets of a cell share many trades and the random ones do not, so the
-               spread of the random sets is a little too narrow for them.
+               spread of the random sets is a little too narrow for them (the sets of 'checks' take care of that).
 
   assembled    the setup a user would build from such tables: the best single value of every input put together, chosen on some
                periods (the same values on every timeframe; of the trailing systems the best one and its best numbers) and run
@@ -42,7 +42,12 @@ no preset is changed: the draw gives the base rates the chosen presets have to b
                by four rankings, chosen on all periods before or only on the last one before, then the next period. Against random
                groups like them, as in checks. And a model instead of a ranking: a shrunken additive model of the R per trade with
                all inputs (and one with all pairs of inputs too), fitted on the periods before; it scores only combinations it has
-               not seen (five folds). The shrinkage was set once and not tuned
+               not seen (five folds), and chooses under the same MIN_N rule. The shrinkage was set once and not tuned
+
+  regions      groups of settings instead of single ones: all combinations that share the values of one, two or three inputs, or of
+               the timeframe and three more. The ten best groups (at least 12 combinations, 300 trades in every period they are
+               chosen on) by profit factor on the periods before, then the next period; against random groups with the same inputs
+               fixed, and the same timeframe and direction where they are fixed. One lucky combination cannot make a group look good
 
 Usage (repository root; environment as for nine_sensitivity.py):
   HUMP_SYMBOL=BTCUSD python3 research/input_combinations.py run <folder of BTC one-minute zips from 2022> <out.csv.gz> <TF,TF,...> <N> [workers]
@@ -50,6 +55,7 @@ Usage (repository root; environment as for nine_sensitivity.py):
   HUMP_SYMBOL=... python3 research/input_combinations.py assembled <folder of zips, or span> <the symbol's csv.gz> <out.json>
   python3 research/input_combinations.py pairs <btc.csv.gz> <out.json> [shuffles, 200]                       # Bitcoin only: gold has two periods
   python3 research/input_combinations.py walk <btc.csv.gz> <out.json>                                        # Bitcoin only; about 2 minutes, 2 GB of memory
+  python3 research/input_combinations.py regions <btc.csv.gz> <gold.csv.gz> <out.json>
   python3 research/input_combinations.py checks <btc.csv.gz> <gold.csv.gz> <btc.json> <gold.json> <out.json> [shuffles, 200]
   python3 research/input_combinations.py sample <btc.csv.gz> <btc.json> <dir> <combinations per preset>      # then, for the one-second prices:
       TICK_BTC_HALF=10 HUMP_SYMBOL=BTCUSD python3 research/tick_replay.py run <dir> fwd all vt     and     input_combinations.py seconds <dir> <out.json>
@@ -314,6 +320,9 @@ def sets(d, sens, per, draws=200_000):
             r = w[n] / np.maximum(l[n], 1e-9)
             out[n][lab] = dict(as_good_pf=float(np.mean(r >= a / b)), as_good_net=float(np.mean(w[n] - l[n] >= a - b)), pf=float(np.median(r)),
                                pf_5_95=[float(v) for v in np.percentile(r, [5, 95])], net_r=float(np.median(w[n] - l[n])))
+        if "2023" in per:                                              # all months that were used for no choice, together
+            free = ("2023", "2024", "forward"); x = sum(w[n] - l[n] for n in free); mine = sum(base[i["preset"]][n][1] - base[i["preset"]][n][2] for i in sens["info"] for n in free)
+            out.setdefault("no_choice_months", dict(periods=free, net_r=float(mine)))[lab] = dict(net_r=float(np.median(x)), as_good_net=float(np.mean(x >= mine)), made_money=float(np.mean(x > 0)))
     return dict(presets=len(kin), groups=len(set(kin)), **out)
 
 
@@ -357,6 +366,12 @@ def checks(table, gold, sens, sens_gold, out, shuffles=200):
                               pf_without={n: pf(W[n][off].sum(), L[n][off].sum()) for n in per}, pf_with={n: pf(W[n][~off].sum(), L[n][~off].sum()) for n in per})
     x = pd.read_csv(gold, low_memory=False); two_ = ["picked", "forward"]
     res["sets"] = dict(BTCUSD=sets(d, s, per), XAUUSD=sets(x, json.load(open(sens_gold)), two_))
+    gw, gl, gc, gt = (x[k].to_numpy() for k in ("picked_win", "picked_loss", "picked_n", "tf")); ok = np.flatnonzero(gc >= 3 * MIN_N); best = ok[np.argsort(-(gw / np.maximum(gl, 1e-9))[ok], kind="stable")][: len(ok) // 100]
+    fw, fl = x.forward_win.to_numpy(float), x.forward_loss.to_numpy(float); a, b = np.zeros(2000), np.zeros(2000)
+    for i in best:
+        like = ok[(gt[ok] == gt[i]) & (gc[ok] >= gc[i] / 2) & (gc[ok] <= 2 * gc[i])]; q = like[rng.integers(len(like), size=2000)]; a += fw[q]; b += fl[q]
+    res["choosing_gold"] = dict(combinations=len(best), of=len(ok), picked_pf=pf(gw[best].sum(), gl[best].sum()), forward_pf=pf(fw[best].sum(), fl[best].sum()), like_them_pf=float(np.median(a / b)),
+                                groups_as_good=share(a / b >= fw[best].sum() / fl[best].sum()))
     names = {k: sorted(x[k].astype(str).unique()) for k in FACTORS}; codes = {k: x[k].astype(str).map({v: i for i, v in enumerate(names[k])}).to_numpy(np.int64) for k in FACTORS}
     _P.update(names=names, codes=codes, R=np.stack([(x[f"{n}_win"] - x[f"{n}_loss"]).to_numpy(float) for n in two_]), n=np.stack([x[f"{n}_n"].to_numpy(float) for n in two_]))
     with mp.get_context("fork").Pool(4) as p:
@@ -404,12 +419,68 @@ def walk(table, out, draws=2000):
             for f in range(5):
                 t = (fold != f) & (weight > 0); m = np.average(y[t], weights=weight[t]); A = X[t] * np.sqrt(weight[t])[:, None].astype(np.float32); G = (A.T @ A).astype(float); G[np.diag_indices_from(G)] += shrink
                 score[fold == f] = X[fold == f] @ np.linalg.solve(G, A.T @ ((y[t] - m) * np.sqrt(weight[t]))) + m
-            best = np.argsort(-score, kind="stable")[: len(d) // 100]
-            res["model"].append(dict(chosen_on=on, next=to, by=name, chosen_on_pf=pf(w[best].sum(), l[best].sum()), timeframes=dict(collections.Counter(tf[best]).most_common()), **result(best, np.arange(len(d)), c, to)))
+            ok = np.flatnonzero(np.all([C[n] >= MIN_N for n in on], axis=0)); best = ok[np.argsort(-score[ok], kind="stable")][: len(ok) // 100]
+            res["model"].append(dict(chosen_on=on, next=to, by=name, chosen_on_pf=pf(w[best].sum(), l[best].sum()), timeframes=dict(collections.Counter(tf[best]).most_common()), **result(best, ok, c, to)))
     json.dump(res, open(out, "w"), indent=1)
     for r in res["ranked"] + res["model"]:
         print(f"{'+'.join(r['chosen_on']):25s} -> {r['next']:8s} {r['by']:36s} {r['chosen_on_pf']:.2f} -> {r['pf']:.2f} ({r['trades']} trades, {r['net_r']:+.0f}R); like them {r['like_them_pf']:.2f}, as good {100 * r['groups_as_good']:.0f}%", r.get("timeframes", ""))
     print(f"({time.time() - t0:.0f}s) -> {out}")
+
+
+def regions(btc, gold, out, draws=2000, least=12, trades=300):
+    t0 = time.time(); keys = ["tf", "sides"] + [k for k in FACTORS if k not in ("tf", "sides")]; rng = np.random.default_rng(20261222); res = {}       # timeframe and direction first
+    groups = [s for r in (1, 2, 3) for s in itertools.combinations(keys, r)] + [("tf",) + s for s in itertools.combinations(keys[1:], 3)]
+    for sym, table, per in (("BTCUSD", btc, LONG + ["forward"]), ("XAUUSD", gold, ["picked", "forward"])):
+        d = pd.read_csv(table, low_memory=False); code = {k: pd.factorize(d[k].astype(str), sort=True) for k in keys}
+        M = [d[f"{n}_{x}"].to_numpy(float) for x in ("win", "loss", "n") for n in per]; T, where, frame = [], [], []
+        for g, s in enumerate(groups):
+            c = np.zeros(len(d), np.int64)
+            for k in s:
+                c = c * len(code[k][1]) + code[k][0]
+            size = np.bincount(c); keep = np.flatnonzero(size >= least)
+            T.append(np.stack([np.bincount(c, weights=m, minlength=len(size))[keep] for m in M])); where.append(np.stack([np.full(len(keep), g), keep]))
+            lead = sum(k in ("tf", "sides") for k in s); frame.append(keep // int(np.prod([len(code[k][1]) for k in s[lead:]])))     # the values of timeframe and direction, where fixed
+        T, where, frame = np.concatenate(T, 1), np.concatenate(where, 1), np.concatenate(frame); P = len(per); W, L, C = T[:P], T[P:2 * P], T[2 * P:]
+
+        def name(i):
+            s, c, v = groups[where[0, i]], int(where[1, i]), []
+            for k in reversed(s):
+                c, r = divmod(c, len(code[k][1])); v.append(f"{FACTORS[k]}={code[k][1][r]}")
+            return ", ".join(reversed(v))
+        def settings(best):
+            """How many different combinations the groups hold together: the best groups overlap."""
+            hit = np.zeros(len(d), bool)
+            for i in best:
+                c = np.zeros(len(d), np.int64)
+                for k in groups[where[0, i]]:
+                    c = c * len(code[k][1]) + code[k][0]
+                hit |= c == where[1, i]
+            return hit.sum()
+        q = W / np.maximum(L, 1e-9); one = dict(groups=int(T.shape[1]), chosen=[])
+        for k in range(1, P):
+            ok = np.flatnonzero(np.all(C[:k] >= trades, axis=0)); w, l = W[:k].sum(0), L[:k].sum(0); best = ok[np.argsort(-(w / np.maximum(l, 1e-9))[ok], kind="stable")][:10]; a, b = np.zeros(draws), np.zeros(draws)
+            for i in best:
+                like = ok[(where[0, ok] == where[0, i]) & (frame[ok] == frame[i])]; r = like[rng.integers(len(like), size=draws)]; a += W[k][r]; b += L[k][r]
+            x, y = W[k][best].sum(), L[k][best].sum()
+            one["chosen"].append(dict(chosen_on=per[:k], next=per[k], groups=len(ok), chosen_on_pf=pf(w[best].sum(), l[best].sum()), pf=pf(x, y), trades=int(C[k][best].sum()), different_combinations=int(settings(best)), like_them_pf=float(np.median(a / np.maximum(b, 1e-9))), as_good=float(np.mean(a / np.maximum(b, 1e-9) >= x / y)), net_r=float(x - y),
+                                      best=[dict(group=name(i), pf={n: float(q[j][i]) for j, n in enumerate(per)}, trades={n: int(C[j][i]) for j, n in enumerate(per)}, net_r_next=float(W[k][i] - L[k][i])) for i in best]))
+        if sym == "BTCUSD":
+            big = np.all(C[:4] >= trades, axis=0); every = big & np.all(W[:4] > L[:4], axis=0)
+            one["gain_in_all_four_long_periods"] = dict(of=int(big.sum()), groups=int(every.sum()), found=[])
+            for i in np.flatnonzero(every)[:20]:                        # each with its neighbours: one of its inputs at another value
+                s, c, v = groups[where[0, i]], int(where[1, i]), {}
+                for k in reversed(s):
+                    c, v[k] = divmod(c, len(code[k][1]))
+                near = {}
+                for k in s:
+                    m = np.all([code[j][0] == v[j] for j in s if j != k], axis=0); near[FACTORS[k]] = {}
+                    for x, lab in enumerate(code[k][1]):
+                        h = m & (code[k][0] == x); near[FACTORS[k]][str(lab)] = {n: pf(d.loc[h, f"{n}_win"].sum(), d.loc[h, f"{n}_loss"].sum()) for n in per}
+                one["gain_in_all_four_long_periods"]["found"].append(dict(group=name(i), combinations=int(np.all([code[j][0] == v[j] for j in s], axis=0).sum()), neighbours=near))
+        res[sym] = one; print(sym, f"{one['groups']:,} groups of {least} or more combinations", one.get("gain_in_all_four_long_periods", ""))
+        for r in one["chosen"]:
+            print(f"  {'+'.join(r['chosen_on']):25s} -> {r['next']:8s} {r['chosen_on_pf']:.2f} -> {r['pf']:.2f}; like them {r['like_them_pf']:.2f}, as good {100 * r['as_good']:.0f}%  of {r['groups']:,}; {r['trades']:,} trades, {r['different_combinations']} different combinations"); [print("      ", b["group"], {n: round(v, 2) for n, v in b["pf"].items()}, b["trades"][r["next"]], f"{b['net_r_next']:+.0f}R") for b in r["best"]]
+    json.dump(res, open(out, "w"), indent=1); print(f"({time.time() - t0:.0f}s) -> {out}")
 
 
 def alike(d, i, base, ref):
@@ -563,6 +634,8 @@ if __name__ == "__main__":
         assembled(*sys.argv[2:5])
     elif len(sys.argv) in (4, 5) and sys.argv[1] == "pairs":
         pairs(*sys.argv[2:5])
+    elif len(sys.argv) == 5 and sys.argv[1] == "regions":
+        regions(*sys.argv[2:5])
     elif len(sys.argv) == 4 and sys.argv[1] == "walk":
         walk(*sys.argv[2:4])
     elif len(sys.argv) in (7, 8) and sys.argv[1] == "checks":
