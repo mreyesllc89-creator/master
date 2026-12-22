@@ -1,5 +1,5 @@
 <title>Loma input review</title>
-<meta name="claude:search" content="Review of a trading robot's inputs: 68 settings, 158 preset files and 24,000 random input combinations on Bitcoin and gold. Shows the chosen presets against random settings by period, a table of every input with its measured effect, each preset year by year, a checklist before trading and the weak spots found in the code. Also known as a parameter study or strategy audit.">
+<meta name="claude:search" content="Review of a trading robot's inputs: 68 settings, 158 preset files and 24,000 random input combinations on Bitcoin and gold. Shows the chosen presets against random settings by period, a table of every input with its measured effect, each preset year by year, a checklist before a demo run and the weak spots found in the code. Also known as a parameter study or strategy audit.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
@@ -53,14 +53,14 @@ thead th{border-top:0;border-bottom:2px solid var(--ink);font-size:14px;line-hei
 .g th{border-top:2px solid var(--ink);padding-top:14px;font-size:17px}.g span{display:block;font-weight:400;font-size:15px;color:var(--soft);max-width:80ch}
 code{font:500 14px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-wrap:anywhere;display:block}
 p code,li code{display:inline}.inputs td:first-child{padding-right:22px}.inputs td:nth-child(2){width:21%}.inputs td:last-child{width:34%}.inputs td code{white-space:nowrap}
-.set td.n,.trail td.n{min-width:84px;padding-left:12px}.c td{border-top:2px solid var(--ink);padding-top:13px;font-size:17px;font-weight:700}.c td.n{font-weight:400}
+.set td.n,.trail td.n{min-width:84px;padding-left:12px}.trail td:first-child{white-space:nowrap}.c td{border-top:2px solid var(--ink);padding-top:13px;font-size:17px;font-weight:700}.c td.n{font-weight:400}
 .hot{color:var(--brick);font-weight:700}
 .own{background:color-mix(in srgb,var(--grey) 26%,transparent);color:var(--soft)}td.n small{font-size:13px}.pf td.n{padding-inline:14px}.pf th.n{padding-inline:14px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px;margin-top:18px}
 .bars{list-style:none;margin:10px 0 0;padding:0}.bars li{display:grid;grid-template-columns:170px minmax(0,1fr) 44px;gap:12px;align-items:center;padding-block:6px;font-size:15px}
 .bar{height:14px;background:color-mix(in srgb,var(--grey) 28%,transparent)}.bar i{display:block;height:100%;background:var(--grey);border-radius:0 4px 4px 0}.bars b{text-align:right}
 .notes{padding-left:20px;margin:10px 0 0}.notes li{margin-bottom:10px;max-width:80ch}
-.narrow{max-width:800px}
+.narrow{max-width:800px}.wide{max-width:1020px}
 @media(max-width:900px){.first{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;gap:20px}.side div{flex:1}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
 .chart{margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}
@@ -71,17 +71,19 @@ p code,li code{display:inline}.inputs td:first-child{padding-right:22px}.inputs 
 .inputs tr td:nth-child(n){border:0;padding:0;width:auto}.inputs td.w{grid-column:1/-1}.inputs td.n{text-align:left;font-size:14px}.inputs td.n::before{content:attr(data-l);display:block;color:var(--soft);font-size:13px}.inputs td.n.e{display:none}
 .lab thead{display:none}.lab tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 10px;padding-block:9px;border-top:1px solid var(--rule)}
 .lab.five tbody tr{grid-template-columns:repeat(3,minmax(0,1fr))}.lab .g th{grid-column:1/-1;border:0;padding:2px 0}.lab td.e{display:none}.lab td.own{background:none}.lab td.own::after{content:"chosen on";display:block;font-size:13px}
+.trail.lab tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}.trail td.own~td.own~td.own::after{content:none}
 .lab tbody tr.c{border-top:2px solid var(--ink)}.lab td{border:0;padding:0}.lab td:first-child{grid-column:1/-1}.lab tbody td.n{text-align:left;min-width:0;font-size:15px;padding:0}.lab td.n::before{content:attr(data-l);display:block;color:var(--soft);font-size:13px;font-weight:400}}
 </style>
 
 <header class="band">
 <h1>The settings are in order, but no input combination is a proven winner</h1>
-<p><span>Review of the Loma EA v1.35, 22 December 2026. I checked all 68 inputs, all {{N_PRESETS}} preset files and 24,000 random input combinations on Bitcoin and gold prices, with realistic costs. I changed no preset and chose no new one.</span></p>
+<p><span>Review of the Loma EA v1.35, 22 December 2026. I checked all 68 inputs, all {{N_PRESETS}} preset files and 24,000 random input combinations on past Bitcoin and gold prices, with realistic costs. No real trade was made. I changed no preset and chose no new one.</span></p>
+<p><span>Your 32 presets are the files that start with <code>Loma_N9_</code>. They belong to nine combinations, each one timeframe with one trailing system.</span></p>
 <div class="first">
 <section class="chart" aria-label="Your presets against random settings">
 <h3>Your presets against random settings of the same kind</h3>
 <small>Profit factor: money won divided by money lost. Above 1.00 makes money.</small>
-<ul class="key"><li><i class="dot"></i>your presets, months used for no choice</li><li><i class="dot seen"></i>your presets, months they were chosen on: not a test</li><li><i class="bandkey"></i>nine in ten random sets land here</li></ul>
+<ul class="key"><li><i class="dot"></i>your presets, months used for no choice</li><li><i class="dot seen"></i>your presets, months they were chosen on: not a test</li><li><i class="bandkey"></i>nine in ten random sets land here: random settings in place of your presets</li></ul>
 <ol class="rows">
 {{AXIS}}
 {{RANGES}}
@@ -94,33 +96,35 @@ p code,li code{display:inline}.inputs td:first-child{padding-right:22px}.inputs 
 <p id="tip" aria-live="polite">Point at a row, or tap it, for its numbers in words.</p>
 </section>
 <aside class="side">
-<div><b>{{PF23}} and {{PF24}}</b><p>Your 28 Bitcoin presets lost money in 2023 and 2024. Those years were used for no choice. Even without any costs they would only have made {{PF23_FREE}} and {{PF24_FREE}}.</p></div>
-<div><b>{{F_R}} against {{F_RANDOM_R}}</b><p>The last month on Bitcoin: your presets against random settings that trade as often. {{F_GOOD}} random sets made as much, and {{F_GOOD_PF}} in 100 had as good a profit factor. All of your profit came from trades opened at a weekend.</p></div>
-<div><b>{{M10_SELL}}</b><p>random sell-only M10 settings with five trades or more made money on Bitcoin in that month, but only {{M10_BUY}} buy-only ones: the price fell 35%. The sells of your presets made {{SELLS_R}}, the buys {{BUYS_R}}.</p></div>
+<div><b>{{PF23}} and {{PF24}}</b><p>Profit factor of your 28 Bitcoin presets in 2023 and 2024: a loss in both years. Those years were used for no choice. Even without any costs it would only have been {{PF23_FREE}} and {{PF24_FREE}}.</p></div>
+<div><b>{{F_R}} against {{F_RANDOM_R}}</b><p>The last month on Bitcoin: your presets against random settings that trade as often. 1R is what one trade risks, 0.5% of the account in your presets. {{F_GOOD}} random sets made as much, and {{F_GOOD_PF}} in 100 had as good a profit factor.</p></div>
+<div><b>{{M10_SELL}}</b><p>random sell-only M10 settings with five trades or more made money on Bitcoin in that month, but only {{M10_BUY}} buy-only ones: the price fell 35%. The sells of your presets made {{SELLS_R}}, the buys {{BUYS_R}}. All of the profit came from trades opened at a weekend. From May to November weekdays did better, so this is no rule.</p></div>
 </aside>
 </div>
 </header>
 
 <section class="band white" id="before">
-<nav aria-label="Sections"><a href="#before">Before you trade</a><a href="#inputs">The 68 inputs</a><a href="#combine">Combinations</a><a href="#trailing">Trailing stop</a><a href="#presets">The 32 presets</a><a href="#code">Weak spots</a><a href="#how">How it was tested</a></nav>
-<h2>Nine things to do before you trade the 32 presets</h2>
+<nav aria-label="Sections"><a href="#before">Before the demo</a><a href="#inputs">The 68 inputs</a><a href="#combine">Combinations</a><a href="#trailing">Trailing stop</a><a href="#presets">The 32 presets</a><a href="#files">The other files</a><a href="#code">Weak spots</a><a href="#how">How it was tested</a></nav>
+<h2>Ten things to do before you run the 32 presets on a demo account</h2>
 <ol class="do">
 <li><h3>Stay on a demo account</h3><p>Nothing here is a proven edge, and v1.35 has not run in MetaTrader yet as far as the project records show. A Strategy Tester run is the next useful test.</p></li>
-<li><h3>Check the account type and the server clock</h3><p>Use a hedging account. On a netting account one open trade blocks every other preset on that symbol. The broker's clock must be New York + 7 hours, as at VT Markets. On another clock the trading hours and the daily and Friday closes are shifted.</p></li>
+<li><h3>Check the account type and the server clock</h3><p>Use a hedging account. On a netting account one open trade blocks every other preset on that symbol. The broker's clock must be New York + 7 hours, as at VT Markets. On another clock, shift <code>TradingHoursStart</code>, <code>TradingHoursEnd</code>, <code>EndOfDayTime</code> and <code>WeekendCloseTime</code> by the difference. The D1 and H4 trend filters will still see other bars.</p></li>
+<li><h3>Keep MetaTrader running day and night</h3><p>Also at weekends. The EA itself opens the trades, moves the stop and closes on time. While MetaTrader is off, only the last stop and target stay with the broker.</p></li>
 <li><h3>Load one preset family only</h3><p>Each of the 32 presets also exists in the T15 files under another name and magic number, and {{THIRD}} of them also in the best-trailing pack. Running the same preset twice doubles its trades and its risk.</p></li>
 <li><h3>Keep the risk per preset small</h3><p>Up to {{MOST}} positions were open at once, all in the same direction. That is {{MOST_05}} of the account on one move at 0.5% risk, and {{MOST_1}} at 1%. The EA has no limit for all charts together.</p></li>
-<li><h3>Use a big enough account</h3><p>At 0.5% risk the EA skips a Bitcoin trade when its size falls below 0.01 lot. Since May that is {{SKIP_2000}} of the trades with $2,000, {{SKIP_1000}} with $1,000 and {{SKIP_500}} with $500, if one lot is one Bitcoin. In the last month alone, with its large swings, it is {{LATE_2000}}, {{LATE_1000}} and {{LATE_500}}.</p></li>
-<li><h3>Set the gold commission</h3><p>Put <code>CommissionPerLot</code> at 0.6 on the four gold charts, or 60 on a USC cent account. That is the charge you reported for VT Markets' XAUUSD-ECNc. At 0, as in the files, each gold trade risks about {{COMM}} more than you set.</p></li>
-<li><h3>Read your broker's Bitcoin terms</h3><p>In MT5: Market Watch, right-click BTCUSD, Specification. You need weekend trading and a spread below $30: above that the EA skips every entry. Check the contract size, swap and minimum lot too. I could not find VT Markets' figures, so the tests assume a $20 spread and 20% a year for holding overnight. How much the spread matters is shown <a href="#spread">below</a>.</p></li>
-<li><h3>Leave the withdrawn presets alone</h3><p>The four files in <code>btc_withdrawn</code> miss the 8 newest inputs. For a missing input MetaTrader normally keeps what the window showed before, for example another trailing system.</p></li>
+<li><h3>Choose a big enough demo balance</h3><p>The EA skips a Bitcoin trade when its size falls below 0.01 lot. At 0.5% risk, $5,000 was enough for every trade since May, if one lot is one Bitcoin. With $1,000 it skips {{SKIP_1000}} of them, with $500 {{SKIP_500}}. Less risk needs more balance: at 0.1%, even $10,000 skips {{SKIP_10000}}, and $25,000 none.</p></li>
+<li><h3>Set the gold commission</h3><p>Put <code>CommissionPerLot</code> at 0.6 on the four gold charts, or 60 on a USC cent account. That is the charge you reported for VT Markets' XAUUSD-ECNc. If it is charged when you open and again when you close, double it. At 0, as in the files, a gold trade that hits its stop costs about {{COMM}} of the account instead of 0.50%.</p></li>
+<li><h3>Read your broker's Bitcoin terms</h3><p>In MT5: Market Watch, right-click BTCUSD, Specification. You need weekend trading and a spread below $30: above that the EA skips every entry. Check the contract size, swap and minimum lot too. I could not find VT Markets' figures, so the tests assume a $20 spread, no commission and 20% a year for holding overnight. If there is a commission, enter it in <code>CommissionPerLot</code> on the 28 Bitcoin charts and expect lower results. How much the spread matters is shown <a href="#spread">below</a>.</p></li>
+<li><h3>Delete the withdrawn presets</h3><p>Delete <code>Loma_BTC01</code> to <code>Loma_BTC04</code> if you still have them. They were chosen on prices with a wrong clock, so their trading hours and the results written in them are not valid. They also miss the 8 newest inputs.</p></li>
 <li><h3>Do not re-tune the 32 presets now</h3><p>If you change them after looking at new weeks, those weeks stop being a test.</p></li>
 </ol>
 </section>
 
 <section class="band" id="inputs">
-<h2>Only the timeframe matters much by itself. Hours, direction and MACD fit the months they were chosen on</h2>
-<p><span>All figures are for Bitcoin, in R: 1R is what one trade risks from entry to stop, so 0.5% of the account at 0.5% risk. “By itself” is the gap between the best and the worst value of an input over all random combinations, on average over the four periods up to 13 November 2026. Luck alone gives up to 0.01R.</span></p>
-<p><span>“Changed in your presets” is what an average trade of your presets gains or loses when only that input is changed: one value up or down, or, for hours, direction, trend filter and end of day, to each of the other values. January 2025 to May 2026 is what the settings were chosen on.</span></p>
+<h2>Only the timeframe matters much by itself. Hours, direction and MACD did not help in 2023 and 2024</h2>
+<p><span>All figures are for Bitcoin, in R per trade. “By itself” is the gap between the best and the worst value of an input over all random combinations, on average over the four periods up to 13 November 2026. Luck alone gives about 0.01R for the timeframe and the trailing system, and up to 0.007R for the others.</span></p>
+<p><span>“Changed in your presets” is what an average trade of your presets gains or loses when only that input is changed: one value up or down, or, for hours, direction, trend filter and end of day, to each of the other values. It is the average of these changes, so an up and a down can cancel out. January 2025 to May 2026 is what the settings were chosen on.</span></p>
+<p><span>Some notes say “in all five periods”. That is a hint, not proof: {{STEADY}} of the {{VALUES}} values I compared were better or worse than average in all five, and luck alone gives about {{STEADY_LUCK}}. For gold I had only two periods, too few to judge single inputs.</span></p>
 <div class="wrap"><table class="inputs">
 <thead><tr><th>Input</th><th>In your 32 presets</th><th class="n">By itself</th><th class="n">Changed in your presets: Jan 2025 – May 2026</th><th class="n">14 Nov – 15 Dec 2026</th><th class="n">2023 and 2024</th><th>What I found</th></tr></thead>
 {{INPUTS}}
@@ -129,7 +133,7 @@ p code,li code{display:inline}.inputs td:first-child{padding-right:22px}.inputs 
 
 <section class="band white" id="combine">
 <h2>Putting the best values together does not make a good setup</h2>
-<p><span>Five ways to get a combination for Bitcoin, and what it made: profit factors with realistic costs. Bold means a gain. A grey cell is a period the settings were chosen on, so it is no test.</span></p>
+<p><span>Ways to get a combination for Bitcoin, and their profit factors with realistic costs. Bold means a gain. A grey cell is a period the settings were chosen on, so it is no test.</span></p>
 <div class="wrap"><table class="lab five pf">
 <thead><tr><th>Settings</th><th class="n">2023</th><th class="n">2024</th><th class="n">Jan 2025 – May 2026</th><th class="n">16 May – 13 Nov 2026</th><th class="n">14 Nov – 15 Dec 2026</th></tr></thead>
 <tbody>{{COMBOS}}</tbody>
@@ -137,10 +141,11 @@ p code,li code{display:inline}.inputs td:first-child{padding-right:22px}.inputs 
 <p style="margin-top:8px"><small>In brackets: the number of trades, where there are fewer than 100.</small></p>
 <div class="two">
 <div>
-<p>Choosing helps a little. The best 1% did somewhat better than all of them together in the other periods too, but still lost money in 2023, in 2024 and from May to November 2026.</p>
-<p>The best value of every input, put together, lost money in the very months the values came from. What it did in other months went both ways.</p>
-<p>I also tested all 325 pairs of inputs. The two values that fit together best on January 2025 to May 2026 added {{PAIR_IN}} per trade there, beyond what each does alone, and {{PAIR_OUT}} in the other periods. An average random trade lost {{LOSS}}. So there is no magic pair.</p>
-<p>Of {{ALL5_N}} random Bitcoin combinations with enough trades, {{ALL5}} made money in all five periods. That is too few to call them good, so I do not propose them as presets.</p>
+<p>Choosing helps only a little. In 2023, 2024 and May to November 2026 the best 1% were no better than random settings on the same timeframes with about as many trades. The best 20% were a little better than such settings in every period, for example {{TOP20}} against {{TOP20_LIKE}} in 2024, but still lost money before the last month.</p>
+<p>Every input at its best value lost money in the very months the values came from. What it did in other months went both ways.</p>
+<p>I also tested all 325 pairs of the inputs I varied. For each pair I took the two values that fit together best on January 2025 to May 2026. On average they added {{PAIR_IN}} per trade there, beyond what each does alone, and {{PAIR_OUT}} in the other periods, no more than luck gives. The ten best pairs added {{TEN_IN}} there and between {{TEN_LOW}} and {{TEN_HIGH}} in the other periods. So there is no magic pair.</p>
+<p>Of {{ALL5_N}} random Bitcoin combinations with enough trades in every period, {{ALL5}} made money in all five. Luck alone gives about one. In 2023 the three gained only {{ALL5_LOW}} to {{ALL5_HIGH}}, and I found them by looking at all five periods, so no untouched months are left to test them. So I do not propose them as presets.</p>
+<p>For gold I had only two periods. Of {{GOLD_VALUES}} input values {{GOLD_SAME}} were better, or worse, than average in both, and luck alone gives {{GOLD_LUCK}}. The best 1% of the random gold combinations had a profit factor of {{GOLD_TOP}} from May to November 2026, the months they were ranked on, and {{GOLD_TOP_LAST}} in the last month.</p>
 </div>
 <div>
 <h3>Random Bitcoin combinations that made money</h3>
@@ -152,27 +157,27 @@ p code,li code{display:inline}.inputs td:first-child{padding-right:22px}.inputs 
 </section>
 
 <section class="band" id="trailing">
-<h2>The trailing stop adds no profit. It softened the falls only in the months it was chosen on</h2>
+<h2>The trailing stop makes losing trades smaller, but your presets earned no more with it</h2>
 <p><span>The 28 Bitcoin presets as they are, and with the trailing switched off. It ends about half of the trades differently: some losers are saved, some winners are cut short. Grey means months the trailing was chosen on.</span></p>
-<div><div class="wrap narrow"><table class="trail lab">
-<thead><tr><th>Months</th><th class="n">Net result, trailing on</th><th class="n">Net result, trailing off</th><th class="n">Deepest fall, trailing on</th><th class="n">Deepest fall, trailing off</th></tr></thead>
+<div><div class="wrap wide"><table class="trail lab">
+<thead><tr><th>Months</th><th class="n">Net result, trailing on</th><th class="n">Net result, trailing off</th><th class="n">Average losing trade, on</th><th class="n">Average losing trade, off</th><th class="n">Deepest fall of the set, on</th><th class="n">Deepest fall of the set, off</th></tr></thead>
 <tbody>{{TRAILING}}</tbody>
 </table></div></div>
-<p style="margin-top:14px"><span>In 2023, 2024 and the last month the presets did a little worse with the trailing than without it, and the deepest fall of the whole set was about the same. For a single preset the fall was a little smaller: {{ALONE_ON}} against {{ALONE_OFF}} in 2024. Do not switch it off in the 32 presets now, because that would be re-tuning them. But do not count on it to protect you.</span></p>
-<p><span>No single trailing system stands out either: over the random combinations the best and the worst of the 14 differ by {{TRAIL_SPREAD}} per trade, no more than luck gives.</span></p>
+<p style="margin-top:14px"><span>In every period a losing trade was {{LOSER_LOW}} to {{LOSER_HIGH}} smaller with the trailing. But in 2023, 2024 and the last month the net result was worse with it than without it, and the deepest fall of the whole set was no smaller. In 2023 that fall is simply the year's loss. Do not switch the trailing off in the 32 presets now, because that would be re-tuning them. But do not count on it to protect the account.</span></p>
+<p><span>The random settings do not settle the question. The best and the worst of the 14 trailing systems differ by {{TRAIL_SPREAD}} per trade, no more than luck gives. With no trailing at all a trade lost {{OFF_R}} more, but the profit factor was slightly better in all five periods.</span></p>
 <p><span>In four other preset files the trailing never starts, because the target comes first: <code>Loma_BTC_M5_R02</code>, <code>Loma_BT_Gold_M2_Step_2of2</code>, <code>Loma_Top06_Gold_M2</code> and <code>Loma_WF_BTC_M30_xlzc_stoch_02</code>. They trade as if it were off.</span></p>
 </section>
 
 <section class="band white" id="presets">
 <h2>One of the 28 Bitcoin presets made money in every period</h2>
-<p><span>It is BTC M10 EMA, setup 1: sell only, all day, with the H4 EMA 100 filter. It made {{ONE_23}} in 2023 and {{ONE_24}} in 2024, and had only {{ONE_N}} trades in the last month. Among 28 presets, luck alone gives one like that in roughly {{LUCK_1}} to {{LUCK_2}} of 10 cases, so do not bet on it. Do not drop the others because of this table either.</span></p>
-<p><span>Of the nine combinations, seven made money in the last month. But all eight Bitcoin ones lost in 2023 and five of the eight in 2024, three of them only just. The gold one lost in the second half of 2024.</span></p>
+<p><span>It is BTC M10 EMA, setup 1: sell only, all day, with the H4 EMA 100 filter. Its profit factor was {{ONE_23}} in 2023 and {{ONE_24}} in 2024, and it had only {{ONE_N}} trades in the last month. Among 28 presets, luck alone gives one like that in roughly {{LUCK_1}} to {{LUCK_2}} of 10 cases. That estimate is rough: it could be {{LUCK_LOW}} or {{LUCK_HIGH}}. So do not bet on this preset. Do not drop the others because of this table either.</span></p>
+<p><span>Of the nine combinations, seven made money in the last month. But all eight Bitcoin ones lost in 2023 and five of the eight in 2024, three of them only just. The gold one lost in the second half of 2024. The guide in your zip shows higher figures for 2023 and 2024 (there three of the eight lost in 2024), because it uses a $10 spread and no overnight charge.</span></p>
 <p><span>The table shows profit factors with realistic costs, and for the last month the net result, because a profit factor of a handful of trades means nothing. Bold means a gain. January 2025 to 15 May 2026 is left out, because the settings were chosen on it. 16 May to 13 November 2026 is what the nine were picked on, so it is not a test either. 2023 and 2024 come from one-minute prices, 2026 from one-second and tick prices.</span></p>
 <div class="wrap"><table class="set lab">
 <thead><tr><th>Preset</th><th class="n">2023, profit factor</th><th class="n">2024, profit factor</th><th class="n">16 May – 13 Nov 2026, profit factor (picked on it)</th><th class="n">14 Nov – 15 Dec 2026, net result (trades)</th></tr></thead>
 <tbody>{{PRESETS}}</tbody>
 </table></div>
-<p style="margin-top:8px"><small>* Gold: 15 July to 31 December 2024, the four presets together.</small></p>
+<p style="margin-top:8px"><small>* Gold: 15 July to 31 December 2024, the four presets together, on tick prices without the overnight charge.</small></p>
 <h3 id="spread" style="margin-top:26px">Your broker's Bitcoin spread matters more than almost any input</h3>
 <p>The 28 Bitcoin presets at other spreads, in the periods they were not chosen on. A fixed $20 weighs more when Bitcoin is cheap, as in 2023, so in the last row the spread grows with the price. They still lost in both years.</p>
 <div><div class="wrap narrow"><table class="lab">
@@ -189,6 +194,7 @@ p code,li code{display:inline}.inputs td:first-child{padding-right:22px}.inputs 
 <p style="margin-top:8px"><small>In brackets: the number of trades, where there are fewer than 100. Gold prices were at hand only since May 2026.</small></p>
 <ul class="notes">
 <li>The first five gold presets had never been tested after May 2026. They lost in the six months that followed ({{OLD5}} on {{OLD5_N}} trades), and so did the top 10 ({{TOP10}} on {{TOP10_N}}). Do not use them.</li>
+<li>The four withdrawn presets look no worse than the others here. They stay withdrawn all the same: they were chosen on prices with a wrong clock, so their trading hours are not the ones that did well in the study.</li>
 <li>Of the {{BTC_DIFFERENT}} different Bitcoin setups, two made money in all five periods: the M10 EMA one above, and <code>Loma_WF_BTC_M30_xlzc_stoch_01</code>. The second was chosen on 2024 to November 2026 and had only {{WF1_N}} trades in the last month.</li>
 </ul>
 </section>
@@ -207,6 +213,7 @@ p code,li code{display:inline}.inputs td:first-child{padding-right:22px}.inputs 
 </ul>
 <h3 style="margin-top:18px">It then does something you may not expect</h3>
 <ul class="notes">
+<li><code>MinRewardRisk</code> equals <code>TP_RR</code>, with the fixed target. Rounding then decides, and the EA skips trades at random. Keep it lower.</li>
 <li><code>EndOfDayTime</code> is later than the last price of the day, for example 23:58 on gold. The end-of-day close then never happens.</li>
 <li><code>MagicNumber</code> is 0. The EA takes the trades you open by hand on that symbol for its own, and can move their stops and close them.</li>
 <li><code>HumpWarmupBars</code> is 200. Right after a restart it then misses {{LOST_200}} of the signals of your 32 presets, and 300 bars later still {{LOST_500}}. Keep 3000.</li>
@@ -230,13 +237,14 @@ p code,li code{display:inline}.inputs td:first-child{padding-right:22px}.inputs 
 <section class="band white" id="how">
 <h2>How it was tested, and what it cannot show</h2>
 <ul class="notes">
-<li>Random combinations: 1,500 per timeframe from M1 to H1 for each market, drawn from the same value grid the presets came from. The comparison in the chart takes, for each preset, random settings with the same timeframe and direction that trade about as often.</li>
+<li>Random combinations: 1,500 per timeframe from M1 to H1 for each market, drawn from the same value grid the presets came from. The comparison in the chart takes random settings with the same timeframe and direction as your presets that trade about as often.</li>
+<li>Your presets share many trades: the {{TRADES}} trades of the last month were {{ENTRIES}} different entries. So a random set uses one random setting for all presets of one combination and direction: {{GROUPS}} settings for the 28 Bitcoin presets, {{GROUPS_GOLD}} for the 4 gold ones. This is the cautious way: with 28 unrelated settings, the figures for the last month would be {{LOOSE_R}} and {{LOOSE}} in 100 instead of {{F_GOOD_N}} and {{F_GOOD_PF}}.</li>
 <li>The tests and the EA use the same entry rules. A second reviewer read the whole EA without my notes, and its rules were written out again from the code alone. For all {{N_PRESETS}} presets they gave the same {{PORT_N}} signals as the test program on this year's Bitcoin prices.</li>
-<li>Most of these runs use one-minute prices. They were checked against one-second and tick prices. Your 32 presets have the same 243 trades in the last month, with {{ENG_1M}} on one-minute and {{ENG_TICK}} on the finer prices. A sample of 168 random settings came out just as close: a profit factor of {{SEC_1M}} and {{SEC_1S}}. So the comparison is fair to both sides.</li>
+<li>Most of these runs use one-minute prices. They were checked against one-second and tick prices. Your 32 presets have the same 243 trades in the last month, with {{ENG_1M}} on one-minute and {{ENG_TICK}} on the finer prices. A sample of 168 random settings came out just as close: a profit factor of {{SEC_1M}} and {{SEC_1S}}. So one-minute prices are good enough for this comparison.</li>
 <li>The settings of all {{N_PRESETS}} files were read from the files themselves. The older files carry the figures of the study that made them: {{HEAD_SAME}} of {{HEAD_N}} came out the same here, the others close to it.</li>
 <li>What luck gives was measured by shuffling the values of each input among the random settings of the same timeframe, {{SHUFFLES}} times, and repeating the same sums.</li>
-<li>Bitcoin prices are Binance's, with a $20 spread and 20% a year overnight, both assumptions. Gold uses VT Markets' spread, $0.60 commission per lot and 6% a year. The news filter is not part of any test.</li>
-<li>Your presets share many trades: the {{TRADES}} trades of the last month were {{ENTRIES}} different entries. So 32 presets are far from 32 independent bets. They rarely trade against each other: since 16 May, {{AGAINST}} of {{AGAINST_N}} trades opened while another preset held the opposite position.</li>
+<li>Bitcoin prices are Binance's, with a $20 spread, no commission and 20% a year overnight, all assumptions. Gold uses VT Markets' spread, $0.60 commission per lot and 6% a year. The news filter is not part of any test.</li>
+<li>32 presets are far from 32 independent bets. But they rarely trade against each other: since 16 May, {{AGAINST}} of {{AGAINST_N}} trades opened while another preset held the opposite position.</li>
 <li>The last month has {{TRADES}} trades. That is too little to prove or disprove anything.</li>
 <li>Scripts and result files are in the repository under <code>research/</code> and <code>research/results/input_review/</code>.</li>
 </ul>

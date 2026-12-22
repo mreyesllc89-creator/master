@@ -86,7 +86,8 @@ def main(btc, gold, changed, out):
                                  presets=m, average_daily_correlation=rho, independent_presets=float(m / (1 + (m - 1) * max(rho, 0.0))))
     t = b[b.period.isin(["unseen", "forward"])]
     res["account"] = dict(contract_btc=1, min_lot=0.01, trades=len(t), median_risk_usd_per_btc=float(t.risk.median()),
-                          below_min_lot={str(eq): {str(pct): float((eq * pct / 100 / t.risk < 0.01).mean()) for pct in (0.5, 1.0)} for eq in (300, 500, 1000, 2000, 3000, 5000)},
+                          below_min_lot={str(eq): {str(pct): float((eq * pct / 100 / t.risk < 0.01).mean()) for pct in (0.1, 0.5, 1.0)}
+                                         for eq in (300, 500, 1000, 2000, 3000, 5000, 10000, 25000)},
                           below_min_lot_forward={str(eq): float((eq * 0.5 / 100 / t.risk[t.period == "forward"] < 0.01).mean()) for eq in (500, 1000, 2000, 3000)})
     res["sides_forward"] = {f"{q.symbol.iloc[0]} {'sells' if s < 0 else 'buys'}": dict(trades=len(q), pf=F.pf(q.r), net_r=float(q.r.sum()))
                             for x in (b, g) for s, q in x[x.period == "forward"].groupby("side")}
