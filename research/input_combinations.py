@@ -22,6 +22,11 @@ no preset is changed: the draw gives the base rates the chosen presets have to b
                periods (the same values on every timeframe; of the trailing systems the best one and its best numbers) and run
                on the others
 
+  alone, pairs what an input does by itself, and what two inputs do together beyond that. Measured on the four long periods (the
+               forward month is one month: it is kept apart), after taking out the timeframe's own effect, and compared with the
+               same tables after shuffling an input's values among the combinations of each timeframe: what luck gives. For every
+               pair also the plain test: choose the two values that fit together best on the calibration months, look at the rest
+
   seconds      a sample of the 'like' combinations replayed on one-second prices, against their one-minute figures: is the
                one-minute engine as fair to random settings as it is to the presets?
 
@@ -29,6 +34,7 @@ Usage (repository root; environment as for nine_sensitivity.py):
   HUMP_SYMBOL=BTCUSD python3 research/input_combinations.py run <folder of BTC one-minute zips from 2022> <out.csv.gz> <TF,TF,...> <N> [workers]
   HUMP_SYMBOL=XAUUSD python3 research/input_combinations.py run span <out.csv.gz> <TF,TF,...> <N> [workers]
   HUMP_SYMBOL=... python3 research/input_combinations.py assembled <folder of zips, or span> <the symbol's csv.gz> <out.json>
+  python3 research/input_combinations.py pairs <btc.csv.gz> <out.json> [shuffles, 200]                       # Bitcoin only: gold has two periods
   python3 research/input_combinations.py sample <btc.csv.gz> <btc.json> <dir> <combinations per preset>      # then, for the one-second prices:
       TICK_BTC_HALF=10 HUMP_SYMBOL=BTCUSD python3 research/tick_replay.py run <dir> fwd all vt     and     input_combinations.py seconds <dir> <out.json>
   python3 research/input_combinations.py report <btc.csv.gz> <gold.csv.gz> <btc.json> <gold.json> <out_dir>
@@ -153,6 +159,95 @@ def effects(d, per, keys):
 def spear(a, b):
     m = np.isfinite(a) & np.isfinite(b)
     return float(np.corrcoef(pd.Series(a[m]).rank(), pd.Series(b[m]).rank())[0, 1]) if m.sum() > 5 else None
+
+
+LONG = ["2023", "2024", "calib", "picked"]
+_P = {}
+
+
+def _fit(r, n, rounds=60):
+    """Additive fit of two inputs in every period, weighted by trades: the first input's effects, and what the pair adds."""
+    y = np.where(n > 0, r / np.maximum(n, 1e-9), 0.0); mu = (r.sum((1, 2)) / n.sum((1, 2)))[:, None, None]
+    b = np.zeros((n.shape[0], n.shape[2]))
+    for _ in range(rounds):
+        a = ((y - mu - b[:, None, :]) * n).sum(2) / np.maximum(n.sum(2), 1e-9)
+        b = ((y - mu - a[:, :, None]) * n).sum(1) / np.maximum(n.sum(1), 1e-9)
+    return a, y - mu - a[:, :, None] - b[:, None, :]
+
+
+def _cells(codes, j, k):
+    """(period, value of j, value of k): R and trades."""
+    J, K = len(_P["names"][j]), len(_P["names"][k]); c = codes[j] * K + codes[k]
+    return tuple(np.stack([np.bincount(c, x, J * K) for x in _P[t]]).reshape(-1, J, K) for t in ("R", "n"))
+
+
+def _persistent(e, n):
+    """The part of an effect that comes back: the mean over pairs of long periods of the weighted product of the two."""
+    out = []
+    for p, q in itertools.combinations(range(len(LONG)), 2):
+        w = np.sqrt(n[p] * n[q]) * ((n[p] >= 100) & (n[q] >= 100)); out.append((w * e[p] * e[q]).sum() / w.sum())
+    return float(np.mean(out))
+
+
+def _tables(codes, every=True):
+    one, two = {}, {}
+    for k in FACTORS:
+        if k == "tf":
+            r, n = (np.stack([np.bincount(codes[k], x) for x in _P[t]]) for t in ("R", "n")); one[k] = r / n - (r.sum(1) / n.sum(1))[:, None]
+        else:
+            one[k] = _fit(*_cells(codes, k, "tf"))[0]
+    for j, k in itertools.combinations(FACTORS, 2) if every else ():
+        r, n = _cells(codes, j, k); e = _fit(r, n, 12)[1]; two[j, k] = (_persistent(e, n), e, n)
+    return one, two
+
+
+def _shuffled(seed):
+    rng = np.random.default_rng(seed); tf = _P["codes"]["tf"]; rows = [np.flatnonzero(tf == t) for t in range(tf.max() + 1)]; codes = {}
+    for k, c in _P["codes"].items():
+        codes[k] = c.copy()
+        for ix in rows if k != "tf" else ():
+            codes[k][ix] = c[rng.permutation(ix)]
+    one, two = _tables(codes)
+    one["tf"] = _tables(dict(_P["codes"], tf=rng.permutation(tf)), False)[0]["tf"]
+    gap = lambda e: float(np.ptp(e[: len(LONG)].mean(0)))
+    return {k: gap(e) for k, e in one.items()}, {k: v[0] for k, v in two.items()}
+
+
+def pairs(table, out, shuffles=200):
+    d = pd.read_csv(table, low_memory=False); per = LONG + ["forward"]; res = {}
+    names = {k: sorted(d[k].astype(str).unique()) for k in FACTORS}
+    codes = {k: d[k].astype(str).map({v: i for i, v in enumerate(names[k])}).to_numpy(np.int64) for k in FACTORS}
+    for lab, c in (("costs", ""), ("no_costs", "free_")):
+        _P.update(names=names, codes=codes, R=np.stack([(d[f"{n}_{c}win"] - d[f"{n}_{c}loss"]).to_numpy(float) for n in per]),
+                  n=np.stack([d[f"{n}_{c}n"].to_numpy(float) for n in per]))
+        one, two = _tables(codes)
+        with mp.get_context("fork").Pool(4) as p:
+            luck = p.map(_shuffled, range(1, int(shuffles) + 1), chunksize=4)
+        o = res[lab] = dict(average_r_per_trade={n: float(_P["R"][i].sum() / _P["n"][i].sum()) for i, n in enumerate(per)}, inputs={}, pairs=[])
+        for k, name in FACTORS.items():
+            e = one[k]; m = e[: len(LONG)].mean(0); hi, lo = int(m.argmax()), int(m.argmin()); g = np.array([x[0][k] for x in luck])
+            o["inputs"][name] = dict(gap_r=float(m[hi] - m[lo]), gap_by_luck_95=float(np.percentile(g, 95)), luck_as_large=float((g >= m[hi] - m[lo]).mean()),
+                                     best=names[k][hi], worst=names[k][lo], best_minus_worst={n: float(e[i, hi] - e[i, lo]) for i, n in enumerate(per)},
+                                     effect_r={v: {n: float(e[i, j]) for i, n in enumerate(per)} for j, v in enumerate(names[k])})
+        sd = {k: (np.mean(x), np.std(x)) for k in two for x in [[y[1][k] for y in luck]]}
+        top = np.array([max((y[1][k] - sd[k][0]) / sd[k][1] for k in two) for y in luck])
+        added = []
+        for k, (s_, e, n) in two.items():
+            fit = np.where((n[: len(LONG)] >= 200).all(0), e[per.index("calib")], -np.inf); c_ = np.unravel_index(fit.argmax(), fit.shape)
+            added.append(e[(slice(None), *c_)])
+            o["pairs"].append(dict(inputs=[FACTORS[k[0]], FACTORS[k[1]]], size_r=float(np.sign(s_) * np.sqrt(abs(s_))), times_luck_sd=float((s_ - sd[k][0]) / sd[k][1]),
+                                   luck_as_large=float(np.mean([y[1][k] >= s_ for y in luck])), best_on_calib=[names[k[0]][c_[0]], names[k[1]][c_[1]]],
+                                   that_cell_adds_r={x: float(v) for x, v in zip(per, added[-1])}))
+        o["pairs"].sort(key=lambda r: -r["times_luck_sd"])
+        o["pairs_summary"] = dict(pairs=len(two), beyond_luck_95=int(sum(r["times_luck_sd"] > np.percentile(top, 95) for r in o["pairs"])),
+                                  largest_size_r=max(r["size_r"] for r in o["pairs"]),
+                                  best_cells_chosen_on_calib_add_r={n: float(np.mean([a[i] for a in added])) for i, n in enumerate(per)})
+        print(lab, json.dumps(o["pairs_summary"]), "average R per trade", {k: round(v, 3) for k, v in o["average_r_per_trade"].items()})
+        for name, v in sorted(o["inputs"].items(), key=lambda t: -t[1]["gap_r"]):
+            print(f"  {name:32s} gap {v['gap_r']:.3f}  luck {v['gap_by_luck_95']:.3f}  p {v['luck_as_large']:.3f}  best {v['best']:>12s} worst {v['worst']:>12s}  by period {[round(x, 3) for x in v['best_minus_worst'].values()]}")
+        for r in o["pairs"][:12]:
+            print(f"  {' x '.join(r['inputs']):60s} {r['size_r']:+.4f}  {r['times_luck_sd']:.1f} sd  chosen on calib {r['best_on_calib']} adds {[round(x, 3) for x in r['that_cell_adds_r'].values()]}")
+    json.dump(dict(combinations=len(d), shuffles=int(shuffles), long_periods=LONG, **res), open(out, "w"), indent=1)
 
 
 def alike(d, i, base, ref):
@@ -286,6 +381,12 @@ def report(btc, gold, sens_btc, sens_gold, out_dir):
             o["pass_every_other_period"] = dict(random_with_calib_pf13_and_60_trades=c, of_these_profitable_in_all_others=k,
                                                 presets=[r["preset"] for r in rows if all(r[f"{n}_net_r"] > 0 for n in other)], presets_tested=len(rows),
                                                 chance_of_at_least_one=float(1 - (1 - k / c) ** len(rows)))
+            also = sel & (net["picked"] > 0)                           # the nine were picked on these months too
+            o["pass_every_other_period"].update(random_also_profitable_when_picked=int(also.sum()),
+                                                chance_of_at_least_one_then=float(1 - (1 - k / int(also.sum())) ** len(rows)))
+        x = d[(d.tf == "M10") & (d.forward_n >= 5)]
+        o["m10_last_month_by_direction"] = {lab: dict(counted=int((x.sides == s_).sum()), profitable=int(((x.sides == s_) & (x.forward_win > x.forward_loss)).sum()))
+                                            for lab, s_ in (("sell", -1), ("both", 0), ("buy", 1))}
         out[sym] = o
     pd.DataFrame(table).to_csv(os.path.join(out_dir, "by_value.csv"), index=False, float_format="%.4f")
     pd.DataFrame(versus).to_csv(os.path.join(out_dir, "presets_vs_random.csv"), index=False, float_format="%.4f")
@@ -298,6 +399,8 @@ if __name__ == "__main__":
         run(sys.argv[2], sys.argv[3], sys.argv[4].split(","), int(sys.argv[5]), int(sys.argv[6]) if len(sys.argv) > 6 else 4)
     elif len(sys.argv) == 5 and sys.argv[1] == "assembled":
         assembled(*sys.argv[2:5])
+    elif len(sys.argv) in (4, 5) and sys.argv[1] == "pairs":
+        pairs(*sys.argv[2:5])
     elif len(sys.argv) == 6 and sys.argv[1] == "sample":
         sample(*sys.argv[2:6])
     elif len(sys.argv) == 4 and sys.argv[1] == "seconds":

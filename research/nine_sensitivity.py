@@ -22,6 +22,10 @@ terminal with history. The study's own series started on 1 Jan 2025: its calibra
 Usage (repository root; NUMBA_CACHE_DIR and PYTHONDONTWRITEBYTECODE=1 as for the replay):
   HUMP_SYMBOL=BTCUSD python3 research/nine_sensitivity.py run <btcusd_picks.json> <folder of BTC one-minute zips from 2022> <out.json> [workers]
   HUMP_SYMBOL=XAUUSD python3 research/nine_sensitivity.py run <xauusd_picks.json> span <out.json> [workers]      # gold ticks as for tick_replay.py
+  python3 research/nine_sensitivity.py spread <btcusd_picks.json> <folder of BTC one-minute zips from 2022> <out.json> [workers]      # the 28 BTC presets at
+      other spreads: 10, 20 and 30 USD, and a spread in proportion to the price (20 USD at the average price since 16 May 2026)
+  python3 research/nine_sensitivity.py trailing <btcusd_picks.json> <folder of BTC one-minute zips from 2022> <out.json> [workers]    # the 28 BTC presets with
+      their trailing stop and without it: result and deepest fall of the summed R (by exit time) in every period
   python3 research/nine_sensitivity.py report <btc.json> <gold.json> <out_dir>      -> sensitivity.json, by_input.csv, by_value.csv, by_preset.csv
   python3 research/nine_sensitivity.py variants <btcusd_picks.json> <dir> <input,input,...>      # the changed setups as a picks file, for
       TICK_BTC_HALF=10 HUMP_SYMBOL=BTCUSD python3 research/tick_replay.py run <dir> fwd all vt     # one-second prices, then
@@ -187,6 +191,60 @@ def pf(w, l):
     return w / l if l > 0 else (float("inf") if w > 0 else float("nan"))
 
 
+def _spread_job(pick):
+    out = {}
+    for name, m in _G["spreads"]:
+        _G["mk"] = m; out[name] = _measure(pick["params"])[0]
+    return pick["key"], out
+
+
+def spread(picks, data, out, workers=4):
+    allp = [q for c in json.load(open(picks))["cells"] for q in c["picks"]]
+    setup(data, allp[0]["params"]); mk = _G["mk"]
+    ref = float(mk.o[mk.t >= np.datetime64(PERIODS[3][1])].mean()); spreads = [("10", 5.0), ("20", HALF), ("30", 15.0), ("in proportion", HALF * mk.o / ref)]
+    _G["spreads"] = []
+    for name, hs in spreads:
+        m = copy.copy(mk); m.hs = np.zeros_like(mk.hs) + hs; _G["spreads"].append((name, m))
+    with mp.get_context("fork").Pool(workers) as pool:
+        res = dict(pool.map(_spread_job, allp, chunksize=1))
+    names = [n for n, _, _ in _G["per"]]; mid = {n: 2 * HALF * float(mk.o[(mk.t >= np.datetime64(a)) & (mk.t < np.datetime64(b))].mean()) / ref for n, a, b in PERIODS}
+    pool_ = lambda keys, sp: {n: (lambda v: dict(trades=int(v[0]), pf=pf(v[1], v[2]), net_r=float(v[1] - v[2])))(np.array([res[k][sp][n] for k in keys], float).sum(0)) for n in names}
+    cells = list(dict.fromkeys(k.rsplit(":", 1)[0] for k in res))
+    d = dict(reference_price=ref, average_spread_in_proportion=mid, all={sp: pool_(list(res), sp) for sp, _ in spreads},
+             combinations={c: {sp: pool_([k for k in res if k.rsplit(":", 1)[0] == c], sp) for sp, _ in spreads} for c in cells})
+    json.dump(d, open(out, "w"), indent=1)
+    print(f"20 USD at {ref:,.0f} USD; in proportion, on average: " + ", ".join(f"{n} {v:.1f} USD" for n, v in mid.items()))
+    for sp, _ in spreads:
+        print(f"{sp:>14s}", "  ".join(f"{n} {v['pf']:.2f} ({v['trades']}, {v['net_r']:+.1f}R)" for n, v in d["all"][sp].items()),
+              " combinations that lost:", {n: sum(d["combinations"][c][sp][n]["net_r"] < 0 for c in cells) for n in names})
+
+
+def _trailing_job(pick):
+    p = pick["params"]; cols = ["te", "tx", "r_net"]
+    return [_measure(q)[1][cols].to_numpy(float) for q in (p, dict(p, trail_kind="none", trail_start=0.0))]
+
+
+def _fall(t):
+    s = t[np.argsort(t[:, 1], kind="stable"), 2].cumsum()
+    return float((np.maximum.accumulate(np.concatenate([[0.0], s]))[1:] - s).max()) if len(s) else 0.0
+
+
+def trailing(picks, data, out, workers=4):
+    allp = [q for c in json.load(open(picks))["cells"] for q in c["picks"]]
+    setup(data, allp[0]["params"])
+    with mp.get_context("fork").Pool(workers) as pool:
+        res = pool.map(_trailing_job, allp, chunksize=1)
+    d = {}
+    for n, a, b in _G["per"]:
+        d[n] = {}
+        for i, lab in enumerate(("on", "off")):
+            cut = [r[i][(r[i][:, 0] >= a) & (r[i][:, 0] < b)] for r in res]; t = np.vstack(cut); r = t[:, 2]
+            d[n][lab] = dict(trades=len(t), pf=pf(float(r[r > 0].sum()), float(-r[r < 0].sum())), net_r=float(r.sum()), deepest_fall_r=_fall(t),
+                             average_loss_r=float(r[r < 0].mean()), average_fall_of_one_preset_r=float(np.mean([_fall(c) for c in cut])))
+        print(n, {k: {q: round(x, 2) for q, x in v.items()} for k, v in d[n].items()})
+    json.dump(d, open(out, "w"), indent=1)
+
+
 def report(btc, gold, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     D = [json.load(open(btc)), json.load(open(gold))]
@@ -300,6 +358,8 @@ def ticks(base_dir, var_dir):
 if __name__ == "__main__":
     if len(sys.argv) >= 5 and sys.argv[1] == "run":
         run(sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]) if len(sys.argv) > 5 else 4)
+    elif len(sys.argv) >= 5 and sys.argv[1] in ("spread", "trailing"):
+        globals()[sys.argv[1]](sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]) if len(sys.argv) > 5 else 4)
     elif len(sys.argv) == 5 and sys.argv[1] in ("report", "variants"):
         globals()[sys.argv[1]](*sys.argv[2:5])
     elif len(sys.argv) == 4 and sys.argv[1] == "ticks":

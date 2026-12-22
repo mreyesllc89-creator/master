@@ -276,9 +276,51 @@
     "1.0": 0.0
    }
   },
+  "below_min_lot_forward": {
+   "500": 0.8293838862559242,
+   "1000": 0.2938388625592417,
+   "2000": 0.0947867298578199,
+   "3000": 0.014218009478672985
+  },
   "gold_trades": 235,
   "gold_median_risk_usd_per_ounce": 16.840000000000146,
   "gold_commission_share_of_risk": 0.0356294536817099
+ },
+ "sides_forward": {
+  "BTCUSD sells": {
+   "trades": 157,
+   "pf": 2.100005452732105,
+   "net_r": 40.242973823963894
+  },
+  "BTCUSD buys": {
+   "trades": 54,
+   "pf": 0.8712365369366439,
+   "net_r": -2.8474930129814267
+  },
+  "XAUUSD sells": {
+   "trades": 26,
+   "pf": 1.623264818180056,
+   "net_r": 5.128169843772823
+  },
+  "XAUUSD buys": {
+   "trades": 6,
+   "pf": 1.4562334814915563,
+   "net_r": 0.8119927610442205
+  }
+ },
+ "first_bar": {
+  "calib": {
+   "trades": 2981,
+   "on_first_bar": 19
+  },
+  "picked": {
+   "trades": 1330,
+   "on_first_bar": 16
+  },
+  "forward": {
+   "trades": 243,
+   "on_first_bar": 6
+  }
  },
  "days": {
   "days": 209,

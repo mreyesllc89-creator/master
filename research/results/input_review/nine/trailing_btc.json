@@ -1,0 +1,92 @@
+{
+ "2023": {
+  "on": {
+   "trades": 2195,
+   "pf": 0.6137422322926404,
+   "net_r": -373.1207188064012,
+   "deepest_fall_r": 381.57936048175293,
+   "average_loss_r": -0.6549077334864963,
+   "average_fall_of_one_preset_r": 16.428627949676066
+  },
+  "off": {
+   "trades": 2094,
+   "pf": 0.7127993296085601,
+   "net_r": -350.9339637396887,
+   "deepest_fall_r": 364.7965091041537,
+   "average_loss_r": -0.8456138846379824,
+   "average_fall_of_one_preset_r": 18.270956048191167
+  }
+ },
+ "2024": {
+  "on": {
+   "trades": 2238,
+   "pf": 0.9293210343037671,
+   "net_r": -57.58253651738795,
+   "deepest_fall_r": 101.06025888339738,
+   "average_loss_r": -0.6291161553652462,
+   "average_fall_of_one_preset_r": 8.969002144051062
+  },
+  "off": {
+   "trades": 2101,
+   "pf": 0.9605793012193802,
+   "net_r": -44.581184664891765,
+   "deepest_fall_r": 98.66087364524697,
+   "average_loss_r": -0.8580485785983265,
+   "average_fall_of_one_preset_r": 10.684660771617578
+  }
+ },
+ "calib": {
+  "on": {
+   "trades": 2983,
+   "pf": 1.5155820785518073,
+   "net_r": 472.3282733453927,
+   "deepest_fall_r": 31.321973830084183,
+   "average_loss_r": -0.6144244459605119,
+   "average_fall_of_one_preset_r": 5.466449745446653
+  },
+  "off": {
+   "trades": 2827,
+   "pf": 1.3420107284173204,
+   "net_r": 465.598788085347,
+   "deepest_fall_r": 53.009064118303804,
+   "average_loss_r": -0.8721058679519068,
+   "average_fall_of_one_preset_r": 7.501586090052464
+  }
+ },
+ "picked": {
+  "on": {
+   "trades": 1127,
+   "pf": 1.4629564311678966,
+   "net_r": 159.82511943044426,
+   "deepest_fall_r": 23.864911044554844,
+   "average_loss_r": -0.623153661855466,
+   "average_fall_of_one_preset_r": 4.0021908106974715
+  },
+  "off": {
+   "trades": 1067,
+   "pf": 1.3930432262207348,
+   "net_r": 196.7921009517941,
+   "deepest_fall_r": 47.651498961248535,
+   "average_loss_r": -0.852961138898515,
+   "average_fall_of_one_preset_r": 5.431211594278267
+  }
+ },
+ "forward": {
+  "on": {
+   "trades": 211,
+   "pf": 1.687329634650809,
+   "net_r": 38.35541773089381,
+   "deepest_fall_r": 9.51594450962728,
+   "average_loss_r": -0.5752940913699552,
+   "average_fall_of_one_preset_r": 1.3823431291944501
+  },
+  "off": {
+   "trades": 208,
+   "pf": 1.7252951406397967,
+   "net_r": 58.560036683645464,
+   "deepest_fall_r": 8.036192444724087,
+   "average_loss_r": -0.8410374590173237,
+   "average_fall_of_one_preset_r": 1.8794709929425737
+  }
+ }
+}

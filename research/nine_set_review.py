@@ -8,16 +8,20 @@ each other. Read from the stored one-second / tick replays at realistic costs (f
              replayed by tick_replay.py): the trades both take, how many the trailing stop ends differently, R of both
   overlap    distinct entries, presets per entry, positions and risk open at once, same-direction share, trades opened while
              another preset held the opposite position in that market, average correlation of the presets' daily results
-  account    how many of the BTC trades since 16 May 2026 would need less than 0.01 lot (1 BTC per lot is an assumption), by equity:
-             the EA skips them; gold: 0.60 USD commission per ounce (per lot at VT) as a share of the trade's risk. The worst and best days of the 32 presets together
+  account    how many of the BTC trades since 16 May 2026 (and in the last month alone, at 0.5% risk) would need less than 0.01 lot (1 BTC per
+             lot is an assumption), by equity: the EA skips them; gold: 0.60 USD commission per ounce (per lot at VT) as a share of the trade's risk. The worst and best days of the 32 presets together
+  sides_forward   the last month's sells and buys, per market
+  first_bar  trades that opened on the first bar of their preset's trading hours: the EA would miss them on a PC whose clock runs slow
+             (SessionOK() asks TimeTradeServer(), the terminal's own estimate)
 Drawdown: the deepest fall of the summed R (every trade 1R of risk), by exit time.
 
 Usage (repository root): python3 research/nine_set_review.py <btc20 replay dir> <gold replay dir> <changed-setups replay dir> <out.json>
 """
-import json, os, sys
+import csv, json, os, sys
 import numpy as np, pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "research"))
 import fwd_test_9 as F
 
 NAME = dict(calibration="calib", unseen="picked", forward="forward")
@@ -82,11 +86,18 @@ def main(btc, gold, changed, out):
                                  presets=m, average_daily_correlation=rho, independent_presets=float(m / (1 + (m - 1) * max(rho, 0.0))))
     t = b[b.period.isin(["unseen", "forward"])]
     res["account"] = dict(contract_btc=1, min_lot=0.01, trades=len(t), median_risk_usd_per_btc=float(t.risk.median()),
-                          below_min_lot={str(eq): {str(pct): float((eq * pct / 100 / t.risk < 0.01).mean()) for pct in (0.5, 1.0)} for eq in (300, 500, 1000, 2000, 3000, 5000)})
+                          below_min_lot={str(eq): {str(pct): float((eq * pct / 100 / t.risk < 0.01).mean()) for pct in (0.5, 1.0)} for eq in (300, 500, 1000, 2000, 3000, 5000)},
+                          below_min_lot_forward={str(eq): float((eq * 0.5 / 100 / t.risk[t.period == "forward"] < 0.01).mean()) for eq in (500, 1000, 2000, 3000)})
+    res["sides_forward"] = {f"{q.symbol.iloc[0]} {'sells' if s < 0 else 'buys'}": dict(trades=len(q), pf=F.pf(q.r), net_r=float(q.r.sum()))
+                            for x in (b, g) for s, q in x[x.period == "forward"].groupby("side")}
     t = g[g.period.isin(["unseen", "forward"])]
     res["account"].update(gold_trades=len(t), gold_median_risk_usd_per_ounce=float(t.risk.median()), gold_commission_share_of_risk=float((0.60 / t.risk).median()))
     t = pd.concat([x[x.period.isin(["unseen", "forward"])] for x in (b, g)])
     day = t.groupby(pd.to_datetime(t.exit_ms, unit="ms").dt.strftime("%Y-%m-%d")).r.sum()
+    start = {(r["symbol"], r["key"]): r["session"][:5] for r in csv.DictReader(open(os.path.join(ROOT, "presets", "nine2026", "NINE_PRESETS.csv"), encoding="utf-8"))}
+    t = pd.concat([b, g]); hm = pd.to_datetime(t.entry_ms, unit="ms").dt.strftime("%H:%M")
+    hit = hm.values == np.array([start[k] for k in zip(t.symbol, t.key)])
+    res["first_bar"] = {n: dict(trades=int((t.period == p).sum()), on_first_bar=int((hit & (t.period == p).values).sum())) for p, n in NAME.items()}
     res["days"] = dict(days=len(day), worst={k: float(v) for k, v in day.nsmallest(3).items()}, best={k: float(v) for k, v in day.nlargest(3).items()})
     json.dump(res, open(out, "w"), indent=1)
     print(json.dumps(res, indent=1))

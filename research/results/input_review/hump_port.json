@@ -1,0 +1,799 @@
+{
+ "bars": "BTCUSDT one-minute, 2026-01 to 2026-11",
+ "presets": 158,
+ "presets_that_differ": 0,
+ "signals": 66279,
+ "fewest_signals": 42,
+ "rows": [
+  {
+   "file": "presets/Loma_Gold_M2_Sell_London_H1.set",
+   "signals": 1317,
+   "same": true
+  },
+  {
+   "file": "presets/Loma_Gold_M2_Sell_NY_H1.set",
+   "signals": 774,
+   "same": true
+  },
+  {
+   "file": "presets/Loma_Gold_M3_Sell_H4.set",
+   "signals": 678,
+   "same": true
+  },
+  {
+   "file": "presets/Loma_Gold_M5_Buy_H1.set",
+   "signals": 177,
+   "same": true
+  },
+  {
+   "file": "presets/Loma_Gold_M5_Buy_H4.set",
+   "signals": 169,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M10_EMA_1of2_Sell_AllDay_H4.set",
+   "signals": 116,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M10_EMA_2of2_Sell_AllDay_NoFilter.set",
+   "signals": 94,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M15_Bollinger_1of5_Buy_AllDay_NoFilter.set",
+   "signals": 51,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M15_Bollinger_2of5_Sell_1200-2000_M30.set",
+   "signals": 224,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M15_Bollinger_3of5_Both_0700-2000_D1.set",
+   "signals": 147,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M15_Bollinger_4of5_Sell_1200-2000_NoFilter.set",
+   "signals": 197,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M15_Bollinger_5of5_Both_1200-2000_D1.set",
+   "signals": 388,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M2_ATRentry_1of3_Both_1200-1630_D1.set",
+   "signals": 932,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M2_ATRentry_2of3_Sell_1200-1630_H4.set",
+   "signals": 960,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M2_ATRentry_3of3_Sell_1200-1630_D1.set",
+   "signals": 907,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M30_ATRentry_1of3_Buy_AllDay_NoFilter.set",
+   "signals": 42,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M30_ATRentry_2of3_Both_0700-2000_H4.set",
+   "signals": 123,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M30_ATRentry_3of3_Both_0700-2000_NoFilter.set",
+   "signals": 152,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M3_Candles_1of3_Sell_1200-2000_H1.set",
+   "signals": 460,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M3_Candles_2of3_Buy_0700-1200_M15.set",
+   "signals": 534,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M3_Candles_3of3_Buy_0700-1200_NoFilter.set",
+   "signals": 602,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M5_Candles_1of3_Sell_0700-2000_H1.set",
+   "signals": 471,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M5_Candles_2of3_Both_0700-2000_D1.set",
+   "signals": 340,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/btc/Loma_BT_BTC_M5_Candles_3of3_Both_0700-1200_M15.set",
+   "signals": 542,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M10_ATRentry_1of4_Both_1200-2000_M30.set",
+   "signals": 461,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M10_ATRentry_2of4_Both_0700-2000_M30.set",
+   "signals": 498,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M10_ATRentry_3of4_Sell_AllDay_H4.set",
+   "signals": 258,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M10_ATRentry_4of4_Sell_AllDay_H1.set",
+   "signals": 187,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M15_HTFcandle_1of5_Buy_AllDay_NoFilter.set",
+   "signals": 109,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M15_HTFcandle_2of5_Both_0700-2000_H4.set",
+   "signals": 236,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M15_HTFcandle_3of5_Both_AllDay_H1.set",
+   "signals": 355,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M15_HTFcandle_4of5_Both_0700-2000_H1.set",
+   "signals": 223,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M15_HTFcandle_5of5_Both_AllDay_NoFilter.set",
+   "signals": 246,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M2_Step_1of2_Sell_0700-2000_M30.set",
+   "signals": 424,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M2_Step_2of2_Sell_1200-2000_M30.set",
+   "signals": 714,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M30_Pivots_1of2_Buy_0700-2000_NoFilter.set",
+   "signals": 111,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M30_Pivots_2of2_Both_AllDay_H4.set",
+   "signals": 167,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M3_EMA_1of3_Sell_0700-1200_M15.set",
+   "signals": 591,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M3_EMA_2of3_Sell_0700-2000_M30.set",
+   "signals": 280,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M3_EMA_3of3_Sell_0700-1200_NoFilter.set",
+   "signals": 689,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M5_Hump_1of4_Both_0700-1200_NoFilter.set",
+   "signals": 461,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M5_Hump_2of4_Sell_0700-1200_NoFilter.set",
+   "signals": 559,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M5_Hump_3of4_Both_1200-2000_H4.set",
+   "signals": 403,
+   "same": true
+  },
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M5_Hump_4of4_Sell_0700-2000_M15.set",
+   "signals": 425,
+   "same": true
+  },
+  {
+   "file": "presets/btc/Loma_BTC_M5_R01_Both_0700-1200_NoFilter.set",
+   "signals": 447,
+   "same": true
+  },
+  {
+   "file": "presets/btc/Loma_BTC_M5_R02_Sell_0700-2000_M15.set",
+   "signals": 241,
+   "same": true
+  },
+  {
+   "file": "presets/btc/Loma_BTC_M5_R03_Both_1200-1630_H1.set",
+   "signals": 626,
+   "same": true
+  },
+  {
+   "file": "presets/btc/Loma_BTC_M5_R04_Sell_1200-2000_NoFilter.set",
+   "signals": 293,
+   "same": true
+  },
+  {
+   "file": "presets/btc_wf/Loma_WF_BTC_M30_xlzc_stoch_01_Buy_AllDay_NoFilter.set",
+   "signals": 72,
+   "same": true
+  },
+  {
+   "file": "presets/btc_wf/Loma_WF_BTC_M30_xlzc_stoch_02_Sell_AllDay_H1.set",
+   "signals": 72,
+   "same": true
+  },
+  {
+   "file": "presets/btc_wf/Loma_WF_BTC_M30_xlzc_stoch_03_Both_0700-2000_H4.set",
+   "signals": 182,
+   "same": true
+  },
+  {
+   "file": "presets/btc_wf/Loma_WF_BTC_M30_xlzc_stoch_04_Both_0700-2000_H1.set",
+   "signals": 103,
+   "same": true
+  },
+  {
+   "file": "presets/btc_wf/Loma_WF_BTC_M30_xlzc_stoch_05_Sell_AllDay_NoFilter.set",
+   "signals": 97,
+   "same": true
+  },
+  {
+   "file": "presets/btc_wf/Loma_WF_BTC_M30_xlzc_stoch_06_Both_0700-2000_NoFilter.set",
+   "signals": 204,
+   "same": true
+  },
+  {
+   "file": "presets/btc_wf/Loma_WF_BTC_M30_xlzc_stoch_07_Both_1200-2000_H4.set",
+   "signals": 171,
+   "same": true
+  },
+  {
+   "file": "presets/btc_wf/Loma_WF_BTC_M30_xlzc_stoch_08_Both_1200-2000_NoFilter.set",
+   "signals": 148,
+   "same": true
+  },
+  {
+   "file": "presets/btc_wf/Loma_WF_BTC_M30_xlzc_stoch_09_Both_1200-2000_H1.set",
+   "signals": 154,
+   "same": true
+  },
+  {
+   "file": "presets/btc_wf/Loma_WF_BTC_M30_xlzc_stoch_10_Both_AllDay_H1.set",
+   "signals": 123,
+   "same": true
+  },
+  {
+   "file": "presets/btc_withdrawn/Loma_BTC01_M3_Both_0700-1200_M15.set",
+   "signals": 561,
+   "same": true
+  },
+  {
+   "file": "presets/btc_withdrawn/Loma_BTC02_M5_Both_1200-1630_H4.set",
+   "signals": 998,
+   "same": true
+  },
+  {
+   "file": "presets/btc_withdrawn/Loma_BTC03_M10_Sell_0700-2000_NoFilter.set",
+   "signals": 181,
+   "same": true
+  },
+  {
+   "file": "presets/btc_withdrawn/Loma_BTC04_M10_Sell_0700-2000_M30.set",
+   "signals": 271,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_1_BTC_M2_ATRentry_1of3_Both_1200-1630_D1.set",
+   "signals": 932,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_1_BTC_M2_ATRentry_2of3_Sell_1200-1630_H4.set",
+   "signals": 960,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_1_BTC_M2_ATRentry_3of3_Sell_1200-1630_D1.set",
+   "signals": 907,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_2_BTC_M10_EMA_1of2_Sell_AllDay_H4.set",
+   "signals": 116,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_2_BTC_M10_EMA_2of2_Sell_AllDay_NoFilter.set",
+   "signals": 94,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_3_BTC_M5_Candles_1of3_Sell_0700-2000_H1.set",
+   "signals": 471,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_3_BTC_M5_Candles_2of3_Both_0700-2000_D1.set",
+   "signals": 340,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_3_BTC_M5_Candles_3of3_Both_0700-1200_M15.set",
+   "signals": 542,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_4_BTC_M5_HTFcandle_1of4_Both_1200-2000_H1.set",
+   "signals": 487,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_4_BTC_M5_HTFcandle_2of4_Sell_0700-2000_M15.set",
+   "signals": 246,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_4_BTC_M5_HTFcandle_3of4_Sell_0700-2000_NoFilter.set",
+   "signals": 221,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_4_BTC_M5_HTFcandle_4of4_Buy_0700-1200_M15.set",
+   "signals": 470,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_6_BTC_M10_Pivots_1of4_Both_0700-1200_D1.set",
+   "signals": 487,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_6_BTC_M10_Pivots_2of4_Sell_1200-2000_NoFilter.set",
+   "signals": 232,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_6_BTC_M10_Pivots_3of4_Sell_0700-2000_H4.set",
+   "signals": 282,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_6_BTC_M10_Pivots_4of4_Sell_AllDay_D1.set",
+   "signals": 94,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_7_BTC_M5_SMA_1of6_Sell_1200-2000_M30.set",
+   "signals": 296,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_7_BTC_M5_SMA_2of6_Buy_0700-1200_M30.set",
+   "signals": 404,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_7_BTC_M5_SMA_3of6_Buy_0700-1200_M15.set",
+   "signals": 559,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_7_BTC_M5_SMA_4of6_Both_0700-1200_M30.set",
+   "signals": 542,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_7_BTC_M5_SMA_5of6_Sell_1200-2000_H4.set",
+   "signals": 357,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_7_BTC_M5_SMA_6of6_Both_1200-2000_D1.set",
+   "signals": 540,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_8_BTC_M3_Candles_1of3_Sell_1200-2000_H1.set",
+   "signals": 460,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_8_BTC_M3_Candles_2of3_Buy_0700-1200_M15.set",
+   "signals": 534,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_8_BTC_M3_Candles_3of3_Buy_0700-1200_NoFilter.set",
+   "signals": 602,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_9_BTC_M2_PSAR_1of3_Both_1200-1630_H4.set",
+   "signals": 665,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_9_BTC_M2_PSAR_2of3_Buy_0700-1200_M30.set",
+   "signals": 603,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/btc/Loma_N9_9_BTC_M2_PSAR_3of3_Sell_1200-1630_H1.set",
+   "signals": 614,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/gold/Loma_N9_5_Gold_M10_ATRentry_1of4_Both_1200-2000_M30.set",
+   "signals": 461,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/gold/Loma_N9_5_Gold_M10_ATRentry_2of4_Both_0700-2000_M30.set",
+   "signals": 498,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/gold/Loma_N9_5_Gold_M10_ATRentry_3of4_Sell_AllDay_H4.set",
+   "signals": 258,
+   "same": true
+  },
+  {
+   "file": "presets/nine2026/gold/Loma_N9_5_Gold_M10_ATRentry_4of4_Sell_AllDay_H1.set",
+   "signals": 187,
+   "same": true
+  },
+  {
+   "file": "presets/top10/Loma_Top01_Gold_M10_Both_0700-2000_H1.set",
+   "signals": 306,
+   "same": true
+  },
+  {
+   "file": "presets/top10/Loma_Top02_Gold_M3_Sell_AllDay_NoFilter.set",
+   "signals": 215,
+   "same": true
+  },
+  {
+   "file": "presets/top10/Loma_Top03_Gold_M2_Sell_1200-2000_H1.set",
+   "signals": 513,
+   "same": true
+  },
+  {
+   "file": "presets/top10/Loma_Top04_Gold_M5_Both_0700-1200_H1.set",
+   "signals": 977,
+   "same": true
+  },
+  {
+   "file": "presets/top10/Loma_Top05_Gold_M10_Buy_AllDay_M30.set",
+   "signals": 149,
+   "same": true
+  },
+  {
+   "file": "presets/top10/Loma_Top06_Gold_M2_Sell_1200-2000_H4.set",
+   "signals": 1165,
+   "same": true
+  },
+  {
+   "file": "presets/top10/Loma_Top07_Gold_M5_Buy_AllDay_H1.set",
+   "signals": 177,
+   "same": true
+  },
+  {
+   "file": "presets/top10/Loma_Top08_Gold_M5_Buy_AllDay_H4.set",
+   "signals": 218,
+   "same": true
+  },
+  {
+   "file": "presets/top10/Loma_Top09_Gold_M5_Both_0700-2000_NoFilter.set",
+   "signals": 432,
+   "same": true
+  },
+  {
+   "file": "presets/top10/Loma_Top10_Gold_M3_Both_0700-1200_NoFilter.set",
+   "signals": 847,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M10_EMA_1of2_Sell_AllDay_H4.set",
+   "signals": 116,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M10_EMA_2of2_Sell_AllDay_NoFilter.set",
+   "signals": 94,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M10_Pivots_1of4_Both_0700-1200_D1.set",
+   "signals": 487,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M10_Pivots_2of4_Sell_1200-2000_NoFilter.set",
+   "signals": 232,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M10_Pivots_3of4_Sell_0700-2000_H4.set",
+   "signals": 282,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M10_Pivots_4of4_Sell_AllDay_D1.set",
+   "signals": 94,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M10_Step_1of3_Sell_AllDay_H4.set",
+   "signals": 252,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M10_Step_2of3_Sell_0700-2000_D1.set",
+   "signals": 252,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M10_Step_3of3_Both_0700-2000_H4.set",
+   "signals": 609,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M2_ATRentry_1of3_Both_1200-1630_D1.set",
+   "signals": 932,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M2_ATRentry_2of3_Sell_1200-1630_H4.set",
+   "signals": 960,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M2_ATRentry_3of3_Sell_1200-1630_D1.set",
+   "signals": 907,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M2_PSAR_1of3_Both_1200-1630_H4.set",
+   "signals": 665,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M2_PSAR_2of3_Buy_0700-1200_M30.set",
+   "signals": 603,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M2_PSAR_3of3_Sell_1200-1630_H1.set",
+   "signals": 614,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M3_Candles_1of3_Sell_1200-2000_H1.set",
+   "signals": 460,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M3_Candles_2of3_Buy_0700-1200_M15.set",
+   "signals": 534,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M3_Candles_3of3_Buy_0700-1200_NoFilter.set",
+   "signals": 602,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_Bollinger_1of3_Buy_0700-1200_M15.set",
+   "signals": 435,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_Bollinger_2of3_Sell_0700-1200_NoFilter.set",
+   "signals": 458,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_Bollinger_3of3_Sell_0700-2000_M30.set",
+   "signals": 194,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_Candles_1of3_Sell_0700-2000_H1.set",
+   "signals": 471,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_Candles_2of3_Both_0700-2000_D1.set",
+   "signals": 340,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_Candles_3of3_Both_0700-1200_M15.set",
+   "signals": 542,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_HTFcandle_1of4_Both_1200-2000_H1.set",
+   "signals": 487,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_HTFcandle_2of4_Sell_0700-2000_M15.set",
+   "signals": 246,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_HTFcandle_3of4_Sell_0700-2000_NoFilter.set",
+   "signals": 221,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_HTFcandle_4of4_Buy_0700-1200_M15.set",
+   "signals": 470,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_ProfitLock_1of4_Sell_0700-2000_M15.set",
+   "signals": 288,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_ProfitLock_2of4_Sell_1200-1630_M15.set",
+   "signals": 600,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_ProfitLock_3of4_Both_0700-1200_M30.set",
+   "signals": 1146,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_ProfitLock_4of4_Both_0700-1200_H4.set",
+   "signals": 706,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_SMA_1of6_Sell_1200-2000_M30.set",
+   "signals": 296,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_SMA_2of6_Buy_0700-1200_M30.set",
+   "signals": 404,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_SMA_3of6_Buy_0700-1200_M15.set",
+   "signals": 559,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_SMA_4of6_Both_0700-1200_M30.set",
+   "signals": 542,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_SMA_5of6_Sell_1200-2000_H4.set",
+   "signals": 357,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/btc/Loma_T15_BTC_M5_SMA_6of6_Both_1200-2000_D1.set",
+   "signals": 540,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/gold/Loma_T15_Gold_M10_ATRentry_1of4_Both_1200-2000_M30.set",
+   "signals": 461,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/gold/Loma_T15_Gold_M10_ATRentry_2of4_Both_0700-2000_M30.set",
+   "signals": 498,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/gold/Loma_T15_Gold_M10_ATRentry_3of4_Sell_AllDay_H4.set",
+   "signals": 258,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/gold/Loma_T15_Gold_M10_ATRentry_4of4_Sell_AllDay_H1.set",
+   "signals": 187,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/gold/Loma_T15_Gold_M10_Percent_1of4_Both_1200-2000_M30.set",
+   "signals": 419,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/gold/Loma_T15_Gold_M10_Percent_2of4_Buy_1200-1630_NoFilter.set",
+   "signals": 242,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/gold/Loma_T15_Gold_M10_Percent_3of4_Both_0700-2000_H1.set",
+   "signals": 357,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/gold/Loma_T15_Gold_M10_Percent_4of4_Sell_AllDay_H1.set",
+   "signals": 304,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/gold/Loma_T15_Gold_M5_Chandelier_1of4_Sell_1200-2000_M15.set",
+   "signals": 438,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/gold/Loma_T15_Gold_M5_Chandelier_2of4_Sell_1200-2000_M30.set",
+   "signals": 428,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/gold/Loma_T15_Gold_M5_Chandelier_3of4_Sell_0700-2000_NoFilter.set",
+   "signals": 194,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/gold/Loma_T15_Gold_M5_Chandelier_4of4_Both_0700-1200_NoFilter.set",
+   "signals": 450,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/gold/Loma_T15_Gold_M5_Hump_1of4_Both_0700-1200_NoFilter.set",
+   "signals": 461,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/gold/Loma_T15_Gold_M5_Hump_2of4_Sell_0700-1200_NoFilter.set",
+   "signals": 559,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/gold/Loma_T15_Gold_M5_Hump_3of4_Both_1200-2000_H4.set",
+   "signals": 403,
+   "same": true
+  },
+  {
+   "file": "presets/trailing15/gold/Loma_T15_Gold_M5_Hump_4of4_Sell_0700-2000_M15.set",
+   "signals": 425,
+   "same": true
+  }
+ ]
+}

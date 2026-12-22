@@ -360,7 +360,23 @@
     "M10:ema:1"
    ],
    "presets_tested": 28,
-   "chance_of_at_least_one": 0.28347151029234763
+   "chance_of_at_least_one": 0.28347151029234763,
+   "random_also_profitable_when_picked": 68,
+   "chance_of_at_least_one_then": 0.5665084468514066
+  },
+  "m10_last_month_by_direction": {
+   "sell": {
+    "counted": 212,
+    "profitable": 192
+   },
+   "both": {
+    "counted": 247,
+    "profitable": 208
+   },
+   "buy": {
+    "counted": 40,
+    "profitable": 3
+   }
   }
  },
  "XAUUSD": {
@@ -527,6 +543,20 @@
     "random_net_r": 1.7325400000000006,
     "sets_as_good_pf": 0.1967,
     "sets_as_good_net": 0.148
+   }
+  },
+  "m10_last_month_by_direction": {
+   "sell": {
+    "counted": 97,
+    "profitable": 62
+   },
+   "both": {
+    "counted": 173,
+    "profitable": 83
+   },
+   "buy": {
+    "counted": 77,
+    "profitable": 21
    }
   }
  }
