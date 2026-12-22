@@ -12,7 +12,7 @@ Nothing here runs on TradingView. Every number comes from a Python copy of the s
 |---|---|
 | `REPORT.md` | findings, method, results per timeframe, caveats |
 | `IMPROVEMENT.md` | after the report: the 50 new days, two files together, limit-order entries, a volatility gate |
-| `limit/` | after the report: the calibration of 5m, 10m, 15m and 30m with limit-order entries (`limit/REPORT.md`; the 30m and 15m files in `limit/presets/`, records in `limit/results/`, the script with the limit-order entry in `limit/AMVI_FGF_limit_template.pine`) |
+| `limit/` | after the report: the calibration of 5m, 10m, 15m, 30m, 1h and 4h with limit-order entries (`limit/REPORT.md`; the 30m and 15m files in `limit/presets/`, records in `limit/results/`, the script with the limit-order entry in `limit/AMVI_FGF_limit_template.pine`) |
 | `presets/` | a `.pine` file for every timeframe whose pick holds up on the untouched period: the script with other input defaults |
 | `results/` | hold-out and plateau tests, final numbers and trade lists per timeframe; `results/checks/` holds the logs of the engine checks |
 | `REPORT_src.md`, `REPORT_tables.md` | the hand-written text and the generated tables that `tools/assemble_report.py` joins into `REPORT.md` |

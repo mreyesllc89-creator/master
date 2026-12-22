@@ -1,8 +1,8 @@
-# AMVI on BTCUSDT 5m, 10m, 15m and 30m with limit-order entries
+# AMVI on BTCUSDT 5m, 10m, 15m, 30m, 1h and 4h with limit-order entries
 
 Date: 2026-12-22. A second calibration of four charts, after `IMPROVEMENT.md` showed that
 entering by limit order lowers the commission of the average setting a lot: first 5m and 10m
-(the charts you trade), then 15m and 30m. Same Python copy of the script, same Binance data
+(the charts you trade), then 15m and 30m, then 1h and 4h. Same Python copy of the script, same Binance data
 and second-by-second order walk, same selection rules and verdicts as `REPORT.md` (section 3);
 only the entry changed:
 
@@ -12,7 +12,7 @@ only the entry changed:
   stops and reversals stay market orders at 0.05% and 1 tick. Stressed costs double both fees
   and use 3 ticks of slippage.
 - Each search used the same settings as `REPORT.md` (the same random draw: 12,000 on 5m and
-  10m, 16,000 on 15m and 30m).
+  10m, 16,000 on 15m, 30m, 1h and 4h).
 - 2021-01 to 2023-10 graded these picks too: a second look at that period, which also graded
   the market-order picks. Nothing ran on TradingView.
 
@@ -45,6 +45,11 @@ only the entry changed:
    made +16.5R on 2021-2023 (+19.7R with market orders) and +1.9R in 13 trades in the 50 new
    days (+2.5R in 14). Keep the market-order 15m file; the limit one here is only the record.
 5. **5m and 10m: no file**, as with market orders (below).
+7. **1h and 4h: the same settings as with market orders, nothing new.** 1h stays NOT
+   RECOMMENDED (+8.4R on 2021-2023, positive in only 88% of resamples; +7.5R with market
+   orders). 4h stays USABLE with almost the same result (+21.3R on 2021-2023 against +21.4R),
+   and its trades still last up to 8 days, beyond your lab's limit. Keep the market-order 4h
+   file out of the lab, as `IMPROVEMENT.md` says; the limit one here is only the record.
 6. **The searches find more, but mostly through the cheaper fee.** On all four charts more
    settings make money in both halves of the last three years, and there are about twice as
    many candidates. But the luck-only worlds, where no setting has an edge, rise with the
@@ -172,6 +177,20 @@ trades in the last three years (+21.1R in 284 with market orders), +16.5R in 225
 (+2.5R in 14). The file passes as USABLE again, but the limit entry does not improve it: keep
 the market-order file of `REPORT.md`. Its search found more candidates (406 against 221) and
 more settings positive in both halves (9.8% against 7.1%).
+
+## 1h and 4h
+
+The rule chose the same setting as with market orders on both charts (records:
+`results/final_60m.json`, `final_240m.json`).
+
+| Chart | Verdict | 2021-2023, limit / market entry | Stressed | Resamples positive | Last three years, limit / market | 50 new days (limit) |
+|---|---|---|---|---|---|---|
+| 1h | NOT RECOMMENDED | +8.4R / +7.5R (96 / 98 trades) | +6.8R | 88% | +23.4R / +22.0R | 0 trades |
+| 4h | USABLE | +21.3R / +21.4R (68 / 69 trades) | +20.0R | 98% | +37.5R / +35.2R | +5.2R in 11 trades |
+
+On both charts the candidates as a group made money on 2021-2023 (1h +10.7R, 4h +12.1R on
+average) but did not beat random groups with the same trade directions. Both keep trades up to
+6 (1h) and 8 (4h) days.
 
 ## 5m and 10m
 

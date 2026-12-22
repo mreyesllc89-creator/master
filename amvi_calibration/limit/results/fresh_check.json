@@ -66,5 +66,39 @@
   "random_pos_traded": 0.4961832061068702,
   "random_p90": 7.7850689937592294,
   "n_random": 400
+ },
+ {
+  "tf": 60,
+  "name": "1h",
+  "verdict": "NOT RECOMMENDED",
+  "pick_total": 0.0,
+  "pick_n": 0,
+  "cand_mean": 2.086619807144279,
+  "cand_pos": 0.76,
+  "cand_n_mean": 8.96,
+  "n_cand": 25,
+  "random_mean": 1.8888656113381586,
+  "random_median": 0.7636133693346823,
+  "random_pos": 0.605,
+  "random_pos_traded": 0.6111111111111112,
+  "random_p90": 7.894469025093299,
+  "n_random": 400
+ },
+ {
+  "tf": 240,
+  "name": "4h",
+  "verdict": "USABLE",
+  "pick_total": 5.198488917959208,
+  "pick_n": 11,
+  "cand_mean": 3.9368972837677956,
+  "cand_pos": 0.84,
+  "cand_n_mean": 9.44,
+  "n_cand": 25,
+  "random_mean": 2.9508868009067486,
+  "random_median": 1.7497314807353204,
+  "random_pos": 0.74,
+  "random_pos_traded": 0.7418546365914787,
+  "random_p90": 9.077518337071304,
+  "n_random": 400
  }
 ]
