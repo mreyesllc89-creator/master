@@ -1,0 +1,204 @@
+<title>Loma input review</title>
+<meta name="claude:search" content="Review of a trading robot's inputs: 68 settings, 158 preset files and 24,000 random input combinations on Bitcoin and gold. Shows the chosen presets against random settings by period, a table of every input with its measured effect, each preset year by year, a checklist before trading and the weak spots found in the code. Also known as a parameter study or strategy audit.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#161412,#f1ede7);--soft:light-dark(#58534c,#b5aea4);
+--rule:light-dark(#cdc7bd,#3b3630);--brick:light-dark(#c8371e,#f27a5e);--grey:light-dark(#968e82,#7a7267)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band>*{max-width:1180px;margin-inline:auto}
+.white{background:var(--panel)}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 auto 14px;text-wrap:balance}
+h2{font-size:clamp(24px,2.7vw,32px);line-height:1.12;letter-spacing:-.01em;margin:0 auto 10px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 2px}
+p{margin:0 0 12px;max-width:70ch}.band>p{max-width:1180px}.band>p>span{display:block;max-width:70ch}
+.soft{color:var(--soft)}small{font-size:14px;color:var(--soft)}
+a{color:inherit;text-underline-offset:3px}
+nav{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;padding-block:4px 10px;font-weight:500}nav a{flex:none;padding-block:10px}
+.first{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px;margin-top:22px}
+.chart{background:var(--panel);padding:20px 22px 16px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--soft);margin:8px 0 4px;padding:0;list-style:none}
+.key i{display:inline-block;vertical-align:-2px;margin-right:6px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--brick)}
+.dot.seen{background:var(--panel);box-shadow:inset 0 0 0 3px var(--brick)}
+.bandkey{width:30px;height:10px;background:var(--grey)}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:200px minmax(0,1fr) 92px;gap:14px;align-items:center;padding-block:7px;border-top:1px solid var(--rule);outline-offset:-2px}
+.rows .axis{border:0;padding-block:6px 2px;font-size:13px;color:var(--soft)}
+.rows .axis .track{height:18px}.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.when b,.val b{display:block;line-height:1.25}.when span,.val span{font-size:13px;color:var(--soft);line-height:1.25;display:block}
+.val{text-align:right}.val b{font-size:19px}
+.track{position:relative;height:26px}
+.track i{position:absolute;top:50%}
+.track .one{top:-7px;bottom:-7px;width:1px;background:var(--ink);opacity:.55}
+.track .r{height:10px;margin-top:-5px;background:var(--grey)}
+.track .mid{width:2px;height:18px;margin:-9px 0 0 -1px;background:var(--ink)}
+.track .dot{width:16px;height:16px;margin:-8px 0 0 -8px;outline:2px solid var(--panel)}
+.sub{font-weight:700;margin:14px 0 4px}
+#tip{font-size:14px;color:var(--soft);min-height:3em;margin:10px 0 0;border-top:1px solid var(--rule);padding-top:8px;max-width:none}
+.side{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.side div{border-top:2px solid var(--ink);padding-top:10px}.side b{display:block;font-size:clamp(26px,3vw,36px);line-height:1.05;letter-spacing:-.02em;margin-bottom:6px}.side p{margin:0;font-size:15px}
+.do{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;list-style:none;padding:0;margin-top:18px}
+.do li{border-top:1px solid var(--rule);padding:14px 0 16px}.do p{margin:0}
+.wrap{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-top:1px solid var(--rule)}
+thead th{border-top:0;border-bottom:2px solid var(--ink);font-size:14px;line-height:1.25;vertical-align:bottom}
+.n{text-align:right;white-space:nowrap}thead .n{white-space:normal}
+.g th{border-top:2px solid var(--ink);padding-top:14px;font-size:17px}.g span{display:block;font-weight:400;font-size:15px;color:var(--soft);max-width:80ch}
+code{font:500 14px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-wrap:anywhere;display:block}
+p code,li code{display:inline}.inputs td:first-child{padding-right:22px}.inputs td:nth-child(2){width:21%}.inputs td:last-child{width:34%}.inputs td code{white-space:nowrap}
+.set td.n,.trail td.n{min-width:84px}.c td{border-top:2px solid var(--ink);padding-top:13px;font-size:17px;font-weight:700}.c td.n{font-weight:400}
+.hot{color:var(--brick);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px;margin-top:18px}
+.bars{list-style:none;margin:10px 0 0;padding:0}.bars li{display:grid;grid-template-columns:170px minmax(0,1fr) 44px;gap:12px;align-items:center;padding-block:6px;font-size:15px}
+.bar{height:14px;background:color-mix(in srgb,var(--grey) 28%,transparent)}.bar i{display:block;height:100%;background:var(--grey);border-radius:0 4px 4px 0}.bars b{text-align:right}
+.notes{padding-left:20px;margin:10px 0 0}.notes li{margin-bottom:10px;max-width:80ch}
+.narrow{max-width:800px}
+@media(max-width:900px){.first{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;gap:20px}.side div{flex:1}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+.chart{margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}
+.rows li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.rows .track{grid-column:1/-1;grid-row:2}.rows .axis .track{grid-row:1}
+.side{flex-direction:column;gap:14px}.do{grid-template-columns:minmax(0,1fr)}
+.bars li{grid-template-columns:minmax(0,1fr) 44px}.bars .bar{grid-column:1/-1;grid-row:2}
+.inputs thead{display:none}.inputs tbody tr:not(.g){display:grid;grid-template-columns:repeat(4,auto) minmax(0,1fr);gap:4px 16px;padding-block:11px;border-top:1px solid var(--rule)}
+.inputs tr td:nth-child(n){border:0;padding:0;width:auto}.inputs td.w{grid-column:1/-1}.inputs td.n{text-align:left;font-size:14px}.inputs td.n::before{content:attr(data-l);display:block;color:var(--soft);font-size:13px}.inputs td.n.e{display:none}
+.lab thead{display:none}.lab tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 10px;padding-block:9px;border-top:1px solid var(--rule)}
+.lab tbody tr.c{border-top:2px solid var(--ink)}.lab td{border:0;padding:0}.lab td:first-child{grid-column:1/-1}.lab td.n{text-align:left;min-width:0;font-size:15px}.lab td.n::before{content:attr(data-l);display:block;color:var(--soft);font-size:13px;font-weight:400}}
+</style>
+
+<header class="band">
+<h1>The settings are in order, but no input combination is a proven winner</h1>
+<p><span>Review of the Loma EA v1.35, 22 December 2026. I checked all 68 inputs, all {{N_PRESETS}} preset files and 24,000 random input combinations on Bitcoin and gold prices, with realistic costs. Nothing was chosen or changed.</span></p>
+<div class="first">
+<section class="chart" aria-label="Your presets against random settings">
+<h3>Your presets against random settings of the same kind</h3>
+<small>Profit factor: money won divided by money lost. Above 1.00 makes money.</small>
+<ul class="key"><li><i class="dot"></i>your presets, months used for no choice</li><li><i class="dot seen"></i>your presets, months they were chosen on: not a test</li><li><i class="bandkey"></i>nine in ten random sets land here</li></ul>
+<ol class="rows">
+{{AXIS}}
+{{RANGES}}
+</ol>
+<p class="sub">Gold, your 4 presets</p>
+<ol class="rows">
+{{RANGES_GOLD}}
+</ol>
+<p id="tip" aria-live="polite">Point at a row, or tap it, for its numbers in words.</p>
+</section>
+<aside class="side">
+<div><b>{{PF23}} and {{PF24}}</b><p>Your 28 Bitcoin presets lost money in 2023 and 2024. Those years were used for no choice. Even without any costs they would only have made {{PF23_FREE}} and {{PF24_FREE}}.</p></div>
+<div><b>{{F_R}} against {{F_RANDOM_R}}</b><p>The last month, on Bitcoin: your presets against random settings that trade as often. {{F_GOOD}} of the random sets did as well as yours.</p></div>
+<div><b>{{M10_SHARE}}</b><p>of all random M10 settings made money on Bitcoin in that month. The price fell 35%: the sells of your 32 presets made {{SELLS_R}}, the buys {{BUYS_R}}.</p></div>
+</aside>
+</div>
+</header>
+
+<section class="band white" id="before">
+<nav aria-label="Sections"><a href="#before">Before you trade</a><a href="#inputs">The 68 inputs</a><a href="#combine">Combinations</a><a href="#trailing">Trailing stop</a><a href="#presets">The 32 presets</a><a href="#code">Weak spots</a><a href="#how">How it was tested</a></nav>
+<h2>Eight things to do before you trade the 32 presets</h2>
+<ol class="do">
+<li><h3>Stay on a demo account</h3><p>Nothing here is a proven edge, and v1.35 has not run in MetaTrader yet as far as the project records show. A Strategy Tester run is the next useful test.</p></li>
+<li><h3>Load one preset family only</h3><p>Each of the 32 presets also exists in the T15 pack under another name and magic number. Running both packs doubles every trade and its risk.</p></li>
+<li><h3>Keep the risk per preset small</h3><p>Up to {{MOST}} positions were open at once, all in the same direction. That is {{MOST_05}} of the account on one move at 0.5% risk, and {{MOST_1}} at 1%. The EA has no limit for all charts together.</p></li>
+<li><h3>Use a big enough account</h3><p>At 0.5% risk the EA skips a Bitcoin trade when its size falls below 0.01 lot. That is {{SKIP_2000}} of the trades with $2,000, {{SKIP_1000}} with $1,000 and {{SKIP_500}} with $500, if one lot is one Bitcoin.</p></li>
+<li><h3>Set the gold commission</h3><p>Put <code>CommissionPerLot</code> at 0.6 on the four gold charts, or 60 on a USC cent account. That is the charge you reported for VT Markets' XAUUSD-ECNc. At 0, as in the files, each gold trade risks about {{COMM}} more than you set.</p></li>
+<li><h3>Read your broker's Bitcoin terms</h3><p>In MT5: Market Watch, right-click BTCUSD, Specification. You need weekend trading, a spread below $30, and the contract size, swap and minimum lot. I could not find VT Markets' figures. The tests assume a $20 spread and 20% a year for holding overnight. In the last month all of the Bitcoin profit came from trades opened at a weekend. From May to November the weekdays did better.</p></li>
+<li><h3>Leave the withdrawn presets alone</h3><p>The four files in <code>btc_withdrawn</code> miss the 8 newest inputs. MetaTrader then keeps whatever the window showed before, for example another trailing system.</p></li>
+<li><h3>Do not re-tune the 32 presets now</h3><p>If you change them after looking at new weeks, those weeks stop being a test.</p></li>
+</ol>
+</section>
+
+<section class="band" id="inputs">
+<h2>Only the timeframe matters by itself. Hours, direction and MACD fit the market since 2025</h2>
+<p><span>All figures are for Bitcoin, in R: 1R is what one trade risks from entry to stop, so 0.5% of the account at 0.5% risk. “By itself” is the gap between the best and the worst value of an input over all random combinations, on average over five periods. “Moved one step” is what an average trade of your presets loses or gains when only that input goes to a neighbouring value. January 2025 to May 2026 is what the settings were chosen on.</span></p>
+<div class="wrap"><table class="inputs">
+<thead><tr><th>Input</th><th>In your 32 presets</th><th class="n">By itself</th><th class="n">Moved one step: Jan 2025 – May 2026</th><th class="n">14 Nov – 15 Dec 2026</th><th class="n">2023 and 2024</th><th>What I found</th></tr></thead>
+{{INPUTS}}
+</table></div>
+</section>
+
+<section class="band white" id="combine">
+<h2>Putting the best values together does not make a good setup</h2>
+<div class="two">
+<div>
+<p>The best 1% of the random Bitcoin combinations, ranked on January 2025 to May 2026, had a profit factor of {{BEST_CAL}} there. In the six months after they made {{BEST_NEXT}}, and in 2024 they made {{BEST_24}}.</p>
+<p>I also built the setup you would get from a table like the one above: the single best value of every input, together. It made {{ASM_CAL}} in the very months those values came from, and {{ASM_NEXT}} in the six months after.</p>
+<p>Of {{ALL5_N}} random Bitcoin combinations with enough trades, {{ALL5}} made money in all five periods. That is too few to call them good, so I do not propose them as presets.</p>
+</div>
+<div>
+<h3>Random Bitcoin combinations that made money</h3>
+<ol class="bars">{{SHARES}}</ol>
+<h3 style="margin-top:16px">Random gold combinations that made money</h3>
+<ol class="bars">{{SHARES_GOLD}}</ol>
+</div>
+</div>
+</section>
+
+<section class="band" id="trailing">
+<h2>The trailing stop keeps losses smaller. It is not where the profit comes from</h2>
+<p><span>The 28 Bitcoin presets on one-second prices, as they are and with the trailing switched off. It ends about half of the trades differently: some losers are saved, some winners are cut short.</span></p>
+<div><div class="wrap narrow"><table class="trail lab">
+<thead><tr><th>Months</th><th class="n">Net result, trailing on</th><th class="n">Net result, trailing off</th><th class="n">Deepest fall, trailing on</th><th class="n">Deepest fall, trailing off</th></tr></thead>
+<tbody>{{TRAILING}}</tbody>
+</table></div></div>
+<p style="margin-top:14px"><span>No single trailing system stands out: over the random combinations the best and the worst of the 14 differ by {{TRAIL_SPREAD}} per trade.</span></p>
+</section>
+
+<section class="band white" id="presets">
+<h2>One of the 28 Bitcoin presets made money in every period</h2>
+<p><span>It is BTC M10 EMA, setup 1: sell only, all day, with the H4 EMA 100 filter. It made {{ONE_23}} in 2023 and {{ONE_24}} in 2024, and only {{ONE_N}} trades in the last month. Among 28 presets, luck alone gives one like that in about {{ONE_LUCK}} cases, so it is the one to watch, not the one to bet on. Do not drop the others because of this table.</span></p>
+<p><span>Of the nine combinations, seven made money in the last month. But all eight Bitcoin ones lost in 2023, and five of the eight in 2024.</span></p>
+<p><span>The table shows profit factors with realistic costs, and for the last month the net result, because a profit factor of a handful of trades means nothing. Bold means a gain. January 2025 to 15 May 2026 is left out, because the settings were chosen on it. 16 May to 13 November 2026 is what the nine were picked on, so it is not a test either.</span></p>
+<div class="wrap"><table class="set lab">
+<thead><tr><th>Preset</th><th class="n">2023, profit factor</th><th class="n">2024, profit factor</th><th class="n">16 May – 13 Nov 2026, profit factor (picked on it)</th><th class="n">14 Nov – 15 Dec 2026, net result (trades)</th></tr></thead>
+<tbody>{{PRESETS}}</tbody>
+</table></div>
+</section>
+
+<section class="band" id="code">
+<h2>The EA accepts some settings it should refuse</h2>
+<p><span>None of the {{N_PRESETS}} preset files has a setting from the first list. They matter when you change inputs by hand. I have not changed the EA.</span></p>
+<div class="two">
+<div>
+<h3>What it accepts</h3>
+<ul class="notes">
+<li><code>TP_RR</code> below <code>MinRewardRisk</code>, with the fixed target: it never trades.</li>
+<li><code>MaxSL_Points</code> above 0 but below <code>MinSL_Points</code>: it never trades.</li>
+<li>Trading hours that start and end at the same time: it never trades.</li>
+<li><code>MaxSpread_Points</code> at 0 does not mean “off”. It trades only while the spread is zero.</li>
+<li><code>MagicNumber</code> at 0: it takes the trades you open by hand on that symbol for its own, and can move their stops and close them.</li>
+<li><code>HumpWarmupBars</code> at 200: after a restart it would miss {{LOST_200}} of the signals of your 32 presets. Keep 3000.</li>
+<li>A Bitcoin preset on a gold chart: you get one line in the log, then it trades gold with Bitcoin's distances.</li>
+</ul>
+</div>
+<div>
+<h3>Good to know, also with your 32 presets</h3>
+<ul class="notes">
+<li>Each chart only knows its own trades. Nothing limits the risk of all charts together.</li>
+<li>If you start the EA in the middle of a bar, it can still enter on that bar, late. <code>MaxEntryDelaySeconds</code> is 0 in every preset, which means no limit.</li>
+<li>Keep the clock of your PC or VPS exact. The EA checks the trading hours with MT5's estimate of the server time, which follows the PC's clock. If that runs a few seconds slow, the EA drops the signals on the first bar of the window. In the last month {{FIRST_BAR}} of the {{TRADES}} trades opened on that bar.</li>
+<li>The news filter does nothing in the Strategy Tester. If MT5 cannot read its calendar, the EA trades on. A tester run will therefore show trades that a live chart would skip.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band white" id="how">
+<h2>How it was tested, and what it cannot show</h2>
+<ul class="notes">
+<li>Random combinations: 1,500 per timeframe from M1 to H1 for each market, drawn from the same value grid the presets came from. The comparison in the chart takes, for each preset, random settings with the same timeframe and direction that trade about as often.</li>
+<li>Most of these runs use one-minute prices. They were checked against one-second and tick prices. Your 32 presets have the same 243 trades in the last month, with {{ENG_1M}} on one-minute and {{ENG_TICK}} on the finer prices. A sample of 168 random settings came out just as close: a profit factor of {{SEC_1M}} and {{SEC_1S}}. So the comparison is fair to both sides.</li>
+<li>Bitcoin prices are Binance's, with a $20 spread and 20% a year overnight, both assumptions. Gold uses VT Markets' spread, $0.60 commission per lot and 6% a year. The news filter is not part of any test.</li>
+<li>Your presets share many trades: the {{TRADES}} trades of the last month were {{ENTRIES}} different entries. So 32 presets are far from 32 independent bets. They rarely trade against each other: since 16 May, {{AGAINST}} of {{AGAINST_N}} trades opened while another preset held the opposite position.</li>
+<li>The last month has {{TRADES}} trades. That is too little to prove or disprove anything.</li>
+<li>Scripts and result files are in the repository under <code>research/</code> and <code>research/results/input_review/</code>.</li>
+</ul>
+</section>
+<script>
+{const t=document.getElementById('tip');for(const r of document.querySelectorAll('li[data-t]')){const f=()=>{t.textContent=r.dataset.t};r.addEventListener('pointerenter',f);r.addEventListener('click',f);r.addEventListener('focus',f)}}
+</script>

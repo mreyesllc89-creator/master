@@ -207,6 +207,7 @@
    "most_open": 13,
    "most_open_at": "2025-11-04 14:45:00",
    "most_open_same_direction": 13,
+   "opened_against": 99,
    "presets": 28,
    "average_daily_correlation": 0.0829807242464226,
    "independent_presets": 8.640696393159246
@@ -222,6 +223,7 @@
    "most_open": 13,
    "most_open_at": "2026-06-05 13:40:00",
    "most_open_same_direction": 13,
+   "opened_against": 35,
    "presets": 32,
    "average_daily_correlation": 0.06034583150664081,
    "independent_presets": 11.147026300732671
@@ -237,6 +239,7 @@
    "most_open": 11,
    "most_open_at": "2026-11-14 14:15:00",
    "most_open_same_direction": 11,
+   "opened_against": 3,
    "presets": 32,
    "average_daily_correlation": 0.018542602331223065,
    "independent_presets": 20.319773904108384

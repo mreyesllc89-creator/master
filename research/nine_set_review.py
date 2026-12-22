@@ -6,8 +6,8 @@ each other. Read from the stored one-second / tick replays at realistic costs (f
   exits      trades and R by the way they ended
   trailing   the 28 BTC presets with their trailing stop against the same presets with TrailMode off (nine_sensitivity.py variants,
              replayed by tick_replay.py): the trades both take, how many the trailing stop ends differently, R of both
-  overlap    distinct entries, presets per entry, positions and risk open at once, same-direction share, average correlation of
-             the presets' daily results
+  overlap    distinct entries, presets per entry, positions and risk open at once, same-direction share, trades opened while
+             another preset held the opposite position in that market, average correlation of the presets' daily results
   account    how many of the BTC trades since 16 May 2026 would need less than 0.01 lot (1 BTC per lot is an assumption), by equity:
              the EA skips them; gold: 0.60 USD commission per ounce (per lot at VT) as a share of the trade's risk. The worst and best days of the 32 presets together
 Drawdown: the deepest fall of the summed R (every trade 1R of risk), by exit time.
@@ -33,6 +33,15 @@ def dd(t):
 def stat(t):
     return dict(trades=len(t), pf=F.pf(t.r), net_r=float(t.r.sum()), win_pct=float(100 * (t.r > 0).mean()), avg_win=float(t.r[t.r > 0].mean()),
                 avg_loss=float(t.r[t.r < 0].mean()), max_drawdown_r=dd(t))
+
+
+def against(t):
+    """Trades that opened while another preset had the opposite position open in the same market."""
+    n = 0
+    for _, q in t.groupby("symbol"):
+        e, x, s = q.entry_ms.values, q.exit_ms.values, q.side.values
+        n += sum(bool(np.any((e <= a) & (x > a) & (s != d))) for a, d in zip(e, s))
+    return n
 
 
 def main(btc, gold, changed, out):
@@ -69,7 +78,7 @@ def main(btc, gold, changed, out):
         c = day.corr().values; iu = np.triu_indices(len(c), 1); rho = float(np.nanmean(c[iu])); m = day.shape[1]
         res["overlap"][n] = dict(trades=len(t), distinct_entries=len(ent), shared_entries=int((ent.n > 1).sum()), trades_on_shared=int(ent.n[ent.n > 1].sum()),
                                  r_on_shared=float(ent.r[ent.n > 1].sum()), r_on_single=float(ent.r[ent.n == 1].sum()), most_presets_on_one_entry=int(ent.n.max()),
-                                 most_open=int(top), most_open_at=str(pd.Timestamp(when, unit="ms")), most_open_same_direction=int(same),
+                                 most_open=int(top), most_open_at=str(pd.Timestamp(when, unit="ms")), most_open_same_direction=int(same), opened_against=against(t),
                                  presets=m, average_daily_correlation=rho, independent_presets=float(m / (1 + (m - 1) * max(rho, 0.0))))
     t = b[b.period.isin(["unseen", "forward"])]
     res["account"] = dict(contract_btc=1, min_lot=0.01, trades=len(t), median_risk_usd_per_btc=float(t.risk.median()),
