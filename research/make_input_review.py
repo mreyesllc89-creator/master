@@ -27,6 +27,7 @@ PAIRS = load("random/pairs_btc.json")
 ALONE = PAIRS["costs"]["inputs"]
 SPREADS = load("nine/spread_btc.json")["all"]
 TRAIL = load("nine/trailing_btc.json")
+ALL = load("presets/all_presets.json")
 PORT = load("hump_port.json")
 CTX = json.load(open(os.path.join(ROOT, "research", "results", "tick", "forward2026", "context2026.json"), encoding="utf-8"))["rows"][0]
 BTC, GOLD = COMB["BTCUSD"], COMB["XAUUSD"]
@@ -292,7 +293,7 @@ def combos_table():
     out = []
     for name, v, chosen in rows:
         cell = lambda n: f'{pf(v[n][0])}' + (f' <small>({v[n][1]})</small>' if v[n][1] and v[n][1] < 100 else "")
-        out.append(f"<tr><td>{name}</td>" + "".join(f'<td class="n{" own" if n in chosen else ""}" data-l="{SHORT[n]}">' + (f"<b>{cell(n)}</b>" if v[n][0] > 1 and n not in chosen else cell(n)) + "</td>"
+        out.append(f"<tr><td>{name}</td>" + "".join(f'<td class="n{" own" if n in chosen else ""}" data-l="{SHORT[n]}">' + (f"<b>{cell(n)}</b>" if round(v[n][0], 2) > 1 and n not in chosen else cell(n)) + "</td>"
                                                     for n in PER) + "</tr>")
     # what the text under the table says
     a, b = sel["all"], sel["best 1%"]
@@ -315,6 +316,39 @@ def spreads_table():
     gap = sum(each("10", n) - each("30", n) for n in LONG) / len(LONG)   # R per trade between $10 and $30, against the inputs by themselves
     assert [k for k, v in ALONE.items() if v["gap_r"] > gap] == ["TriggerTimeframe"], gap
     assert all(SPREADS[k]["2023"]["net_r"] < 0 for k in SPREADS) and [k for k in SPREADS if SPREADS[k]["2024"]["net_r"] > 0] == ["10"]
+    return "\n".join(out)
+
+
+#: folder -> name on the page, how its file names begin
+FAMILIES = {"Bitcoin": [("nine2026/btc", "The nine", "Loma_N9_"), ("best_trailing/btc", "Best trailing", "Loma_BT_"), ("trailing15/btc", "T15 trailing", "Loma_T15_"),
+                        ("btc", "M5 re-calibration", "Loma_BTC_M5_"), ("btc_wf", "M30 year by year", "Loma_WF_"), ("btc_withdrawn", "Withdrawn", "Loma_BTC0")],
+            "Gold": [("nine2026/gold", "The nine", "Loma_N9_"), ("best_trailing/gold", "Best trailing", "Loma_BT_"), ("trailing15/gold", "T15 trailing", "Loma_T15_"),
+                     ("top10", "Top 10", "Loma_Top"), ("", "First gold presets", "Loma_Gold_")]}
+
+
+def families_table():
+    """All preset files by family (all_presets_test.py): profit factors, one-minute prices, realistic costs. A grey cell: chosen on it."""
+    out, seen = [], 0
+    for market, rows in FAMILIES.items():
+        out.append(f'<tr class="g"><th colspan="6">{market}</th></tr>')
+        for folder, name, begins in rows:
+            v = ALL["families"][("presets/" + folder).rstrip("/")]; seen += v["presets"]
+            files = [f.rsplit("/", 1) for f in ALL["by_preset"]]; mine = [b for a, b in files if a == ("presets/" + folder).rstrip("/")]
+            assert len(mine) == v["presets"] and all(b.startswith(begins) for b in mine), (folder, mine[:2])
+
+            def cell(n):
+                x = v["periods"].get(n)
+                if not x:
+                    return '<td class="n soft e">–</td>'
+                t = pf(x["pf"]) + (f' <small>({x["trades"]})</small>' if x["trades"] < 100 else "")
+                return f'<td class="n{" own" if x["chosen_on"] else ""}" data-l="{SHORT[n]}">' + (f"<b>{t}</b>" if x["net_r"] > 0 and not x["chosen_on"] else t) + "</td>"
+            out.append(f"<tr><td>{name}, {v['presets']} files<code>{begins}</code></td>" + "".join(cell(n) for n in PER) + "</tr>")
+    # what the text around the table says
+    fam = ALL["families"]; test = [x["pf"] for v in fam.values() for n, x in v["periods"].items() if not x["chosen_on"] and n != "forward"]
+    assert seen == ALL["files"] == AUDIT["presets"] == 158 and len(test) == 13 and max(test) < 1.025 and sum(t < 1 for t in test) == 11
+    assert sum(v["periods"]["forward"]["net_r"] > 0 for v in fam.values()) == 10 and abs(fam["presets/btc_wf"]["periods"]["forward"]["net_r"]) < 0.1
+    a, b = (BTC, GOLD); assert all(d["the_nine_against_random"]["forward"]["random_pf"] > 1.1 for d in (a, b))
+    assert [f.split("/")[-1][:30] for f in ALL["btc_setups_with_a_gain_in_every_period"]] == ["Loma_BT_BTC_M10_EMA_1of2_Sell_", "Loma_WF_BTC_M30_xlzc_stoch_01_"]
     return "\n".join(out)
 
 
@@ -404,6 +438,7 @@ def main():
     most = max(ov[n]["most_open_same_direction"] for n in ("calib", "picked", "forward"))
     price = {"2023": "Bitcoin +103%", "2024": "Bitcoin +121%", "calib": "Bitcoin −16%", "picked": "Bitcoin −14%", "forward": "Bitcoin −35%"}
     gprice = {"picked": "Gold −14%", "forward": "Gold −5%"}
+    old = lambda g: ALL["families"][g]["periods"]["picked"]
     skip = lambda eq: pc(acc["below_min_lot"][eq]["0.5"]); late = lambda eq: pc(acc["below_min_lot_forward"][eq])
     # facts the fixed text relies on
     assert AUDIT["findings_by_step"] == {"FILE": 4, "EFFECT": 4}
@@ -424,7 +459,10 @@ def main():
     assert PORT["presets"] == AUDIT["presets"] == 158 and PORT["presets_that_differ"] == 0
     d = dict(
         AXIS=axis(), RANGES=ranges(BTC, PER, price), RANGES_GOLD=ranges(GOLD, ["picked", "forward"], gprice), SHARES=shares(BTC, PER),
-        SHARES_GOLD=shares(GOLD, ["picked", "forward"]), INPUTS=inputs_table(), PRESETS=presets_table(), TRAILING=trailing_rows(), COMBOS=combos_table(), SPREADS=spreads_table(),
+        SHARES_GOLD=shares(GOLD, ["picked", "forward"]), INPUTS=inputs_table(), PRESETS=presets_table(), TRAILING=trailing_rows(), COMBOS=combos_table(), SPREADS=spreads_table(), FAMILIES=families_table(),
+        DIFFERENT=ALL["different_setups"], OLD5=pf(old("presets")["pf"]), OLD5_N=old("presets")["trades"], TOP10=pf(old("presets/top10")["pf"]), TOP10_N=old("presets/top10")["trades"],
+        WF1_N=ALL["by_preset"][ALL["btc_setups_with_a_gain_in_every_period"][1]]["forward"][0], BTC_DIFFERENT=ALL["different"]["BTCUSD"]["presets"],
+        HEAD_SAME=ALL["header_figures"]["same"], HEAD_N=ALL["header_figures"]["compared"], LIKE_BTC=pf(f["random_pf"]), LIKE_GOLD=pf(gf["random_pf"]),
         LOST_200=pc(lost_after_restart(200)), LOST_500=pc(lost_after_restart(500)), THIRD=check_presets(),
         FIRST_BAR=pc(sum(v["on_first_bar"] for v in SET["first_bar"].values()) / sum(v["trades"] for v in SET["first_bar"].values())),
         PORT_N=f"{PORT['signals']:,}",
@@ -443,7 +481,6 @@ def main():
         ONE_23=f"{k['2023_pf']:.2f}", ONE_24=f"{k['2024_pf']:.2f}", ONE_N=kt["forward_realistic_trades"],
         SEC_1M=f"{sec['periods']['forward']['pf_1m']:.2f}", SEC_1S=f"{sec['periods']['forward']['pf_1s']:.2f}",
         SHUFFLES=PAIRS["shuffles"], ALONE_ON=f"{TRAIL['2024']['on']['average_fall_of_one_preset_r']:.0f}R", ALONE_OFF=f"{TRAIL['2024']['off']['average_fall_of_one_preset_r']:.0f}R",
-        PROP23=pf(SPREADS["in proportion"]["2023"]["pf"]), PROP24=pf(SPREADS["in proportion"]["2024"]["pf"]),
     )
     page = TEMPLATE
     for key, v in d.items():

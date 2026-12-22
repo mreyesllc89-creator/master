@@ -70,7 +70,7 @@ p code,li code{display:inline}.inputs td:first-child{padding-right:22px}.inputs 
 .inputs thead{display:none}.inputs tbody tr:not(.g){display:grid;grid-template-columns:repeat(4,auto) minmax(0,1fr);gap:4px 16px;padding-block:11px;border-top:1px solid var(--rule)}
 .inputs tr td:nth-child(n){border:0;padding:0;width:auto}.inputs td.w{grid-column:1/-1}.inputs td.n{text-align:left;font-size:14px}.inputs td.n::before{content:attr(data-l);display:block;color:var(--soft);font-size:13px}.inputs td.n.e{display:none}
 .lab thead{display:none}.lab tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 10px;padding-block:9px;border-top:1px solid var(--rule)}
-.lab.five tbody tr{grid-template-columns:repeat(3,minmax(0,1fr))}.lab td.own{background:none}.lab td.own::after{content:"chosen on";display:block;font-size:13px}
+.lab.five tbody tr{grid-template-columns:repeat(3,minmax(0,1fr))}.lab .g th{grid-column:1/-1;border:0;padding:2px 0}.lab td.e{display:none}.lab td.own{background:none}.lab td.own::after{content:"chosen on";display:block;font-size:13px}
 .lab tbody tr.c{border-top:2px solid var(--ink)}.lab td{border:0;padding:0}.lab td:first-child{grid-column:1/-1}.lab tbody td.n{text-align:left;min-width:0;font-size:15px;padding:0}.lab td.n::before{content:attr(data-l);display:block;color:var(--soft);font-size:13px;font-weight:400}}
 </style>
 
@@ -174,11 +174,23 @@ p code,li code{display:inline}.inputs td:first-child{padding-right:22px}.inputs 
 </table></div>
 <p style="margin-top:8px"><small>* Gold: 15 July to 31 December 2024, the four presets together.</small></p>
 <h3 id="spread" style="margin-top:26px">Your broker's Bitcoin spread matters more than almost any input</h3>
-<p>The 28 Bitcoin presets at other spreads, in the periods they were not chosen on:</p>
+<p>The 28 Bitcoin presets at other spreads, in the periods they were not chosen on. A fixed $20 weighs more when Bitcoin is cheap, as in 2023, so in the last row the spread grows with the price. They still lost in both years.</p>
 <div><div class="wrap narrow"><table class="lab">
 <thead><tr><th>Spread</th><th class="n">2023</th><th class="n">2024</th><th class="n">14 Nov – 15 Dec 2026</th></tr></thead>
 <tbody>{{SPREADS}}</tbody>
 </table></div></div>
+<h3 id="files" style="margin-top:30px">The other preset files are no better</h3>
+<p><span>The {{N_PRESETS}} files hold {{DIFFERENT}} different setups. I ran every file through the same test. The table shows profit factors with realistic costs; bold means a gain, and a grey cell is a period the files were chosen on.</span></p>
+<p><span>Outside those grey months no family did better than about break-even, except in the last month. Then nearly every family made money, but so did random settings of the same kind: {{LIKE_BTC}} on Bitcoin and {{LIKE_GOLD}} on gold.</span></p>
+<div class="wrap"><table class="lab five pf">
+<thead><tr><th>Files</th><th class="n">2023</th><th class="n">2024</th><th class="n">Jan 2025 – May 2026</th><th class="n">16 May – 13 Nov 2026</th><th class="n">14 Nov – 15 Dec 2026</th></tr></thead>
+<tbody>{{FAMILIES}}</tbody>
+</table></div>
+<p style="margin-top:8px"><small>In brackets: the number of trades, where there are fewer than 100. Gold prices were at hand only since May 2026.</small></p>
+<ul class="notes">
+<li>The first five gold presets had never been tested after May 2026. They lost in the six months that followed ({{OLD5}} on {{OLD5_N}} trades), and so did the top 10 ({{TOP10}} on {{TOP10_N}}). Do not use them.</li>
+<li>Of the {{BTC_DIFFERENT}} different Bitcoin setups, two made money in all five periods: the M10 EMA one above, and <code>Loma_WF_BTC_M30_xlzc_stoch_01</code>. The second was chosen on 2024 to November 2026 and had only {{WF1_N}} trades in the last month.</li>
+</ul>
 </section>
 
 <section class="band" id="code">
@@ -221,8 +233,8 @@ p code,li code{display:inline}.inputs td:first-child{padding-right:22px}.inputs 
 <li>Random combinations: 1,500 per timeframe from M1 to H1 for each market, drawn from the same value grid the presets came from. The comparison in the chart takes, for each preset, random settings with the same timeframe and direction that trade about as often.</li>
 <li>The tests and the EA use the same entry rules. A second reviewer read the whole EA without my notes, and its rules were written out again from the code alone. For all {{N_PRESETS}} presets they gave the same {{PORT_N}} signals as the test program on this year's Bitcoin prices.</li>
 <li>Most of these runs use one-minute prices. They were checked against one-second and tick prices. Your 32 presets have the same 243 trades in the last month, with {{ENG_1M}} on one-minute and {{ENG_TICK}} on the finer prices. A sample of 168 random settings came out just as close: a profit factor of {{SEC_1M}} and {{SEC_1S}}. So the comparison is fair to both sides.</li>
+<li>The settings of all {{N_PRESETS}} files were read from the files themselves. The older files carry the figures of the study that made them: {{HEAD_SAME}} of {{HEAD_N}} came out the same here, the others close to it.</li>
 <li>What luck gives was measured by shuffling the values of each input among the random settings of the same timeframe, {{SHUFFLES}} times, and repeating the same sums.</li>
-<li>A $20 spread weighs more when Bitcoin is cheap, as in 2023. With a spread that grows with the price your 28 Bitcoin presets still lose: {{PROP23}} in 2023 and {{PROP24}} in 2024.</li>
 <li>Bitcoin prices are Binance's, with a $20 spread and 20% a year overnight, both assumptions. Gold uses VT Markets' spread, $0.60 commission per lot and 6% a year. The news filter is not part of any test.</li>
 <li>Your presets share many trades: the {{TRADES}} trades of the last month were {{ENTRIES}} different entries. So 32 presets are far from 32 independent bets. They rarely trade against each other: since 16 May, {{AGAINST}} of {{AGAINST_N}} trades opened while another preset held the opposite position.</li>
 <li>The last month has {{TRADES}} trades. That is too little to prove or disprove anything.</li>

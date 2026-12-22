@@ -102,12 +102,14 @@ def neighbours(p, X, R):
 _G = {}
 
 
-def _measure(p, free=False):
-    """Per period: trades, gross profit and gross loss in R (realistic costs; free: none at all) of a setup; and its trades."""
+def _measure(p, free=False, engine=None):
+    """Per period: trades, gross profit and gross loss in R (realistic costs; free: none at all) of a setup; and its trades.
+    engine: another function (market, settings) -> trades in place of the engine's own run (all_presets_test.py)."""
     T, K, mk, per, extra, rate, sym = (_G[k] for k in ("T", "K", "mk", "per", "extra", "rate", "sym"))
     if free:
         mk, extra, rate = _G["mk0"], {}, 0.0
-    df = K.run_y(mk, K.prepare(mk, T.engine_cfg(p, extra)))
+    cfg = T.engine_cfg(p, extra)
+    df = engine(mk, cfg) if engine else K.run_y(mk, K.prepare(mk, cfg))
     e, x = df.entry_row.values.astype(np.int64), df.exit_row.values.astype(np.int64)
     if not len(df):
         return {n: (0, 0.0, 0.0) for n, _, _ in per}, df
