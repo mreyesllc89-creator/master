@@ -1,0 +1,9 @@
+chart 1m: 200 with-the-filter settings, gate at ATR(14) >= 0.058% of price
+  market           positive in both halves   2.5% | net > 0   5.5% | median  -215.3R | median trades    656 | median fees  232.2R | better than market    0%, median change   +0.0R
+  market+maker_tp  positive in both halves   2.5% | net > 0   5.5% | median  -202.5R | median trades    656 | median fees  209.6R | better than market   61%, median change   +3.1R
+  limit1           positive in both halves   3.5% | net > 0   8.0% | median  -132.4R | median trades    618 | median fees  130.1R | better than market   99%, median change  +77.1R, limit orders filled 91%
+  limit3           positive in both halves   3.5% | net > 0   8.0% | median  -134.5R | median trades    633 | median fees  133.4R | better than market   99%, median change  +70.3R, limit orders filled 95%
+  limit3_off       positive in both halves   3.5% | net > 0   6.0% | median  -139.2R | median trades    592 | median fees  124.8R | better than market   96%, median change  +76.7R, limit orders filled 87%
+  limit1_taker     positive in both halves   3.5% | net > 0   5.0% | median  -210.5R | median trades    618 | median fees  212.3R | better than market   64%, median change   +2.6R, limit orders filled 91%
+  gate             positive in both halves   2.5% | net > 0   5.0% | median  -150.8R | median trades    566 | median fees  170.8R | better than market   89%, median change  +34.9R
+  limit1_gate      positive in both halves   3.5% | net > 0   8.0% | median   -97.4R | median trades    536 | median fees  102.7R | better than market   98%, median change  +94.3R, limit orders filled 94%

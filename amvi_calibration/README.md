@@ -11,6 +11,7 @@ Nothing here runs on TradingView. Every number comes from a Python copy of the s
 | Path | What it is |
 |---|---|
 | `REPORT.md` | findings, method, results per timeframe, caveats |
+| `IMPROVEMENT.md` | after the report: the 50 new days, two files together, limit-order entries, a volatility gate |
 | `presets/` | a `.pine` file for every timeframe whose pick holds up on the untouched period: the script with other input defaults |
 | `results/` | hold-out and plateau tests, final numbers and trade lists per timeframe; `results/checks/` holds the logs of the engine checks |
 | `REPORT_src.md`, `REPORT_tables.md` | the hand-written text and the generated tables that `tools/assemble_report.py` joins into `REPORT.md` |
@@ -49,7 +50,10 @@ Nothing here runs on TradingView. Every number comes from a Python copy of the s
 | `test_fine.py` | the second-by-second order walk against walking every single second |
 | `seconds_coverage.py` | how completely the one-second bars cover the 1-minute bars |
 | `tester_view.py` | what TradingView's tester will show differently from a file's trade list: exits on chart candles, the Deep Backtesting check (period against date range), and entries at the start of an ordinary chart for every plan size, with and without the filter's earlier history |
-| `run_all.sh` | everything, in order |
+| `amvi_exec.py`, `test_exec.py` | after the report (`IMPROVEMENT.md`): the order simulation with limit-order entries and a volatility gate, and its checks |
+| `exec_study.py`, `exec_picks.py` | after the report: the same settings with other order types; the picks and candidates with limit entries |
+| `fresh_check.py` | after the report: the picks, candidates and random settings on the data from 2026-11-01 on |
+| `run_all.sh` | everything, in order (up to the report) |
 
 ## Conventions
 
