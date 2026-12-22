@@ -26,6 +26,7 @@ ASM = load("random/assembled_btc.json")
 PAIRS = load("random/pairs_btc.json")
 ALONE = PAIRS["costs"]["inputs"]
 CHECKS = load("random/checks.json")                                     # input_combinations.py checks: what the sentences below rest on
+WALK = load("random/walk_btc.json")                                      # input_combinations.py walk: choosing in the order of time
 SPREADS = load("nine/spread_btc.json")["all"]
 TRAIL = load("nine/trailing_btc.json")
 ALL = load("presets/all_presets.json")
@@ -333,6 +334,23 @@ def combos_table():
     return "\n".join(out)
 
 
+def walk_table():
+    """The best 1% of the random Bitcoin combinations chosen on all the months before, then the next period; and what the text around the table says."""
+    every = [r for r in WALK["ranked"] if r["chosen_on"][0] == "2023"]; by = lambda rows, k: [r for r in rows if r["by"] == k]; out = []
+    for name, r in zip(("2023", "2023 and 2024", "2023 to 15 May 2026", "2023 to 13 Nov 2026"), by(every, "profit factor")):
+        cell = lambda x, lab: f'<td class="n" data-l="{lab}">' + (f"<b>{pf(x)}</b>" if round(x, 2) > 1 else pf(x)) + "</td>"
+        out.append(f'<tr><td>Chosen on {name}, then {WHEN[r["next"]]}</td><td class="n own" data-l="Before">{pf(r["chosen_on_pf"])}</td>{cell(r["pf"], "Next period")}{cell(r["like_them_pf"], "Random")}'
+                   f'<td class="n" data-l="As good">{often(r["groups_as_good"])}</td></tr>')
+    main_, last = by(every, "profit factor"), by([r for r in WALK["ranked"] if r["chosen_on"][0] != "2023"], "profit factor")
+    assert [r["next"] for r in main_] == PER[1:] and [r["next"] for r in last] == PER[2:]
+    assert all(r["pf"] > r["like_them_pf"] and r["pf"] < 1.005 for r in main_[:3]) and main_[3]["pf"] < main_[3]["like_them_pf"]
+    assert all(a["pf"] < b["pf"] for a, b in zip(last[:2], main_[1:3]))
+    other = [r["pf"] for r in every if r["by"] != "profit factor" and r["next"] != "forward"]; model = [r for r in WALK["model"] if r["next"] != "forward"]
+    assert len(other) == 9 and len(model) == 6 and all(r["groups_as_good"] > 0.25 for r in WALK["model"])
+    return dict(WALK="\n".join(out), WALK_OTHER=f"{min(other):.2f} to {max(other):.2f}", WALK_LAST=f"{last[0]['pf']:.2f} and {last[1]['pf']:.2f}",
+                WALK_MODEL=f"{min(r['pf'] for r in model):.2f} to {max(r['pf'] for r in model):.2f}")
+
+
 SHORT = {"2023": "2023", "2024": "2024", "calib": "Jan 25 – May 26", "picked": "May–Nov 26", "forward": "Last month"}
 
 
@@ -536,7 +554,7 @@ def main():
         LUCK_1=f"{10 * chance[0]:.0f}", LUCK_2=f"{10 * chance[1]:.0f}", LUCK_LOW=f"{10 * min(chance):.0f}", LUCK_HIGH=f"{10 * max(chance):.0f}",
         ONE_23=f"{k['2023_pf']:.2f}", ONE_24=f"{k['2024_pf']:.2f}", ONE_N=kt["forward_realistic_trades"],
         SEC_1M=f"{sec['periods']['forward']['pf_1m']:.2f}", SEC_1S=f"{sec['periods']['forward']['pf_1s']:.2f}",
-        SHUFFLES=PAIRS["shuffles"],
+        SHUFFLES=PAIRS["shuffles"], **walk_table(),
     )
     page = TEMPLATE
     for key, v in d.items():

@@ -49,7 +49,7 @@ Usage (repository root; environment as for nine_sensitivity.py):
   HUMP_SYMBOL=XAUUSD python3 research/input_combinations.py run span <out.csv.gz> <TF,TF,...> <N> [workers]
   HUMP_SYMBOL=... python3 research/input_combinations.py assembled <folder of zips, or span> <the symbol's csv.gz> <out.json>
   python3 research/input_combinations.py pairs <btc.csv.gz> <out.json> [shuffles, 200]                       # Bitcoin only: gold has two periods
-  python3 research/input_combinations.py walk <btc.csv.gz> <out.json>                                        # Bitcoin only; about 6 minutes
+  python3 research/input_combinations.py walk <btc.csv.gz> <out.json>                                        # Bitcoin only; about 2 minutes, 2 GB of memory
   python3 research/input_combinations.py checks <btc.csv.gz> <gold.csv.gz> <btc.json> <gold.json> <out.json> [shuffles, 200]
   python3 research/input_combinations.py sample <btc.csv.gz> <btc.json> <dir> <combinations per preset>      # then, for the one-second prices:
       TICK_BTC_HALF=10 HUMP_SYMBOL=BTCUSD python3 research/tick_replay.py run <dir> fwd all vt     and     input_combinations.py seconds <dir> <out.json>

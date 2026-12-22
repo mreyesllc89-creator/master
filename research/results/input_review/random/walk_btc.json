@@ -1,0 +1,595 @@
+{
+ "combinations": 12000,
+ "ranked": [
+  {
+   "chosen_on": [
+    "2023"
+   ],
+   "next": "2024",
+   "by": "profit factor",
+   "chosen_on_pf": 1.6531342799268425,
+   "combinations": 73,
+   "trades": 2703,
+   "net_r": -60.01533000000006,
+   "pf": 0.9345874618537952,
+   "like_them_pf": 0.9152659999722548,
+   "groups_as_good": 0.3225
+  },
+  {
+   "chosen_on": [
+    "2023"
+   ],
+   "next": "2024",
+   "by": "lowest profit factor of the periods",
+   "chosen_on_pf": 1.6531342799268425,
+   "combinations": 73,
+   "trades": 2703,
+   "net_r": -60.01533000000006,
+   "pf": 0.9345874618537952,
+   "like_them_pf": 0.9159887001443883,
+   "groups_as_good": 0.328
+  },
+  {
+   "chosen_on": [
+    "2023"
+   ],
+   "next": "2024",
+   "by": "R per trade",
+   "chosen_on_pf": 1.5087181396841158,
+   "combinations": 73,
+   "trades": 3154,
+   "net_r": -74.16183000000001,
+   "pf": 0.944494583864848,
+   "like_them_pf": 0.8856440144002808,
+   "groups_as_good": 0.077
+  },
+  {
+   "chosen_on": [
+    "2023"
+   ],
+   "next": "2024",
+   "by": "net R / root of trades",
+   "chosen_on_pf": 1.3808380393356885,
+   "combinations": 73,
+   "trades": 4281,
+   "net_r": -39.761630000000196,
+   "pf": 0.9787444209065068,
+   "like_them_pf": 0.880897246916984,
+   "groups_as_good": 0.005
+  },
+  {
+   "chosen_on": [
+    "2023",
+    "2024"
+   ],
+   "next": "calib",
+   "by": "profit factor",
+   "chosen_on_pf": 1.4232956899637625,
+   "combinations": 70,
+   "trades": 3224,
+   "net_r": -32.271200000000135,
+   "pf": 0.9745099126449985,
+   "like_them_pf": 0.9171897777007578,
+   "groups_as_good": 0.0735
+  },
+  {
+   "chosen_on": [
+    "2023",
+    "2024"
+   ],
+   "next": "calib",
+   "by": "lowest profit factor of the periods",
+   "chosen_on_pf": 1.3065088773106908,
+   "combinations": 70,
+   "trades": 3768,
+   "net_r": -76.55989999999997,
+   "pf": 0.9503210673924541,
+   "like_them_pf": 0.911018922059426,
+   "groups_as_good": 0.1345
+  },
+  {
+   "chosen_on": [
+    "2023",
+    "2024"
+   ],
+   "next": "calib",
+   "by": "R per trade",
+   "chosen_on_pf": 1.3488859386629226,
+   "combinations": 70,
+   "trades": 3669,
+   "net_r": -53.91210000000001,
+   "pf": 0.9689173739403867,
+   "like_them_pf": 0.8943732770537873,
+   "groups_as_good": 0.0155
+  },
+  {
+   "chosen_on": [
+    "2023",
+    "2024"
+   ],
+   "next": "calib",
+   "by": "net R / root of trades",
+   "chosen_on_pf": 1.2976573772104345,
+   "combinations": 70,
+   "trades": 4745,
+   "net_r": -104.30529999999999,
+   "pf": 0.9540066039280422,
+   "like_them_pf": 0.8917434874070775,
+   "groups_as_good": 0.019
+  },
+  {
+   "chosen_on": [
+    "2023",
+    "2024",
+    "calib"
+   ],
+   "next": "picked",
+   "by": "profit factor",
+   "chosen_on_pf": 1.3324797764273528,
+   "combinations": 70,
+   "trades": 1187,
+   "net_r": 1.9838300000000118,
+   "pf": 1.004402739510967,
+   "like_them_pf": 0.9026132970773515,
+   "groups_as_good": 0.064
+  },
+  {
+   "chosen_on": [
+    "2023",
+    "2024",
+    "calib"
+   ],
+   "next": "picked",
+   "by": "lowest profit factor of the periods",
+   "chosen_on_pf": 1.1873247491213281,
+   "combinations": 70,
+   "trades": 1787,
+   "net_r": 41.33979000000011,
+   "pf": 1.0556023700718065,
+   "like_them_pf": 0.8927630947554834,
+   "groups_as_good": 0.001
+  },
+  {
+   "chosen_on": [
+    "2023",
+    "2024",
+    "calib"
+   ],
+   "next": "picked",
+   "by": "R per trade",
+   "chosen_on_pf": 1.2786535337425824,
+   "combinations": 70,
+   "trades": 1325,
+   "net_r": 21.975399999999922,
+   "pf": 1.035644718084203,
+   "like_them_pf": 0.9126736738679633,
+   "groups_as_good": 0.0265
+  },
+  {
+   "chosen_on": [
+    "2023",
+    "2024",
+    "calib"
+   ],
+   "next": "picked",
+   "by": "net R / root of trades",
+   "chosen_on_pf": 1.2479131159176569,
+   "combinations": 70,
+   "trades": 1644,
+   "net_r": 68.79339999999979,
+   "pf": 1.0940357695536274,
+   "like_them_pf": 0.9056095478760113,
+   "groups_as_good": 0.0
+  },
+  {
+   "chosen_on": [
+    "2023",
+    "2024",
+    "calib",
+    "picked"
+   ],
+   "next": "forward",
+   "by": "profit factor",
+   "chosen_on_pf": 1.2161119157266878,
+   "combinations": 54,
+   "trades": 249,
+   "net_r": 31.130517000000026,
+   "pf": 1.3278133935609804,
+   "like_them_pf": 1.546300503590183,
+   "groups_as_good": 0.847
+  },
+  {
+   "chosen_on": [
+    "2023",
+    "2024",
+    "calib",
+    "picked"
+   ],
+   "next": "forward",
+   "by": "lowest profit factor of the periods",
+   "chosen_on_pf": 1.0627644938236909,
+   "combinations": 54,
+   "trades": 517,
+   "net_r": 59.10624799999994,
+   "pf": 1.2349151827240252,
+   "like_them_pf": 1.1748652099592003,
+   "groups_as_good": 0.3105
+  },
+  {
+   "chosen_on": [
+    "2023",
+    "2024",
+    "calib",
+    "picked"
+   ],
+   "next": "forward",
+   "by": "R per trade",
+   "chosen_on_pf": 1.1962500847793276,
+   "combinations": 54,
+   "trades": 281,
+   "net_r": 41.337247000000005,
+   "pf": 1.3455981210382948,
+   "like_them_pf": 1.4516789671597032,
+   "groups_as_good": 0.7045
+  },
+  {
+   "chosen_on": [
+    "2023",
+    "2024",
+    "calib",
+    "picked"
+   ],
+   "next": "forward",
+   "by": "net R / root of trades",
+   "chosen_on_pf": 1.1723437295809072,
+   "combinations": 54,
+   "trades": 317,
+   "net_r": 62.207277000000005,
+   "pf": 1.4505139168616614,
+   "like_them_pf": 1.33176566367986,
+   "groups_as_good": 0.252
+  },
+  {
+   "chosen_on": [
+    "2024"
+   ],
+   "next": "calib",
+   "by": "profit factor",
+   "chosen_on_pf": 2.3291599145672297,
+   "combinations": 78,
+   "trades": 2868,
+   "net_r": -81.13495,
+   "pf": 0.9157162399079524,
+   "like_them_pf": 0.9203105264926065,
+   "groups_as_good": 0.551
+  },
+  {
+   "chosen_on": [
+    "2024"
+   ],
+   "next": "calib",
+   "by": "lowest profit factor of the periods",
+   "chosen_on_pf": 2.3291599145672297,
+   "combinations": 78,
+   "trades": 2868,
+   "net_r": -81.13495,
+   "pf": 0.9157162399079524,
+   "like_them_pf": 0.9181216577579405,
+   "groups_as_good": 0.525
+  },
+  {
+   "chosen_on": [
+    "2024"
+   ],
+   "next": "calib",
+   "by": "R per trade",
+   "chosen_on_pf": 1.8800930718216782,
+   "combinations": 78,
+   "trades": 3657,
+   "net_r": -74.18088000000034,
+   "pf": 0.9573649580666518,
+   "like_them_pf": 0.8918921948191199,
+   "groups_as_good": 0.028
+  },
+  {
+   "chosen_on": [
+    "2024"
+   ],
+   "next": "calib",
+   "by": "net R / root of trades",
+   "chosen_on_pf": 1.4927828284836426,
+   "combinations": 78,
+   "trades": 7713,
+   "net_r": -410.61910000000034,
+   "pf": 0.9008949307291167,
+   "like_them_pf": 0.8810127758915025,
+   "groups_as_good": 0.207
+  },
+  {
+   "chosen_on": [
+    "calib"
+   ],
+   "next": "picked",
+   "by": "profit factor",
+   "chosen_on_pf": 2.3573720646350536,
+   "combinations": 85,
+   "trades": 1102,
+   "net_r": -57.650289999999984,
+   "pf": 0.8562982454714733,
+   "like_them_pf": 0.9019732861759839,
+   "groups_as_good": 0.7415
+  },
+  {
+   "chosen_on": [
+    "calib"
+   ],
+   "next": "picked",
+   "by": "lowest profit factor of the periods",
+   "chosen_on_pf": 2.3573720646350536,
+   "combinations": 85,
+   "trades": 1102,
+   "net_r": -57.650289999999984,
+   "pf": 0.8562982454714733,
+   "like_them_pf": 0.9041226170457253,
+   "groups_as_good": 0.76
+  },
+  {
+   "chosen_on": [
+    "calib"
+   ],
+   "next": "picked",
+   "by": "R per trade",
+   "chosen_on_pf": 2.0155209488888555,
+   "combinations": 85,
+   "trades": 1096,
+   "net_r": 31.777923999999985,
+   "pf": 1.0653517955949543,
+   "like_them_pf": 0.8949160155520184,
+   "groups_as_good": 0.007
+  },
+  {
+   "chosen_on": [
+    "calib"
+   ],
+   "next": "picked",
+   "by": "net R / root of trades",
+   "chosen_on_pf": 1.5553727158855664,
+   "combinations": 85,
+   "trades": 2459,
+   "net_r": 10.777399999999943,
+   "pf": 1.0086605418596337,
+   "like_them_pf": 0.8861444845908507,
+   "groups_as_good": 0.0025
+  },
+  {
+   "chosen_on": [
+    "picked"
+   ],
+   "next": "forward",
+   "by": "profit factor",
+   "chosen_on_pf": 2.527051256574097,
+   "combinations": 57,
+   "trades": 267,
+   "net_r": 48.86039100000001,
+   "pf": 1.552727552328293,
+   "like_them_pf": 1.4716838253152398,
+   "groups_as_good": 0.3625
+  },
+  {
+   "chosen_on": [
+    "picked"
+   ],
+   "next": "forward",
+   "by": "lowest profit factor of the periods",
+   "chosen_on_pf": 2.527051256574097,
+   "combinations": 57,
+   "trades": 267,
+   "net_r": 48.86039100000001,
+   "pf": 1.552727552328293,
+   "like_them_pf": 1.4675586097884104,
+   "groups_as_good": 0.3405
+  },
+  {
+   "chosen_on": [
+    "picked"
+   ],
+   "next": "forward",
+   "by": "R per trade",
+   "chosen_on_pf": 2.2014512156558266,
+   "combinations": 57,
+   "trades": 265,
+   "net_r": 66.03705000000002,
+   "pf": 1.5819254379572274,
+   "like_them_pf": 1.3768222492390416,
+   "groups_as_good": 0.161
+  },
+  {
+   "chosen_on": [
+    "picked"
+   ],
+   "next": "forward",
+   "by": "net R / root of trades",
+   "chosen_on_pf": 1.7330271601340808,
+   "combinations": 57,
+   "trades": 559,
+   "net_r": 89.63363000000004,
+   "pf": 1.3432472092045502,
+   "like_them_pf": 1.1558559505902848,
+   "groups_as_good": 0.077
+  }
+ ],
+ "model": [
+  {
+   "chosen_on": [
+    "2023"
+   ],
+   "next": "2024",
+   "by": "all inputs",
+   "chosen_on_pf": 0.8560951415568377,
+   "timeframes": {
+    "H1": 92,
+    "M30": 16,
+    "M15": 9,
+    "M10": 3
+   },
+   "combinations": 120,
+   "trades": 2983,
+   "net_r": 18.718932999999993,
+   "pf": 1.0280792911438505,
+   "like_them_pf": 1.0638463163113925,
+   "groups_as_good": 0.757
+  },
+  {
+   "chosen_on": [
+    "2023",
+    "2024"
+   ],
+   "next": "calib",
+   "by": "all inputs",
+   "chosen_on_pf": 1.0255905887687855,
+   "timeframes": {
+    "H1": 117,
+    "M30": 3
+   },
+   "combinations": 120,
+   "trades": 2265,
+   "net_r": -183.62158599999998,
+   "pf": 0.7035297137086801,
+   "like_them_pf": 0.8145743765467701,
+   "groups_as_good": 0.9985
+  },
+  {
+   "chosen_on": [
+    "2023",
+    "2024",
+    "calib"
+   ],
+   "next": "picked",
+   "by": "all inputs",
+   "chosen_on_pf": 0.9344197327513645,
+   "timeframes": {
+    "M30": 71,
+    "H1": 49
+   },
+   "combinations": 120,
+   "trades": 1013,
+   "net_r": -62.47519999999997,
+   "pf": 0.8063592365389192,
+   "like_them_pf": 0.7970368427933758,
+   "groups_as_good": 0.4405
+  },
+  {
+   "chosen_on": [
+    "2023",
+    "2024",
+    "calib",
+    "picked"
+   ],
+   "next": "forward",
+   "by": "all inputs",
+   "chosen_on_pf": 0.8686786811664285,
+   "timeframes": {
+    "H1": 92,
+    "M30": 28
+   },
+   "combinations": 120,
+   "trades": 85,
+   "net_r": 2.014700000000005,
+   "pf": 1.084669393273005,
+   "like_them_pf": 1.703526823289116,
+   "groups_as_good": 0.956
+  },
+  {
+   "chosen_on": [
+    "2023"
+   ],
+   "next": "2024",
+   "by": "all inputs and all pairs",
+   "chosen_on_pf": 0.9497059979440616,
+   "timeframes": {
+    "H1": 69,
+    "M30": 32,
+    "M15": 16,
+    "M2": 2,
+    "M10": 1
+   },
+   "combinations": 120,
+   "trades": 3689,
+   "net_r": -70.18123400000013,
+   "pf": 0.9277181238488517,
+   "like_them_pf": 0.976814365148742,
+   "groups_as_good": 0.879
+  },
+  {
+   "chosen_on": [
+    "2023",
+    "2024"
+   ],
+   "next": "calib",
+   "by": "all inputs and all pairs",
+   "chosen_on_pf": 1.06809768294414,
+   "timeframes": {
+    "H1": 84,
+    "M30": 30,
+    "M15": 3,
+    "M10": 2,
+    "M2": 1
+   },
+   "combinations": 120,
+   "trades": 2787,
+   "net_r": -76.39728000000014,
+   "pf": 0.9206695561698229,
+   "like_them_pf": 0.9070801367062545,
+   "groups_as_good": 0.3845
+  },
+  {
+   "chosen_on": [
+    "2023",
+    "2024",
+    "calib"
+   ],
+   "next": "picked",
+   "by": "all inputs and all pairs",
+   "chosen_on_pf": 0.9912721387221326,
+   "timeframes": {
+    "M30": 67,
+    "H1": 34,
+    "M15": 10,
+    "M10": 6,
+    "M5": 2,
+    "M2": 1
+   },
+   "combinations": 120,
+   "trades": 1310,
+   "net_r": -62.407045252000046,
+   "pf": 0.8698609075897836,
+   "like_them_pf": 0.8412354207136294,
+   "groups_as_good": 0.3
+  },
+  {
+   "chosen_on": [
+    "2023",
+    "2024",
+    "calib",
+    "picked"
+   ],
+   "next": "forward",
+   "by": "all inputs and all pairs",
+   "chosen_on_pf": 0.9998815549188049,
+   "timeframes": {
+    "M30": 45,
+    "H1": 45,
+    "M15": 11,
+    "M10": 9,
+    "M5": 9,
+    "M2": 1
+   },
+   "combinations": 120,
+   "trades": 122,
+   "net_r": -6.719055000000004,
+   "pf": 0.841891824255271,
+   "like_them_pf": 1.4218270717403771,
+   "groups_as_good": 0.997
+  }
+ ]
+}

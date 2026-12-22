@@ -154,6 +154,14 @@ p code,li code{display:inline}.inputs td:first-child{padding-right:22px}.inputs 
 <ol class="bars">{{SHARES_GOLD}}</ol>
 </div>
 </div>
+<h3 id="order" style="margin-top:28px">Choosing on all the months before: about break-even, no profit</h3>
+<p><span>This is how you would have to choose in real life: on the past only, and then trade what comes next. I did it with the random Bitcoin settings. In the months they were chosen on, the best 1% always looked good. In the next long period they came to about break-even, a little better than random settings like them. In the last month they did worse than those.</span></p>
+<div><div class="wrap wide"><table class="lab">
+<thead><tr><th>The best 1% by profit factor</th><th class="n">In the months they were chosen on</th><th class="n">In the next period</th><th class="n">Random ones like them</th><th class="n">Random groups that did as well</th></tr></thead>
+<tbody>{{WALK}}</tbody>
+</table></div></div>
+<p style="margin-top:14px"><span>Three other ways of ranking gave {{WALK_OTHER}} in 2024, in January 2025 to May 2026 and in May to November 2026. Choosing only on the last period before gave less: {{WALK_LAST}} in the two long ones. I also let two models choose that weigh all inputs at once, one of them with every pair of inputs too. Their choice did no better than random settings like it: {{WALK_MODEL}} in the three long periods.</span></p>
+<p><span>So if you ever choose settings again, use all the years you have. That was better in both long tests, though two tests prove little. And expect about break-even, not the profit you see in the months you choose on.</span></p>
 </section>
 
 <section class="band" id="trailing">
@@ -243,6 +251,7 @@ p code,li code{display:inline}.inputs td:first-child{padding-right:22px}.inputs 
 <li>The tests and the EA use the same entry rules. A second reviewer read the whole EA without my notes, and its rules were written out again from the code alone. For all {{N_PRESETS}} presets they gave the same {{PORT_N}} signals as the test program on this year's Bitcoin prices.</li>
 <li>Most of these runs use one-minute prices. They were checked against one-second and tick prices. Your 32 presets have the same 243 trades in the last month, with {{ENG_1M}} on one-minute and {{ENG_TICK}} on the finer prices. A sample of 168 random settings came out just as close: a profit factor of {{SEC_1M}} and {{SEC_1S}}. So one-minute prices are good enough for this comparison.</li>
 <li>The settings of all {{N_PRESETS}} files were read from the files themselves. The T15, M5 and M30 files carry the figures of the study that made them. With that study's costs, {{HEAD_SAME}} of {{HEAD_N}} came out the same here and {{HEAD_NEAR}} more within 0.10. The largest gap was {{HEAD_WAS}} there and {{HEAD_IS}} here.</li>
+<li>For choosing in the order of time, a setting needed at least 20 trades in every period it was chosen on. Random settings “like them” have the same timeframe and half to twice as many trades in those months.</li>
 <li>What luck gives was measured by shuffling the values of each input among the random settings of the same timeframe, {{SHUFFLES}} times, and repeating the same sums.</li>
 <li>Bitcoin prices are Binance's, with a $20 spread, no commission and 20% a year overnight, all assumptions. Gold uses VT Markets' spread, $0.60 commission per lot and 6% a year. The news filter is not part of any test.</li>
 <li>32 presets are far from 32 independent bets. But they rarely trade against each other: since 16 May, {{AGAINST}} of {{AGAINST_N}} trades opened while another preset held the opposite position.</li>
