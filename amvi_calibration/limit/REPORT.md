@@ -9,7 +9,8 @@ only the entry changed:
 - **Entry by limit order** at the signal candle's close, valid one candle. It fills only when
   price trades through it by a tick, at its own price, and pays the maker fee (0.02%). A target
   is a limit order too: it also needs a tick beyond its price and pays 0.02%. Stops, time
-  stops and reversals stay market orders at 0.05% and 1 tick. Stressed costs double both fees.
+  stops and reversals stay market orders at 0.05% and 1 tick. Stressed costs double both fees
+  and use 3 ticks of slippage.
 - Each search used the same settings as `REPORT.md` (the same random draw: 12,000 on 5m and
   10m, 16,000 on 15m and 30m).
 - 2021-01 to 2023-10 graded these picks too: a second look at that period, which also graded
@@ -20,20 +21,26 @@ only the entry changed:
 1. **30m gets a file for the first time: `presets/AMVI_FGF_BTCUSDT_30m.pine` (in this
    folder), USABLE** (grade 2 of 5: test with alerts first; small size at most). On
    2021-2023, which it was not chosen on, it made +37.6R in 171 trades (+18.8% at 0.5% risk),
-   +29.3R at double commission, positive in 99% of resamples of its weeks and in each of the
-   three years (+9.1R, +10.4R, +18.1R). In the last three years, where it was chosen, +47.1R
-   in 172 trades. With market orders the 30m chart got no file (DO NOT TRADE).
+   +29.3R at stressed costs (double commission, 3 ticks), positive in 99% of resamples of its
+   weeks and in each of the three years (+9.1R, +10.4R, +18.1R). In the last three years,
+   where it was chosen, +47.1R in 172 trades. With market orders the 30m chart got no file
+   (DO NOT TRADE). As shipped it has no time stop: 9 of its 343 trades lasted more than a day,
+   up to 44 hours, beyond your lab's holding limit; "What I would do" says how to cap them.
 2. **But a tie chose it, so expect much less than +37.6R.** The neighbour test, which picks
    the file among the candidates, rated three settings equally, and its tie-break took this
    one. On 2021-2023 the three made +37.6R, +19.0R and +4.6R; the last is the setting the
    market-order calibration chose for 30m, which failed. And 1 in 10 random settings that
    trade with the filter did as well there: on 30m in 2021-2023 trading with the filter did
-   well in general, and the choice adds nothing measurable beyond that. In the 50 new days
-   (2026-11-01 to 2026-12-20) it made +1.0R in 8 trades: too few to tell.
-3. **It does not depend on the cheaper fee.** With a market entry at the next open and 0.05%
-   on every fill the same setting made +32.8R on 2021-2023 and +41.9R in the last three
-   years; with the limit entry but 0.05% on every fill, +30.2R and +38.3R. That matters
-   because a live limit order can end up paying the taker fee (see "Live orders" below).
+   well in general. The test that asks whether the candidates beat random settings with the
+   same trade directions fails on 30m (it passes on 5m, 10m and 15m): the choice adds nothing
+   measurable beyond the direction. In the 50 new days (2026-11-01 to 2026-12-20) it made
+   +1.0R in 8 trades: too few to tell.
+3. **Its results do not depend on the cheaper fee, but its selection did.** With a market
+   entry at the next open and 0.05% on every fill the same setting made +32.8R on 2021-2023
+   and +41.9R in the last three years; with the limit entry but 0.05% on every fill, +30.2R
+   and +38.3R. That matters because a live limit order can end up paying the taker fee (see
+   "Live orders" below). But with market-order costs in the search the same rule chose a
+   different setting (7053, +4.6R on 2021-2023), and the 30m chart got no file.
 4. **15m: the same setting as the market-order file, and no better.** With limit entries it
    made +16.5R on 2021-2023 (+19.7R with market orders) and +1.9R in 13 trades in the 50 new
    days (+2.5R in 14). Keep the market-order 15m file; the limit one here is only the record.
@@ -53,11 +60,13 @@ TradingView ("TradingView check" below) and watch about 20 alerts. Give it money
 that, only after your lab's "go live", and at most at the same 0.25% per trade as the others.
 Its monthly results barely move with theirs (correlation +0.01 with the 15m file and +0.28
 with the 3m file on 2021-2023), so it would spread the risk; at 0.25% each the three made
-+19.5% on 2021-2023 with a largest drawdown of 2.9%, but most of that is the 30m file's
-+37.6R, which point 2 says not to count on. To keep it inside your lab's holding limit (hours
-to one day), set its "Max bars" (time stop) to 48: its 9 trades of more than a day (of 343)
-then end after 24 hours. That made +35.6R on 2021-2023 and +49.0R in the last three years;
-it was not part of the selection, and the trade list was made without it.
++19.5% on 2021-2023 with a largest drawdown of 2.9%, but about half of that (+9.4%, its
++37.6R at half the risk) comes from the 30m file, which point 2 says not to count on; the 15m
+and 3m files alone made +10.1%. To keep it inside your lab's holding limit (hours to one day),
+set its input "Time Stop (bars, 0 = off)" to 48, after the TradingView check: its 9 trades of
+more than a day (of 343) then end after 24 hours. That made +35.6R on 2021-2023 and +49.0R
+in the last three years; it was not part of the selection, and the trade list was made
+without it.
 
 **Why this could fail.** The 30m file's +37.6R is the best of three equally rated settings,
 graded on 2021-2023 for the second time, so it is flattered. Live fills can be worse than the
@@ -110,8 +119,8 @@ The file's setting, only the execution changed (base costs otherwise;
 | Limit entry, 0.05% on every fill | +38.3R, 172 trades (98% of the limit orders filled) | +30.2R, 171 trades (98%) | +0.7R, 8 trades |
 | Limit entry, 0.02% on the entry and the target (the file) | +47.1R | +37.6R | +1.0R |
 
-The limit order alone costs about 3R: some winners run away before it fills. The cheaper
-fee gains about 9R.
+The limit order alone costs about 3R (2.6R on 2021-2023, 3.6R in the last three years): some
+winners run away before it fills. The cheaper fee gains 7 to 9R (7.4R and 8.8R).
 
 ### Live orders
 
@@ -126,8 +135,9 @@ above bounds it: with the taker fee on every fill the setting still made +38.3R 
 ### Holding time
 
 Trades last 4 hours on average. 3 of 172 in the last three years and 6 of 171 on 2021-2023
-lasted more than a day (the longest 44 hours): the file has no time stop. With "Max bars" at
-48 (one day), for information only (`results/checks/timestop_30m.txt`):
+lasted more than a day (the longest 44 hours): the file has no time stop. With its input
+"Time Stop (bars, 0 = off)" at 48 (one day), for information only
+(`results/checks/timestop_30m.txt`):
 
 | Time stop | Last three years | 2021-2023 | 50 new days |
 |---|---|---|---|

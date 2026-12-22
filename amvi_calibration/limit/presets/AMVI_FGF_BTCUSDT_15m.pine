@@ -930,6 +930,8 @@ bool  enterShort = goShort and s3Qty > 0
 // cancelled. Stop and target are measured from the limit price for the whole trade, as in the
 // Python model, also when TradingView fills the entry at a better open (a candle that opens
 // beyond the limit price). A new limit price of a side needs no open position on that side.
+// The trailing stop (when on) activates from TradingView's own fill price, so with trailing on
+// a trade filled at a better open can differ a little from the model.
 var int   amviLimBar  = na
 var float amviLongPx  = na
 var float amviShortPx = na

@@ -17,7 +17,10 @@
 //         1R = the amount risked per trade = 0.5% of the account with this file's
 //         sizing. After 0.05% commission on market and stop fills, 0.02% on limit
 //         fills (the entry and a target), 1 tick slippage and funding, on Binance
-//         prices. Trades are held 4 hours on average, 44 hours at most.
+//         prices. Trades are held 4 hours on average, 44 hours at most, longer than
+//         your lab's holding limit (hours to one day). When trading, set "Time Stop
+//         (bars, 0 = off)" to 48 (one day; amvi_calibration/limit/REPORT.md, Holding
+//         time), but leave it at 0 for the TradingView check.
 // WHY:    USABLE because it made money on 2021-2023, which it was not chosen on, at
 //         base and stressed costs and in 99% of resamples of its weeks; the 25
 //         steadiest candidates did too as a group; the three hold-out tests inside the
@@ -935,6 +938,8 @@ bool  enterShort = goShort and s3Qty > 0
 // cancelled. Stop and target are measured from the limit price for the whole trade, as in the
 // Python model, also when TradingView fills the entry at a better open (a candle that opens
 // beyond the limit price). A new limit price of a side needs no open position on that side.
+// The trailing stop (when on) activates from TradingView's own fill price, so with trailing on
+// a trade filled at a better open can differ a little from the model.
 var int   amviLimBar  = na
 var float amviLongPx  = na
 var float amviShortPx = na

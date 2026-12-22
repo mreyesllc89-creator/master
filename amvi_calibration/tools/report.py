@@ -256,7 +256,10 @@ def header_lines(tf, v, why, ev, changes, p, lower_wait_weeks=None):
     L += wrap(f"2023-11 to 2026-10, used for choosing (so flattered): {b['total']:+.1f}R, {b['n']} trades, largest drawdown {b['dd']:.1f}R{month}.",
               first="       ")
     L += wrap(f"1R = the amount risked per trade = {RISK_PCT}% of the account with this file's sizing. After {COSTS}, 1 tick "
-              f"slippage and funding, on Binance prices. Trades are held {hours_txt(b['hold_mean_h'])} on average, {hours_txt(b['hold_max_h'])} at most.",
+              f"slippage and funding, on Binance prices. Trades are held {hours_txt(b['hold_mean_h'])} on average, {hours_txt(b['hold_max_h'])} at most"
+              + (f", longer than your lab's holding limit (hours to one day). When trading, set \"Time Stop (bars, 0 = off)\" to "
+                 f"{1440 // tf} (one day; amvi_calibration/limit/REPORT.md, Holding time), but leave it at 0 for the TradingView check."
+                 if LIMIT and max(b["hold_max_h"], pre.get("hold_max_h", 0)) > 24.5 else "."),
               first="       ")
     L += wrap(f"{v} because it {why}.", first="WHY:   ")
     reach = ("for this file Deep Backtesting reaches no further back on plans up to Premium, which keep about 100,000 lower-timeframe "
