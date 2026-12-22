@@ -419,7 +419,7 @@ def check_presets():
     f = lambda r, k: float(r[k])
     minute = lambda t: int(t[:2]) * 60 + int(t[3:])
     for r in rows:
-        assert not (r["TP_Mode"] == "1" and f(r, "TP_RR") < f(r, "MinRewardRisk")), r["file"]
+        assert not (r["TP_Mode"] == "1" and f(r, "TP_RR") <= f(r, "MinRewardRisk")), r["file"]     # above: never trades; equal: rounding decides
         assert f(r, "MaxSL_Points") == 0 and f(r, "MaxSpread_Points") > 0 and f(r, "MagicNumber") > 0 and r["HumpWarmupBars"] == "3000", r["file"]
         assert not on(r, "UseTradingHours") or r["TradingHoursStart"] != r["TradingHoursEnd"], r["file"]
         assert not on(r, "CloseAtEndOfDay") or minute(r["EndOfDayTime"]) <= 23 * 60, r["file"]
