@@ -1,0 +1,638 @@
+{
+ "ea": "XAUUSD_Loma_TrendPullback.mq5",
+ "inputs": 68,
+ "presets": 158,
+ "parsed": 158,
+ "families": {
+  ".": 5,
+  "best_trailing/btc": 19,
+  "best_trailing/gold": 20,
+  "btc": 4,
+  "btc_wf": 10,
+  "btc_withdrawn": 4,
+  "nine2026/btc": 28,
+  "nine2026/gold": 4,
+  "top10": 10,
+  "trailing15/btc": 38,
+  "trailing15/gold": 16
+ },
+ "findings_by_step": {
+  "EFFECT": 4,
+  "FILE": 4
+ },
+ "findings": [
+  {
+   "file": "presets/best_trailing/gold/Loma_BT_Gold_M2_Step_2of2_Sell_1200-2000_M30.set",
+   "step": "EFFECT",
+   "finding": "the trailing cannot start before the target: TrailStartR 1.5 >= TP_RR 1.5"
+  },
+  {
+   "file": "presets/btc/Loma_BTC_M5_R02_Sell_0700-2000_M15.set",
+   "step": "EFFECT",
+   "finding": "the trailing cannot start before the target: TrailStartR 1.5 >= TP_RR 1.5"
+  },
+  {
+   "file": "presets/btc_wf/Loma_WF_BTC_M30_xlzc_stoch_02_Sell_AllDay_H1.set",
+   "step": "EFFECT",
+   "finding": "the trailing cannot start before the target: TrailStartR 1.5 >= TP_RR 1.0"
+  },
+  {
+   "file": "presets/btc_withdrawn/Loma_BTC01_M3_Both_0700-1200_M15.set",
+   "step": "FILE",
+   "finding": "8 inputs missing (MetaTrader keeps the value shown before): ScaleWithPrice, ReferencePrice, UseStochTurnFilter, StochTurnBars, StochTurnHigh, StochTurnLow, TrailMode, TrailParam"
+  },
+  {
+   "file": "presets/btc_withdrawn/Loma_BTC02_M5_Both_1200-1630_H4.set",
+   "step": "FILE",
+   "finding": "8 inputs missing (MetaTrader keeps the value shown before): ScaleWithPrice, ReferencePrice, UseStochTurnFilter, StochTurnBars, StochTurnHigh, StochTurnLow, TrailMode, TrailParam"
+  },
+  {
+   "file": "presets/btc_withdrawn/Loma_BTC03_M10_Sell_0700-2000_NoFilter.set",
+   "step": "FILE",
+   "finding": "8 inputs missing (MetaTrader keeps the value shown before): ScaleWithPrice, ReferencePrice, UseStochTurnFilter, StochTurnBars, StochTurnHigh, StochTurnLow, TrailMode, TrailParam"
+  },
+  {
+   "file": "presets/btc_withdrawn/Loma_BTC04_M10_Sell_0700-2000_M30.set",
+   "step": "FILE",
+   "finding": "8 inputs missing (MetaTrader keeps the value shown before): ScaleWithPrice, ReferencePrice, UseStochTurnFilter, StochTurnBars, StochTurnHigh, StochTurnLow, TrailMode, TrailParam"
+  },
+  {
+   "file": "presets/top10/Loma_Top06_Gold_M2_Sell_1200-2000_H4.set",
+   "step": "EFFECT",
+   "finding": "the trailing cannot start before the target: TrailStartR 1.0 >= TP_RR 1.0"
+  }
+ ],
+ "same_setup_groups": 36,
+ "same_setup": [
+  [
+   "presets/best_trailing/btc/Loma_BT_BTC_M10_EMA_1of2_Sell_AllDay_H4.set",
+   "presets/nine2026/btc/Loma_N9_2_BTC_M10_EMA_1of2_Sell_AllDay_H4.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M10_EMA_1of2_Sell_AllDay_H4.set"
+  ],
+  [
+   "presets/best_trailing/btc/Loma_BT_BTC_M10_EMA_2of2_Sell_AllDay_NoFilter.set",
+   "presets/nine2026/btc/Loma_N9_2_BTC_M10_EMA_2of2_Sell_AllDay_NoFilter.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M10_EMA_2of2_Sell_AllDay_NoFilter.set"
+  ],
+  [
+   "presets/best_trailing/btc/Loma_BT_BTC_M2_ATRentry_1of3_Both_1200-1630_D1.set",
+   "presets/nine2026/btc/Loma_N9_1_BTC_M2_ATRentry_1of3_Both_1200-1630_D1.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M2_ATRentry_1of3_Both_1200-1630_D1.set"
+  ],
+  [
+   "presets/best_trailing/btc/Loma_BT_BTC_M2_ATRentry_2of3_Sell_1200-1630_H4.set",
+   "presets/nine2026/btc/Loma_N9_1_BTC_M2_ATRentry_2of3_Sell_1200-1630_H4.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M2_ATRentry_2of3_Sell_1200-1630_H4.set"
+  ],
+  [
+   "presets/best_trailing/btc/Loma_BT_BTC_M2_ATRentry_3of3_Sell_1200-1630_D1.set",
+   "presets/nine2026/btc/Loma_N9_1_BTC_M2_ATRentry_3of3_Sell_1200-1630_D1.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M2_ATRentry_3of3_Sell_1200-1630_D1.set"
+  ],
+  [
+   "presets/best_trailing/btc/Loma_BT_BTC_M3_Candles_1of3_Sell_1200-2000_H1.set",
+   "presets/nine2026/btc/Loma_N9_8_BTC_M3_Candles_1of3_Sell_1200-2000_H1.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M3_Candles_1of3_Sell_1200-2000_H1.set"
+  ],
+  [
+   "presets/best_trailing/btc/Loma_BT_BTC_M3_Candles_2of3_Buy_0700-1200_M15.set",
+   "presets/nine2026/btc/Loma_N9_8_BTC_M3_Candles_2of3_Buy_0700-1200_M15.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M3_Candles_2of3_Buy_0700-1200_M15.set"
+  ],
+  [
+   "presets/best_trailing/btc/Loma_BT_BTC_M3_Candles_3of3_Buy_0700-1200_NoFilter.set",
+   "presets/nine2026/btc/Loma_N9_8_BTC_M3_Candles_3of3_Buy_0700-1200_NoFilter.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M3_Candles_3of3_Buy_0700-1200_NoFilter.set"
+  ],
+  [
+   "presets/best_trailing/btc/Loma_BT_BTC_M5_Candles_1of3_Sell_0700-2000_H1.set",
+   "presets/nine2026/btc/Loma_N9_3_BTC_M5_Candles_1of3_Sell_0700-2000_H1.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M5_Candles_1of3_Sell_0700-2000_H1.set"
+  ],
+  [
+   "presets/best_trailing/btc/Loma_BT_BTC_M5_Candles_2of3_Both_0700-2000_D1.set",
+   "presets/nine2026/btc/Loma_N9_3_BTC_M5_Candles_2of3_Both_0700-2000_D1.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M5_Candles_2of3_Both_0700-2000_D1.set"
+  ],
+  [
+   "presets/best_trailing/btc/Loma_BT_BTC_M5_Candles_3of3_Both_0700-1200_M15.set",
+   "presets/nine2026/btc/Loma_N9_3_BTC_M5_Candles_3of3_Both_0700-1200_M15.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M5_Candles_3of3_Both_0700-1200_M15.set"
+  ],
+  [
+   "presets/best_trailing/gold/Loma_BT_Gold_M10_ATRentry_1of4_Both_1200-2000_M30.set",
+   "presets/nine2026/gold/Loma_N9_5_Gold_M10_ATRentry_1of4_Both_1200-2000_M30.set",
+   "presets/trailing15/gold/Loma_T15_Gold_M10_ATRentry_1of4_Both_1200-2000_M30.set"
+  ],
+  [
+   "presets/best_trailing/gold/Loma_BT_Gold_M10_ATRentry_2of4_Both_0700-2000_M30.set",
+   "presets/nine2026/gold/Loma_N9_5_Gold_M10_ATRentry_2of4_Both_0700-2000_M30.set",
+   "presets/trailing15/gold/Loma_T15_Gold_M10_ATRentry_2of4_Both_0700-2000_M30.set"
+  ],
+  [
+   "presets/best_trailing/gold/Loma_BT_Gold_M10_ATRentry_3of4_Sell_AllDay_H4.set",
+   "presets/nine2026/gold/Loma_N9_5_Gold_M10_ATRentry_3of4_Sell_AllDay_H4.set",
+   "presets/trailing15/gold/Loma_T15_Gold_M10_ATRentry_3of4_Sell_AllDay_H4.set"
+  ],
+  [
+   "presets/best_trailing/gold/Loma_BT_Gold_M10_ATRentry_4of4_Sell_AllDay_H1.set",
+   "presets/nine2026/gold/Loma_N9_5_Gold_M10_ATRentry_4of4_Sell_AllDay_H1.set",
+   "presets/trailing15/gold/Loma_T15_Gold_M10_ATRentry_4of4_Sell_AllDay_H1.set"
+  ],
+  [
+   "presets/best_trailing/gold/Loma_BT_Gold_M5_Hump_1of4_Both_0700-1200_NoFilter.set",
+   "presets/trailing15/gold/Loma_T15_Gold_M5_Hump_1of4_Both_0700-1200_NoFilter.set"
+  ],
+  [
+   "presets/best_trailing/gold/Loma_BT_Gold_M5_Hump_2of4_Sell_0700-1200_NoFilter.set",
+   "presets/trailing15/gold/Loma_T15_Gold_M5_Hump_2of4_Sell_0700-1200_NoFilter.set"
+  ],
+  [
+   "presets/best_trailing/gold/Loma_BT_Gold_M5_Hump_3of4_Both_1200-2000_H4.set",
+   "presets/trailing15/gold/Loma_T15_Gold_M5_Hump_3of4_Both_1200-2000_H4.set"
+  ],
+  [
+   "presets/best_trailing/gold/Loma_BT_Gold_M5_Hump_4of4_Sell_0700-2000_M15.set",
+   "presets/trailing15/gold/Loma_T15_Gold_M5_Hump_4of4_Sell_0700-2000_M15.set"
+  ],
+  [
+   "presets/nine2026/btc/Loma_N9_4_BTC_M5_HTFcandle_1of4_Both_1200-2000_H1.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M5_HTFcandle_1of4_Both_1200-2000_H1.set"
+  ],
+  [
+   "presets/nine2026/btc/Loma_N9_4_BTC_M5_HTFcandle_2of4_Sell_0700-2000_M15.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M5_HTFcandle_2of4_Sell_0700-2000_M15.set"
+  ],
+  [
+   "presets/nine2026/btc/Loma_N9_4_BTC_M5_HTFcandle_3of4_Sell_0700-2000_NoFilter.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M5_HTFcandle_3of4_Sell_0700-2000_NoFilter.set"
+  ],
+  [
+   "presets/nine2026/btc/Loma_N9_4_BTC_M5_HTFcandle_4of4_Buy_0700-1200_M15.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M5_HTFcandle_4of4_Buy_0700-1200_M15.set"
+  ],
+  [
+   "presets/nine2026/btc/Loma_N9_6_BTC_M10_Pivots_1of4_Both_0700-1200_D1.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M10_Pivots_1of4_Both_0700-1200_D1.set"
+  ],
+  [
+   "presets/nine2026/btc/Loma_N9_6_BTC_M10_Pivots_2of4_Sell_1200-2000_NoFilter.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M10_Pivots_2of4_Sell_1200-2000_NoFilter.set"
+  ],
+  [
+   "presets/nine2026/btc/Loma_N9_6_BTC_M10_Pivots_3of4_Sell_0700-2000_H4.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M10_Pivots_3of4_Sell_0700-2000_H4.set"
+  ],
+  [
+   "presets/nine2026/btc/Loma_N9_6_BTC_M10_Pivots_4of4_Sell_AllDay_D1.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M10_Pivots_4of4_Sell_AllDay_D1.set"
+  ],
+  [
+   "presets/nine2026/btc/Loma_N9_7_BTC_M5_SMA_1of6_Sell_1200-2000_M30.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M5_SMA_1of6_Sell_1200-2000_M30.set"
+  ],
+  [
+   "presets/nine2026/btc/Loma_N9_7_BTC_M5_SMA_2of6_Buy_0700-1200_M30.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M5_SMA_2of6_Buy_0700-1200_M30.set"
+  ],
+  [
+   "presets/nine2026/btc/Loma_N9_7_BTC_M5_SMA_3of6_Buy_0700-1200_M15.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M5_SMA_3of6_Buy_0700-1200_M15.set"
+  ],
+  [
+   "presets/nine2026/btc/Loma_N9_7_BTC_M5_SMA_4of6_Both_0700-1200_M30.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M5_SMA_4of6_Both_0700-1200_M30.set"
+  ],
+  [
+   "presets/nine2026/btc/Loma_N9_7_BTC_M5_SMA_5of6_Sell_1200-2000_H4.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M5_SMA_5of6_Sell_1200-2000_H4.set"
+  ],
+  [
+   "presets/nine2026/btc/Loma_N9_7_BTC_M5_SMA_6of6_Both_1200-2000_D1.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M5_SMA_6of6_Both_1200-2000_D1.set"
+  ],
+  [
+   "presets/nine2026/btc/Loma_N9_9_BTC_M2_PSAR_1of3_Both_1200-1630_H4.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M2_PSAR_1of3_Both_1200-1630_H4.set"
+  ],
+  [
+   "presets/nine2026/btc/Loma_N9_9_BTC_M2_PSAR_2of3_Buy_0700-1200_M30.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M2_PSAR_2of3_Buy_0700-1200_M30.set"
+  ],
+  [
+   "presets/nine2026/btc/Loma_N9_9_BTC_M2_PSAR_3of3_Sell_1200-1630_H1.set",
+   "presets/trailing15/btc/Loma_T15_BTC_M2_PSAR_3of3_Sell_1200-1630_H1.set"
+  ]
+ ],
+ "nine_table_rows_checked": 32,
+ "nine_values": {
+  "MagicNumber": {
+   "26121701": 1,
+   "26121702": 1,
+   "26121703": 1,
+   "26121704": 1,
+   "26121705": 1,
+   "26121706": 1,
+   "26121707": 1,
+   "26121708": 1,
+   "26121709": 1,
+   "26121710": 1,
+   "26121711": 1,
+   "26121712": 1,
+   "26121717": 1,
+   "26121718": 1,
+   "26121719": 1,
+   "26121720": 1,
+   "26121721": 1,
+   "26121722": 1,
+   "26121723": 1,
+   "26121724": 1,
+   "26121725": 1,
+   "26121726": 1,
+   "26121727": 1,
+   "26121728": 1,
+   "26121729": 1,
+   "26121730": 1,
+   "26121731": 1,
+   "26121732": 1,
+   "26121713": 1,
+   "26121714": 1,
+   "26121715": 1,
+   "26121716": 1
+  },
+  "TradeComment": {
+   "LOMA_N1M2ATRe1": 1,
+   "LOMA_N1M2ATRe2": 1,
+   "LOMA_N1M2ATRe3": 1,
+   "LOMA_N2M10EMA1": 1,
+   "LOMA_N2M10EMA2": 1,
+   "LOMA_N3M5Cand1": 1,
+   "LOMA_N3M5Cand2": 1,
+   "LOMA_N3M5Cand3": 1,
+   "LOMA_N4M5HTFc1": 1,
+   "LOMA_N4M5HTFc2": 1,
+   "LOMA_N4M5HTFc3": 1,
+   "LOMA_N4M5HTFc4": 1,
+   "LOMA_N6M10Pivo1": 1,
+   "LOMA_N6M10Pivo2": 1,
+   "LOMA_N6M10Pivo3": 1,
+   "LOMA_N6M10Pivo4": 1,
+   "LOMA_N7M5SMA1": 1,
+   "LOMA_N7M5SMA2": 1,
+   "LOMA_N7M5SMA3": 1,
+   "LOMA_N7M5SMA4": 1,
+   "LOMA_N7M5SMA5": 1,
+   "LOMA_N7M5SMA6": 1,
+   "LOMA_N8M3Cand1": 1,
+   "LOMA_N8M3Cand2": 1,
+   "LOMA_N8M3Cand3": 1,
+   "LOMA_N9M2PSAR1": 1,
+   "LOMA_N9M2PSAR2": 1,
+   "LOMA_N9M2PSAR3": 1,
+   "LOMA_N5M10ATRe1": 1,
+   "LOMA_N5M10ATRe2": 1,
+   "LOMA_N5M10ATRe3": 1,
+   "LOMA_N5M10ATRe4": 1
+  },
+  "TradeDirection": {
+   "0": 10,
+   "1": 16,
+   "2": 6
+  },
+  "AutoScalePoints": {
+   "True": 32
+  },
+  "VerboseLog": {
+   "True": 32
+  },
+  "ShowLevels": {
+   "True": 32
+  },
+  "ShowStatusPanel": {
+   "True": 32
+  },
+  "MarkSignals": {
+   "True": 32
+  },
+  "ShowHumpLabels": {
+   "True": 32
+  },
+  "TriggerTimeframe": {
+   "2": 6,
+   "10": 10,
+   "5": 13,
+   "3": 3
+  },
+  "MACD_Fast": {
+   "16": 13,
+   "12": 9,
+   "10": 6,
+   "8": 4
+  },
+  "MACD_Slow": {
+   "35": 13,
+   "26": 9,
+   "22": 6,
+   "17": 4
+  },
+  "MACD_Signal": {
+   "9": 32
+  },
+  "Stoch_K": {
+   "10": 9,
+   "5": 8,
+   "14": 10,
+   "7": 5
+  },
+  "Stoch_Slowing": {
+   "1": 32
+  },
+  "Stoch_D": {
+   "7": 32
+  },
+  "HumpWarmupBars": {
+   "3000": 32
+  },
+  "BigHumpHistory": {
+   "10": 15,
+   "20": 11,
+   "40": 6
+  },
+  "BigHumpMultiplier": {
+   "3.0": 11,
+   "2.5": 6,
+   "2.0": 3,
+   "1.5": 7,
+   "1.25": 2,
+   "1.0": 3
+  },
+  "BigHumpMinBars": {
+   "3": 14,
+   "8": 15,
+   "12": 3
+  },
+  "RequireStochLevel": {
+   "False": 13,
+   "True": 19
+  },
+  "StochLow": {
+   "25.0": 15,
+   "20.0": 10,
+   "15.0": 7
+  },
+  "StochHigh": {
+   "75.0": 15,
+   "80.0": 10,
+   "85.0": 7
+  },
+  "TrendBreakRatio": {
+   "1.0": 11,
+   "99.0": 8,
+   "1.5": 5,
+   "0.6": 3,
+   "0.8": 5
+  },
+  "MaxSignalsPerBigHump": {
+   "99": 13,
+   "1": 2,
+   "3": 12,
+   "2": 5
+  },
+  "TrendMaxBars": {
+   "80": 9,
+   "100000": 3,
+   "240": 5,
+   "40": 4,
+   "120": 11
+  },
+  "PullbackMinBars": {
+   "4": 8,
+   "3": 5,
+   "1": 8,
+   "6": 2,
+   "2": 9
+  },
+  "PullbackMaxRatio": {
+   "1.0": 5,
+   "0.4": 8,
+   "0.6": 7,
+   "1.5": 3,
+   "0.25": 7,
+   "0.8": 2
+  },
+  "SkipBigPullback": {
+   "True": 32
+  },
+  "SL_Buffer_Points": {
+   "5000": 5,
+   "1000": 9,
+   "500": 4,
+   "3500": 4,
+   "2000": 6,
+   "60": 1,
+   "150": 1,
+   "10": 2
+  },
+  "TP_Mode": {
+   "1": 32
+  },
+  "TP_Anticipation": {
+   "0.2": 11,
+   "0.35": 8,
+   "0.0": 6,
+   "0.1": 7
+  },
+  "TP_RR": {
+   "1.5": 5,
+   "2.0": 15,
+   "1.0": 4,
+   "3.0": 8
+  },
+  "MinRewardRisk": {
+   "0.3": 9,
+   "1.0": 7,
+   "0.8": 4,
+   "0.6": 7,
+   "1.5": 4,
+   "0.95": 1
+  },
+  "MinSL_Points": {
+   "7000": 8,
+   "3500": 9,
+   "1000": 8,
+   "2000": 3,
+   "200": 2,
+   "50": 2
+  },
+  "MaxSL_Points": {
+   "0": 32
+  },
+  "ScaleWithPrice": {
+   "False": 32
+  },
+  "ReferencePrice": {
+   "0.0": 32
+  },
+  "UseHTFFilter": {
+   "True": 28,
+   "False": 4
+  },
+  "HTF_Timeframe": {
+   "16408": 6,
+   "16388": 10,
+   "16385": 5,
+   "15": 5,
+   "30": 6
+  },
+  "HTF_EMA_Period": {
+   "200": 10,
+   "50": 8,
+   "20": 5,
+   "100": 9
+  },
+  "UseStochTurnFilter": {
+   "False": 32
+  },
+  "StochTurnBars": {
+   "5": 32
+  },
+  "StochTurnHigh": {
+   "80.0": 32
+  },
+  "StochTurnLow": {
+   "20.0": 32
+  },
+  "RiskPercent": {
+   "0.5": 32
+  },
+  "MaxLotSize": {
+   "0.0": 32
+  },
+  "SkipIfBelowMinLot": {
+   "True": 32
+  },
+  "CommissionPerLot": {
+   "0.0": 32
+  },
+  "MaxSpread_Points": {
+   "3000": 28,
+   "60": 4
+  },
+  "MaxSlippage_Points": {
+   "1000": 28,
+   "20": 4
+  },
+  "MaxEntryDelaySeconds": {
+   "0": 32
+  },
+  "TrailStartR": {
+   "3.0": 2,
+   "1.0": 5,
+   "0.5": 15,
+   "0.0": 9,
+   "2.0": 1
+  },
+  "TrailDistanceR": {
+   "1.5": 4,
+   "0.5": 27,
+   "2.5": 1
+  },
+  "TrailStep_Points": {
+   "200": 28,
+   "10": 4
+  },
+  "TrailMode": {
+   "1": 7,
+   "7": 2,
+   "6": 6,
+   "11": 4,
+   "12": 4,
+   "8": 6,
+   "9": 3
+  },
+  "TrailParam": {
+   "0": 8,
+   "34": 1,
+   "8": 2,
+   "1": 2,
+   "5": 2,
+   "15": 1,
+   "60": 2,
+   "30": 1,
+   "3": 3,
+   "2": 3,
+   "10": 1,
+   "50": 5,
+   "13": 1
+  },
+  "UseTradingHours": {
+   "True": 27,
+   "False": 5
+  },
+  "TradingHoursStart": {
+   "12:00": 12,
+   "07:00": 20
+  },
+  "TradingHoursEnd": {
+   "16:30": 5,
+   "20:00": 18,
+   "12:00": 9
+  },
+  "CloseBeforeWeekend": {
+   "False": 28,
+   "True": 4
+  },
+  "WeekendCloseTime": {
+   "23:00": 32
+  },
+  "UseNewsFilter": {
+   "True": 32
+  },
+  "NewsCurrency": {
+   "USD": 32
+  },
+  "NewsWindowMinutes": {
+   "30": 32
+  },
+  "MaxHoldMinutes": {
+   "480": 5,
+   "240": 6,
+   "120": 5,
+   "1440": 7,
+   "0": 6,
+   "60": 3
+  },
+  "CloseAtEndOfDay": {
+   "True": 27,
+   "False": 5
+  },
+  "EndOfDayTime": {
+   "22:00": 13,
+   "23:00": 9,
+   "21:00": 10
+  }
+ },
+ "nine_inert": {
+  "StochLow": 13,
+  "StochHigh": 13,
+  "Stoch_K": 13,
+  "Stoch_Slowing": 13,
+  "Stoch_D": 32,
+  "TP_Anticipation": 32,
+  "MinRewardRisk": 32,
+  "StochTurnBars": 32,
+  "StochTurnHigh": 32,
+  "StochTurnLow": 32,
+  "ReferencePrice": 32,
+  "TrailStep_Points": 32,
+  "TrailParam": 7,
+  "WeekendCloseTime": 28,
+  "MaxLotSize": 32,
+  "EndOfDayTime": 5,
+  "TrailDistanceR": 25,
+  "TradingHoursStart": 5,
+  "TradingHoursEnd": 5,
+  "HTF_Timeframe": 4,
+  "HTF_EMA_Period": 4
+ }
+}

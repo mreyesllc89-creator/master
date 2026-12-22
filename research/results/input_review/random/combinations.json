@@ -1,0 +1,533 @@
+{
+ "BTCUSD": {
+  "combinations": 12000,
+  "timeframes": {
+   "H1": 1500,
+   "M1": 1500,
+   "M10": 1500,
+   "M15": 1500,
+   "M2": 1500,
+   "M3": 1500,
+   "M30": 1500,
+   "M5": 1500
+  },
+  "never_trade": 331,
+  "never_trade_target_below_minimum": 318,
+  "periods": {
+   "2023": {
+    "counted": 7340,
+    "profitable": 0.05381471389645776,
+    "pf13": 0.014577656675749319,
+    "median_pf": 0.5710045298344267,
+    "pooled_pf": 0.5933039460582722,
+    "trades": 1172849,
+    "free_counted": 8043,
+    "free_profitable": 0.43963695138629866,
+    "free_pf13": 0.13154295660823076,
+    "free_median_pf": 0.9588141233415446,
+    "free_pooled_pf": 0.9955150677088335,
+    "free_trades": 1289543,
+    "profitable_both": 0.0347437220502236,
+    "profitable_sell": 0.039770004791566844,
+    "profitable_buy": 0.08994032395566923,
+    "profitable_by_tf": {
+     "M1": 0.018551236749116608,
+     "M2": 0.03294746215494212,
+     "M3": 0.01611459265890779,
+     "M5": 0.02077687443541102,
+     "M10": 0.056818181818181816,
+     "M15": 0.1037037037037037,
+     "M30": 0.14835164835164835,
+     "H1": 0.18152866242038215
+    }
+   },
+   "2024": {
+    "counted": 7811,
+    "profitable": 0.24951990782230188,
+    "pf13": 0.0695173473306875,
+    "median_pf": 0.8469995121157913,
+    "pooled_pf": 0.8428655805848636,
+    "trades": 1421725,
+    "free_counted": 8130,
+    "free_profitable": 0.596309963099631,
+    "free_pf13": 0.18696186961869618,
+    "free_median_pf": 1.0552777777321194,
+    "free_pooled_pf": 1.0653983464033248,
+    "free_trades": 1531512,
+    "profitable_both": 0.2318454363757495,
+    "profitable_sell": 0.25189141076991545,
+    "profitable_buy": 0.2681498829039813,
+    "profitable_by_tf": {
+     "M1": 0.09118773946360154,
+     "M2": 0.19889502762430938,
+     "M3": 0.20064987814784727,
+     "M5": 0.2411467116357504,
+     "M10": 0.29051383399209485,
+     "M15": 0.28524590163934427,
+     "M30": 0.5130890052356021,
+     "H1": 0.6086956521739131
+    }
+   },
+   "calib": {
+    "counted": 8564,
+    "profitable": 0.2638953759925269,
+    "pf13": 0.08477347034096216,
+    "median_pf": 0.859555484769512,
+    "pooled_pf": 0.8512368526954172,
+    "trades": 1899367,
+    "free_counted": 8836,
+    "free_profitable": 0.5783159800814849,
+    "free_pf13": 0.17553191489361702,
+    "free_median_pf": 1.0369475640786063,
+    "free_pooled_pf": 1.0468642640817671,
+    "free_trades": 2030067,
+    "profitable_both": 0.24632237871674492,
+    "profitable_sell": 0.31575091575091574,
+    "profitable_buy": 0.2315270935960591,
+    "profitable_by_tf": {
+     "M1": 0.06764705882352941,
+     "M2": 0.16136363636363638,
+     "M3": 0.18745098039215685,
+     "M5": 0.2977038796516231,
+     "M10": 0.3651202749140893,
+     "M15": 0.3967649857278782,
+     "M30": 0.5,
+     "H1": 0.32558139534883723
+    }
+   },
+   "picked": {
+    "counted": 5700,
+    "profitable": 0.28017543859649124,
+    "pf13": 0.1012280701754386,
+    "median_pf": 0.8389432123269602,
+    "pooled_pf": 0.8309492156760693,
+    "trades": 679275,
+    "free_counted": 6105,
+    "free_profitable": 0.6638820638820638,
+    "free_pf13": 0.28517608517608517,
+    "free_median_pf": 1.1126071730467335,
+    "free_pooled_pf": 1.1053153425210462,
+    "free_trades": 737322,
+    "profitable_both": 0.2735483870967742,
+    "profitable_sell": 0.2638204707170224,
+    "profitable_buy": 0.3094315245478036,
+    "profitable_by_tf": {
+     "M1": 0.1498344370860927,
+     "M2": 0.19588550983899822,
+     "M3": 0.19159335288367546,
+     "M5": 0.4013605442176871,
+     "M10": 0.543046357615894,
+     "M15": 0.44582593250444047,
+     "M30": 0.19555555555555557,
+     "H1": 0.3116883116883117
+    }
+   },
+   "forward": {
+    "counted": 4805,
+    "profitable": 0.4545265348595213,
+    "pf13": 0.30468262226847037,
+    "median_pf": 0.9464963547629088,
+    "pooled_pf": 0.957909729827078,
+    "trades": 131908,
+    "free_counted": 5021,
+    "free_profitable": 0.6176060545708026,
+    "free_pf13": 0.41206930890260907,
+    "free_median_pf": 1.1562266407534758,
+    "free_pooled_pf": 1.164237053834023,
+    "free_trades": 141010,
+    "profitable_both": 0.47147001934235977,
+    "profitable_sell": 0.5198910081743869,
+    "profitable_buy": 0.2827050997782705,
+    "profitable_by_tf": {
+     "M1": 0.3357079252003562,
+     "M2": 0.37722772277227723,
+     "M3": 0.328,
+     "M5": 0.44613259668508287,
+     "M10": 0.8076152304609219,
+     "M15": 0.7888349514563107,
+     "M30": 0.48412698412698413,
+     "H1": 0.75
+    }
+   }
+  },
+  "values": 126,
+  "values_same_sign": 41,
+  "values_same_sign_by_chance": 7.875,
+  "effect_rank_correlation": {
+   "2023~2024": 0.49014173228346464,
+   "2023~calib": 0.49051968503937016,
+   "2023~picked": 0.29343832020997374,
+   "2023~forward": 0.06599475065616799,
+   "2024~calib": 0.6845654293213349,
+   "2024~picked": 0.4825166854143233,
+   "2024~forward": 0.2919265091863517,
+   "calib~picked": 0.5241274840644919,
+   "calib~forward": 0.28676715410573683,
+   "picked~forward": 0.5365519310086239
+  },
+  "pairs": 7549,
+  "pair_rank_correlation": {
+   "2023~2024": 0.256472813267166,
+   "2023~calib": 0.22950874755421222,
+   "2023~picked": 0.18113790624221918,
+   "2023~forward": 0.08640217509259895,
+   "2024~calib": 0.30189858192481955,
+   "2024~picked": 0.2574462378351092,
+   "2024~forward": 0.11369755517164351,
+   "calib~picked": 0.30671169256006003,
+   "calib~forward": 0.14254188565836845,
+   "picked~forward": 0.25062071967100136
+  },
+  "combination_rank_correlation": {
+   "2023~2024": 0.16942299645555528,
+   "2023~calib": 0.13659951402058154,
+   "2023~picked": 0.08389894060887595,
+   "2023~forward": 0.0848728074586886,
+   "2024~calib": 0.1601230556268845,
+   "2024~picked": 0.10105379111739894,
+   "2024~forward": 0.06641864193022999,
+   "calib~picked": 0.15700962260710888,
+   "calib~forward": 0.16590388732506173,
+   "picked~forward": 0.18696290586012707
+  },
+  "selection": {
+   "ranked_on": "calib",
+   "ranked": 5548,
+   "rows": [
+    {
+     "group": "best 1%",
+     "combinations": 55,
+     "2023_pf": 0.6044106059330393,
+     "2024_pf": 0.8809184487234276,
+     "calib_pf": 1.6154238000163554,
+     "picked_pf": 0.9083853218570828,
+     "forward_pf": 1.480964374893132,
+     "2023_profitable": 0.09090909090909091,
+     "2024_profitable": 0.3090909090909091,
+     "calib_profitable": 1.0,
+     "picked_profitable": 0.36363636363636365,
+     "forward_profitable": 0.6
+    },
+    {
+     "group": "best 5%",
+     "combinations": 277,
+     "2023_pf": 0.6025378722596696,
+     "2024_pf": 0.9163177795575363,
+     "calib_pf": 1.3550517269305786,
+     "picked_pf": 0.9619787538895339,
+     "forward_pf": 1.484682220130257,
+     "2023_profitable": 0.07220216606498195,
+     "2024_profitable": 0.38267148014440433,
+     "calib_profitable": 1.0,
+     "picked_profitable": 0.4368231046931408,
+     "forward_profitable": 0.5956678700361011
+    },
+    {
+     "group": "best 20%",
+     "combinations": 1109,
+     "2023_pf": 0.6345865336184947,
+     "2024_pf": 0.9064929184959163,
+     "calib_pf": 1.1112234803624714,
+     "picked_pf": 0.9335447627491028,
+     "forward_pf": 1.160596792358798,
+     "2023_profitable": 0.056807935076645624,
+     "2024_profitable": 0.3101893597835888,
+     "calib_profitable": 0.9783588818755635,
+     "picked_profitable": 0.4102795311091073,
+     "forward_profitable": 0.5148782687105501
+    },
+    {
+     "group": "all",
+     "combinations": 5548,
+     "2023_pf": 0.5959862109284207,
+     "2024_pf": 0.840700244533928,
+     "calib_pf": 0.8474879524363135,
+     "picked_pf": 0.8281986397328678,
+     "forward_pf": 0.9258674475811615,
+     "2023_profitable": 0.032444124008651765,
+     "2024_profitable": 0.20025234318673396,
+     "calib_profitable": 0.1955659697188176,
+     "picked_profitable": 0.28262436914203315,
+     "forward_profitable": 0.4062725306416727
+    },
+    {
+     "group": "worst 20%",
+     "combinations": 1109,
+     "2023_pf": 0.516261171472455,
+     "2024_pf": 0.7564449614719762,
+     "calib_pf": 0.6691097707590666,
+     "picked_pf": 0.7688409896623081,
+     "forward_pf": 0.8404721974465956,
+     "2023_profitable": 0.032461677186654644,
+     "2024_profitable": 0.14156898106402163,
+     "calib_profitable": 0.0,
+     "picked_profitable": 0.23624887285843102,
+     "forward_profitable": 0.35617673579801623
+    }
+   ]
+  },
+  "all_periods": {
+   "counted": 4285,
+   "profitable_in_all": 3,
+   "expected_if_unrelated": 0.33484520515170085
+  },
+  "the_nine_against_random": {
+   "2023": {
+    "presets": 28,
+    "beats_mean": 0.5962888699420298,
+    "better_than_half": 19,
+    "trades": 2195,
+    "pf": 0.6137422322926405,
+    "net_r": -373.1207188064011,
+    "random_sets": 10000,
+    "random_trades": 2002.0,
+    "random_pf": 0.5784501946847278,
+    "random_pf_5": 0.5163568770735149,
+    "random_pf_95": 0.6411362006951812,
+    "random_net_r": -389.6621499999999,
+    "sets_as_good_pf": 0.1715,
+    "sets_as_good_net": 0.3693
+   },
+   "2024": {
+    "presets": 28,
+    "beats_mean": 0.6055566031365052,
+    "better_than_half": 19,
+    "trades": 2238,
+    "pf": 0.9293210343037669,
+    "net_r": -57.58253651738812,
+    "random_sets": 10000,
+    "random_trades": 2277.0,
+    "random_pf": 0.8508642413844585,
+    "random_pf_5": 0.7803394314545814,
+    "random_pf_95": 0.9226414891952845,
+    "random_net_r": -140.65560000000022,
+    "sets_as_good_pf": 0.0353,
+    "sets_as_good_net": 0.0242
+   },
+   "calib": {
+    "presets": 28,
+    "beats_mean": 0.9558891088101573,
+    "better_than_half": 28,
+    "trades": 2983,
+    "pf": 1.5155820785518075,
+    "net_r": 472.328273345393,
+    "random_sets": 10000,
+    "random_trades": 3103.0,
+    "random_pf": 0.9104548109052049,
+    "random_pf_5": 0.8474540030208468,
+    "random_pf_95": 0.975585377650307,
+    "random_net_r": -114.18140000000005,
+    "sets_as_good_pf": 0.0,
+    "sets_as_good_net": 0.0
+   },
+   "picked": {
+    "presets": 28,
+    "beats_mean": 0.823934577357952,
+    "better_than_half": 25,
+    "trades": 1127,
+    "pf": 1.4629564311678966,
+    "net_r": 159.82511943044426,
+    "random_sets": 10000,
+    "random_trades": 1116.0,
+    "random_pf": 0.9116852698628315,
+    "random_pf_5": 0.8105670847836249,
+    "random_pf_95": 1.02182168466754,
+    "random_net_r": -39.68003999999999,
+    "sets_as_good_pf": 0.0,
+    "sets_as_good_net": 0.0
+   },
+   "forward": {
+    "presets": 28,
+    "beats_mean": 0.6216651283631156,
+    "better_than_half": 18,
+    "trades": 211,
+    "pf": 1.6873296346508095,
+    "net_r": 38.355417730893826,
+    "random_sets": 10000,
+    "random_trades": 223.0,
+    "random_pf": 1.1927541368446328,
+    "random_pf_5": 0.9196382045707902,
+    "random_pf_95": 1.545028109566803,
+    "random_net_r": 15.269884999999988,
+    "sets_as_good_pf": 0.0139,
+    "sets_as_good_net": 0.0565
+   }
+  },
+  "pass_every_other_period": {
+   "random_with_calib_pf13_and_60_trades": 169,
+   "of_these_profitable_in_all_others": 2,
+   "presets": [
+    "M10:ema:1"
+   ],
+   "presets_tested": 28,
+   "chance_of_at_least_one": 0.28347151029234763
+  }
+ },
+ "XAUUSD": {
+  "combinations": 12000,
+  "timeframes": {
+   "H1": 1500,
+   "M1": 1500,
+   "M10": 1500,
+   "M15": 1500,
+   "M2": 1500,
+   "M3": 1500,
+   "M30": 1500,
+   "M5": 1500
+  },
+  "never_trade": 1088,
+  "never_trade_target_below_minimum": 291,
+  "periods": {
+   "picked": {
+    "counted": 4943,
+    "profitable": 0.1851102569289905,
+    "pf13": 0.06453570706048958,
+    "median_pf": 0.7510587274860961,
+    "pooled_pf": 0.7576871741463526,
+    "trades": 531339,
+    "free_counted": 5004,
+    "free_profitable": 0.44644284572342124,
+    "free_pf13": 0.15247801758593124,
+    "free_median_pf": 0.9659753068721477,
+    "free_pooled_pf": 0.9774647371861525,
+    "free_trades": 541695,
+    "profitable_both": 0.1697089294523927,
+    "profitable_sell": 0.21330845771144277,
+    "profitable_buy": 0.1743119266055046,
+    "profitable_by_tf": {
+     "M1": 0.08857615894039735,
+     "M2": 0.12881679389312978,
+     "M3": 0.1171634121274409,
+     "M5": 0.2800982800982801,
+     "M10": 0.5032397408207343,
+     "M15": 0.1986970684039088,
+     "M30": 0.28846153846153844
+    }
+   },
+   "forward": {
+    "counted": 3922,
+    "profitable": 0.4122896481387047,
+    "pf13": 0.2534421213666497,
+    "median_pf": 0.8884880879352677,
+    "pooled_pf": 0.8962610290838432,
+    "trades": 85043,
+    "free_counted": 3963,
+    "free_profitable": 0.5644713600807469,
+    "free_pf13": 0.3759777946000505,
+    "free_median_pf": 1.101210701034954,
+    "free_pooled_pf": 1.1124745002453484,
+    "free_trades": 86238,
+    "profitable_both": 0.4090909090909091,
+    "profitable_sell": 0.4610639938319198,
+    "profitable_buy": 0.3487348734873487,
+    "profitable_by_tf": {
+     "M1": 0.28,
+     "M2": 0.45977011494252873,
+     "M3": 0.476,
+     "M5": 0.43431221020092736,
+     "M10": 0.4783861671469741,
+     "M15": 0.47596153846153844,
+     "M30": 0.375
+    }
+   }
+  },
+  "values": 126,
+  "values_same_sign": 67,
+  "values_same_sign_by_chance": 63.0,
+  "effect_rank_correlation": {
+   "picked~forward": 0.11541057367829023
+  },
+  "pairs": 7549,
+  "pair_rank_correlation": {
+   "picked~forward": 0.06400269254038982
+  },
+  "combination_rank_correlation": {
+   "picked~forward": 0.0008251335737087245
+  },
+  "selection": {
+   "ranked_on": "picked",
+   "ranked": 2376,
+   "rows": [
+    {
+     "group": "best 1%",
+     "combinations": 23,
+     "picked_pf": 1.5221124808618458,
+     "forward_pf": 1.0800387247201348,
+     "picked_profitable": 1.0,
+     "forward_profitable": 0.4782608695652174
+    },
+    {
+     "group": "best 5%",
+     "combinations": 118,
+     "picked_pf": 1.2561555502105068,
+     "forward_pf": 0.9102700401695135,
+     "picked_profitable": 1.0,
+     "forward_profitable": 0.4152542372881356
+    },
+    {
+     "group": "best 20%",
+     "combinations": 475,
+     "picked_pf": 1.0143513800367683,
+     "forward_pf": 0.9165567750403824,
+     "picked_profitable": 0.5263157894736842,
+     "forward_profitable": 0.4168421052631579
+    },
+    {
+     "group": "all",
+     "combinations": 2376,
+     "picked_pf": 0.7528443489512618,
+     "forward_pf": 0.880115922329137,
+     "picked_profitable": 0.10521885521885523,
+     "forward_profitable": 0.3897306397306397
+    },
+    {
+     "group": "worst 20%",
+     "combinations": 475,
+     "picked_pf": 0.5212707521969104,
+     "forward_pf": 0.7866983947800855,
+     "picked_profitable": 0.0,
+     "forward_profitable": 0.36
+    }
+   ]
+  },
+  "all_periods": {
+   "counted": 3788,
+   "profitable_in_all": 265,
+   "expected_if_unrelated": 261.9033790918691
+  },
+  "the_nine_against_random": {
+   "picked": {
+    "presets": 4,
+    "beats_mean": 0.7108260954109411,
+    "better_than_half": 3,
+    "trades": 203,
+    "pf": 1.5474566334547184,
+    "net_r": 27.32995516399953,
+    "random_sets": 10000,
+    "random_trades": 181.0,
+    "random_pf": 1.0275132568790601,
+    "random_pf_5": 0.7513283027730313,
+    "random_pf_95": 1.4252272788196663,
+    "random_net_r": 1.6817500000000045,
+    "sets_as_good_pf": 0.0219,
+    "sets_as_good_net": 0.0267
+   },
+   "forward": {
+    "presets": 4,
+    "beats_mean": 0.6549595972690346,
+    "better_than_half": 3,
+    "trades": 32,
+    "pf": 1.631181595859553,
+    "net_r": 6.1791279023020245,
+    "random_sets": 10000,
+    "random_trades": 30.0,
+    "random_pf": 1.1742228403992285,
+    "random_pf_5": 0.618551947344416,
+    "random_pf_95": 2.2694021159094584,
+    "random_net_r": 1.7325400000000006,
+    "sets_as_good_pf": 0.1967,
+    "sets_as_good_net": 0.148
+   }
+  }
+ }
+}

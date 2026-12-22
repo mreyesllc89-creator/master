@@ -1,0 +1,9 @@
+file,step,finding
+presets/best_trailing/gold/Loma_BT_Gold_M2_Step_2of2_Sell_1200-2000_M30.set,EFFECT,the trailing cannot start before the target: TrailStartR 1.5 >= TP_RR 1.5
+presets/btc/Loma_BTC_M5_R02_Sell_0700-2000_M15.set,EFFECT,the trailing cannot start before the target: TrailStartR 1.5 >= TP_RR 1.5
+presets/btc_wf/Loma_WF_BTC_M30_xlzc_stoch_02_Sell_AllDay_H1.set,EFFECT,the trailing cannot start before the target: TrailStartR 1.5 >= TP_RR 1.0
+presets/btc_withdrawn/Loma_BTC01_M3_Both_0700-1200_M15.set,FILE,"8 inputs missing (MetaTrader keeps the value shown before): ScaleWithPrice, ReferencePrice, UseStochTurnFilter, StochTurnBars, StochTurnHigh, StochTurnLow, TrailMode, TrailParam"
+presets/btc_withdrawn/Loma_BTC02_M5_Both_1200-1630_H4.set,FILE,"8 inputs missing (MetaTrader keeps the value shown before): ScaleWithPrice, ReferencePrice, UseStochTurnFilter, StochTurnBars, StochTurnHigh, StochTurnLow, TrailMode, TrailParam"
+presets/btc_withdrawn/Loma_BTC03_M10_Sell_0700-2000_NoFilter.set,FILE,"8 inputs missing (MetaTrader keeps the value shown before): ScaleWithPrice, ReferencePrice, UseStochTurnFilter, StochTurnBars, StochTurnHigh, StochTurnLow, TrailMode, TrailParam"
+presets/btc_withdrawn/Loma_BTC04_M10_Sell_0700-2000_M30.set,FILE,"8 inputs missing (MetaTrader keeps the value shown before): ScaleWithPrice, ReferencePrice, UseStochTurnFilter, StochTurnBars, StochTurnHigh, StochTurnLow, TrailMode, TrailParam"
+presets/top10/Loma_Top06_Gold_M2_Sell_1200-2000_H4.set,EFFECT,the trailing cannot start before the target: TrailStartR 1.0 >= TP_RR 1.0

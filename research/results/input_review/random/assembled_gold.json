@@ -1,0 +1,489 @@
+{
+ "picked": {
+  "chosen_on": [
+   "picked"
+  ],
+  "rows": [
+   {
+    "tf": "M1",
+    "params": {
+     "sides": -1,
+     "big_mult": 3.0,
+     "hist": 10,
+     "big_min_bars": 12,
+     "stoch_req": 0,
+     "pb_min_bars": 4,
+     "pb_max_ratio": 1.5,
+     "break_ratio": 0.6,
+     "max_signals": 99,
+     "trend_max_bars": 40,
+     "session": "london_07-12",
+     "buf": 1.5,
+     "anticip": 0.35,
+     "min_rr": 1.5,
+     "tp_mode": 1,
+     "tp_rr": 3.0,
+     "min_risk": 2.0,
+     "htf_ema": 20,
+     "macd": "16-35",
+     "stoch_k": 14,
+     "stoch_lv": "25-75",
+     "max_hold": 60,
+     "eod": 1320,
+     "tf": "M1",
+     "htf": "M30",
+     "trail_kind": "R",
+     "trail_start": 1.0,
+     "trail_dist": 0.5,
+     "trail_p": 0
+    },
+    "per": {
+     "picked": [
+      28,
+      14.985150643929908,
+      10.392596400322553
+     ],
+     "forward": [
+      3,
+      1.1252903277097006,
+      0.572173625100033
+     ]
+    },
+    "free": {
+     "picked": [
+      28,
+      17.143765662200106,
+      9.47613633862217
+     ],
+     "forward": [
+      3,
+      1.3700359385977188,
+      0.5338966507710703
+     ]
+    }
+   },
+   {
+    "tf": "M2",
+    "params": {
+     "sides": -1,
+     "big_mult": 3.0,
+     "hist": 10,
+     "big_min_bars": 12,
+     "stoch_req": 0,
+     "pb_min_bars": 4,
+     "pb_max_ratio": 1.5,
+     "break_ratio": 0.6,
+     "max_signals": 99,
+     "trend_max_bars": 40,
+     "session": "london_07-12",
+     "buf": 1.5,
+     "anticip": 0.35,
+     "min_rr": 1.5,
+     "tp_mode": 1,
+     "tp_rr": 3.0,
+     "min_risk": 2.0,
+     "htf_ema": 20,
+     "macd": "16-35",
+     "stoch_k": 14,
+     "stoch_lv": "25-75",
+     "max_hold": 60,
+     "eod": 1320,
+     "tf": "M2",
+     "htf": "M30",
+     "trail_kind": "R",
+     "trail_start": 1.0,
+     "trail_dist": 0.5,
+     "trail_p": 0
+    },
+    "per": {
+     "picked": [
+      19,
+      6.247051358087085,
+      9.21308140144954
+     ],
+     "forward": [
+      3,
+      2.3781844253627398,
+      0.6572941074373053
+     ]
+    },
+    "free": {
+     "picked": [
+      19,
+      7.131359648491757,
+      8.587723799126596
+     ],
+     "forward": [
+      3,
+      2.529602269017719,
+      0.5994882202417959
+     ]
+    }
+   },
+   {
+    "tf": "M3",
+    "params": {
+     "sides": -1,
+     "big_mult": 3.0,
+     "hist": 10,
+     "big_min_bars": 12,
+     "stoch_req": 0,
+     "pb_min_bars": 4,
+     "pb_max_ratio": 1.5,
+     "break_ratio": 0.6,
+     "max_signals": 99,
+     "trend_max_bars": 40,
+     "session": "london_07-12",
+     "buf": 1.5,
+     "anticip": 0.35,
+     "min_rr": 1.5,
+     "tp_mode": 1,
+     "tp_rr": 3.0,
+     "min_risk": 2.0,
+     "htf_ema": 20,
+     "macd": "16-35",
+     "stoch_k": 14,
+     "stoch_lv": "25-75",
+     "max_hold": 60,
+     "eod": 1320,
+     "tf": "M3",
+     "htf": "M30",
+     "trail_kind": "R",
+     "trail_start": 1.0,
+     "trail_dist": 0.5,
+     "trail_p": 0
+    },
+    "per": {
+     "picked": [
+      11,
+      6.941827253387168,
+      1.1976905717056991
+     ],
+     "forward": [
+      2,
+      1.4015319444193994,
+      -0.0
+     ]
+    },
+    "free": {
+     "picked": [
+      11,
+      7.655174456532248,
+      1.1182650862069057
+     ],
+     "forward": [
+      2,
+      1.611783051018009,
+      -0.0
+     ]
+    }
+   },
+   {
+    "tf": "M5",
+    "params": {
+     "sides": -1,
+     "big_mult": 3.0,
+     "hist": 10,
+     "big_min_bars": 12,
+     "stoch_req": 0,
+     "pb_min_bars": 4,
+     "pb_max_ratio": 1.5,
+     "break_ratio": 0.6,
+     "max_signals": 99,
+     "trend_max_bars": 40,
+     "session": "london_07-12",
+     "buf": 1.5,
+     "anticip": 0.35,
+     "min_rr": 1.5,
+     "tp_mode": 1,
+     "tp_rr": 3.0,
+     "min_risk": 2.0,
+     "htf_ema": 20,
+     "macd": "16-35",
+     "stoch_k": 14,
+     "stoch_lv": "25-75",
+     "max_hold": 60,
+     "eod": 1320,
+     "tf": "M5",
+     "htf": "M30",
+     "trail_kind": "R",
+     "trail_start": 1.0,
+     "trail_dist": 0.5,
+     "trail_p": 0
+    },
+    "per": {
+     "picked": [
+      7,
+      1.732659144730434,
+      0.8232612632231883
+     ],
+     "forward": [
+      3,
+      1.312591508052735,
+      1.2937049057857448
+     ]
+    },
+    "free": {
+     "picked": [
+      7,
+      2.0460307127735877,
+      0.7832612434207263
+     ],
+     "forward": [
+      3,
+      1.4114299851558878,
+      1.2214545911317591
+     ]
+    }
+   },
+   {
+    "tf": "M10",
+    "params": {
+     "sides": -1,
+     "big_mult": 3.0,
+     "hist": 10,
+     "big_min_bars": 12,
+     "stoch_req": 0,
+     "pb_min_bars": 4,
+     "pb_max_ratio": 1.5,
+     "break_ratio": 0.6,
+     "max_signals": 99,
+     "trend_max_bars": 40,
+     "session": "london_07-12",
+     "buf": 1.5,
+     "anticip": 0.35,
+     "min_rr": 1.5,
+     "tp_mode": 1,
+     "tp_rr": 3.0,
+     "min_risk": 2.0,
+     "htf_ema": 20,
+     "macd": "16-35",
+     "stoch_k": 14,
+     "stoch_lv": "25-75",
+     "max_hold": 60,
+     "eod": 1320,
+     "tf": "M10",
+     "htf": "M30",
+     "trail_kind": "R",
+     "trail_start": 1.0,
+     "trail_dist": 0.5,
+     "trail_p": 0
+    },
+    "per": {
+     "picked": [
+      2,
+      0.0,
+      0.5061797242694137
+     ],
+     "forward": [
+      0,
+      0.0,
+      -0.0
+     ]
+    },
+    "free": {
+     "picked": [
+      2,
+      0.0,
+      0.4484302700015089
+     ],
+     "forward": [
+      0,
+      0.0,
+      -0.0
+     ]
+    }
+   },
+   {
+    "tf": "M15",
+    "params": {
+     "sides": -1,
+     "big_mult": 3.0,
+     "hist": 10,
+     "big_min_bars": 12,
+     "stoch_req": 0,
+     "pb_min_bars": 4,
+     "pb_max_ratio": 1.5,
+     "break_ratio": 0.6,
+     "max_signals": 99,
+     "trend_max_bars": 40,
+     "session": "london_07-12",
+     "buf": 1.5,
+     "anticip": 0.35,
+     "min_rr": 1.5,
+     "tp_mode": 1,
+     "tp_rr": 3.0,
+     "min_risk": 2.0,
+     "htf_ema": 20,
+     "macd": "16-35",
+     "stoch_k": 14,
+     "stoch_lv": "25-75",
+     "max_hold": 60,
+     "eod": 1320,
+     "tf": "M15",
+     "htf": "M30",
+     "trail_kind": "R",
+     "trail_start": 1.0,
+     "trail_dist": 0.5,
+     "trail_p": 0
+    },
+    "per": {
+     "picked": [
+      5,
+      0.5199764982374143,
+      1.4195711737353427
+     ],
+     "forward": [
+      0,
+      0.0,
+      -0.0
+     ]
+    },
+    "free": {
+     "picked": [
+      5,
+      0.543657817109159,
+      1.3022163782761738
+     ],
+     "forward": [
+      0,
+      0.0,
+      -0.0
+     ]
+    }
+   },
+   {
+    "tf": "M30",
+    "params": {
+     "sides": -1,
+     "big_mult": 3.0,
+     "hist": 10,
+     "big_min_bars": 12,
+     "stoch_req": 0,
+     "pb_min_bars": 4,
+     "pb_max_ratio": 1.5,
+     "break_ratio": 0.6,
+     "max_signals": 99,
+     "trend_max_bars": 40,
+     "session": "london_07-12",
+     "buf": 1.5,
+     "anticip": 0.35,
+     "min_rr": 1.5,
+     "tp_mode": 1,
+     "tp_rr": 3.0,
+     "min_risk": 2.0,
+     "htf_ema": 20,
+     "macd": "16-35",
+     "stoch_k": 14,
+     "stoch_lv": "25-75",
+     "max_hold": 60,
+     "eod": 1320,
+     "tf": "M30",
+     "htf": "H1",
+     "trail_kind": "R",
+     "trail_start": 1.0,
+     "trail_dist": 0.5,
+     "trail_p": 0
+    },
+    "per": {
+     "picked": [
+      0,
+      0.0,
+      0.0
+     ],
+     "forward": [
+      0,
+      0.0,
+      0.0
+     ]
+    },
+    "free": {
+     "picked": [
+      0,
+      0.0,
+      0.0
+     ],
+     "forward": [
+      0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "tf": "H1",
+    "params": {
+     "sides": -1,
+     "big_mult": 3.0,
+     "hist": 10,
+     "big_min_bars": 12,
+     "stoch_req": 0,
+     "pb_min_bars": 4,
+     "pb_max_ratio": 1.5,
+     "break_ratio": 0.6,
+     "max_signals": 99,
+     "trend_max_bars": 40,
+     "session": "london_07-12",
+     "buf": 1.5,
+     "anticip": 0.35,
+     "min_rr": 1.5,
+     "tp_mode": 1,
+     "tp_rr": 3.0,
+     "min_risk": 2.0,
+     "htf_ema": 20,
+     "macd": "16-35",
+     "stoch_k": 14,
+     "stoch_lv": "25-75",
+     "max_hold": 60,
+     "eod": 1320,
+     "tf": "H1",
+     "htf": "none",
+     "trail_kind": "R",
+     "trail_start": 1.0,
+     "trail_dist": 0.5,
+     "trail_p": 0
+    },
+    "per": {
+     "picked": [
+      2,
+      0.0,
+      0.10522324457393407
+     ],
+     "forward": [
+      0,
+      0.0,
+      -0.0
+     ]
+    },
+    "free": {
+     "picked": [
+      2,
+      0.0,
+      0.08045477647423283
+     ],
+     "forward": [
+      0,
+      0.0,
+      -0.0
+     ]
+    }
+   }
+  ],
+  "pooled": {
+   "picked": {
+    "trades": 74,
+    "pf": 1.2861262358709789,
+    "net_r": 6.769061119092338
+   },
+   "forward": {
+    "trades": 11,
+    "pf": 2.4641984900711473,
+    "net_r": 3.694425567221492
+   }
+  },
+  "profitable_timeframes": {
+   "picked": 3,
+   "forward": 4
+  }
+ }
+}
