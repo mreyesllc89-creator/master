@@ -2,6 +2,8 @@
 
 Date: 2026-11-26. Script: `AMVI_FGF_Inverted_XAUUSD_15m.pine` (closed-candle engine). Market:
 BTCUSDT perpetual. Chart timeframes: 1m, 2m, 3m, 5m, 10m, 15m, 30m, 1h, 4h.
+Later (2026-12-22): `IMPROVEMENT.md` (the 50 new days, two files together) and
+`limit/REPORT.md` (limit-order entries; a 30m file).
 
 110,000 input combinations were backtested over the last three years (2023-11 to 2026-10;
 called the search window from section 2 on), each with its stops, targets and trailing stops

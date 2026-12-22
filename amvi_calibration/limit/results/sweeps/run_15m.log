@@ -1,0 +1,10 @@
+[15m] context ready in 18s; 16000 settings, 400 chunks
+[15m] 2000/16000  9s  (5 ms per setting)
+[15m] 4000/16000  19s  (5 ms per setting)
+[15m] 6000/16000  27s  (5 ms per setting)
+[15m] 8000/16000  36s  (4 ms per setting)
+[15m] 10000/16000  44s  (4 ms per setting)
+[15m] 12000/16000  51s  (4 ms per setting)
+[15m] 14000/16000  58s  (4 ms per setting)
+[15m] 16000/16000  65s  (4 ms per setting)
+[15m] done in 85s -> sweep_15m_seed1

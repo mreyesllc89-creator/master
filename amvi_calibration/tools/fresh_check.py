@@ -20,6 +20,7 @@ import sys
 
 import numpy as np
 
+import amvi_exec as X
 import final_eval as F
 import holdout as H
 import make_pine
@@ -38,9 +39,11 @@ def run(res_dir, start=FRESH_START, end=FRESH_END, n_random=400, seed=11):
     ft, fund = ctx
     rng = np.random.default_rng(seed)
     out = []
-    print(f"fresh period {start} to {end} (end exclusive), base costs; funding where published")
+    print(f"fresh period {start} to {end} (end exclusive), base costs; funding where published; execution {X.mode()}")
     for tf in space.CHART_TFS:
         name = make_pine.TF_NAME[tf]
+        if not os.path.exists(os.path.join(res_dir, f"final_{tf}m.json")):
+            continue
         fin = json.load(open(os.path.join(res_dir, f"final_{tf}m.json")))
         hold = json.load(open(os.path.join(res_dir, f"holdout_{tf}m.json")))
 

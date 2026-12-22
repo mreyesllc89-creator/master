@@ -37,6 +37,7 @@ import numpy as np
 import pandas as pd
 
 import amvi_engine as E
+import amvi_exec as X
 import bars
 import final_eval as F
 import make_pine
@@ -58,12 +59,14 @@ def when(ms_, fmt="%Y-%m-%d %H:%M"):
 
 def exits_on_chart_candles(name, tf, ep, ctx, start, end, label):
     ft = ctx[0]
-    a = E.run(ft, tf, ep, fee=0.0, slip_ticks=1, start_ms=sweep.ms(start), end_ms=sweep.ms(end), walk="fine")
-    b = E.run(ft, tf, ep, fee=0.0, slip_ticks=1, start_ms=sweep.ms(start), end_ms=sweep.ms(end), walk="chart")
+    a = X.run_mode(ft, tf, ep, slip_ticks=1, start_ms=sweep.ms(start), end_ms=sweep.ms(end), walk="fine")
+    b = X.run_mode(ft, tf, ep, slip_ticks=1, start_ms=sweep.ms(start), end_ms=sweep.ms(end), walk="chart")
     keep_a, keep_b = a["entry_t"] >= sweep.ms(start), b["entry_t"] >= sweep.ms(start)
-    A = {int(t): i for i, t in enumerate(a["entry_t"]) if keep_a[i]}
-    B = {int(t): i for i, t in enumerate(b["entry_t"]) if keep_b[i]}
     tf_ms = tf * bars.MIN_MS
+    # trades are matched by their entry candle: a limit entry is timed to the second (or minute) of its
+    # fill inside the candle, and TradingView's List of Trades shows the candle (market entries: the same)
+    A = {int(t) // tf_ms * tf_ms: i for i, t in enumerate(a["entry_t"]) if keep_a[i]}
+    B = {int(t) // tf_ms * tf_ms: i for i, t in enumerate(b["entry_t"]) if keep_b[i]}
     diff = []
     for t in sorted(set(A) | set(B)):
         if t not in A:
@@ -152,11 +155,12 @@ def simulate(tf, ep, listed, first_ms, now_ms, model, full=None, run_from=None, 
         ch_a = ft_a.mk.tf(tf)
         trig, volc = aligned(ch, ch_a, t2), aligned(ch, ch_a, v2)
     j0 = int(np.searchsorted(ch.t, run_from))
-    tv = E.run(ft_run, tf, ep, fee=0.0, slip_ticks=1, start_ms=int(ch.t[j0]), end_ms=end_ms, signals=(trig, volc, zone), walk="1m")
+    tv = X.run_mode(ft_run, tf, ep, slip_ticks=1, start_ms=int(ch.t[j0]), end_ms=end_ms, signals=(trig, volc, zone), walk="1m")
     cmp_from = max(run_from, amvi_start or run_from)
     if not date_range:
         cmp_from = max(cmp_from, sweep.ms(F.SEARCH[0]))    # an ordinary chart: the list starts with the search window
-    te = {int(t): int(x) for t, x in zip(tv["entry_t"], tv["dir"]) if cmp_from <= t < end_ms}
+    tf_ms = tf * bars.MIN_MS
+    te = {int(t) // tf_ms * tf_ms: int(x) for t, x in zip(tv["entry_t"], tv["dir"]) if cmp_from <= t < end_ms}   # by entry candle
     le = {t: x for t, x in listed.items() if cmp_from <= t < end_ms}
     only_list = sorted(set(le) - set(te))
     only_tv = sorted(set(te) - set(le))
@@ -253,7 +257,9 @@ def run(res_dir):
         exits_on_chart_candles(name, tf, ep, cs, F.SEARCH[0], F.SEARCH[1], "exits, search window")
         exits_on_chart_candles(name, tf, ep, cp, fin["eval"].get("pre_from", F.PRESAMPLE[0]), F.PRESAMPLE[1], "exits, untouched period")
         rows = list(csv.DictReader(open(os.path.join(res_dir, f"trades_BTCUSDT_{name}.csv"))))
-        listed = {per: {sweep.ms(r["entry_utc"]): (1 if r["side"] == "long" else -1) for r in rows if r["period"] == per} for per in ("search", "untouched")}
+        tf_ms = tf * bars.MIN_MS          # the list keyed by entry candle, as the tester shows it
+        listed = {per: {sweep.ms(r["entry_utc"]) // tf_ms * tf_ms: (1 if r["side"] == "long" else -1) for r in rows if r["period"] == per}
+                  for per in ("search", "untouched")}
         hold = max((sweep.ms(r["exit_utc"]) - sweep.ms(r["entry_utc"])) / 86_400_000 for r in rows)
         print(f"   longest trade of the list: {hold:.1f} days")
         deep_backtesting(name, tf, ep, listed)

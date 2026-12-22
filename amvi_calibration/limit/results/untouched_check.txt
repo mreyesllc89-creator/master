@@ -4,3 +4,9 @@ chart 5m: 25 candidates on the untouched period: mean +19.3R, 76% positive (stre
 chart 10m: 25 candidates on the untouched period: mean +16.4R, 76% positive (stressed costs 76%), months resampled 100%; 400 random settings: mean -18.5R, 26% positive, p95 of equal-size random groups -5.0R -> PASS
     against random settings of the same direction: their groups average -12.0R, p95 +1.5R -> PASS
     random settings by direction on the untouched period: with the filter 41% positive (median -4.1R, 191 settings); inverted 13% (median -17.0R, 209); 4 of 25 candidates are inverted
+chart 15m: 25 candidates on the untouched period: mean +10.1R, 76% positive (stressed costs 68%), months resampled 100%; 400 random settings: mean -19.2R, 34% positive, p95 of equal-size random groups -2.2R -> PASS
+    against random settings of the same direction: their groups average -4.1R, p95 +9.8R -> PASS
+    random settings by direction on the untouched period: with the filter 52% positive (median +0.2R, 208 settings); inverted 14% (median -21.9R, 192); 2 of 25 candidates are inverted
+chart 30m: 25 candidates on the untouched period: mean +12.9R, 92% positive (stressed costs 76%), months resampled 99%; 400 random settings: mean -23.9R, 35% positive, p95 of equal-size random groups -3.9R -> PASS
+    against random settings of the same direction: their groups average -1.2R, p95 +15.5R -> fail
+    random settings by direction on the untouched period: with the filter 56% positive (median +1.6R, 197 settings); inverted 14% (median -23.4R, 203); 1 of 25 candidates are inverted

@@ -1,0 +1,2 @@
+time stop off: search +47.1R (stressed +37.2R, 172 trades, longest 44 h) | untouched +37.6R (stressed +29.3R, 171 trades, longest 40 h) | fresh  +1.0R (stressed  +0.6R, 8 trades, longest 21 h)
+time stop 48 candles (1 day): search +49.0R (stressed +39.1R, 172 trades, longest 24 h) | untouched +35.6R (stressed +27.2R, 171 trades, longest 24 h) | fresh  +1.0R (stressed  +0.6R, 8 trades, longest 21 h)

@@ -1,0 +1,8 @@
+plateau order (row, share both positive, median worst half t): [(15962, 1.0, 1.55), (7053, 1.0, 1.33), (11394, 1.0, 0.89), (2820, 0.97, 1.7), (14745, 0.97, 1.38), (8805, 0.97, 1.01)]
+limit  row 15962: 2021-2023  +37.6R in 171 trades
+limit  row  7053: 2021-2023   +4.6R in 66 trades
+limit  row 11394: 2021-2023  +19.0R in 87 trades
+market row 15962: 2021-2023  +32.8R in 175 trades
+market row  7053: 2021-2023   +4.8R in 68 trades
+market row 11394: 2021-2023  +17.7R in 88 trades
+400 random settings (limit entries): median -7.6R, at or above the pick (+37.6R): 5.8%; with the filter only (197): median +1.6R, at or above the pick 10.7%, 90th pct +37.8R, 95th pct +83.5R

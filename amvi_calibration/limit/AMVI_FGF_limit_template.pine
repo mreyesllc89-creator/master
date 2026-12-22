@@ -211,6 +211,9 @@ endTime       = input.time(timestamp("2099-12-31T00:00:00"), "End", group="Backt
 amviTradeDir = input.string("Inverted", "Trade direction", options=["Follow the filter", "Inverted"], group="Trade direction", tooltip="Calibrated for XAUUSD 15m (see the header).")
 
 // --- Entry order: market at the next open, or a limit order at the signal close ---
+// backtest_fill_limits_assumption=1 (strategy() above): every limit order, the limit entry and a
+// target, fills only when price goes a tick beyond it, in both modes; the shipped script, from
+// which the market-order files are built, fills a target when price touches it.
 amviEntryOrder = input.string("Market (next open)", "Entry order", options=["Market (next open)", "Limit at the signal close"], group="Entry order", tooltip="Market: the entry fills at the next candle's open (a taker fill). Limit: a limit order at the signal candle's close (less / plus the offset), valid for the candles below; it fills only when price trades through it by a tick, at its own price (a maker fill). A signal against an open position closes that position at the next open and places the new entry as a limit order.")
 amviLimOff     = input.float(0.0, "Limit offset (x exit ATR)", minval=0.0, step=0.05, group="Entry order", tooltip="How far below (long) / above (short) the signal close the limit order sits, in multiples of the exit ATR. 0 = at the close.")
 amviLimBars    = input.int(1, "Limit valid (candles)", minval=1, group="Entry order", tooltip="An unfilled limit order is cancelled at the close of this many candles after the signal candle.")
@@ -980,10 +983,14 @@ float s3Qty      = f_qty(slMult * atrX)
 bool  enterLong  = goLong and s3Qty > 0
 bool  enterShort = goShort and s3Qty > 0
 
-// Entry order "Limit at the signal close": the limit entry of the last signal candle and its
-// price; cancelled when not filled by the close of its last candle (Limit valid).
-var int   amviLimBar = na
-var float amviLimPx  = na
+// Entry order "Limit at the signal close": the candle of the last limit entry and the limit
+// price of each side; a limit entry not filled by the close of its last candle (Limit valid) is
+// cancelled. Stop and target are measured from the limit price for the whole trade, as in the
+// Python model, also when TradingView fills the entry at a better open (a candle that opens
+// beyond the limit price). A new limit price of a side needs no open position on that side.
+var int   amviLimBar  = na
+var float amviLongPx  = na
+var float amviShortPx = na
 if strategy.position_size != 0
     amviLimBar := na
 if amviUseLimit and amviDecide and not na(amviLimBar) and strategy.position_size == 0 and bar_index >= amviLimBar + amviLimBars and not (enterLong or enterShort)
@@ -998,9 +1005,9 @@ if enterLong
         if strategy.position_size < 0
             strategy.close("Short", comment="Reverse")
         strategy.cancel("Short")
-        amviLimPx := math.floor((close - amviLimOff * atrX) / syminfo.mintick + 1e-9) * syminfo.mintick
+        amviLongPx := math.floor((close - amviLimOff * atrX) / syminfo.mintick + 1e-9) * syminfo.mintick
         amviLimBar := bar_index
-        strategy.entry("Long", strategy.long, qty=s3Qty, limit=amviLimPx, comment="AMVI L " + str.tostring(hotCount) + "TF")
+        strategy.entry("Long", strategy.long, qty=s3Qty, limit=amviLongPx, comment="AMVI L " + str.tostring(hotCount) + "TF")
     else
         strategy.entry("Long", strategy.long, qty=s3Qty, comment="AMVI L " + str.tostring(hotCount) + "TF")
 if enterShort
@@ -1010,9 +1017,9 @@ if enterShort
         if strategy.position_size > 0
             strategy.close("Long", comment="Reverse")
         strategy.cancel("Long")
-        amviLimPx := math.ceil((close + amviLimOff * atrX) / syminfo.mintick - 1e-9) * syminfo.mintick
+        amviShortPx := math.ceil((close + amviLimOff * atrX) / syminfo.mintick - 1e-9) * syminfo.mintick
         amviLimBar := bar_index
-        strategy.entry("Short", strategy.short, qty=s3Qty, limit=amviLimPx, comment="AMVI S " + str.tostring(hotCount) + "TF")
+        strategy.entry("Short", strategy.short, qty=s3Qty, limit=amviShortPx, comment="AMVI S " + str.tostring(hotCount) + "TF")
     else
         strategy.entry("Short", strategy.short, qty=s3Qty, comment="AMVI S " + str.tostring(hotCount) + "TF")
 if goLong and not enterLong and strategy.position_size < 0
@@ -1033,14 +1040,14 @@ float longSL = na, float longTP = na, float shortSL = na, float shortTP = na
 bool hasBracket = slMult > 0 or tpMult > 0 or useTrail
 
 if hasBracket and (strategy.position_size > 0 or enterLong)
-    float ep = strategy.position_size > 0 ? strategy.position_avg_price : amviUseLimit ? amviLimPx : close
+    float ep = amviUseLimit ? amviLongPx : strategy.position_size > 0 ? strategy.position_avg_price : close
     longSL := slMult > 0 ? ep - entryAtr * slMult : na
     longTP := tpMult > 0 ? ep + entryAtr * tpMult : na
     strategy.exit("L-Exit", "Long", stop=longSL, limit=longTP, trail_points=trailPts, trail_offset=trailOff,
          comment_loss="L SL", comment_profit="L TP", comment_trailing="L Trail")
 
 if hasBracket and (strategy.position_size < 0 or enterShort)
-    float ep = strategy.position_size < 0 ? strategy.position_avg_price : amviUseLimit ? amviLimPx : close
+    float ep = amviUseLimit ? amviShortPx : strategy.position_size < 0 ? strategy.position_avg_price : close
     shortSL := slMult > 0 ? ep + entryAtr * slMult : na
     shortTP := tpMult > 0 ? ep - entryAtr * tpMult : na
     strategy.exit("S-Exit", "Short", stop=shortSL, limit=shortTP, trail_points=trailPts, trail_offset=trailOff,

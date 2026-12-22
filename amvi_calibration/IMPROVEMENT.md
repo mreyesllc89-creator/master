@@ -33,17 +33,19 @@ rule). Nothing here ran on TradingView.
 4. **A volatility gate does not help reliably.** No new trade when the ATR is below the
    chart's median ATR% (commission in R then at most about half its usual size): a little
    better below 15m, worse on 4h. Not adopted.
-5. **A new calibration of 5m and 10m with limit-order entries gives no file either**
-   (`limit/REPORT.md`). The selection chose the same setting as with market orders on both
-   charts, and it still does not hold up on 2021-2023 (5m: -3.3R; 10m: +9.1R, positive in only
-   83% of resamples). The search finds about twice as many candidates, and the 25 steadiest
-   still make money there as a group on both charts, but only a group that large holds up,
-   and 25 copies of the script are not practical. Your 5m and 10m charts still have nothing to
-   load.
+5. **A new calibration with limit-order entries (`limit/REPORT.md`) gives 30m its first
+   file, and nothing for 5m and 10m.** 30m: USABLE, +37.6R on 2021-2023, but a tie between
+   three equally rated settings chose it (the three made +37.6R, +19.0R and +4.6R there), so
+   expect much less. 15m: the same setting as the market-order file, and no better, so the
+   market-order file stays. 5m and 10m: the same settings as with market orders, which still
+   do not hold up on 2021-2023 (5m: -3.3R; 10m: +9.1R, positive in only 83% of resamples). The
+   25 steadiest candidates make money there as a group, but 25 copies of the script are not
+   practical. Your 5m and 10m charts still have nothing to load.
 
 **What I would do.** Run the 15m and the 3m file side by side on alerts (each with its own
 check from `REPORT.md`, section 9), at 0.25% risk per trade each when the money starts.
-Keep the 4h file out of the lab: its trades last up to 8 days.
+Keep the 4h file out of the lab: its trades last up to 8 days. The 30m file of
+`limit/REPORT.md` can join them later, on alerts on its own first (that report says how).
 
 **Why this could fail.** The two files' support comes from 2021-2023, the 3m file's mostly
 from January to October 2023; a low correlation in the past does not promise a low one

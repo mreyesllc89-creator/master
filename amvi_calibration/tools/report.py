@@ -50,8 +50,11 @@ import sweep
 
 RISK_PCT = F.RISK_PCT   # the owner's lab rule: at most 0.5 % of equity per trade
 LIMIT = os.environ.get("AMVI_EXEC") == "limit"     # entries by limit order (limit/, IMPROVEMENT.md)
+CHECK_DOC = "amvi_calibration/limit/REPORT.md (TradingView check)" if LIMIT else "REPORT.md, section 9"
+CHECK_SAYS = f"{CHECK_DOC} says" if LIMIT else "REPORT.md, section 9, says"
 COSTS = ("0.05% commission on market and stop fills, 0.02% on limit fills (the entry and a target)" if LIMIT
          else "0.05% commission per side")
+COSTS_TABLE = COSTS if LIMIT else "0.05% per side"       # the wording of the market-order tables
 SYMBOL = "BTCUSDT.P"
 ORDER = ["RECOMMENDED", "USABLE", "PAPER-TRADE", "NOT RECOMMENDED", "DO NOT TRADE"]
 WITH_FILE = ("RECOMMENDED", "USABLE", "PAPER-TRADE")
@@ -278,7 +281,8 @@ def header_lines(tf, v, why, ev, changes, p, lower_wait_weeks=None):
         days = LOWER_TF_CANDLES * min(space.engine_params(p)["tfs"]) / 1440
         deep = (f"{period} This file reads lower-timeframe candles, of which the tester keeps about {LOWER_TF_CANDLES:,} (plans up to "
                 f"Premium): on {RECORD_DATE} they start about {since}, a day later every day (the day you check minus about {days:,.0f} days). "
-                f"Compare from {NUMBER_WORDS.get(lower_wait_weeks or 2, str(lower_wait_weeks))} weeks after that start.")
+                f"Compare from {NUMBER_WORDS.get(lower_wait_weeks or 2, str(lower_wait_weeks))} week{'' if (lower_wait_weeks or 2) == 1 else 's'} "
+                f"after that start.")
     else:
         deep = f"{period} Every entry should then match from the first."
     entries = ev["_trades"]["entry_t"]
@@ -292,10 +296,10 @@ def header_lines(tf, v, why, ev, changes, p, lower_wait_weeks=None):
         reach10 = pd.Timestamp(RECORD_DATE) - pd.Timedelta(minutes=tf * 10_000)
         oldest = pd.Timestamp(RECORD_DATE) - pd.Timedelta(minutes=low * LOWER_TF_CANDLES)
         ordinary = (" On an ordinary chart of 10,000 candles or more compare from the same date; on 5,000 candles (Basic) the chart starts "
-                    "later and its filter may need months of history: REPORT.md, section 9, says from when." if reach10 <= oldest else
-                    " On an ordinary chart the chart starts later than that: REPORT.md, section 9, says from when to compare.")
+                    f"later and its filter may need months of history: {CHECK_SAYS} from when." if reach10 <= oldest else
+                    f" On an ordinary chart the chart starts later than that: {CHECK_SAYS} from when to compare.")
     else:
-        ordinary = (" On an ordinary chart only a loose check is possible: REPORT.md, section 9, says how much to skip and why a missing or "
+        ordinary = (f" On an ordinary chart only a loose check is possible: {CHECK_SAYS} how much to skip and why a missing or "
                     "extra trade there proves nothing. Without Deep Backtesting, check first the file that REPORT.md, What I would do, "
                     "step 1, names.")
     gap_s = ev["walk_chart"]["total"] - b["total"]
@@ -308,10 +312,12 @@ def header_lines(tf, v, why, ev, changes, p, lower_wait_weeks=None):
                  f"would be {ev['walk_chart']['total']:+.1f}R instead of {b['total']:+.1f}R.")
     else:
         exits = " The exits should be on the same candles too."
-    L += wrap(f"amvi_calibration/results/trades_BTCUSDT_{name}.csv (UTC times, Binance prices): on BINANCE:BTCUSDT.P the entries must be on "
+    L += wrap(f"amvi_calibration/{'limit/' if LIMIT else ''}results/trades_BTCUSDT_{name}.csv (UTC times, Binance prices): on BINANCE:BTCUSDT.P the entries must be on "
               f"the same candles and sides, up to 2026-10-31 (the list ends there). Change no input except the date range below. "
               f"{deep}{ordinary}{exits} "
-              f"Details: REPORT.md, section 9.", first="CHECK: ")
+              + ("Where a candle opens beyond the limit price, TradingView fills the entry at the open, a few ticks better than "
+                 "the list; stop and target stay at the list's levels. " if LIMIT else "")
+              + f"Details: {CHECK_DOC}.", first="CHECK: ")
     where = (f"amvi_calibration/limit/REPORT.md, {name} (the calibration with limit-order entries)" if LIMIT
              else f"amvi_calibration/REPORT.md, section 7, {name}")
     L += wrap(f"{where}. Record date {RECORD_DATE}. Numbers come from a Python copy of this script, "
@@ -579,7 +585,7 @@ def trailing_grids(rows):
 
 def tables(rows):
     L = glance(rows) + ["", "## Results by timeframe", "",
-         f"Net of {COSTS}, 1 tick slippage and funding. R = amount risked per trade; PF = profit factor (gross profit / gross loss);",
+         f"Net of {COSTS_TABLE}, 1 tick slippage and funding. R = amount risked per trade; PF = profit factor (gross profit / gross loss);",
          "DD = largest drawdown. The untouched period comes first because the pick was not chosen on it; the search-window figure is the best",
          "of thousands of settings and is flattered by that choice.", "",
          f"| Chart | Verdict | Untouched 2021-01 to 2023-10 (not chosen on it) | Stressed costs | Positive in resamples of its weeks | Search window {WINDOW_TXT} (chosen here) | Halves | File |",
@@ -628,7 +634,7 @@ def tables(rows):
               "400 random settings of the search per timeframe (at least 30 trades in each half of the search window), run over the untouched",
               "period and split by trade direction; then the same split on the search window for all settings of the search with at least 30",
               f"trades in each half ({sum(sum(v['rows'] for v in direction(r).values()) for r in rows):,} of the {tried:,}).",
-              f"\"Positive\" = net result above zero over the whole period after {COSTS}, 1 tick and funding. The last two columns:",
+              f"\"Positive\" = net result above zero over the whole period after {COSTS_TABLE}, 1 tick and funding. The last two columns:",
               "positive in both halves of the search window, after costs / before costs.", "",
               "| Chart | Untouched: with the filter positive | Median | Untouched: inverted positive | Median | Search window: with the filter positive | Median | Inverted positive | Median | Both halves, with the filter | Both halves, inverted |",
               "|---|---|---|---|---|---|---|---|---|---|---|"]

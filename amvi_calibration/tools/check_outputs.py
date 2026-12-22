@@ -123,7 +123,7 @@ def check_preset(root, tf, fin, problems):
         lhs = b.split("=")[0].strip()
         if lhs in allowed and a.split("=")[0].strip() == lhs:
             continue
-        if k < 4 and ("strategy(" in b or "commission_value" in b or "margin_long" in b):
+        if k < 5 and ("strategy(" in b or "commission_value" in b or "margin_long" in b):   # the strategy() call (5 lines in the limit template)
             continue
         problems.append(f"{name}: line {k + 1} after strategy( differs from the shipped script and is not an input default: {b.strip()[:90]}")
     head = src[:src.index("strategy(")]
