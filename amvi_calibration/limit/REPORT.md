@@ -45,11 +45,6 @@ only the entry changed:
    made +16.5R on 2021-2023 (+19.7R with market orders) and +1.9R in 13 trades in the 50 new
    days (+2.5R in 14). Keep the market-order 15m file; the limit one here is only the record.
 5. **5m and 10m: no file**, as with market orders (below).
-7. **1h and 4h: the same settings as with market orders, nothing new.** 1h stays NOT
-   RECOMMENDED (+8.4R on 2021-2023, positive in only 88% of resamples; +7.5R with market
-   orders). 4h stays USABLE with almost the same result (+21.3R on 2021-2023 against +21.4R),
-   and its trades still last up to 8 days, beyond your lab's limit. Keep the market-order 4h
-   file out of the lab, as `IMPROVEMENT.md` says; the limit one here is only the record.
 6. **The searches find more, but mostly through the cheaper fee.** On all four charts more
    settings make money in both halves of the last three years, and there are about twice as
    many candidates. But the luck-only worlds, where no setting has an edge, rise with the
@@ -58,6 +53,11 @@ only the entry changed:
    market orders, is the trade direction: with the filter does better than inverted. And every
    hold-out test fails: a setting that does best in one part of the period still does not
    carry over to another.
+7. **1h and 4h: the same settings as with market orders, nothing new.** 1h stays NOT
+   RECOMMENDED (+8.4R on 2021-2023, positive in only 88% of resamples; +7.5R with market
+   orders). 4h stays USABLE with almost the same result (+21.3R on 2021-2023 against +21.4R),
+   and its trades still last up to 8 days, beyond your lab's limit. Keep the market-order 4h
+   file out of the lab, as `IMPROVEMENT.md` says; the limit one here is only the record.
 
 **What I would do.** Keep the plan of `IMPROVEMENT.md`: the 15m and 3m files (market orders)
 on alerts. Put the 30m file on alerts beside them, on its own first: check its trade list on
