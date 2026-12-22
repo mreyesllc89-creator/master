@@ -1,0 +1,8 @@
+[5m] context ready in 17s; 12000 settings, 300 chunks
+[5m] 2000/12000  29s  (15 ms per setting)
+[5m] 4000/12000  51s  (13 ms per setting)
+[5m] 6000/12000  70s  (12 ms per setting)
+[5m] 8000/12000  89s  (11 ms per setting)
+[5m] 10000/12000  110s  (11 ms per setting)
+[5m] 12000/12000  130s  (11 ms per setting)
+[5m] done in 148s -> sweep_5m_seed1

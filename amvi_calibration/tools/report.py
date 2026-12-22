@@ -49,6 +49,9 @@ import space
 import sweep
 
 RISK_PCT = F.RISK_PCT   # the owner's lab rule: at most 0.5 % of equity per trade
+LIMIT = os.environ.get("AMVI_EXEC") == "limit"     # entries by limit order (limit/, IMPROVEMENT.md)
+COSTS = ("0.05% commission on market and stop fills, 0.02% on limit fills (the entry and a target)" if LIMIT
+         else "0.05% commission per side")
 SYMBOL = "BTCUSDT.P"
 ORDER = ["RECOMMENDED", "USABLE", "PAPER-TRADE", "NOT RECOMMENDED", "DO NOT TRADE"]
 WITH_FILE = ("RECOMMENDED", "USABLE", "PAPER-TRADE")
@@ -59,7 +62,7 @@ NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
 LOWER_TF_CANDLES = 100_000          # lower-timeframe candles a request gets on plans up to Premium
 DEEP_CANDLES = 2_000_000            # the most Deep Backtesting computes
 DEEP_LEAD = "2023-05-01"            # Deep Backtesting period start for the check: six months of history before the list
-RECORD_DATE = "2026-11-26"
+RECORD_DATE = os.environ.get("AMVI_RECORD_DATE", "2026-11-26")   # the day the files are written: TradingView dates count from it
 # engine parameter -> Pine input variable (for readable names of fragile inputs)
 ENGINE_TO_PINE = dict(fast="fastATRPeriod", slow="slowATRPeriod", sd="stdDevPeriod", cr="candleRangePeriod", norm="normalizationPeriod",
                       high="highVolThreshold", low="lowVolThreshold", conf="minConfluence", band="fgfBandAtr", sl="slMult", tp="tpMult",
@@ -249,15 +252,17 @@ def header_lines(tf, v, why, ev, changes, p, lower_wait_weeks=None):
              if b["total"] > 0 and b["best_month_total"] / b["total"] >= 0.5 else "")
     L += wrap(f"2023-11 to 2026-10, used for choosing (so flattered): {b['total']:+.1f}R, {b['n']} trades, largest drawdown {b['dd']:.1f}R{month}.",
               first="       ")
-    L += wrap(f"1R = the amount risked per trade = {RISK_PCT}% of the account with this file's sizing. After 0.05% commission per side, 1 tick "
+    L += wrap(f"1R = the amount risked per trade = {RISK_PCT}% of the account with this file's sizing. After {COSTS}, 1 tick "
               f"slippage and funding, on Binance prices. Trades are held {hours_txt(b['hold_mean_h'])} on average, {hours_txt(b['hold_max_h'])} at most.",
               first="       ")
     L += wrap(f"{v} because it {why}.", first="WHY:   ")
     reach = ("for this file Deep Backtesting reaches no further back on plans up to Premium, which keep about 100,000 lower-timeframe "
              "candles; Ultimate is documented with 200,000, not checked"
              if ev.get("tv_view_since") else "Deep Backtesting covers the whole period")
+    fee_note = (" It charges the file's 0.06% on every fill; Bitget charges 0.02% on the limit entry and on a target, so the "
+                "tester shows less than a Bitget account would." if LIMIT else "")
     L += wrap(f"TradingView's Strategy Tester (Bar detalization on its default, the former Bar Magnifier off) should show {tester_txt(ev)}. "
-              f"It shows money, not R, and only the candles your plan loads ({reach}).", first="TESTER:")
+              f"It shows money, not R, and only the candles your plan loads ({reach}).{fee_note}", first="TESTER:")
     if p.get("trail"):
         L += wrap(f"this file uses the trailing stop. If TradingView starts it again at every candle close (not checked), the results are "
                   f"{ev['trail_restart']['total']:+.1f}R and {ev.get('pre_trail_restart', {}).get('total', 0):+.1f}R instead of {b['total']:+.1f}R and {pre.get('total', 0):+.1f}R.",
@@ -307,12 +312,19 @@ def header_lines(tf, v, why, ev, changes, p, lower_wait_weeks=None):
               f"the same candles and sides, up to 2026-10-31 (the list ends there). Change no input except the date range below. "
               f"{deep}{ordinary}{exits} "
               f"Details: REPORT.md, section 9.", first="CHECK: ")
-    L += wrap(f"amvi_calibration/REPORT.md, section 7, {name}. Record date {RECORD_DATE}. Numbers come from a Python copy of this script, "
+    where = (f"amvi_calibration/limit/REPORT.md, {name} (the calibration with limit-order entries)" if LIMIT
+             else f"amvi_calibration/REPORT.md, section 7, {name}")
+    L += wrap(f"{where}. Record date {RECORD_DATE}. Numbers come from a Python copy of this script, "
               f"not from TradingView.", first="RECORD:")
     L += ["",
-          "Same code as AMVI_FGF_Inverted_XAUUSD_15m.pine; only the title, the commission (0.06%), the",
-          "sizing defaults (risk 0.5%, max 5 BTC, margin 20%, fixed quantity 0.01 BTC), the wording of",
-          "tooltips and of the two quantity labels, and these inputs differ (shipped value in brackets):"]
+          ] + (["Code: AMVI_FGF_Inverted_XAUUSD_15m.pine with the limit-order entry added (group \"Entry order\";",
+                "amvi_calibration/limit/AMVI_FGF_limit_template.pine) and backtest_fill_limits_assumption=1;",
+                "otherwise only the title, the commission (0.06%), the sizing defaults (risk 0.5%, max 5 BTC,",
+                "margin 20%, fixed quantity 0.01 BTC), the wording of tooltips and of the two quantity labels,",
+                "and these inputs differ (shipped value in brackets):"] if LIMIT else
+               ["Same code as AMVI_FGF_Inverted_XAUUSD_15m.pine; only the title, the commission (0.06%), the",
+                "sizing defaults (risk 0.5%, max 5 BTC, margin 20%, fixed quantity 0.01 BTC), the wording of",
+                "tooltips and of the two quantity labels, and these inputs differ (shipped value in brackets):"])
     line = ""
     for nm, old, new in changes:
         item = f"{nm} = {new} [{old}]"
@@ -567,7 +579,7 @@ def trailing_grids(rows):
 
 def tables(rows):
     L = glance(rows) + ["", "## Results by timeframe", "",
-         "Net of 0.05% per side, 1 tick slippage and funding. R = amount risked per trade; PF = profit factor (gross profit / gross loss);",
+         f"Net of {COSTS}, 1 tick slippage and funding. R = amount risked per trade; PF = profit factor (gross profit / gross loss);",
          "DD = largest drawdown. The untouched period comes first because the pick was not chosen on it; the search-window figure is the best",
          "of thousands of settings and is flattered by that choice.", "",
          f"| Chart | Verdict | Untouched 2021-01 to 2023-10 (not chosen on it) | Stressed costs | Positive in resamples of its weeks | Search window {WINDOW_TXT} (chosen here) | Halves | File |",
@@ -616,7 +628,7 @@ def tables(rows):
               "400 random settings of the search per timeframe (at least 30 trades in each half of the search window), run over the untouched",
               "period and split by trade direction; then the same split on the search window for all settings of the search with at least 30",
               f"trades in each half ({sum(sum(v['rows'] for v in direction(r).values()) for r in rows):,} of the {tried:,}).",
-              "\"Positive\" = net result above zero over the whole period after 0.05% per side, 1 tick and funding. The last two columns:",
+              f"\"Positive\" = net result above zero over the whole period after {COSTS}, 1 tick and funding. The last two columns:",
               "positive in both halves of the search window, after costs / before costs.", "",
               "| Chart | Untouched: with the filter positive | Median | Untouched: inverted positive | Median | Search window: with the filter positive | Median | Inverted positive | Median | Both halves, with the filter | Both halves, inverted |",
               "|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -750,8 +762,9 @@ def section(tf, name, v, why, ev, plat, unt, p, changes, ttl, fn, luck=None):
          + (f", and the untouched period about {pre['pct_total']:+.1f}% with a worst drawdown of {pre['pct_dd']:.1f}%" if pre.get("n") else "")
          + f". The stop is {b['avg_risk_pct']:.2f}% of price on average, so {RISK_PCT}% risk asks for about {lev:.1f}x leverage"
          + (f"; the 5x cap cuts the position on {b['cap_share'] * 100:.0f}% of the trades, which then risk less than {RISK_PCT}%." if b.get("cap_share", 0) > 0.005 else "."),
-         f"- Costs (search window): Bitget 0.06% {ev['bitget']['total']:+.1f}R; no costs {ev['no_cost']['total']:+.1f}R; "
-         f"stressed {ev['stress']['total']:+.1f}R; break-even commission {ev['breakeven_fee_pct']:.3f}% per side. Fees took {b['fee_r']:.1f}R and funding {b['fund_r']:+.1f}R.",
+         f"- Costs (search window): Bitget {'0.06% taker, 0.02% maker' if LIMIT else '0.06%'} {ev['bitget']['total']:+.1f}R; no costs {ev['no_cost']['total']:+.1f}R; "
+         f"stressed {ev['stress']['total']:+.1f}R; break-even commission {ev['breakeven_fee_pct']:.3f}% per side"
+         + (" (the taker level, with the maker fee scaled alike)" if LIMIT else "") + f". Fees took {b['fee_r']:.1f}R and funding {b['fund_r']:+.1f}R.",
          f"- Price path (search window): second by second {b['total']:+.1f}R; on 1-minute bars {ev['walk_1m']['total']:+.1f}R; on the chart's candles {ev['walk_chart']['total']:+.1f}R.",
          f"- On TradingView (chart candles, 0.06% commission, no funding) the Strategy Tester should show {tester_txt(ev)}.",
          f"- The selection method on this timeframe, search window -> untouched period: {fmt_u(unt)}.",

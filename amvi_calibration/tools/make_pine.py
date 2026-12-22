@@ -9,7 +9,11 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TEMPLATE = os.path.join(HERE, "..", "..", "AMVI_FGF_Inverted_XAUUSD_15m.pine")
+# the strategy the files are made from; with limit-order entries (AMVI_EXEC=limit) the copy that
+# has the "Entry order" inputs, unless AMVI_TEMPLATE names another file
+TEMPLATE_MARKET = os.path.join(HERE, "..", "..", "AMVI_FGF_Inverted_XAUUSD_15m.pine")
+TEMPLATE_LIMIT = os.path.join(HERE, "..", "limit", "AMVI_FGF_limit_template.pine")
+TEMPLATE = os.environ.get("AMVI_TEMPLATE") or (TEMPLATE_LIMIT if os.environ.get("AMVI_EXEC") == "limit" else TEMPLATE_MARKET)
 OLD_TIP = "Calibrated for XAUUSD 15m (see the header)."
 AMVI_TOGGLES = {1: "en1", 5: "en5", 15: "en15", 30: "en30", 60: "en60", 240: "en240", 1440: "enD"}
 TF_NAME = {1: "1m", 2: "2m", 3: "3m", 5: "5m", 10: "10m", 15: "15m", 30: "30m", 60: "1h", 120: "2h", 240: "4h", 480: "8h", 1440: "1D"}
@@ -55,6 +59,11 @@ def pine_inputs(p, chart_tf):
         "fgfUseZones": bool(p["use_zones"]), "fgfParentTf": tf_str(p["parent_tf"]),
         "fgfRsiLen": int(p["rsi_len"]), "fgfFastLen": int(p["fast_len"]), "fgfMinAligned": int(p["min_aligned"]),
     }
+    if os.environ.get("AMVI_EXEC") == "limit":
+        import amvi_exec
+        d["amviEntryOrder"] = "Limit at the signal close"
+        d["amviLimOff"] = float(amvi_exec.LIM_OFF)
+        d["amviLimBars"] = int(amvi_exec.LIM_BARS)
     for tf, name in AMVI_TOGGLES.items():
         d[name] = tf in tuple(p["tfs"])
     for name in ("en1s", "en5s", "en15s", "en30s", "en45s"):

@@ -40,7 +40,8 @@ def sim(bars_ohlc, trig, zone, atr=2.0, **kw):
     out = X.simulate_x(t, o, c, i0, i0 + 1, a, t, o, h, l, c, tr, zn, vc,
                        p["inverted"], p["sl"], p["tp"], p["use_trail"], p["trail_act"], p["trail_off"], p["use_vol_exit"],
                        p["max_bars"], p["wait"], p["fee"], p["slip_ticks"], TICK, 0, n, 60_000,
-                       *E.NO_SECONDS, False, p["entry_mode"], p["lim_off"], p["lim_bars"], p["min_atr_pct"])
+                       *E.NO_SECONDS, False, p["entry_mode"], p["lim_off"], p["lim_bars"], p["min_atr_pct"],
+                       p.get("tp_ticks", 1 if p["entry_mode"] == 1 else 0))
     keys = ("entry_t", "exit_t", "dir", "entry_px", "exit_px", "risk", "r", "why", "sig_bar")
     d = dict(zip(keys, out[:9]))
     d["n_limit"], d["n_unfilled"], d["n_gated"] = out[9], out[10], out[11]
@@ -118,6 +119,19 @@ def test_time_stop_counts_from_fill_bar():
     t = sim(bars, trig=[1], zone={1: 1}, lim_bars=2, max_bars=2, sl=5.0)
     assert t["r"].size == 1 and t["entry_t"][0] == 3 * 60_000
     assert t["why"][0] == E.X_TIME and t["exit_t"][0] == 6 * 60_000 and close(t["exit_px"][0], 100.3)
+
+
+def test_target_needs_a_tick_beyond():
+    # limit long filled at 100.0 (ATR 2, target 1 ATR = 102.0): a high of exactly 102.0 is not a
+    # fill, 102.1 is (backtest_fill_limits_assumption=1)
+    bars = [(100, 100.5, 99.5, 100), (100, 100.5, 99.5, 100),
+            (100.2, 100.6, 99.9, 100.3),
+            (100.3, 102.0, 100.2, 101.5),
+            (101.5, 102.1, 101.4, 101.8)]
+    t = sim(bars, trig=[1], zone={1: 1}, tp=1.0, sl=5.0)
+    assert t["r"].size == 1 and t["why"][0] == E.X_TP and t["exit_t"][0] == 4 * 60_000 and close(t["exit_px"][0], 102.0)
+    t = sim(bars, trig=[1], zone={1: 1}, tp=1.0, sl=5.0, tp_ticks=0)
+    assert t["exit_t"][0] == 3 * 60_000
 
 
 def test_gate():

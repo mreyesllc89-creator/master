@@ -33,11 +33,13 @@ rule). Nothing here ran on TradingView.
 4. **A volatility gate does not help reliably.** No new trade when the ATR is below the
    chart's median ATR% (commission in R then at most about half its usual size): a little
    better below 15m, worse on 4h. Not adopted.
-5. **What could give your 5m and 10m charts a file:** a new calibration with limit-order
-   entries. With them, settings on 10m make money more often than settings on 15m with market
-   orders (31% against 25%), and 5m about as often as 10m did (19% against 22%). That
-   is a new search with its own luck, graded a second time on 2021-2023 and on the few new
-   weeks, and the Pine file would need the limit-order code. Not done; your call.
+5. **A new calibration of 5m and 10m with limit-order entries gives no file either**
+   (`limit/REPORT.md`). The selection chose the same setting as with market orders on both
+   charts, and it still does not hold up on 2021-2023 (5m: -3.3R; 10m: +9.1R, positive in only
+   83% of resamples). The search finds about twice as many candidates, and the 25 steadiest
+   still make money there as a group on both charts, but only a group that large holds up,
+   and 25 copies of the script are not practical. Your 5m and 10m charts still have nothing to
+   load.
 
 **What I would do.** Run the 15m and the 3m file side by side on alerts (each with its own
 check from `REPORT.md`, section 9), at 0.25% risk per trade each when the money starts.

@@ -14,11 +14,14 @@
   volatility gate        no new trade on a signal candle whose exit ATR is below min_atr_pct
                          percent of its close (commission in R is 2 x fee / (Stop x ATR%)).
 
-With entry_mode = 0 and min_atr_pct = 0, simulate_x gives exactly simulate's trades
+With limit entries a target, also a limit order, fills only when price goes a tick beyond it
+(run_x's tp_ticks; the limit-entry Pine files set backtest_fill_limits_assumption=1, which
+TradingView applies to both). With entry_mode = 0 and min_atr_pct = 0, simulate_x gives exactly simulate's trades
 (test_exec.py checks it). Fees are charged outside (trades_x): maker on limit fills (limit
 entries, targets), taker on everything else.
 """
 import math
+import os
 
 import numpy as np
 from numba import njit
@@ -30,6 +33,99 @@ import sweep
 X_STOP, X_TP, X_TRAIL, X_REV, X_VOL, X_TIME, X_END = E.X_STOP, E.X_TP, E.X_TRAIL, E.X_REV, E.X_VOL, E.X_TIME, E.X_END
 EPS = E.EPS
 TAKER, MAKER = 0.0005, 0.0002      # Binance USDT-M regular user (VIP 0); Bitget: 0.06% / 0.02%
+BITGET_TAKER, BITGET_MAKER = 0.0006, 0.0002
+# The execution the whole pipeline uses (sweep.evaluate, final_eval.trades_for): "market" (the
+# calibration of REPORT.md) or "limit" (entry by limit order at the signal close, valid
+# LIM_BARS candles; maker fee on limit fills). Set with the environment variable AMVI_EXEC.
+LIM_OFF, LIM_BARS = 0.0, 1
+
+
+def mode():
+    m = os.environ.get("AMVI_EXEC", "market")
+    if m not in ("market", "limit"):
+        raise ValueError(f"AMVI_EXEC={m}")
+    return m
+
+
+def run_mode(ft, chart_tf, ep, slip_ticks=1, start_ms=None, end_ms=None, signals=None, walk="fine", trail_reset=False):
+    """The trades of the pipeline's execution, before costs. In limit mode the arrays also carry
+    tp (exit by target) so that the commission can be split into maker and taker parts."""
+    if mode() == "market":
+        return E.run(ft, chart_tf, ep, fee=0.0, slip_ticks=slip_ticks, start_ms=start_ms, end_ms=end_ms, signals=signals,
+                     walk=walk, trail_reset=trail_reset)
+    tr = run_x(ft, chart_tf, ep, entry_mode=1, lim_off=LIM_OFF, lim_bars=LIM_BARS, fee=0.0, slip_ticks=slip_ticks,
+               start_ms=start_ms, end_ms=end_ms, signals=signals, walk=walk, trail_reset=trail_reset)
+    for k in ("n_limit", "n_unfilled", "n_gated"):
+        tr.pop(k)
+    return tr
+
+
+def fee_units(tr, base_fee, uniform=False, maker=None, taker=None):
+    """Commission of every trade in units of base_fee x price / risk, so that base_fee x units
+    is the commission in R. Market mode (or uniform, as TradingView's tester charges it): entry
+    and exit at base_fee. Limit mode: the limit entry and a target at the maker fee, every
+    other exit at the taker fee (maker / taker default to MAKER / TAKER)."""
+    if mode() == "market" or uniform:
+        return (tr["entry_px"] + tr["exit_px"]) / tr["risk"]
+    mk = MAKER if maker is None else maker
+    tk = TAKER if taker is None else taker
+    f_out = np.where(tr["why"] == X_TP, mk, tk)
+    return (mk * tr["entry_px"] + f_out * tr["exit_px"]) / tr["risk"] / base_fee
+
+
+@njit(cache=True)
+def _walk_x(bo, bh, bl, bc, pos, stop, limit, use_trail, act_px, off_dist, trail_on, best, slip, tp_tol):
+    """amvi_engine._walk, except that the target (a limit order) fills only when price goes
+    tp_tol beyond it (TradingView's backtest_fill_limits_assumption, in price units)."""
+    s_eff = stop
+    is_trail = False
+    if trail_on:
+        ts = best - pos * off_dist
+        if np.isnan(s_eff) or pos * (ts - s_eff) > 0:
+            s_eff = ts
+            is_trail = True
+    if not np.isnan(s_eff) and pos * (bo - s_eff) <= EPS:
+        return (X_TRAIL if is_trail else X_STOP), bo - pos * slip, trail_on, best
+    if not np.isnan(limit) and pos * (bo - limit) >= tp_tol - EPS:
+        return X_TP, bo, trail_on, best
+    if use_trail and pos * (bo - act_px) >= -EPS:
+        if not trail_on:
+            trail_on = True
+            best = bo
+        elif pos * (bo - best) > 0:
+            best = bo
+    high_first = (bh - bo) < (bo - bl) - EPS
+    p0 = bo
+    for seg in range(3):
+        if seg == 0:
+            p1 = bh if high_first else bl
+        elif seg == 1:
+            p1 = bl if high_first else bh
+        else:
+            p1 = bc
+        if p1 == p0:
+            continue
+        if pos * (p1 - p0) > 0:
+            if not np.isnan(limit) and pos * (p1 - limit) >= tp_tol - EPS:
+                return X_TP, limit, trail_on, best
+            if use_trail and pos * (p1 - act_px) >= -EPS:
+                if not trail_on:
+                    trail_on = True
+                    best = p1
+                elif pos * (p1 - best) > 0:
+                    best = p1
+        else:
+            s_eff = stop
+            is_trail = False
+            if trail_on:
+                ts = best - pos * off_dist
+                if np.isnan(s_eff) or pos * (ts - s_eff) > 0:
+                    s_eff = ts
+                    is_trail = True
+            if not np.isnan(s_eff) and pos * (p1 - s_eff) <= EPS:
+                return (X_TRAIL if is_trail else X_STOP), s_eff - pos * slip, trail_on, best
+        p0 = p1
+    return 0, 0.0, trail_on, best
 
 
 @njit(cache=True)
@@ -37,8 +133,9 @@ def simulate_x(ct, co, cc, ci0, ci1, catr, mt, mo, mh, ml, mc, trig, zone, volc,
                inverted, sl, tp, use_trail, trail_act, trail_off, use_vol_exit, max_bars, wait,
                fee, slip_ticks, mintick, i_start, i_end, tf_ms,
                fine, ms0, ms1, fh, fl, st, so, sh, sl_, sc, pmult, trail_reset,
-               entry_mode, lim_off, lim_bars, min_atr_pct):
+               entry_mode, lim_off, lim_bars, min_atr_pct, tp_ticks):
     cap = 2 * (i_end - i_start) + 4
+    tp_tol = tp_ticks * mintick
     e_t = np.empty(cap, np.int64)
     x_t = np.empty(cap, np.int64)
     dr = np.empty(cap, np.int8)
@@ -173,8 +270,8 @@ def simulate_x(ct, co, cc, ci0, ci1, catr, mt, mo, mh, ml, mc, trig, zone, volc,
                 if j == j_from and k_from >= 0:
                     # the rest of the minute in which the limit entry filled, second by second
                     for k in range(k_from + 1, ms1[j]):
-                        reason, xp, trail_on, best = E._walk(so[k] / pmult, sh[k] / pmult, sl_[k] / pmult, sc[k] / pmult,
-                                                             pos, stop, limit, use_trail, act_px, off_dist, trail_on, best, slip)
+                        reason, xp, trail_on, best = _walk_x(so[k] / pmult, sh[k] / pmult, sl_[k] / pmult, sc[k] / pmult,
+                                                           pos, stop, limit, use_trail, act_px, off_dist, trail_on, best, slip, tp_tol)
                         if reason != 0:
                             xt = np.int64(st[k]) * 1000
                             break
@@ -187,7 +284,7 @@ def simulate_x(ct, co, cc, ci0, ci1, catr, mt, mo, mh, ml, mc, trig, zone, volc,
                         if np.isnan(s_eff) or pos * (ts - s_eff) > 0:
                             s_eff = ts
                     stop_hit = (not np.isnan(s_eff)) and pos * (adv - s_eff) <= EPS
-                    lim_hit = (not np.isnan(limit)) and pos * (fav - limit) >= -EPS
+                    lim_hit = (not np.isnan(limit)) and pos * (fav - limit) >= tp_tol - EPS
                     ratchet = use_trail and pos * (fav - act_px) >= -EPS and ((not trail_on) or pos * (fav - best) > 0)
                     trail_intra = ratchet and pos * (fav - adv) >= off_dist - EPS
                     if not (stop_hit or lim_hit or trail_intra):
@@ -196,14 +293,14 @@ def simulate_x(ct, co, cc, ci0, ci1, catr, mt, mo, mh, ml, mc, trig, zone, volc,
                             best = fav
                         continue
                     for k in range(ms0[j], ms1[j]):
-                        reason, xp, trail_on, best = E._walk(so[k] / pmult, sh[k] / pmult, sl_[k] / pmult, sc[k] / pmult,
-                                                             pos, stop, limit, use_trail, act_px, off_dist, trail_on, best, slip)
+                        reason, xp, trail_on, best = _walk_x(so[k] / pmult, sh[k] / pmult, sl_[k] / pmult, sc[k] / pmult,
+                                                           pos, stop, limit, use_trail, act_px, off_dist, trail_on, best, slip, tp_tol)
                         if reason != 0:
                             xt = np.int64(st[k]) * 1000
                             break
                 else:
-                    reason, xp, trail_on, best = E._walk(mo[j], mh[j], ml[j], mc[j],
-                                                         pos, stop, limit, use_trail, act_px, off_dist, trail_on, best, slip)
+                    reason, xp, trail_on, best = _walk_x(mo[j], mh[j], ml[j], mc[j],
+                                                         pos, stop, limit, use_trail, act_px, off_dist, trail_on, best, slip, tp_tol)
                 if reason != 0:
                     e_t[nt] = entry_time
                     x_t[nt] = xt
@@ -287,7 +384,7 @@ def simulate_x(ct, co, cc, ci0, ci1, catr, mt, mo, mh, ml, mc, trig, zone, volc,
 
 
 def run_x(ft, chart_tf, p, entry_mode=0, lim_off=0.0, lim_bars=1, min_atr_pct=0.0, fee=0.0, slip_ticks=1,
-          start_ms=None, end_ms=None, signals=None, walk="fine"):
+          start_ms=None, end_ms=None, signals=None, walk="fine", trail_reset=False, tp_ticks=None):
     """E.run with the execution options. Returns the trade arrays plus n_limit (limit orders
     placed), n_unfilled (cancelled or replaced unfilled) and n_gated (signals the gate stopped)."""
     ch = ft.mk.tf(chart_tf)
@@ -306,8 +403,9 @@ def run_x(ft, chart_tf, p, entry_mode=0, lim_off=0.0, lim_bars=1, min_atr_pct=0.
                      float(p["trail_act"]), float(p["trail_off"]), bool(p["vol_exit"]),
                      int(p["max_bars"]), int(p["wait"]), float(fee), float(slip_ticks), E.MINTICK,
                      i0, i1, chart_tf * E.MIN_MS,
-                     *w[7:17], float(w[17]), False,
-                     int(entry_mode), float(lim_off), int(lim_bars), float(min_atr_pct))
+                     *w[7:17], float(w[17]), bool(trail_reset),
+                     int(entry_mode), float(lim_off), int(lim_bars), float(min_atr_pct),
+                     int((1 if entry_mode == 1 else 0) if tp_ticks is None else tp_ticks))
     keys = ("entry_t", "exit_t", "dir", "entry_px", "exit_px", "risk", "r", "why", "sig_bar")
     d = dict(zip(keys, out[:9]))
     d["n_limit"], d["n_unfilled"], d["n_gated"] = int(out[9]), int(out[10]), int(out[11])

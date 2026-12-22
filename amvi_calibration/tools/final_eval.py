@@ -25,6 +25,7 @@ import numpy as np
 import pandas as pd
 
 import amvi_engine as E
+import amvi_exec as X
 import bars
 import space
 import sweep
@@ -40,11 +41,18 @@ PRE_LOAD = "2020-01-01"
 
 def trades_for(ft, fund, chart_tf, p, start, end, fee, slip, funding=True, walk="fine", trail_reset=False):
     ep = E.P(**space.engine_params(p))
-    tr = E.run(ft, chart_tf, ep, fee=0.0, slip_ticks=slip, start_ms=sweep.ms(start), end_ms=sweep.ms(end),
-               walk=walk, trail_reset=trail_reset)
+    tr = X.run_mode(ft, chart_tf, ep, slip_ticks=slip, start_ms=sweep.ms(start), end_ms=sweep.ms(end),
+                    walk=walk, trail_reset=trail_reset)
     keep = tr["entry_t"] >= sweep.ms(start)
     tr = {k: v[keep] for k, v in tr.items()}
-    fu = (tr["entry_px"] + tr["exit_px"]) / tr["risk"]
+    if X.mode() == "limit" and fee == 0.0006:
+        # 0.06%: Bitget's taker fee. TradingView's tester charges it on every fill (walk "chart" is
+        # what it shows); the exchange charges a limit fill its maker fee
+        fu = X.fee_units(tr, fee, uniform=(walk == "chart"), maker=X.BITGET_MAKER, taker=X.BITGET_TAKER)
+    else:
+        # in units of BASE_FEE: fee x units = the commission at fee / BASE_FEE times the base schedule
+        # (double for the stressed costs, maker and taker alike)
+        fu = X.fee_units(tr, BASE_FEE)
     fd = fund.paid(tr["entry_t"], tr["exit_t"], tr["dir"].astype(np.float64), tr["entry_px"], tr["risk"]) if (funding and fund is not None) else np.zeros(fu.size)
     tr["gross"] = tr["r"]
     tr["fee_r"] = fee * fu

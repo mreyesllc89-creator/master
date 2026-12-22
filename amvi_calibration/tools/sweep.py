@@ -26,6 +26,7 @@ import numpy as np
 import pandas as pd
 
 import amvi_engine as E
+import amvi_exec as X
 import bars
 import space
 
@@ -119,7 +120,7 @@ def precompute(ft, chart_tf):
     for n in g["exit_atr"]:
         ft.atr(chart_tf, n)
     # compile the simulator before forking
-    E.run(ft, chart_tf, E.P(), start_ms=ms(WINDOW_START), end_ms=ms(WINDOW_START) + 86_400_000)
+    X.run_mode(ft, chart_tf, E.P(), start_ms=ms(WINDOW_START), end_ms=ms(WINDOW_START) + 86_400_000)
 
 
 _ARMS = {}
@@ -165,7 +166,7 @@ def evaluate(p, ft=None, fund=None, chart_tf=None, start_ms=None, end_ms=None, f
     ep = E.P(**space.engine_params(p))
     if signals is None:
         signals = signals_for(p, ft, chart_tf)
-    tr = E.run(ft, chart_tf, ep, fee=0.0, slip_ticks=1, start_ms=start_ms, end_ms=end_ms, signals=signals, walk=walk)
+    tr = X.run_mode(ft, chart_tf, ep, slip_ticks=1, start_ms=start_ms, end_ms=end_ms, signals=signals, walk=walk)
     nm = n_months(start_ms, end_ms)
     gross = np.zeros(nm, np.float32)
     feeu = np.zeros(nm, np.float32)
@@ -177,7 +178,7 @@ def evaluate(p, ft=None, fund=None, chart_tf=None, start_ms=None, end_ms=None, f
         for k in tr:
             tr[k] = tr[k][keep]
         n = tr["r"].size
-    fu = (tr["entry_px"] + tr["exit_px"]) / tr["risk"] if n else np.zeros(0)
+    fu = X.fee_units(tr, BASE_FEE) if n else np.zeros(0)
     fd = fund.paid(tr["entry_t"], tr["exit_t"], tr["dir"].astype(np.float64), tr["entry_px"], tr["risk"]) if (n and fund is not None) else np.zeros(n)
     if n:
         m = np.clip(month_index(tr["entry_t"], start_ms), 0, nm - 1)
@@ -238,7 +239,7 @@ def run_sweep(chart_tf, n_settings, seed, out_dir, procs=4):
                         bars_held=np.array([m["bars_held"] for m in meta]))
     with open(os.path.join(out_dir, tag + ".json"), "w") as f:
         json.dump(dict(chart_tf=chart_tf, seed=seed, n=n_settings, window=[WINDOW_START, WINDOW_END], base_fee=BASE_FEE,
-                       settings=settings), f)
+                       execution=X.mode(), settings=settings), f)
     print(f"[{chart_tf}m] done in {time.time() - t0:.0f}s -> {tag}", flush=True)
 
 

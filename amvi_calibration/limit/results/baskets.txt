@@ -1,0 +1,36 @@
+market  5m search    top  5:  +79.8R (stressed  +58.5R), drawdown  8.9R, positive in  99.9% of resamples, 100% of members positive, 846 trades in all
+market  5m search    top 10:  +89.3R (stressed  +66.0R), drawdown  5.8R, positive in 100.0% of resamples, 100% of members positive, 1824 trades in all
+market  5m search    top 25:  +63.6R (stressed  +45.6R), drawdown  3.0R, positive in 100.0% of resamples, 100% of members positive, 4746 trades in all
+market  5m untouched top  5:  +34.0R (stressed  +18.6R), drawdown 12.2R, positive in  93.9% of resamples, 100% of members positive, 756 trades in all
+market  5m untouched top 10:  +23.8R (stressed   +8.0R), drawdown  8.7R, positive in  92.9% of resamples,  80% of members positive, 1606 trades in all
+market  5m untouched top 25:  +27.0R (stressed  +14.7R), drawdown  5.7R, positive in  98.4% of resamples,  76% of members positive, 4061 trades in all
+market  5m fresh     top  5:   -2.0R (stressed   -3.0R), drawdown  3.2R,  60% of members positive, 53 trades in all
+market  5m fresh     top 10:   +9.4R (stressed   +8.5R), drawdown  2.3R,  60% of members positive, 103 trades in all
+market  5m fresh     top 25:   +6.5R (stressed   +5.8R), drawdown  0.7R,  68% of members positive, 254 trades in all
+market 10m search    top  5:  +44.0R (stressed  +35.8R), drawdown  2.0R, positive in 100.0% of resamples, 100% of members positive, 692 trades in all
+market 10m search    top 10:  +54.8R (stressed  +43.7R), drawdown  2.0R, positive in 100.0% of resamples, 100% of members positive, 1765 trades in all
+market 10m search    top 25:  +58.1R (stressed  +46.2R), drawdown  1.9R, positive in 100.0% of resamples, 100% of members positive, 4044 trades in all
+market 10m untouched top  5:   -4.0R (stressed   -8.9R), drawdown  8.3R, positive in  31.4% of resamples,  40% of members positive, 529 trades in all
+market 10m untouched top 10:   +8.9R (stressed   +1.8R), drawdown  3.8R, positive in  81.1% of resamples,  70% of members positive, 1453 trades in all
+market 10m untouched top 25:  +25.3R (stressed  +17.7R), drawdown  5.9R, positive in  98.6% of resamples,  80% of members positive, 3320 trades in all
+market 10m fresh     top  5:   +4.6R (stressed   +4.4R), drawdown  0.6R, 100% of members positive, 33 trades in all
+market 10m fresh     top 10:   +3.8R (stressed   +3.4R), drawdown  1.1R,  80% of members positive, 92 trades in all
+market 10m fresh     top 25:   +3.8R (stressed   +3.4R), drawdown  0.5R,  64% of members positive, 208 trades in all
+limit   5m search    top  5:  +74.4R (stressed  +57.4R), drawdown  7.5R, positive in 100.0% of resamples, 100% of members positive, 1462 trades in all
+limit   5m search    top 10:  +49.6R (stressed  +37.1R), drawdown  4.6R, positive in 100.0% of resamples, 100% of members positive, 2125 trades in all
+limit   5m search    top 25:  +56.8R (stressed  +45.1R), drawdown  2.4R, positive in 100.0% of resamples, 100% of members positive, 5385 trades in all
+limit   5m untouched top  5:  +25.3R (stressed  +12.9R), drawdown  9.9R, positive in  88.9% of resamples, 100% of members positive, 1248 trades in all
+limit   5m untouched top 10:  +19.5R (stressed  +10.7R), drawdown  6.3R, positive in  95.3% of resamples,  80% of members positive, 1799 trades in all
+limit   5m untouched top 25:  +19.3R (stressed  +11.5R), drawdown  3.6R, positive in  98.2% of resamples,  76% of members positive, 4517 trades in all
+limit   5m fresh     top  5:   -2.9R (stressed   -3.7R), drawdown  3.9R,  40% of members positive, 81 trades in all
+limit   5m fresh     top 10:   -0.9R (stressed   -1.5R), drawdown  1.4R,  50% of members positive, 109 trades in all
+limit   5m fresh     top 25:   +1.3R (stressed   +0.8R), drawdown  0.9R,  64% of members positive, 272 trades in all
+limit  10m search    top  5:  +26.9R (stressed  +21.1R), drawdown  1.5R, positive in 100.0% of resamples, 100% of members positive, 973 trades in all
+limit  10m search    top 10:  +41.1R (stressed  +36.6R), drawdown  1.8R, positive in 100.0% of resamples, 100% of members positive, 1493 trades in all
+limit  10m search    top 25:  +47.8R (stressed  +40.9R), drawdown  1.4R, positive in 100.0% of resamples, 100% of members positive, 4236 trades in all
+limit  10m untouched top  5:   -3.7R (stressed   -6.9R), drawdown  5.3R, positive in  18.7% of resamples,  40% of members positive, 728 trades in all
+limit  10m untouched top 10:  +10.0R (stressed   +7.1R), drawdown  3.4R, positive in  90.2% of resamples,  70% of members positive, 1222 trades in all
+limit  10m untouched top 25:  +16.4R (stressed  +11.8R), drawdown  3.0R, positive in  99.1% of resamples,  76% of members positive, 3513 trades in all
+limit  10m fresh     top  5:   +1.3R (stressed   +1.1R), drawdown  1.0R,  80% of members positive, 46 trades in all
+limit  10m fresh     top 10:   +1.5R (stressed   +1.3R), drawdown  0.8R,  80% of members positive, 76 trades in all
+limit  10m fresh     top 25:   +0.0R (stressed   -0.3R), drawdown  1.0R,  52% of members positive, 228 trades in all
