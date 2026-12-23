@@ -63,3 +63,13 @@ N6 The learning filter, M5 to H1, one position at a time per chart. Bitcoin and 
    with its interval.
 T  The exit of N4 inside the minute: every Bitcoin signal of March 2023, 2024, 2025 and 2026 once, with the standard exit and with that exit, on one-second and on one-minute prices.
 K  is also run for BNB, XRP and SOL, the three coins of G1 that the first report left out.
+
+Added after N1 to N5 were read on the new years only (the runs for the used years were going, their H1 results had not been looked at). On the new years the trailing exit of N4 did most on H1, which was not
+planned as a test: Bitcoin and Ethereum 2017 to 2019 from +0.109 to +0.253R, gold 2006 to 2018 from -0.020 to +0.062R. So this is a lead, and it needs its own test.
+P, written down and committed before it was looked at: H1, no target, the stop trailing 1R behind from +1R (the EA can do this with its present inputs), against the settings' own exits on H1.
+   The same 400 settings and costs, one position at a time per setting.
+P1 The later years: Bitcoin and Ethereum 2020 to 15 December 2026, gold 2019 to 11 December 2026.
+P2 Other coins on one-minute prices 2020 to 2026: BNB, XRP, SOL (the coins of G1).
+P3 Eight other markets on one-minute prices from 2010 (silver, WTI oil, EURUSD, GBPUSD, USDJPY, Nasdaq 100, S&P 500, DAX), if the prices can be had. Never used here on H1 or on minutes.
+   Confirmed = the gain over the own exits has its 95% interval above zero and most years are better, in P1 for each of the three markets. A profit = the average trade after costs above zero with its
+   interval. H2 and H4 are shown next to H1 for information only. No other exit, chart or filter will be tried on top.
