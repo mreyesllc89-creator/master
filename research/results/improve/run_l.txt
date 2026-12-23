@@ -1,0 +1,6 @@
+['big_mult', 'hist', 'big_min_bars', 'stoch_req', 'pb_min_bars', 'pb_max_ratio', 'break_ratio', 'max_signals', 'trend_max_bars', 'macd', 'stoch_k', 'stoch_lv', 'htf_step', 'htf_ema', 'buf', 'min_risk', 'tp_mode', 'tp_rr', 'anticip', 'min_rr', 'trail_start', 'trail_dist']
+BTCUSDT htf_step {'0': (-0.009, -0.073), '1': (0.01, -0.053), '2': (0.008, -0.053)}
+BTCUSDT htf_ema {'100': (0.002, -0.06), '20': (0.001, -0.063), '200': (-0.002, -0.065), '50': (0.004, -0.059)}
+BTCUSDT tp_mode {'0': (-0.022, -0.086), '1': (0.015, -0.048)}
+XAUUSD htf_step {'0': (-0.003, -0.142), '1': (0.001, -0.136), '2': (0.009, -0.13)}
+XAUUSD htf_ema {'100': (0.005, -0.133), '20': (-0.004, -0.142), '200': (0.005, -0.135), '50': (0.001, -0.137)}

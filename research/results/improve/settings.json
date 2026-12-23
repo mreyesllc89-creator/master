@@ -1,0 +1,1094 @@
+[
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M2",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 880.575561540732,
+  "above_zero": 0.0,
+  "middle_R_a_year": -76.01345767259583
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M2",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 1186.8044819952775,
+  "above_zero": 0.0,
+  "middle_R_a_year": -74.9527109251949
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M3",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 590.2417001180637,
+  "above_zero": 0.0,
+  "middle_R_a_year": -45.586647009566725
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M3",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 779.4360972550177,
+  "above_zero": 0.005,
+  "middle_R_a_year": -38.6479733962736
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M5",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 372.55284386068473,
+  "above_zero": 0.005,
+  "middle_R_a_year": -26.32110314340095
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M5",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 482.21983913813455,
+  "above_zero": 0.015,
+  "middle_R_a_year": -21.317835774767286
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M10",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 205.15018742621012,
+  "above_zero": 0.14,
+  "middle_R_a_year": -7.171885882673759
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M10",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 260.2115171192444,
+  "above_zero": 0.2725,
+  "middle_R_a_year": -4.5190324373988
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M15",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 129.6526099468713,
+  "above_zero": 0.055,
+  "middle_R_a_year": -6.635030514731688
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M15",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 164.00134666469893,
+  "above_zero": 0.1525,
+  "middle_R_a_year": -4.8697725315229725
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M30",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 66.28726903778039,
+  "above_zero": 0.2975,
+  "middle_R_a_year": -1.8857690222218608
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M30",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 83.347362012987,
+  "above_zero": 0.3875,
+  "middle_R_a_year": -1.1122363095367966
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "H1",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 34.08173479929162,
+  "above_zero": 0.485,
+  "middle_R_a_year": -0.08666185513345447
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "H1",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 43.32438533057851,
+  "above_zero": 0.5525,
+  "middle_R_a_year": 0.2789017897300645
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M2",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 878.5272291912632,
+  "above_zero": 0.0,
+  "middle_R_a_year": -95.93337995677787
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M2",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 1220.5581242621015,
+  "above_zero": 0.0,
+  "middle_R_a_year": -98.37575898059043
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M3",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 587.9015702479338,
+  "above_zero": 0.0,
+  "middle_R_a_year": -54.804296101146235
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M3",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 797.3122889610389,
+  "above_zero": 0.0,
+  "middle_R_a_year": -46.41004099318907
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M5",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 371.27461260330574,
+  "above_zero": 0.01,
+  "middle_R_a_year": -26.477325224803895
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M5",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 490.72185581463987,
+  "above_zero": 0.0625,
+  "middle_R_a_year": -19.834564031977273
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M10",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 198.09709636953954,
+  "above_zero": 0.0475,
+  "middle_R_a_year": -11.454476760502807
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M10",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 256.9992288961039,
+  "above_zero": 0.4725,
+  "middle_R_a_year": -0.4025126257231677
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M15",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 122.42918388429752,
+  "above_zero": 0.0575,
+  "middle_R_a_year": -6.9324101161154905
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M15",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 158.91249852420307,
+  "above_zero": 0.5025,
+  "middle_R_a_year": 0.12999733811992867
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M30",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 62.44574749114522,
+  "above_zero": 0.24,
+  "middle_R_a_year": -2.1285819740424907
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "M30",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 80.17604043683589,
+  "above_zero": 0.64,
+  "middle_R_a_year": 1.54772480710023
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "H1",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 32.37586924439197,
+  "above_zero": 0.2275,
+  "middle_R_a_year": -1.2908889633021634
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2020-01-01",
+   "2026-12-16"
+  ],
+  "chart": "H1",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 40.864949085005904,
+  "above_zero": 0.7825,
+  "middle_R_a_year": 1.84668239627995
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2019-01-01",
+   "2026-12-12"
+  ],
+  "chart": "M2",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 467.0763383011716,
+  "above_zero": 0.0,
+  "middle_R_a_year": -83.20501244721308
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2019-01-01",
+   "2026-12-12"
+  ],
+  "chart": "M2",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 714.5137047725706,
+  "above_zero": 0.0,
+  "middle_R_a_year": -134.67196283937554
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2019-01-01",
+   "2026-12-12"
+  ],
+  "chart": "M3",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 324.89031551516194,
+  "above_zero": 0.0,
+  "middle_R_a_year": -50.2734480233848
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2019-01-01",
+   "2026-12-12"
+  ],
+  "chart": "M3",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 481.5016365868367,
+  "above_zero": 0.0,
+  "middle_R_a_year": -75.7805666363746
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2019-01-01",
+   "2026-12-12"
+  ],
+  "chart": "M5",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 215.2608804272915,
+  "above_zero": 0.0025,
+  "middle_R_a_year": -30.694562032948337
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2019-01-01",
+   "2026-12-12"
+  ],
+  "chart": "M5",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 308.3971131977946,
+  "above_zero": 0.0,
+  "middle_R_a_year": -39.66579222078357
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2019-01-01",
+   "2026-12-12"
+  ],
+  "chart": "M10",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 120.77289541695383,
+  "above_zero": 0.0,
+  "middle_R_a_year": -15.361816478744808
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2019-01-01",
+   "2026-12-12"
+  ],
+  "chart": "M10",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 166.7878506202619,
+  "above_zero": 0.0025,
+  "middle_R_a_year": -15.069091904770044
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2019-01-01",
+   "2026-12-12"
+  ],
+  "chart": "M15",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 76.10969245348036,
+  "above_zero": 0.0075,
+  "middle_R_a_year": -7.094191538404977
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2019-01-01",
+   "2026-12-12"
+  ],
+  "chart": "M15",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 104.16924965541006,
+  "above_zero": 0.0775,
+  "middle_R_a_year": -5.719420387411922
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2019-01-01",
+   "2026-12-12"
+  ],
+  "chart": "M30",
+  "exit": "as it is",
+  "settings": 397,
+  "trades_a_year": 39.65746067595179,
+  "above_zero": 0.12090680100755667,
+  "middle_R_a_year": -2.268650420461846
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2019-01-01",
+   "2026-12-12"
+  ],
+  "chart": "M30",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 53.179934312543075,
+  "above_zero": 0.2925,
+  "middle_R_a_year": -1.4979323391871058
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2019-01-01",
+   "2026-12-12"
+  ],
+  "chart": "H1",
+  "exit": "as it is",
+  "settings": 383,
+  "trades_a_year": 20.739210646119627,
+  "above_zero": 0.4516971279373368,
+  "middle_R_a_year": -0.21727704394867445
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2019-01-01",
+   "2026-12-12"
+  ],
+  "chart": "H1",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 26.781748578566507,
+  "above_zero": 0.625,
+  "middle_R_a_year": 1.30455591376977
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M2",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 930.9346237024222,
+  "above_zero": 0.075,
+  "middle_R_a_year": -46.48452930203043
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M2",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 1215.7369420415225,
+  "above_zero": 0.04,
+  "middle_R_a_year": -65.5970631763886
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M3",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 627.4874935121107,
+  "above_zero": 0.0975,
+  "middle_R_a_year": -27.715139685459157
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M3",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 807.023455882353,
+  "above_zero": 0.11,
+  "middle_R_a_year": -31.960342564998978
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M5",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 393.9012716262976,
+  "above_zero": 0.21,
+  "middle_R_a_year": -13.40713349687772
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M5",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 500.900142733564,
+  "above_zero": 0.3025,
+  "middle_R_a_year": -11.067648488439707
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M10",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 216.99725778546716,
+  "above_zero": 0.3375,
+  "middle_R_a_year": -4.643159940616133
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M10",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 274.39248269896194,
+  "above_zero": 0.415,
+  "middle_R_a_year": -2.2304965287589407
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M15",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 131.2235402249135,
+  "above_zero": 0.395,
+  "middle_R_a_year": -2.484244625707762
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M15",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 166.09396193771627,
+  "above_zero": 0.6825,
+  "middle_R_a_year": 5.861403846562171
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M30",
+  "exit": "as it is",
+  "settings": 393,
+  "trades_a_year": 63.460031520466295,
+  "above_zero": 0.5343511450381679,
+  "middle_R_a_year": 0.6384073413514241
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M30",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 79.66199394463668,
+  "above_zero": 0.88,
+  "middle_R_a_year": 9.088067991587621
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "H1",
+  "exit": "as it is",
+  "settings": 380,
+  "trades_a_year": 33.375375614642145,
+  "above_zero": 0.65,
+  "middle_R_a_year": 1.4618084329569876
+ },
+ {
+  "market": "BTCUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "H1",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 40.172233996539795,
+  "above_zero": 0.8175,
+  "middle_R_a_year": 6.280862915963628
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M2",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 846.9913689446367,
+  "above_zero": 0.0475,
+  "middle_R_a_year": -54.50679673525226
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M2",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 1126.9089424740484,
+  "above_zero": 0.095,
+  "middle_R_a_year": -52.5222735963306
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M3",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 580.1282179930796,
+  "above_zero": 0.0975,
+  "middle_R_a_year": -30.74691127282987
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M3",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 757.3703092560554,
+  "above_zero": 0.29,
+  "middle_R_a_year": -16.126535582105845
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M5",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 377.0311029411765,
+  "above_zero": 0.125,
+  "middle_R_a_year": -14.50647963846013
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M5",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 485.70982915224914,
+  "above_zero": 0.395,
+  "middle_R_a_year": -4.558571349924024
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M10",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 201.81431660899656,
+  "above_zero": 0.2425,
+  "middle_R_a_year": -6.329817972423979
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M10",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 256.76190311418685,
+  "above_zero": 0.71,
+  "middle_R_a_year": 6.096352816744456
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M15",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 121.44457179930795,
+  "above_zero": 0.3025,
+  "middle_R_a_year": -4.464125439024025
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M15",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 154.22123053633217,
+  "above_zero": 0.69,
+  "middle_R_a_year": 5.872561748482147
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M30",
+  "exit": "as it is",
+  "settings": 395,
+  "trades_a_year": 62.370811615785556,
+  "above_zero": 0.38734177215189874,
+  "middle_R_a_year": -1.2838172768695195
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "M30",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 77.65669982698962,
+  "above_zero": 0.7525,
+  "middle_R_a_year": 5.39512853430321
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "H1",
+  "exit": "as it is",
+  "settings": 384,
+  "trades_a_year": 33.111093840109575,
+  "above_zero": 0.8385416666666666,
+  "middle_R_a_year": 3.533650662058605
+ },
+ {
+  "market": "ETHUSDT",
+  "years": [
+   "2017-08-17",
+   "2020-01-01"
+  ],
+  "chart": "H1",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 39.81203935986159,
+  "above_zero": 0.9975,
+  "middle_R_a_year": 13.231401895879122
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2006-03-20",
+   "2019-01-01"
+  ],
+  "chart": "M2",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 493.1868292291221,
+  "above_zero": 0.0,
+  "middle_R_a_year": -96.4625107570496
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2006-03-20",
+   "2019-01-01"
+  ],
+  "chart": "M2",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 737.7187712794433,
+  "above_zero": 0.0,
+  "middle_R_a_year": -129.52854681625377
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2006-03-20",
+   "2019-01-01"
+  ],
+  "chart": "M3",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 336.2384349571734,
+  "above_zero": 0.0,
+  "middle_R_a_year": -56.043969716016846
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2006-03-20",
+   "2019-01-01"
+  ],
+  "chart": "M3",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 487.20361188436834,
+  "above_zero": 0.0,
+  "middle_R_a_year": -74.1610182759227
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2006-03-20",
+   "2019-01-01"
+  ],
+  "chart": "M5",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 220.92228372591006,
+  "above_zero": 0.0,
+  "middle_R_a_year": -32.608370228887075
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2006-03-20",
+   "2019-01-01"
+  ],
+  "chart": "M5",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 309.0885108404711,
+  "above_zero": 0.0,
+  "middle_R_a_year": -39.52180552100916
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2006-03-20",
+   "2019-01-01"
+  ],
+  "chart": "M10",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 129.88939159528908,
+  "above_zero": 0.0075,
+  "middle_R_a_year": -13.072680423766606
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2006-03-20",
+   "2019-01-01"
+  ],
+  "chart": "M10",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 174.66223715203427,
+  "above_zero": 0.0175,
+  "middle_R_a_year": -16.17602518898819
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2006-03-20",
+   "2019-01-01"
+  ],
+  "chart": "M15",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 86.2549215738758,
+  "above_zero": 0.0175,
+  "middle_R_a_year": -6.736720150942863
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2006-03-20",
+   "2019-01-01"
+  ],
+  "chart": "M15",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 114.40028881156316,
+  "above_zero": 0.0675,
+  "middle_R_a_year": -4.97083678043009
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2006-03-20",
+   "2019-01-01"
+  ],
+  "chart": "M30",
+  "exit": "as it is",
+  "settings": 400,
+  "trades_a_year": 43.23910840471092,
+  "above_zero": 0.0875,
+  "middle_R_a_year": -3.044506245177939
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2006-03-20",
+   "2019-01-01"
+  ],
+  "chart": "M30",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 57.46313222698073,
+  "above_zero": 0.335,
+  "middle_R_a_year": -1.0486264361561661
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2006-03-20",
+   "2019-01-01"
+  ],
+  "chart": "H1",
+  "exit": "as it is",
+  "settings": 398,
+  "trades_a_year": 21.419473975875093,
+  "above_zero": 0.3844221105527638,
+  "middle_R_a_year": -0.37288423810248644
+ },
+ {
+  "market": "XAUUSD",
+  "years": [
+   "2006-03-20",
+   "2019-01-01"
+  ],
+  "chart": "H1",
+  "exit": "trailing exit",
+  "settings": 400,
+  "trades_a_year": 28.115646680942184,
+  "above_zero": 0.8975,
+  "middle_R_a_year": 1.6470688651276488
+ }
+]
