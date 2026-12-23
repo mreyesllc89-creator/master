@@ -1,0 +1,243 @@
+//@version=6
+//@strategy_alert_message {"ticker":"{{ticker}}","exchange":"{{exchange}}","interval":"{{interval}}","action":"{{strategy.order.action}}","contracts":"{{strategy.order.contracts}}","price":"{{strategy.order.price}}","id":"{{strategy.order.id}}","comment":"{{strategy.order.comment}}","position":"{{strategy.market_position}}","position_size":"{{strategy.market_position_size}}","prev_position":"{{strategy.prev_market_position}}","prev_position_size":"{{strategy.prev_market_position_size}}","bar_time":"{{time}}","fired":"{{timenow}}","close":"{{close}}"}
+// ============================================================================
+//  HRD GOLD PAPER TEST (locked 2026-12-23)
+// ----------------------------------------------------------------------------
+//  PAPER / DEMO ONLY. Not shown to be profitable: see README.md beside this file.
+//  Spot gold (XAUUSD), standard candles, 2h or 4h chart. Any other chart time stops with an error.
+//
+//  The trading rules are HRD Full Divergence v1.03 with the direction filter, the fresh-break
+//  switch and the hybrid exit off. The settings are fixed below, not inputs, on purpose:
+//  changing one starts a new test.
+//                               2h chart            4h chart
+//    Pivot strength             8                   5
+//    Divergence lookback        60 candles          30 candles
+//    Divergences traded         hidden only         regular only
+//    Stop                       1 %                 1 %
+//    Target                     4 %                 none
+//    Trailing stop              none                starts at +2 %, follows 1 % behind
+//    Time exit                  100 candles         100 candles
+//  Breakouts of the previous day / week / month range trade on both charts.
+//
+//  Orders are sent once per candle, at its close, and fill at the next candle's open.
+//  No trade is opened before "Paper test starts".
+//  To compare it with HRD v1.03, give that script these Properties too: margin 10 % long and short,
+//  commission 0.02 %, initial capital 100,000. TradingView's default margin can refuse orders this size.
+//  R = the planned loss at the 1 % stop. +2R means the trade made twice its planned loss.
+// ============================================================================
+strategy("HRD Gold Paper Test", overlay = true, calc_on_every_tick = false, process_orders_on_close = false, initial_capital = 100000, commission_type = strategy.commission.percent, commission_value = 0.02, margin_long = 10, margin_short = 10, max_lines_count = 500, max_labels_count = 500, max_bars_back = 500)
+
+string GRP = "Paper test"
+int  ptStart  = input.time(timestamp("2026-12-24T00:00:00+00:00"), "Paper test starts", group = GRP, tooltip = "No trade opens before this time. Leave it alone during the test. An earlier date shows past trades, which do not count as paper-test results.")
+bool ptBox    = input.bool(true, "Show the results box", group = GRP)
+bool ptLines  = input.bool(true, "Show divergences and levels", group = GRP)
+
+// ============================ LOCKED SETTINGS ============================
+bool is2h = timeframe.isminutes and timeframe.multiplier == 120
+bool is4h = timeframe.isminutes and timeframe.multiplier == 240
+if barstate.isfirst and not (is2h or is4h)
+    runtime.error("HRD Gold Paper Test: use a 2h or 4h chart.")
+if barstate.isfirst and not chart.is_standard
+    runtime.error("HRD Gold Paper Test: use standard candles, not Heikin Ashi, Renko or similar.")
+
+int   pivotStrength  = is4h ? 5 : 8
+int   maxDivLookback = is4h ? 30 : 60
+bool  useRegular     = is4h
+bool  useHidden      = not is4h
+float slPct          = 1.0
+float tpPct          = is4h ? 0.0 : 4.0
+bool  trailOn        = is4h
+float trailActPct    = 2.0
+float trailOffPct    = 1.0
+int   exitCandles    = 100
+float riskPct        = 1.0
+float minQty         = 0.01
+
+// ============================ ONE CALCULATION PER CANDLE ============================
+varip int lsRunBar = -1
+varip int lsRuns   = 0
+lsRuns   := lsRunBar == bar_index ? lsRuns + 1 : 1
+lsRunBar := bar_index
+if barstate.ishistory and lsRuns > 1
+    runtime.error("HRD Gold Paper Test: a past candle was calculated more than once. In Properties > Script execution untick \"On history bar tick\" and \"On order fill\".")
+bool canOrder = barstate.isconfirmed
+bool canEnter = canOrder and time_close >= ptStart
+
+// ============================ PREVIOUS DAY / WEEK / MONTH ============================
+float pdh = request.security(syminfo.tickerid, "D", high[1], lookahead = barmerge.lookahead_on)
+float pdl = request.security(syminfo.tickerid, "D", low[1],  lookahead = barmerge.lookahead_on)
+float pwh = request.security(syminfo.tickerid, "W", high[1], lookahead = barmerge.lookahead_on)
+float pwl = request.security(syminfo.tickerid, "W", low[1],  lookahead = barmerge.lookahead_on)
+float pmh = request.security(syminfo.tickerid, "M", high[1], lookahead = barmerge.lookahead_on)
+float pml = request.security(syminfo.tickerid, "M", low[1],  lookahead = barmerge.lookahead_on)
+float maxLevel = math.max(pdh, math.max(pwh, pmh))
+float minLevel = math.min(pdl, math.min(pwl, pml))
+plot(ptLines ? maxLevel : na, "Highest previous high", color = color.new(color.lime, 40), style = plot.style_stepline)
+plot(ptLines ? minLevel : na, "Lowest previous low",  color = color.new(color.red, 40),  style = plot.style_stepline)
+
+bool bullBreak = close > maxLevel and close[1] <= maxLevel
+bool bearBreak = close < minLevel and close[1] >= minLevel
+bool longSignal  = bullBreak
+bool shortSignal = bearBreak
+plotshape(ptLines and bullBreak, "Break up",   shape.triangleup,   location.belowbar, color.lime, size = size.small)
+plotshape(ptLines and bearBreak, "Break down", shape.triangledown, location.abovebar, color.red,  size = size.small)
+
+// ============================ OSCILLATOR AND DIVERGENCES ============================
+float rsiVal = ta.rsi(close, 14)
+[macdLine, _, _] = ta.macd(close, 12, 26, 9)
+float stochVal = ta.sma(ta.stoch(close, high, low, 5), 3)
+float osc = rsiVal * 0.4 + macdLine * 0.3 + stochVal * 0.3
+float oscAtPivot = osc[pivotStrength]
+
+float ph = ta.pivothigh(high, pivotStrength, pivotStrength)
+float pl = ta.pivotlow(low, pivotStrength, pivotStrength)
+
+var float prevPlPrice = na
+var float prevPlOsc   = na
+var int   prevPlBar   = na
+var float prevPhPrice = na
+var float prevPhOsc   = na
+var int   prevPhBar   = na
+
+if not na(pl)
+    int plBar = bar_index - pivotStrength
+    if not na(prevPlBar) and plBar - prevPlBar <= maxDivLookback
+        bool reg = useRegular and pl < prevPlPrice and oscAtPivot > prevPlOsc
+        bool hid = useHidden and pl > prevPlPrice and oscAtPivot < prevPlOsc
+        if reg or hid
+            longSignal := true
+            if ptLines
+                line.new(prevPlBar, prevPlPrice, plBar, pl, color = color.lime, width = 2, style = line.style_dotted)
+    prevPlPrice := pl
+    prevPlOsc   := oscAtPivot
+    prevPlBar   := plBar
+
+if not na(ph)
+    int phBar = bar_index - pivotStrength
+    if not na(prevPhBar) and phBar - prevPhBar <= maxDivLookback
+        bool reg = useRegular and ph > prevPhPrice and oscAtPivot < prevPhOsc
+        bool hid = useHidden and ph < prevPhPrice and oscAtPivot > prevPhOsc
+        if reg or hid
+            shortSignal := true
+            if ptLines
+                line.new(prevPhBar, prevPhPrice, phBar, ph, color = color.red, width = 2, style = line.style_dotted)
+    prevPhPrice := ph
+    prevPhOsc   := oscAtPivot
+    prevPhBar   := phBar
+
+// ============================ ORDERS ============================
+// Time exit, exactly as in HRD v1.03: the count starts only when the last candle closed flat, so a
+// trade opened by a reversal keeps the count of the trade before it.
+var int entryBarIndex = na
+if strategy.position_size != 0 and strategy.position_size[1] == 0
+    entryBarIndex := bar_index
+if canOrder and strategy.position_size != 0 and not na(entryBarIndex) and bar_index - entryBarIndex >= exitCandles
+    strategy.close_all(comment = "Time exit")
+    entryBarIndex := na
+
+float stopDist = close * slPct / 100.0
+float qty = math.max(strategy.equity * riskPct / 100.0 / (stopDist * syminfo.pointvalue), minQty)
+float trPts = trailOn ? close * trailActPct / 100.0 / syminfo.mintick : na
+float trOff = trailOn ? math.max(close * trailOffPct / 100.0 / syminfo.mintick, 1.0) : na
+
+// The order comment carries the stop and target, so the alert shows them. Both are measured from the
+// signal candle's close, not from the fill. The words "stop" and "target" are avoided here on purpose:
+// forward_check reads this text as the exit reason when the entry reverses an open trade.
+string buyNote  = "Entry Long, loss exit " + str.tostring(close - stopDist, format.mintick) + (trailOn ? "" : ", profit exit " + str.tostring(close * (1.0 + tpPct / 100.0), format.mintick))
+string sellNote = "Entry Short, loss exit " + str.tostring(close + stopDist, format.mintick) + (trailOn ? "" : ", profit exit " + str.tostring(close * (1.0 - tpPct / 100.0), format.mintick))
+
+if canEnter and longSignal and strategy.position_size <= 0
+    strategy.entry("Long", strategy.long, qty = qty, comment = buyNote)
+    strategy.exit("Long Exit", from_entry = "Long", stop = close - stopDist, limit = tpPct > 0 ? close * (1.0 + tpPct / 100.0) : na, trail_points = trPts, trail_offset = trOff, comment_loss = "Stop Long", comment_profit = "Target Long", comment_trailing = "Trailing stop Long")
+if canEnter and shortSignal and strategy.position_size >= 0
+    strategy.entry("Short", strategy.short, qty = qty, comment = sellNote)
+    strategy.exit("Short Exit", from_entry = "Short", stop = close + stopDist, limit = tpPct > 0 ? close * (1.0 - tpPct / 100.0) : na, trail_points = trPts, trail_offset = trOff, comment_loss = "Stop Short", comment_profit = "Target Short", comment_trailing = "Trailing stop Short")
+
+// ============================ PAPER-TEST SCORE ============================
+// Rules written down before the test. Checks at 10, 20, 30, 40 and 60 closed trades, per chart.
+f_stopLine(int n) =>
+    switch n
+        10 => is4h ? -4.7 : -5.9
+        20 => is4h ? -4.5 : -6.0
+        30 => is4h ? -3.5 : -5.0
+        40 => is4h ? -1.7 : -2.7
+        => float(na)
+float passLine = is4h ? 23.0 : 29.9
+
+var int   seen   = 0
+var int   nLong  = 0
+var int   nShort = 0
+var float rLong  = 0.0
+var float rShort = 0.0
+var float grossWin  = 0.0
+var float grossLoss = 0.0
+var float peakR  = 0.0
+var float maxDdR = 0.0
+var int   stoppedAt = na
+var float finalR     = na
+var float finalLongR = na
+
+while seen < strategy.closedtrades
+    float posSize = strategy.closedtrades.size(seen)
+    float risk = math.abs(posSize) * strategy.closedtrades.entry_price(seen) * slPct / 100.0 * syminfo.pointvalue
+    float r    = risk > 0 ? strategy.closedtrades.profit(seen) / risk : 0.0
+    if posSize > 0
+        nLong += 1
+        rLong += r
+    else
+        nShort += 1
+        rShort += r
+    if r > 0
+        grossWin += r
+    else
+        grossLoss -= r
+    seen += 1
+    float total = rLong + rShort
+    peakR  := math.max(peakR, total)
+    maxDdR := math.max(maxDdR, peakR - total)
+    float lineR = f_stopLine(seen)
+    if na(stoppedAt) and not na(lineR) and total < lineR
+        stoppedAt := seen
+    if seen == 60
+        finalR     := total
+        finalLongR := rLong
+
+string status = not na(stoppedAt) ? "STOP: below the line at " + str.tostring(stoppedAt) + " trades" : na(finalR) ? "Too early to judge" : finalR < passLine ? "NOT PROVEN" : finalLongR <= 0 ? "SHORTS ONLY: not proven" : "PASSED: review before any money"
+int nextCheck = seen < 10 ? 10 : seen < 20 ? 20 : seen < 30 ? 30 : seen < 40 ? 40 : 60
+string nextText = seen >= 60 ? "done" : str.tostring(nextCheck) + " trades, " + (nextCheck == 60 ? "pass at " + str.tostring(passLine, "0.0") + "R or more" : "stop below " + str.tostring(f_stopLine(nextCheck), "0.0") + "R")
+
+f_row(table t, int row, string a, string b, color c) =>
+    table.cell(t, 0, row, a, text_color = color.white, text_halign = text.align_left, text_size = size.small)
+    table.cell(t, 1, row, b, text_color = c, text_halign = text.align_right, text_size = size.small)
+f_r(float x) => str.tostring(x, "0.0") + "R"
+f_col(float x) => x > 0 ? color.lime : x < 0 ? color.red : color.gray
+
+bool isGold = syminfo.ticker == "XAUUSD" or syminfo.tickerid == "TVC:GOLD"
+var table scoreTbl = table.new(position.top_right, 2, 9, bgcolor = color.new(color.black, 15), border_width = 1)
+if ptBox and (barstate.islast or barstate.islastconfirmedhistory)
+    float total = rLong + rShort
+    f_row(scoreTbl, 0, "HRD gold paper test", is4h ? "4h" : "2h", color.white)
+    f_row(scoreTbl, 1, "Chart", isGold ? "OK" : "NOT SPOT GOLD", isGold ? color.lime : color.red)
+    f_row(scoreTbl, 2, "Closed trades", str.tostring(seen) + " of 60", color.white)
+    f_row(scoreTbl, 3, "Long trades", str.tostring(nLong) + " | " + f_r(rLong), f_col(rLong))
+    f_row(scoreTbl, 4, "Short trades", str.tostring(nShort) + " | " + f_r(rShort), f_col(rShort))
+    f_row(scoreTbl, 5, "Total after commission", f_r(total), f_col(total))
+    f_row(scoreTbl, 6, "Profit factor | worst drop", (grossLoss > 0 ? str.tostring(grossWin / grossLoss, "0.00") : "-") + " | " + f_r(maxDdR), color.white)
+    f_row(scoreTbl, 7, "Next check", nextText, color.white)
+    f_row(scoreTbl, 8, "Status", status, not na(stoppedAt) ? color.red : color.yellow)
+
+// ============================ DATA WINDOW (read by lookahead_check and forward_check) ============================
+float lsEntryPx = na
+float lsExitPx  = na
+if strategy.opentrades > 0 and strategy.opentrades.entry_bar_index(strategy.opentrades - 1) == bar_index
+    lsEntryPx := strategy.opentrades.entry_price(strategy.opentrades - 1)
+else if strategy.closedtrades > 0 and strategy.closedtrades.entry_bar_index(strategy.closedtrades - 1) == bar_index
+    lsEntryPx := strategy.closedtrades.entry_price(strategy.closedtrades - 1)
+if strategy.closedtrades > 0 and strategy.closedtrades.exit_bar_index(strategy.closedtrades - 1) == bar_index
+    lsExitPx := strategy.closedtrades.exit_price(strategy.closedtrades - 1)
+plot(barstate.isrealtime ? 1 : 0, "Guard: calculated live (1 = yes)", display = display.data_window)
+plot(lsRuns, "Guard: calculations of this candle", display = display.data_window)
+plot(lsEntryPx, "Guard: entry price of the last trade opened this candle", display = display.data_window)
+plot(lsExitPx, "Guard: exit price of the last trade closed this candle", display = display.data_window)
+plot(strategy.position_size, "Guard: position size", display = display.data_window)
+plot(strategy.equity, "Guard: equity", display = display.data_window)
