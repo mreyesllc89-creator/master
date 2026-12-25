@@ -314,3 +314,51 @@ opposite zone reverses the position: that has no on / off setting.
 Settings > Properties and check that Long leverage and Short leverage both read 500 (0.2% margin). If they
 read 100 (the old 1%), change both to 500. If your TradingView still shows margin in %, both should read
 0.2. Nothing was compiled in TradingView: if it reports an error when you paste a file, send it over.
+
+## Update 4 (2026-12-25): GVLiveV2 entry alert is valid JSON
+
+A fix to the webhook text of GVLiveV2 Pre-Candle, in 11 files: the original you pasted
+([GVLiveV2_Polymarket_PreCandle_Strategy.pine](GVLiveV2_Polymarket_PreCandle_Strategy.pine)), the
+direction filter version
+([GVLiveV2_Polymarket_PreCandle_Strategy_FGF.pine](GVLiveV2_Polymarket_PreCandle_Strategy_FGF.pine))
+and its 9 files in [GVLiveV2_by_timeframe/](GVLiveV2_by_timeframe/). Only one alert's text changes.
+
+**What was wrong.** With "Collect Entry Training Data" and "Include Training Data In Entry Alerts"
+both on (the default), the entry alert carries a `"training"` object. Its text ended in `}}}}` where
+the JSON needs `}}}`: `f_training_json` closed `"context"`, `"training"` and the whole message, and
+`f_alert_message` then closed the message a second time. A strict reader such as Python's
+`json.loads` rejects that text ("Extra data").
+
+**The fix.** `f_training_json` now closes only `"context"` and `"training"`; `f_alert_message` closes
+the message, as it always did. One closing brace less, nothing else.
+
+**What does not change.** Exit and close alerts, and entry alerts with the training data off, are the
+same text as before. Orders, fills, the backtest, plots, inputs and the results pages are unchanged,
+with Inverted direction off or on.
+
+**If your alert receiver works around the brace** (it removes the last `}` or reads the text
+leniently), make it stop before you load Update 4, or it will now cut a brace the JSON needs.
+
+**What was checked.** The alert text was rebuilt offline from each file's Pine code, for every alert
+call (22 in each direction filter file, 20 in the original), with the training data on and off and
+Inverted direction on and off. Every entry alert with training data failed `json.loads` before and
+parses now, and is the old text with one brace less; every other alert is the same text, character
+for character. Nothing was compiled in TradingView: if it reports an error when you paste a file,
+send it over.
+
+**Telling the versions apart.** Number 4 because 3 is taken by the Fresh_Breaks fresh-break switch;
+these files do not have Update 3.
+
+| Files | Title before | Title now |
+|---|---|---|
+| The direction filter version and the 9 files in [GVLiveV2_by_timeframe/](GVLiveV2_by_timeframe/) | `[Update 2.1]`, short title ending in `U2.1` | `[Update 4]`, short title ending in `U4` |
+| The original, [GVLiveV2_Polymarket_PreCandle_Strategy.pine](GVLiveV2_Polymarket_PreCandle_Strategy.pine) | `[Update 2]` | `[Update 4]`; its short title `GVLiveV2 Poly PreArm` has no number and stays as it is |
+
+**Not changed: the GVLiveV2 files in Fresh_Breaks.** The 10 files
+`Fresh_Breaks/GVLiveV2_Polymarket_PreCandle_Strategy_FGF_Fresh.pine` and
+`Fresh_Breaks/GVLiveV2_by_timeframe/*_Fresh.pine` build the same alert and still end it with the extra
+brace. They stay at `[Update 3.1]`.
+
+**After updating in TradingView:** paste the new code over the old code in the same saved script;
+no input was added, moved or changed. Alerts keep running the version they were created with, so
+delete and create again the alerts of the script, while it has no open trade.
