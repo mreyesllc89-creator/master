@@ -11,7 +11,8 @@ Gold, 4-hour chart, the compiled indicator `FlashGold_Direction_Filter_v1_2.ex5`
   the candle before), enter at the first price of the next candle.
 - **Stop:** 3 × ATR(14) of the signal candle. **Target:** twice the stop distance (6 ATR).
 - **Time exit:** after 100 candles. **One trade at a time:** a zone start is skipped if a trade was open
-  when its candle closed.
+  when its candle closed. A zone in the opposite direction does not close the trade. The TradingView strategy
+  `FlashGold_Direction_Strategy.pine` always closes it, so its results are not comparable with these.
 - **Size:** 0.5 % of the account risked per trade.
 
 The test ran in the real MetaTrader 5 Strategy Tester (build 6416, "1 minute OHLC" price model,
@@ -40,7 +41,7 @@ Both cost figures are assumptions, not a broker's rates.
 **The last 2024 trade was cut off.** It was still open at +0.83R when the 2024 data ended. In the simulation from
 another session (see "What was checked"), whose data runs on into 2025, the same trade closed at +0.07R, both
 before swap. With that ending 2024 would be about +2.65 % and the average over both years about +0.24R. Both
-default-input runs also ended with an open trade: −0.56R in 2024 and +1.06R in 2026.
+default-input runs also ended with an open trade: −0.58R in 2024 and +1.03R in 2026 (before commission and swap).
 
 All figures are from version 4 of the test tool, the one in this folder. Version 1 entered one zone start it
 should have skipped: on 15 June 2026 a stop and a new entry fell on the same first price of the week. With that
@@ -50,7 +51,8 @@ starts only in the Strategy Tester. Version 4 waits when a broker's trading open
 and warns when a result is not complete. All six runs came out identical in versions 2, 3 and 4.
 
 The wait matters. On a copy of the gold symbol whose trading opens one minute after the first price, version 3 had
-12 orders refused, kept only 28 of the 43 trades and showed +17.1R instead of +11.3R. Version 4 keeps all 43 (+11.4R).
+14 orders refused (12 entries and 2 time exits), kept only 28 of the 43 trades and showed +17.1R instead of +11.3R.
+Version 4 keeps all 43 (+11.4R).
 
 The tool cannot see a zone that starts on the last candle before the test window. That happened once in each
 default-input run. In a checker's simulation that takes those two trades, the default inputs end at −1.18 % (2024)
@@ -61,11 +63,15 @@ and −2.24 % (2026) after commission. The switch-off runs have no such case.
 - **No proof of an edge.** 43 trades are too few. The average of +0.26R has a 95 % range of about
   −0.14R to +0.67R, so it cannot be told apart from zero. Fewer than half the trades won (21 of 43) and
   the middle trade was a loss (−0.31R): 14 targets of about +2R against 21 stops.
-- **Not a test on unseen data.** The combination came out of earlier simulations on gold from 2023 to
-  2026, which contain both windows. These runs show that MetaTrader reproduces the logic on that
-  history. They do not test it on new prices.
+- **Not a test on unseen data.** The combination was chosen in another session's simulations on years that include
+  both windows. These runs show that MetaTrader reproduces the logic on that history. They do not test it on new
+  prices.
+- **Weaker over a longer history.** That session reports for the same setup over 2004–2026 +0.15R per trade after
+  commission and swap (528 trades): +0.18R in 2004–2011, +0.16R in 2011–2018, +0.03R in 2018–2022 and +0.25R in
+  2023–2026. Buys made +0.27R, sells +0.01R. On the years not used for choosing, the gain is not clearly different
+  from zero. These figures were not checked here.
 - **Two of four years.** 2023 and 2025 were not run in MetaTrader. In the other session's simulation 2023 (from
-  March) made +7.1R, about as much as 2024, and 2025 only +1.3R (before swap). So the one weak year is missing here.
+  March) made about +7R, as much as 2024, and 2025 only +1.3R (before swap). So the one weak year is missing here.
 - **Two one-way markets.** Gold rose 28.6 % in the 2024 window and fell about 27 % in the 2026 window.
   The 29 trades in the direction of the year's move made +13.9R, the 14 against it lost 2.6R.
   Entries at random candles with the same number of buys and sells averaged +0.16R in a checker's
@@ -76,8 +82,8 @@ and −2.24 % (2026) after commission. The switch-off runs have no such case.
   lot. In a checker's simulation, missing any single entry moves the two-year total from +11.3R to
   anywhere between +4.5R and +18.8R. The MetaTrader-ATR rows differ from the main rows almost only
   through that, so neither ATR is "better".
-- **Drawdown.** 2024: the account fell 4.66 % from a peak, more than the year's gain, with 6 losses in a
-  row. 2026: 1.82 %, 3 losses in a row.
+- **Drawdown.** 2024: counting open trades the account fell 4.66 % from a peak (closed trades only: 3.72 %), more
+  than the year's gain, with 6 losses in a row. 2026: 1.82 % (closed trades only: 1.54 %), 3 losses in a row.
 - **Late exits carry half the total.** The 8 trades that ended by the 100-candle limit or by the end of
   the data hold +5.6R of the +11.3R.
 - **Fills are idealised.** The price model fills every stop exactly at its level and has no delay. On
@@ -99,8 +105,9 @@ and −2.24 % (2026) after commission. The switch-off runs have no such case.
   (`backtest_replicas/fgf.py`) on every candle of both years, switch off and on.
 - On an ordinary chart (not the tester) the indicator holds the same values as in the tester on every
   closed candle of both years (`results/plain_chart/`).
-- Every trade was re-derived from the raw ticks by a checker's program written without sight of
-  MetaTrader's trade list; MetaTrader's net profit was reproduced to the cent.
+- All 43 switch-off trades were derived again from the raw ticks by a checker's program written without sight of
+  MetaTrader's trade list: same entries, same kind of exit. A second program that copies MetaTrader's price model
+  reproduced every trade of all six runs and the final balances to the cent.
 - The trades were compared with the simulation from another session: the same setup on 2023–2026 data, 97 trades,
   its own program instead of MetaTrader. 42 of the 43 trades are in both lists: same entry candle, same direction.
   In 40 of them the exit and the result agree as well. The other two are the trade cut off at the end of 2024 and
@@ -136,17 +143,19 @@ and −2.24 % (2026) after commission. The switch-off runs have no such case.
    missing. The indicator file is in the folder `MT5` of the branch `claude/peaceful-ramanujan-3aqz4w`.
 2. Open `FGF_ZoneTester_v4.mq5` in MetaEditor and press Compile (F7).
 3. In the Strategy Tester choose the expert `FGF\FGF_ZoneTester_v4`, your gold symbol, H4 and your dates. Set the
-   deposit to **1,000,000** and the modelling to **1 minute OHLC**, as here, or to "Every tick based on real ticks".
+   deposit to **1,000,000** and the modelling to **1 minute OHLC**, as here. The other tick models were not tried.
    With "Open prices only" MetaTrader stops the test at once, because the indicator needs 1-hour and 2-hour candles.
    The default inputs are the combination above.
 4. After the test, read the Journal tab of the Strategy Tester. A line with **WARNING** means that the result is not
    complete, for example because the deposit is too small or the broker refused an order.
 5. The result files are in `%APPDATA%\MetaQuotes\Terminal\Common\Files` (paste that into the address bar of a Windows
-   folder). Give the input `InpTag` a new name for each test, or the next test replaces the files.
+   folder). Give the input "Tag in the output file names" (`InpTag`) a new name for each test, or the next test
+   replaces the files.
 
-A deposit of 1,000,000 gives the percentages in the table. With MetaTrader's usual 10,000 the 2026 test took no trade
-at all, because even the smallest order (0.01 lot) would have risked more than 0.5 %. The 2024 test skipped 4 zone
-starts and ended at +7.21 % instead of +3.04 %: a better-looking result, but not the result of the setup.
+The percentages in the table belong to a deposit of 1,000,000 and to the price data used here. Your broker's prices
+will give other ones. With MetaTrader's usual 10,000 the 2026 test took no trade at all, because even the smallest
+order (0.01 lot) would have risked more than 0.5 %. The 2024 test skipped 4 zone starts and ended at +7.21 % instead
+of +3.04 %: a better-looking result, but not the result of the setup.
 
 The figures above hold for a gold symbol with a price step of 0.01. With 3 digits or a step of 0.1 the indicator's
 input "Spread pts" means another amount, so its zones and the trades differ. The tool prints a NOTE in that case.

@@ -23,8 +23,8 @@ void OnStart()
    if(!CustomSymbolSetDouble(SymName,SYMBOL_TRADE_CONTRACT_SIZE,100.0)){ ok=false; bad+="SYMBOL_TRADE_CONTRACT_SIZE("+IntegerToString(GetLastError())+") "; ResetLastError(); }
    if(!CustomSymbolSetDouble(SymName,SYMBOL_TRADE_TICK_VALUE,100.0*pt)){ ok=false; bad+="SYMBOL_TRADE_TICK_VALUE("+IntegerToString(GetLastError())+") "; ResetLastError(); }
    if(!CustomSymbolSetDouble(SymName,SYMBOL_VOLUME_STEP,0.01)){ ok=false; bad+="SYMBOL_VOLUME_STEP("+IntegerToString(GetLastError())+") "; ResetLastError(); }
-   if(!CustomSymbolSetDouble(SymName,SYMBOL_VOLUME_MIN,0.01)){ ok=false; bad+="SYMBOL_VOLUME_MIN("+IntegerToString(GetLastError())+") "; ResetLastError(); }
    if(!CustomSymbolSetDouble(SymName,SYMBOL_VOLUME_MAX,500.0)){ ok=false; bad+="SYMBOL_VOLUME_MAX("+IntegerToString(GetLastError())+") "; ResetLastError(); }
+   if(!CustomSymbolSetDouble(SymName,SYMBOL_VOLUME_MIN,0.01)){ ok=false; bad+="SYMBOL_VOLUME_MIN("+IntegerToString(GetLastError())+") "; ResetLastError(); }
    if(!CustomSymbolSetString(SymName,SYMBOL_CURRENCY_BASE,"USD")){ ok=false; bad+="SYMBOL_CURRENCY_BASE("+IntegerToString(GetLastError())+") "; ResetLastError(); }
    if(!CustomSymbolSetString(SymName,SYMBOL_CURRENCY_PROFIT,"USD")){ ok=false; bad+="SYMBOL_CURRENCY_PROFIT("+IntegerToString(GetLastError())+") "; ResetLastError(); }
    if(!CustomSymbolSetString(SymName,SYMBOL_CURRENCY_MARGIN,"USD")){ ok=false; bad+="SYMBOL_CURRENCY_MARGIN("+IntegerToString(GetLastError())+") "; ResetLastError(); }
