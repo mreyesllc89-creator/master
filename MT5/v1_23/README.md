@@ -59,11 +59,13 @@ Real MetaTrader 5 (build 6416) under Linux, offline, with real gold prices. Not 
 - **A chart can freeze altogether.** This can happen when two programs read from the same chart at the same moment, for
   example the indicator and an expert advisor or a trade panel. It was seen in MetaTrader under Linux and is not checked
   on Windows. In a stress test, with a script that read from the chart without a pause, 1.22 froze the chart in 3 of 3
-  tries within 8 seconds, 1.23 in none of 6 tries of 45 seconds. 1.23 reads from the chart about 14 times a minute (26
-  times in a busy market, 40 times in the first 20 seconds after loading), 1.22 27 times for every single price. It is
-  not impossible with 1.23, though. If a chart stands still, close it, open a new one and add the indicator again with
-  your settings. A chart template (right-click, Templates, Save Template) brings them back with one click. While a chart
-  does not answer, MetaTrader may write "indicator is too slow" in the Experts tab.
+  tries within 8 seconds, 1.23 in none of 6 tries of 45 seconds. 1.23 reads from the chart about 14 times a minute (up
+  to 30 times in a busy market or while you scroll, 40 times in the first 20 seconds after loading), 1.22 27 times for
+  every single price. (Only if the indicator's timer stops and no prices come in does 1.23 read three times for every
+  movement of the chart; this was seen in the simulation only.) A freeze is not impossible with 1.23, though. If a chart
+  stands still, close it, open a new one and add the indicator again with your settings. A chart template (right-click,
+  Templates, Save Template) brings them back with one click. While a chart does not answer, MetaTrader may write
+  "indicator is too slow" in the Experts tab.
 - **Expert advisors** (robots) that load the indicator by its plain file name need no change. But MetaTrader looks for the
   file beside the robot first, then directly in `MQL5\Indicators`, and not in subfolders. Replace the copy there, too.
   Otherwise the robot goes on with the old version. One example is the robot `XAUUSD_M1_LiquidityZeroCross_Bearish_FGF` of
@@ -102,4 +104,5 @@ Real MetaTrader 5 (build 6416) under Linux, offline, with real gold prices. Not 
 
 - `tests/results/`: the raw output of the tests.
 - `tests/tools/`: the test scripts for MetaTrader. None of them trades.
-- `tests/simulation/`: 1.22 and 1.23 side by side in a simulated terminal.
+- `tests/simulation/`: 1.22 and 1.23 side by side in a simulated terminal. `more/` holds the programs of the independent
+  reviewers.

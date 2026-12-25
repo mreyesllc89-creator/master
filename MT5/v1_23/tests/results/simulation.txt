@@ -1,4 +1,4 @@
-1.22 and 1.23 side by side in a simulated terminal, with real gold prices (simulation/). "look" = the whole picture and all buffers compared after one price.
+1.22 and 1.23 side by side in a simulated terminal, with real gold prices (simulation/, simulation/more/). "look" = the whole picture and all buffers compared after one price.
 "copy" is 1.23, "original" is 1.22.
 
 === questions to the chart per price
@@ -61,6 +61,24 @@ chart 240 min, against=1: 1478 candles, shaded stretches in all 732, signals 910
   every 36.0 s: 18.8 / random 36.0 s: 19.3
   every 40.0 s: 18.3 / random 40.0 s: 18.3
   most: 25.9 a minute with an event every 0.5 s
+
+=== a healthy chart is scrolled for 30 seconds, a chart event every 0.05 s, with and without timer events and prices
+1.23: scrolled for 30 s (600 chart events), timer events yes, prices yes
+      30 seconds: 14 questions in 30 s (28.0 a minute), 0 without an answer, 0 s = 0 % of the time spent waiting; ChartGetInteger 10 ChartWindowFind 1 ObjectGetString 1 ObjectsTotal 2
+1.23: scrolled for 30 s (600 chart events), timer events none, prices yes
+      30 seconds: 15 questions in 30 s (30.0 a minute), 0 without an answer, 0 s = 0 % of the time spent waiting; ChartGetInteger 11 ChartWindowFind 1 ObjectGetString 1 ObjectsTotal 2
+1.23: scrolled for 30 s (600 chart events), timer events yes, prices none
+      30 seconds: 14 questions in 30 s (28.0 a minute), 0 without an answer, 0 s = 0 % of the time spent waiting; ChartGetInteger 10 ChartWindowFind 1 ObjectGetString 1 ObjectsTotal 2
+1.23: scrolled for 30 s (600 chart events), timer events none, prices none
+      30 seconds: 1807 questions in 30 s (3614.0 a minute), 0 without an answer, 0 s = 0 % of the time spent waiting; ChartGetInteger 1801 ChartWindowFind 2 ObjectGetString 2 ObjectsTotal 2
+1.22: scrolled for 30 s (600 chart events), timer events yes, prices yes
+      30 seconds: 97231 questions in 30 s (194462.0 a minute), 0 without an answer, 0 s = 0 % of the time spent waiting; ChartGetInteger 10797 ChartIndicatorName 3628 ChartIndicatorsTotal 3628 ObjectFind 79178
+1.22: scrolled for 30 s (600 chart events), timer events none, prices yes
+      30 seconds: 97173 questions in 30 s (194346.0 a minute), 0 without an answer, 0 s = 0 % of the time spent waiting; ChartGetInteger 10797 ChartIndicatorName 3599 ChartIndicatorsTotal 3599 ObjectFind 79178
+1.22: scrolled for 30 s (600 chart events), timer events yes, prices none
+      30 seconds: 16258 questions in 30 s (32516.0 a minute), 0 without an answer, 0 s = 0 % of the time spent waiting; ChartGetInteger 1800 ChartIndicatorName 629 ChartIndicatorsTotal 629 ObjectFind 13200
+1.22: scrolled for 30 s (600 chart events), timer events none, prices none
+      30 seconds: 16200 questions in 30 s (32400.0 a minute), 0 without an answer, 0 s = 0 % of the time spent waiting; ChartGetInteger 1800 ChartIndicatorName 600 ChartIndicatorsTotal 600 ObjectFind 13200
 
 === 40 random set-ups
 40 random set-ups (more signals than slots: 16, more stretches than slots: 7, several signals inside one chart candle: 22, with "x FGF end" marks: 26)
