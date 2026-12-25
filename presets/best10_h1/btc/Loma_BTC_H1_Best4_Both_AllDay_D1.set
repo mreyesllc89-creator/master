@@ -1,0 +1,78 @@
+; XAUUSD_Loma_TrendPullback v1.35 preset for BTCUSD only: DO NOT LOAD ON GOLD. Chart: H1 (1 hour).
+; Best ten, Bitcoin no. 4 of 5: MACD 8/17; big hump 3x the median of 20, at least 12 bars, Stochastic 10 at 15/85; pullback at least 1 bar and less than 0.8x the big hump (TrendBreakRatio: there the EA ends the trend, so PullbackMaxRatio 1.5 is never reached); only in the direction of the D1 EMA 100.
+; Exit: no profit target (TP_RR 20 is far out of reach on purpose). Once a trade is 1R ahead, the stop follows 1R behind the best price. R = the amount risked.
+; Picked from 1,600 random settings on August 2017 to December 2025 only. The figures below are for 2026, which played no part in this pick. The 1-hour chart and the exit come from earlier tests that included 2026.
+; TEST 1 Jan to 16 Dec 2026 (one-minute prices, costs included): 41 trades, +8.8R, profit factor 1.43. The five Bitcoin presets together: 147 trades, +47.4R, profit factor 1.69 (1.64 on one-second prices). All 1,600 settings: average +0.13R a trade, profit factor 1.25.
+; WARNING: the profit of the five came from trades opened on a Saturday or Sunday (46 trades, +46.3R, profit factor 3.99). Trades opened on weekdays: 101 trades, +1.1R, profit factor 1.02. Check that your broker quotes BTCUSD on weekends.
+; One year is not proof, and this preset has never run in MetaTrader: Strategy Tester and demo account only. Read START_HERE.md first.
+; Costs in the test: 0.0286% of the price for spread and commission together (12 to 28 USD per Bitcoin in 2026) and 20% a year overnight.
+; Distances in points follow the price (ScaleWithPrice, ReferencePrice 100000). No trading hours, no weekend, end-of-day or time close, news filter off: as tested.
+; Set CommissionPerLot to your round-trip commission per lot in the account's currency. RiskPercent=0.5 is per trade; several of the ten can be open at once.
+MagicNumber=26122504
+TradeComment=LOMA_H1_B4
+TradeDirection=0
+AutoScalePoints=true
+VerboseLog=true
+ShowLevels=true
+ShowStatusPanel=true
+MarkSignals=true
+ShowHumpLabels=true
+TriggerTimeframe=16385
+MACD_Fast=8
+MACD_Slow=17
+MACD_Signal=9
+Stoch_K=10
+Stoch_Slowing=1
+Stoch_D=7
+HumpWarmupBars=3000
+BigHumpHistory=20
+BigHumpMultiplier=3.0
+BigHumpMinBars=12
+RequireStochLevel=true
+StochLow=15.0
+StochHigh=85.0
+TrendBreakRatio=0.8
+MaxSignalsPerBigHump=99
+TrendMaxBars=120
+PullbackMinBars=1
+PullbackMaxRatio=1.5
+SkipBigPullback=true
+SL_Buffer_Points=18276
+TP_Mode=1
+TP_Anticipation=0.10
+TP_RR=20.0
+MinRewardRisk=1.0
+MinSL_Points=18276
+MaxSL_Points=490000
+ScaleWithPrice=true
+ReferencePrice=100000.0
+UseHTFFilter=true
+HTF_Timeframe=16408
+HTF_EMA_Period=100
+UseStochTurnFilter=false
+StochTurnBars=5
+StochTurnHigh=80.0
+StochTurnLow=20.0
+RiskPercent=0.5
+MaxLotSize=0.0
+SkipIfBelowMinLot=true
+CommissionPerLot=0.0
+MaxSpread_Points=3000
+MaxSlippage_Points=1000
+MaxEntryDelaySeconds=0
+TrailStartR=1.0
+TrailDistanceR=1.0
+TrailStep_Points=200
+TrailMode=0
+TrailParam=0
+UseTradingHours=false
+TradingHoursStart=07:00
+TradingHoursEnd=20:00
+CloseBeforeWeekend=false
+WeekendCloseTime=23:00
+UseNewsFilter=false
+NewsCurrency=USD
+NewsWindowMinutes=30
+MaxHoldMinutes=0
+CloseAtEndOfDay=false
+EndOfDayTime=22:00

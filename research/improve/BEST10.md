@@ -79,3 +79,121 @@ Every input: `../results/best10/picks.json`.
   changes the picture, both are reported.
 - **How new 2026 is.** New for the choice of these ten. Not new for the chart and the exit: the average of this pool in 2026 was already known (+0.120R on Bitcoin, 0.000R on gold, `REPEAT.md`), and it was part of the
   years that led to H1 and the exit.
+
+## 5. Result: 2026
+
+**By the words of section 4 Bitcoin held up. Gold stands right at the mark: it held up in the main test (PF 1.32) and made a small profit on real ticks (1.28). Neither result is safe.** January and November made
++65.1R of the +64.6R; the other ten months together made -0.5R. Gold's profit is one single move, and 86% of Bitcoin's comes from three moves that began on a weekend.
+
+![The five presets of each market in 2026](../results/best10/best10_2026.png)
+
+| The five together | Trades | Average | Total | PF | Won | 95% margin of the average | Largest drop, closed trades | All 1,600 settings in the same months |
+|---|---|---|---|---|---|---|---|---|
+| Bitcoin, 1 January to 16 December | 147 | +0.323R | +47.4R | 1.69 | 54% | -0.11R to +0.76R | 13.7R | +0.129R, PF 1.25, 78% of the settings above zero |
+| Gold, 2 January to 11 December | 100 | +0.171R | +17.1R | 1.32 | 45% | -0.42R to +1.05R | 17.0R | -0.024R, PF 0.96, 46% of the settings above zero |
+
+No trade was still open at the end and none reached the 20R target. Each preset on its own has 16 to 41 trades, far too few to rank them:
+
+| | Trades | Average | Total | PF | Won | Largest drop, closed trades | Better than |
+|---|---|---|---|---|---|---|---|
+| Bitcoin 1 | 24 | +0.690R | +16.5R | 3.01 | 67% | 3.0R | 99% of the 1,600 |
+| Bitcoin 2 | 21 | +0.538R | +11.3R | 2.10 | 52% | 4.1R | 96% of the 1,600 |
+| Bitcoin 3 | 36 | +0.028R | +1.0R | 1.05 | 44% | 6.4R | 28% of the 1,600 |
+| Bitcoin 4 | 41 | +0.215R | +8.8R | 1.43 | 51% | 6.4R | 69% of the 1,600 |
+| Bitcoin 5 | 25 | +0.390R | +9.8R | 1.94 | 60% | 3.1R | 90% of the 1,600 |
+| Gold 1 | 18 | +0.553R | +10.0R | 2.41 | 56% | 3.7R | 99% of the 1,600 |
+| Gold 2 | 17 | -0.277R | -4.7R | 0.61 | 29% | 11.5R | 12% of the 1,600 |
+| Gold 3 | 28 | +0.067R | +1.9R | 1.12 | 43% | 6.6R | 66% of the 1,600 |
+| Gold 4 | 21 | +0.163R | +3.4R | 1.28 | 43% | 5.1R | 82% of the 1,600 |
+| Gold 5 | 16 | +0.413R | +6.6R | 2.08 | 56% | 2.0R | 97% of the 1,600 |
+
+The five together by the month in which the trade was opened, in R:
+
+| | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Bitcoin | +6.7 | +1.0 | +5.3 | -9.3 | +16.4 | +2.9 | -4.8 | -2.1 | +4.7 | -3.9 | +31.1 | -0.5 |
+| Gold | +32.3 | +1.8 | -2.3 | -1.4 | -11.2 | +1.6 | +6.0 | +5.7 | -9.5 | +1.3 | -5.1 | -2.0 |
+
+### What stands behind it
+
+- **Gold's profit is one move.** All five bought in the night to 19 January at 4,674 to 4,676 USD, rode the rise to 5,602 and were stopped out on 29 January: +27.8R. The rest of the year: 95 trades, -10.7R, PF 0.80.
+- **Bitcoin's profit is weekend trades, most of it three moves.** Opened on a Saturday or Sunday: 46 trades, +46.3R, PF 3.99. Opened on a weekday: 101 trades, +1.1R, PF 1.02. Three moves (sells from 30 May, buys from 20 September, sells from
+  7 November; 12 trades, all opened on a weekend) made +40.6R. Without them the year gives 135 trades, +6.8R, PF 1.10. Before 2026 weekends were no better (all settings: -0.005R a trade on weekends, +0.094R on weekdays), so this
+  looks like luck. With a broker that quotes no Bitcoin on weekends the same five make: 103 trades, -1.9R, PF 0.97.
+- **Direction.** Bitcoin fell from 87,800 to 44,306 USD: sells +50.6R, buys -3.2R. Gold: buys +21.3R, sells -4.2R.
+- **Fewer independent trades than it looks.** The five often hold the same move together. Counting trades of one direction that were open at the same time as one: 80 moves on Bitcoin, 40 of them with a profit, and 44 on gold,
+  20 with a profit.
+- **A few dollars decide a lot.** On finer prices Bitcoin 5 bought on 19 August and was stopped out at +0.7R. With a spread of 30 instead of 20 USD its stop follows a little wider, is just missed, and the same trade makes
+  +10.7R.
+- **Two pullback limits never apply.** The EA ends the trend as soon as the pullback reaches `TrendBreakRatio` times the big hump: 0.8x for Bitcoin 4 and 0.6x for Gold 1. The 1.5x and 0.8x in the table of section 3 are never reached.
+
+### Was it the pick?
+
+Five settings drawn at random (out of those with enough trades) did worse per trade in the same months than these five in 99 of 100 draws, on Bitcoin and on gold; by total R in 91 and 95. The gain over the average
+setting is +0.19R a trade on Bitcoin (95% margin -0.05R to +0.38R) and +0.20R on gold (-0.23R to +0.74R).
+
+Much of that is the luck described above. All five gold settings made the buy of 19 January, against 723 of the 1,600; without it both the five and the average setting lost 0.11R a trade. On Bitcoin without weekend
+prices the five made -0.02R a trade and the average setting +0.03R.
+
+In the years before, picking this way was worth +0.047R a trade and beat the average setting in 12 of 21 market years. Nearly all of that is gold: +0.064R, better in 10 of 15 years. On Bitcoin it was +0.006R, better in 2
+of 6 years and in none since 2022, and the whole profit of the Bitcoin picks in section 2 came in 2020 (327 trades, +80.0R). From 2021 to 2025 they lost 0.024R a trade (857 trades, PF 0.95). So on
+Bitcoin 2026 was an unusually good year for this way of picking. On gold it was a good one too, but 2023 and 2025 were better. On gold the smaller figure is the one to expect, on Bitcoin no gain at all.
+
+The ten are not the first five places of each market. 94 settings on Bitcoin and 80 on gold were passed over because they share more than half of their trades with one already picked. The places of the ten are 1, 24, 32, 67 and 99 of
+1,448 and 1, 30, 32, 42 and 85 of 1,184. The plain first five would have made PF 1.67 and 1.33 in 2026.
+
+Section 2 speaks of six ways to pick. A seventh was looked at before the choice too: a quarter own record, three quarters similar settings. It did about as well as the one used (best 2%, 5% and 10%: +0.058R, +0.056R
+and +0.050R).
+
+### Finer prices, and a second price source
+
+| The five together | Prices and costs | Trades | Average | Total | PF |
+|---|---|---|---|---|---|
+| Bitcoin | **main test:** one minute, Binance spot, costs of section 1 | 147 | +0.323R | +47.4R | 1.69 |
+| Bitcoin | one second, Binance spot, 20 USD spread | 147 | +0.305R | +44.8R | 1.64 |
+| Bitcoin | one second, Binance spot, 30 USD spread | 147 | +0.356R | +52.3R | 1.74 |
+| Bitcoin | one minute, Binance futures, costs of section 1 | 153 | +0.276R | +42.2R | 1.61 |
+| Gold | **main test:** one minute, OANDA, costs of section 1 | 100 | +0.171R | +17.1R | 1.32 |
+| Gold | ticks, Dukascopy, VT Markets' costs (0.15 USD spread and 0.60 USD commission per ounce) | 100 | +0.152R | +15.2R | 1.28 |
+| Gold | one minute, Dukascopy, costs of section 1 | 104 | +0.138R | +14.3R | 1.26 |
+
+**Bitcoin stays about the same. Gold falls just under 1.3.** The two gold sources are usually less than 0.20 USD apart, and that is enough to change some signals: 91 of the 100 trades of the main test are there again on the ticks, 9 are only in the main test (-3.7R)
+and 9 only on the ticks (-4.7R). Another broker's prices will change some trades too.
+
+- The tick replay applies the EA's spread limit (0.60 USD on gold, checked at the first tick of the hour); the one-minute test does not. It stopped four of the listed gold trades, all opened between 01:00 and 03:00 server time: Gold 3 on
+  17, 23 and 28 September and Gold 5 on 1 July, together -0.4R.
+- The gold replay runs to 15 December, four days longer than the one-minute prices (two more trades).
+- On 25 December Dukascopy's server gave out only part of the ticks of January to March. These three months come from a public copy (`CarlosSilva1/xauusd-ticks` on Hugging Face). It is the same tick for tick in all 863 hours, 14.8 million
+  ticks, that could be compared. A first run with those months partly filled from one-minute prices had given PF 1.34.
+- The largest drops are bigger on the finer prices, counted in closed trades: gold 21.1R on the ticks instead of 17.0R, Bitcoin 14.1R on one-second prices (20 USD spread) instead of 13.7R, and all ten together 23.4R instead of 20.6R.
+- The run on Binance's futures was not planned in section 4. It was added afterwards, so that both markets are checked on a second source.
+
+### All ten on one account
+
+247 trades, +64.6R, PF 1.53, up to 8 trades open at once. At 0.5% risk per trade that is about +32% on the starting balance, without compounding.
+
+| Largest drop | Bitcoin | Gold | All ten | All ten at 0.5% risk per trade |
+|---|---|---|---|---|
+| 2026, closed trades | 13.7R | 17.0R | 20.6R | about 10% |
+| 2026, open trades valued every minute | 16.8R | 20.0R | 26.5R (30 March to 21 May) | about 13% |
+| The years they were picked on, closed trades | | | 42.5R (March 2021 to February 2022) | about 21% |
+
+In the years they were picked on there were also moments with all ten open at once.
+
+## 6. What it means
+
+- The ten are worth a run in the Strategy Tester and on a demo account. They are not a proven edge, and nothing here is a reason to trade them live.
+- **They do not pass this repository's own rule** (`AGENTS.md`, section 5), which also asks for at least two unseen years with 50 or more trades and none of those below 1.0. With 2026 added, this way of picking made PF 1.16 on Bitcoin (2020 to
+  2026, losing years 2023 and 2025) and 1.19 on gold (2011 to 2026, losing years 2018 and 2021).
+- They have never run in MetaTrader. Bitcoin's result also needs a broker that quotes Bitcoin on weekends.
+- The ten stay as they are. None is dropped, added or tuned because of 2026. The next fair test is the time after 16 December 2026.
+
+## 7. Files
+
+| What | Where |
+|---|---|
+| The ten presets, their table, a guide and a zip of it all | `../../presets/best10_h1/` |
+| Scripts | `best10.py` (the 1,600 settings, ways to pick, the pick, 2026, what stands behind it, Bitcoin's second source), `best10_ticks.py` (finer prices, gold's second source), `make_best10.py` (presets and zip), `best10_chart.py` (the picture) |
+| Every input of the ten, fixed before 2026 was opened | `../results/best10/picks.json` (commit `5e3b2cf`) |
+| Results of 2026 | `../results/best10/check_*.json`, `facts_2026.json`, `ticks_*.json`, `second_*.json` |
+| Every trade of 2026 | `../results/best10/trades_2026_*.csv` (one minute), `ticks_2026_*.csv` (finer prices) |
