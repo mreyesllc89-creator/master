@@ -99,7 +99,7 @@ FGF inputs:
 - `FGF_CalcTimeframe` is the chart timeframe the indicator runs on. The default is the trigger timeframe.
 - `FGF_Shift` picks the bar to read: 0 is the live permission, 1 is the last closed bar.
 - `FGF_BlockIfUnavailable` blocks trading until the indicator has data.
-- `FGF_PassInputs` sends the `FGF_*` indicator settings below it (filter and parent timeframe, level, window, check mode, band, against, hold, burst, any-combo, zones, alignment) to the indicator. Off by default, which runs the indicator's own defaults.
+- `FGF_PassInputs` sends the `FGF_*` indicator settings below it (filter and parent timeframe, level, window, check mode, band, against, hold, burst, any-combo, zones, alignment) to the indicator. Off by default, which runs the indicator's own defaults. Compile the EA again before you turn this on: copies compiled before the fix of 25 December 2026 sent the values to the wrong inputs, so the indicator refused to start (`FGF inputs: ...` in the log).
 
 **What the FlashGold backtest shows** (Python port of the indicator, audited against its MQL5 core):
 - On the M3/H1 preset, the default filter keeps 28 of 77 trades and raises PF from 2.48 to 3.18, but total profit falls from +20.8R to +8.7R.
