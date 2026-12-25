@@ -1,4 +1,3 @@
 danny_phantom_calibration/results/sweep_*.csv
 __pycache__/
 crypto_lab/data/raw/*_metrics_daily/
-gold_4h_yearly_test/data/
