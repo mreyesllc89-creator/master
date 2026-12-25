@@ -1,11 +1,15 @@
 # Fresh Breaks: every repo strategy with the fresh-break switch
 
-30 new files. The files they were made from are not changed.
+30 new files. Making them did not change the files they were made from.
 
 **Read this first: it is a test filter, not an improvement.** On 34 months of BTC, turning it
 on made the average trade better in 55 of 113 comparisons, about a coin flip. No strategy was
 reliably profitable after fees, with the switch on or off. None of these files has been compiled or
 run in TradingView yet; if one shows an error, send the message.
+
+**Update 3.1 (2026-12-25).** Drawing fix only: the direction filter's level line is now placed by time,
+because the old way could stop the script on a live chart. Titles end in `[Update 3.1]`; trades and
+results are unchanged. See [UPDATES.md](../UPDATES.md).
 
 ## What the switch does
 

@@ -35,7 +35,7 @@ and the gate is cheap compared with finding out with money.
 ## Step 1 - Make the backtest honest
 
 Settings in TradingView, with the Update 2 file of the strategy on the chart
-(the title ends with `[Update 2]`):
+(the title ends with `[Update 2]` or a later number, such as `[Update 2.1]`):
 
 | Where | Setting | Value |
 | --- | --- | --- |
@@ -310,7 +310,7 @@ the closest; if it rejects the alert message, send the message over.
 Copy this into your notes for every strategy and setting; tick as you go.
 
 **Step 1 - honest backtest**
-- [ ] Update 2 file on the chart (title ends with `[Update 2]`); both switches of "Live-safe guard (Update 2)" on
+- [ ] Update 2 file on the chart (title ends with `[Update 2]` or a later number, such as `[Update 2.1]`); both switches of "Live-safe guard (Update 2)" on
 - [ ] Properties > Script execution: only "On bar close" (DannyPhantomFX / GVLiveV2: plus "On order fill"); "On history bar tick" off
 - [ ] Commission = my taker fee per side: ____ % (exchange ____, tier ____)
 - [ ] Slippage = ____ ticks (at least 2 = `--slip-budget-ticks` default)

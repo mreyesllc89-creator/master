@@ -5,7 +5,10 @@ Danny Phantom FX V10.21.1 LiveSafe + the FlashGold Direction Filter + a "fresh b
 | File | What it is |
 |---|---|
 | [Northstar_Fresh_Breaks_v2_TEST.pine](Northstar_Fresh_Breaks_v2_TEST.pine) | **Use this one**, on paper / demo only |
-| [Northstar_Fresh_Breaks_v1.pine](Northstar_Fresh_Breaks_v1.pine) | The original, unchanged. With its default settings it can never open a trade |
+| [Northstar_Fresh_Breaks_v1.pine](Northstar_Fresh_Breaks_v1.pine) | The original. With its default settings it can never open a trade |
+
+Since 2026-12-25 both draw the filter's level line by time, because the old way could stop the script on a live
+chart. The titles now say `[Update 2.1]` (v2) and v1.1 (v1); nothing else changed. See [UPDATES.md](../UPDATES.md).
 
 Neither file was compiled or run in TradingView from here.
 
