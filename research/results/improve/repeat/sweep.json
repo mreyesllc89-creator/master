@@ -1,0 +1,3275 @@
+{
+ "intervals": 1255,
+ "equal_in_all_draws": 0,
+ "depend_on_the_draw": 1255,
+ "change_side": [
+  {
+   "where": "n6/[BTCUSDT, 1]/filter",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.07574540010290615,
+      0.0035438304172173505,
+      0.14893826218702177
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.06634228980722298,
+      0.003247649564337497,
+      0.12725125891864775
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.028100622321648575,
+      -0.05907128569955345,
+      0.1131862381389086
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.040116575837613,
+      -0.03768447007890779,
+      0.12102165424313238
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.05907128569955345
+  },
+  {
+   "where": "filter/[G3 scrambled 3]/skill_after",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.04019634096159401,
+      -0.00984510073569378,
+      0.08794426083648355
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.019973623007715116,
+      -0.0367934001559959,
+      0.08079162513746176
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.08639974813319952,
+      0.026753225507489767,
+      0.14439036384490794
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.0043211058778599085,
+      -0.04742604537479329,
+      0.058268646525070564
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.04742604537479329
+  },
+  {
+   "where": "k_XAUUSD/[XAUUSD, learning filter minus no filter, none]/diff",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.04840013406290869,
+      -0.016436051145474792,
+      0.11512088286745298
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.06262380460357386,
+      -0.00307563421806631,
+      0.12935047830214974
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.06169465777330312,
+      0.006595187357983029,
+      0.11860104505005671
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.024838657889175997,
+      -0.043605795315591035,
+      0.09201889370993326
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.043605795315591035
+  },
+  {
+   "where": "filter/[G3 scrambled 1]/after",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.028267384433734354,
+      -0.08264215056993963,
+      0.022268249143141575
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.000496337627717498,
+      -0.04213483335579017,
+      0.04433104335620692
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.030170184470378475,
+      -0.074919865994571,
+      0.010874246581366178
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.04733902052288409,
+      -0.09486041683963567,
+      -0.001334370893598497
+     ],
+     "side": "below"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.04213483335579017
+  },
+  {
+   "where": "filter/[G3 scrambled 3]/after",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.02071621925443833,
+      -0.06341734417043426,
+      0.019318731704339898
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.03712478389012921,
+      -0.08603264550807008,
+      0.012425668811022797
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.017561481436377136,
+      -0.040722063308085456,
+      0.0714787680891702
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.050615766008296405,
+      -0.09971396571705997,
+      -0.000337350128989431
+     ],
+     "side": "below"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.040722063308085456
+  },
+  {
+   "where": "filter/[G3 scrambled 1]/skill_after",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.03064527228620894,
+      -0.026969216251094476,
+      0.08548325060216087
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.06916113533429331,
+      0.01926936981142138,
+      0.11898836461261583
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.02893133566553245,
+      -0.018591256374601316,
+      0.07286595982133154
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.008504162391562986,
+      -0.03987563564204814,
+      0.05647752048165901
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.03987563564204814
+  },
+  {
+   "where": "filter/[G3 scrambled 2]/before",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.01244768083043523,
+      -0.02695908102849483,
+      0.05160271440489373
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.04038692260958771,
+      -0.0012810819673869298,
+      0.08270665931476683
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.006342371697893635,
+      -0.037603607194013025,
+      0.04886849056438902
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.047882467664553084,
+      0.012199899557805354,
+      0.08363432945496677
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.037603607194013025
+  },
+  {
+   "where": "filter/[G2 random moments]/after",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.010914474961154571,
+      -0.04781391171073456,
+      0.026116296945080317
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.04545744054849718,
+      -0.08010556809118763,
+      -0.009965957622918142
+     ],
+     "side": "below"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.032759159856296,
+      -0.06934628406922971,
+      0.0020614696129432376
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.004302191543892522,
+      -0.045914309463660014,
+      0.037017062565572904
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.037017062565572904
+  },
+  {
+   "where": "filter/[G2 random moments]/skill_before",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.07797992194095307,
+      0.029489794488992985,
+      0.12710858440634007
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.04053519275216384,
+      -0.007322199414370519,
+      0.08516474744136787
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.05695863496725554,
+      0.010379400748898322,
+      0.10187532004485567
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.08827090961042662,
+      0.031535602782337635,
+      0.14445984742780707
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.031535602782337635
+  },
+  {
+   "where": "filter/[G3 scrambled 1]/before",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.050390227117250615,
+      -0.0004830863868682461,
+      0.09847944693019021
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.07116898828423307,
+      0.03141248548668262,
+      0.11143272454796725
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.05155658046450338,
+      0.010586307923962259,
+      0.0904039265375064
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.03452765568246253,
+      -0.007556992681886533,
+      0.0769122370555289
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.03141248548668262
+  },
+  {
+   "where": "filter/[G3 scrambled 3]/before",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.044641506437318616,
+      0.0041341404652177165,
+      0.08317156250728468
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.03167664646031291,
+      -0.016773616799704353,
+      0.08111478258581606
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.08262179783320099,
+      0.030979300618293237,
+      0.13365450170961238
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.037601163766810296,
+      -0.006843851491988495,
+      0.08312881699158417
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.030979300618293237
+  },
+  {
+   "where": "n6/[Bitcoin and Ethereum 2017 to 2019, 1]/filter",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.07976640803849146,
+      0.030442944895313243,
+      0.1289300887239076
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.07502109762917214,
+      0.028079664717367923,
+      0.12074473517732458
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.05658968024915607,
+      0.0017815822316810904,
+      0.11236800749321105
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.05977177283890921,
+      -0.0007893966456307596,
+      0.12387917321532606
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.030442944895313243
+  },
+  {
+   "where": "m_M2/no filter/before",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.07773668932346876,
+      0.004350897854904246,
+      0.15302211661801304
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.0716225000121056,
+      -0.003236914168688315,
+      0.15117558416117702
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.07115813119261263,
+      -0.005380254719893653,
+      0.15169308003917398
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.04509985633301061,
+      -0.02967080657327769,
+      0.11712448908942968
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.02967080657327769
+  },
+  {
+   "where": "k_BTCUSDT_seed4/[BTCUSDT, learning filter, 10]/mean",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.0361612583437592,
+      -0.012029377285890467,
+      0.08406227258512358
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.010090258817191241,
+      -0.02912727532963677,
+      0.05215985094759756
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.05803478138551587,
+      0.010713872949310508,
+      0.10618990046937953
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.02998590556371846,
+      -0.012354139472817537,
+      0.07236708751821783
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.02912727532963677
+  },
+  {
+   "where": "k_XAUUSD/[XAUUSD, plain trend rule minus no filter, 20]/diff",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.013390809198581405,
+      -0.02015211677227779,
+      0.04936445305211541
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.024790964556230116,
+      -0.011533404199905926,
+      0.06292015626963535
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.03604026102881239,
+      0.0014240089261227226,
+      0.07395054050447553
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.00835978850847903,
+      -0.02856390700249147,
+      0.0478812218838066
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.02856390700249147
+  },
+  {
+   "where": "k_SOLUSDT/[SOLUSDT, learning filter, 5]/mean",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.059414127743810954,
+      0.012734465708414138,
+      0.1070075546892037
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.07208445677172029,
+      0.028283365905968035,
+      0.1185194384968845
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.04863086967343486,
+      -0.001668396559630608,
+      0.09750142152468877
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.05984395976341545,
+      0.012129821531327125,
+      0.10723389363198192
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.028283365905968035
+  },
+  {
+   "where": "filter/[G4 seed 2]/after",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.049754221355355684,
+      0.001591241896201477,
+      0.09622393515621455
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.018346868194477235,
+      -0.02763716006607721,
+      0.06334203598568966
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.028777667913317807,
+      -0.01662800159029986,
+      0.07442919481259232
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.02817970005381474,
+      -0.0190911480555415,
+      0.0747521222118187
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.02763716006607721
+  },
+  {
+   "where": "k_XRPUSDT/[XRPUSDT, learning filter, none]/mean",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.07087350110827041,
+      0.020850484243693942,
+      0.12467376068749299
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.09247845330369518,
+      0.027528089055223724,
+      0.1569276589424103
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.07960521179460904,
+      0.024674496543444648,
+      0.13745255693330868
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.0537936273677357,
+      -0.008649043888752955,
+      0.11578610603578492
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.027528089055223724
+  },
+  {
+   "where": "k_SOLUSDT/[SOLUSDT, learning filter minus no filter, none]/diff",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.04005239258685565,
+      -0.007734885565754296,
+      0.08732589545248826
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.05583278035934307,
+      0.003862732882336391,
+      0.1092625093064414
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.028239253496642226,
+      -0.02640907152750351,
+      0.08354662413287714
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.0318921143609415,
+      -0.02327597546395866,
+      0.08557165032443857
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.02640907152750351
+  },
+  {
+   "where": "filter/[G2 random moments]/before",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.06228181364408588,
+      0.02539735110222771,
+      0.09903996972287792
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.029144679272239127,
+      -0.003169713635483343,
+      0.0615009408416872
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.03732158809668839,
+      0.0023341352979503304,
+      0.07206074482765412
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.06465219688518285,
+      0.022747521218995082,
+      0.1057912993647254
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.02539735110222771
+  },
+  {
+   "where": "k_SOLUSDT/[SOLUSDT, learning filter minus no filter, 5]/diff",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.041895783030223996,
+      -0.006765402769556315,
+      0.08914195542173357
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.054045096714413904,
+      0.0041401558965216126,
+      0.10561857217328834
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.0300263259152594,
+      -0.024377590262292234,
+      0.08470478524708736
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.038462331695486796,
+      -0.015401370226059835,
+      0.09034430104316592
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.024377590262292234
+  },
+  {
+   "where": "k_BTCUSDT_seed4/[BTCUSDT, learning filter, 5]/mean",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.049197603584724046,
+      0.0006281324686325708,
+      0.09736124329662493
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.02239386842326636,
+      -0.016163674999343472,
+      0.06363957493491253
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.07095228748279601,
+      0.024225886572300424,
+      0.11975559452547907
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.04095442383112237,
+      -0.0014673666483510234,
+      0.08393371495646099
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.024225886572300424
+  },
+  {
+   "where": "filter/[G5 only signal]/after",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.04554225363486964,
+      -0.08137186794672133,
+      -0.007931250883735709
+     ],
+     "side": "below"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.030663114758357108,
+      -0.0713961122565756,
+      0.010246473030646106
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.036256547339567624,
+      -0.07610617854865688,
+      0.0034009452319818494
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.05730789184424096,
+      -0.09164964690100406,
+      -0.023898075900897996
+     ],
+     "side": "below"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.023898075900897996
+  },
+  {
+   "where": "k_ETHUSDT/[ETHUSDT, learning filter, 5]/mean",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.06132965880725083,
+      0.0237913700779761,
+      0.10200642872368557
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.04800702158641304,
+      0.006506102151266765,
+      0.09223050117236203
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.043283315495556876,
+      0.0031926435842305977,
+      0.08298251521287851
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.037552592817114795,
+      -0.004419608978379383,
+      0.07899523805109611
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.0237913700779761
+  },
+  {
+   "where": "k_BTCUSDT/[BTCUSDT, learning filter, 10]/mean",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.030371610521288672,
+      -0.011394301279850163,
+      0.07179085010810322
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.016253507911073006,
+      -0.023532132856431798,
+      0.055438307791603234
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.032890850647291206,
+      -0.01063134336301174,
+      0.07647619675766586
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.04651694113527275,
+      0.0030713452239130236,
+      0.08915662451255636
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.023532132856431798
+  },
+  {
+   "where": "k_ETHUSDT/[ETHUSDT, learning filter, 10]/mean",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.03994411384707817,
+      0.002652140663770424,
+      0.08081169221016936
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.02678848406014906,
+      -0.015155037045405063,
+      0.07073643164872485
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.01724108150970967,
+      -0.022920256740377183,
+      0.05689917391954423
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.01941338602321646,
+      -0.02319007579321444,
+      0.06108553303673217
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.02319007579321444
+  },
+  {
+   "where": "k_XAUUSD/[XAUUSD, learning filter minus no filter, 5]/diff",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.061650788669377905,
+      -0.0026203830632638408,
+      0.12713811464745156
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.07395866618483658,
+      0.010431123327450437,
+      0.13951946093472745
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.07351382926098521,
+      0.018206617123414773,
+      0.13115605941093156
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.04338021262720669,
+      -0.022959818644221582,
+      0.10995385887842903
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.022959818644221582
+  },
+  {
+   "where": "filter/[G1 ETHUSDT trained on itself]/skill_after",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.07058112909215988,
+      0.02247153531138469,
+      0.12151204511369727
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.056891765670811015,
+      -0.004260084601427864,
+      0.1182479801890905
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.04441161879628552,
+      -0.016301466534555945,
+      0.10793117462396114
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.05719526417053697,
+      0.009038081121522719,
+      0.10713571180017006
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.02247153531138469
+  },
+  {
+   "where": "k_XAUUSD/[XAUUSD, learning filter minus no filter, 10]/diff",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.05652710922429193,
+      -0.008955574419480769,
+      0.12442629280496688
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.07044608673622556,
+      0.005251918949038529,
+      0.13811028921111707
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.06589917544388028,
+      0.010200409455982076,
+      0.12377154734909679
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.043404441698810234,
+      -0.022117311395077888,
+      0.10903192240031924
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.022117311395077888
+  },
+  {
+   "where": "k_SOLUSDT/[SOLUSDT, learning filter minus no filter, 10]/diff",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.04127866740019631,
+      -0.006473414103625102,
+      0.0875742301753158
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.05474527095845523,
+      0.005171589305899975,
+      0.10503335184618043
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.03250193138682256,
+      -0.021815139947512375,
+      0.08549350322910743
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.038329982126223905,
+      -0.015290680905245926,
+      0.089492841246763
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.021815139947512375
+  },
+  {
+   "where": "k_XAUUSD/[XAUUSD, learning filter minus no filter, 20]/diff",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.05431941751908759,
+      -0.009893592339723829,
+      0.12102176566525508
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.06496464463030842,
+      0.0022569749980858823,
+      0.1299938904904644
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.06342393143927429,
+      0.005728540933761565,
+      0.12276448427864001
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.04357722113168411,
+      -0.02162515590300685,
+      0.10716086117275185
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.02162515590300685
+  },
+  {
+   "where": "filter/[G5 only cost]/after",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.024220677406975265,
+      -0.06873233860040281,
+      0.019626681488512855
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.029769794059526216,
+      -0.06921011677745038,
+      0.00950957419730069
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.04018415585511729,
+      -0.08151549976478507,
+      -9.423570248341807e-05
+     ],
+     "side": "below"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.05897497130977667,
+      -0.10113352409076638,
+      -0.016983922680163886
+     ],
+     "side": "below"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.019626681488512855
+  },
+  {
+   "where": "ce_XAUUSD_M30/C/[0.25, 3]/after",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.05433917959450076,
+      -0.12683477499664925,
+      0.019243202219430277
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.07380373337751601,
+      -0.14294403070428646,
+      -0.0029332524830899967
+     ],
+     "side": "below"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.057743782748642884,
+      -0.12804793503582115,
+      0.012849076681522657
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.0641046048169388,
+      -0.1327134536193421,
+      0.00635558392970763
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.019243202219430277
+  },
+  {
+   "where": "filter/[G5 only cost]/before",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.05319714235106571,
+      0.01292925306928588,
+      0.09314039320030225
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.05202312138728324,
+      0.019103531617253203,
+      0.08626567311080861
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.03728531855955678,
+      -0.002219879814486934,
+      0.07575712340627355
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.02220009372071228,
+      -0.017696750388251997,
+      0.06191098543273352
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.019103531617253203
+  },
+  {
+   "where": "k_XAUUSD/[XAUUSD, plain trend rule minus no filter, 5]/diff",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.03014651117127957,
+      0.00016053901610501979,
+      0.06214590186038865
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.037003776419979324,
+      0.0046160892383388255,
+      0.0713045202047878
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.05100994247583234,
+      0.0186506957358846,
+      0.0859250796641863
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.030356055557359787,
+      -0.0011550393258994364,
+      0.06458967091650279
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.0186506957358846
+  },
+  {
+   "where": "k_BTCUSDT_seed3/[BTCUSDT, learning filter, 5]/mean",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.046458493486831336,
+      0.00012704324886049612,
+      0.09255315523961857
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.037776196273292026,
+      -0.003847016376489588,
+      0.07915311495622505
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.0616046719701435,
+      0.018391546671962307,
+      0.10364236612922126
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.054228027294256166,
+      0.012382345982611185,
+      0.0969199172141926
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.018391546671962307
+  },
+  {
+   "where": "k_BTCUSDT_seed3/[BTCUSDT, learning filter, 10]/mean",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.03375120300758962,
+      -0.013472596249593887,
+      0.07980931752556158
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.026288363136212176,
+      -0.01629428025513624,
+      0.07011555743330622
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.04712344673090071,
+      0.004035645642040809,
+      0.08892666344176228
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.03951816577421576,
+      -0.002496806241335231,
+      0.0815928379735835
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.01629428025513624
+  },
+  {
+   "where": "ab/[XAUUSD H4]/after",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.1349158927433712,
+      -0.00015336431655232314,
+      0.27070112582026623
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.12879966042079166,
+      -0.009346937831934231,
+      0.26810496395418093
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.1259968217757977,
+      0.0008712809429183401,
+      0.2538912471390004
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.11672647520917097,
+      -0.015739610655516708,
+      0.2455044992352091
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.015739610655516708
+  },
+  {
+   "where": "ce_XAUUSD_M30/C/[0.5, 3]/after",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.10150492197094156,
+      -0.21769277733637618,
+      0.013288315757715462
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.11169285139052787,
+      -0.22245557289326282,
+      -0.0005998294427871893
+     ],
+     "side": "below"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.09783549396843685,
+      -0.21077032056712844,
+      0.015192319889669922
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.10484583827436582,
+      -0.21678872437972793,
+      0.009148173052232488
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.015192319889669922
+  },
+  {
+   "where": "k_BTCUSDT/[BTCUSDT, learning filter, 5]/mean",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.04463850841738644,
+      0.0025686099116573186,
+      0.08605480059660739
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.030096201893846587,
+      -0.009342319379315291,
+      0.06826545882192443
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.044117857470405246,
+      -0.0003683788213323282,
+      0.08779578443126293
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.05957531412951375,
+      0.015079016936922313,
+      0.10250266165933551
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.015079016936922313
+  },
+  {
+   "where": "filter/[G1 XRPUSDT trained on itself]/before",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.06340203856282871,
+      0.014987731346425325,
+      0.11126519321688373
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.05421990569065721,
+      0.002245616991380363,
+      0.10352839103502465
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.05636568804700865,
+      0.0036480938785330105,
+      0.10882677723574288
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.03554471983439216,
+      -0.013089791903687914,
+      0.08372129582731141
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.014987731346425325
+  },
+  {
+   "where": "m_M1/learning filter/after",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.030450316261754633,
+      -0.06830885844100354,
+      0.008674842664337096
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.02649803027561062,
+      -0.06535319416175353,
+      0.014872380223642047
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.04952249644861225,
+      -0.08631068964408908,
+      -0.01082210133073732
+     ],
+     "side": "below"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.036115490736394126,
+      -0.0729406411913103,
+      0.0022355965955950237
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.014872380223642047
+  },
+  {
+   "where": "filter/[G3 scrambled 2]/after",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.0580994344973417,
+      -0.1039095558330378,
+      -0.013890580769462129
+     ],
+     "side": "below"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.042500585514686065,
+      -0.08962535044563466,
+      0.00307288303922567
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.05917229382228123,
+      -0.10626237699219179,
+      -0.014737875706205104
+     ],
+     "side": "below"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.02931503771162743,
+      -0.07319653719645992,
+      0.011534670879487128
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.014737875706205104
+  },
+  {
+   "where": "filter/[G5 only clock]/skill_after",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.05112135917220443,
+      0.004986801277413835,
+      0.09790001074760978
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.03600709543967818,
+      -0.01442378715303021,
+      0.08618996611704277
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.04130897748489831,
+      -0.002517525498465971,
+      0.08657351828199346
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.05158603414429722,
+      0.001907760940028289,
+      0.09996418435311388
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.01442378715303021
+  },
+  {
+   "where": "sides/[BTCUSDT, used, H2, trailing exit]/buys",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.17459904134027077,
+      0.006934235696474524,
+      0.33079759030913786
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.15905732033950012,
+      -0.012815350177691276,
+      0.3201683220407778
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.15902657297249234,
+      -0.003574665527770652,
+      0.31296191735244894
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.15364323878747208,
+      -0.013831764672780184,
+      0.31234041258081485
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.013831764672780184
+  },
+  {
+   "where": "filter/[G4 seed 4]/after",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.03822752793525883,
+      -0.009829705538728006,
+      0.08634362737978633
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.030474482015243977,
+      -0.01289633997172364,
+      0.075363551516384
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.05978964325973493,
+      0.009790285305647383,
+      0.10956445105203866
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.03607165468550715,
+      -0.013615352279393304,
+      0.08489390818141737
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.013615352279393304
+  },
+  {
+   "where": "k_XAUUSD/[XAUUSD, learning filter, 20]/mean",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.05774832404648718,
+      -0.13079098109532397,
+      0.013560742025494501
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.0592366567491758,
+      -0.12695315097823584,
+      0.008286718642943605
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.07067767600830212,
+      -0.1310056362505524,
+      -0.007892952160762525
+     ],
+     "side": "below"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.06421138112767003,
+      -0.13489944371953044,
+      0.0075302284734811075
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.013560742025494501
+  },
+  {
+   "where": "ce_BTCUSDT_M30/C/[0.5, 10]/after",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.061188592875595825,
+      -0.11934950253775196,
+      -0.0024047194195888997
+     ],
+     "side": "below"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.05634146048455728,
+      -0.1119576700254235,
+      0.00012742174848150845
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.06803401057937707,
+      -0.12326692530249143,
+      -0.013026157995877228
+     ],
+     "side": "below"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.062891191039054,
+      -0.11700039696290065,
+      -0.007783384887846709
+     ],
+     "side": "below"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.013026157995877228
+  },
+  {
+   "where": "k_BTCUSDT_seed2/[BTCUSDT, learning filter, 5]/mean",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.05148080950306546,
+      0.005405272450497249,
+      0.09822409256615845
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.031273643031504914,
+      -0.012878101472361849,
+      0.07542309072668138
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.03695522834795599,
+      -0.012518025240077555,
+      0.08392523293190288
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.047717665768035246,
+      0.0031302555971893854,
+      0.09467621471845278
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.012878101472361849
+  },
+  {
+   "where": "k_XAUUSD/[XAUUSD, plain trend rule minus no filter, 10]/diff",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.020696715191556504,
+      -0.012313651146376163,
+      0.05467932153400107
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.03280186824969989,
+      -0.0016419418185654783,
+      0.06871594233244481
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.04288361456988162,
+      0.00915790891578185,
+      0.08019412480743437
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.02073036624566412,
+      -0.012615919146623524,
+      0.056108488811894244
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.012615919146623524
+  },
+  {
+   "where": "ce_BTCUSDT_M30/E/diff",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.026531464492686934,
+      -0.0572191965240538,
+      0.0024584867800586823
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.029758937504387194,
+      -0.061696327691398364,
+      0.000978578060510119
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.01810526577599668,
+      -0.049251530246184554,
+      0.01171505052449893
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.032650966079441436,
+      -0.06207633955529488,
+      -0.004116992693615943
+     ],
+     "side": "below"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.01171505052449893
+  },
+  {
+   "where": "filter/[G5 without outside]/after",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.04892015839820588,
+      0.010733603214450013,
+      0.08664000429140281
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.04533820627333746,
+      0.008406908383943784,
+      0.08188467753346813
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.03879086216416209,
+      -0.001517756283070267,
+      0.08005346298993363
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.0318680484616674,
+      -0.004415326097964002,
+      0.06898931038118829
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.010733603214450013
+  },
+  {
+   "where": "ce_BTCUSDT_M30/F/before/diff",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.09339463652741017,
+      -0.005902947545394069,
+      0.19261567652778808
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.08976617071434666,
+      -0.010637726688435252,
+      0.18788407061666149
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.09737489927968745,
+      0.002320678523217118,
+      0.19333966171991163
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.09661460738003282,
+      0.000536647184214456,
+      0.19200668717715288
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.010637726688435252
+  },
+  {
+   "where": "filter/[G4 seed 3]/after",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.047345000530324075,
+      0.004921959035524025,
+      0.08944921271544296
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.03370168649844279,
+      -0.010489976659102698,
+      0.07924233344195684
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.04634397883446463,
+      0.001363369450637796,
+      0.09062023522515515
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.03769587143141461,
+      -0.006236145010271652,
+      0.08235801400993335
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.010489976659102698
+  },
+  {
+   "where": "p/[XRPUSDT, P2]/charts/H2/gain",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.055076260492109244,
+      0.009102565674900363,
+      0.10611628674660266
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.0483935739350999,
+      0.0027288465235996416,
+      0.1003650772360581
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.044790772593968076,
+      -0.003341260664645095,
+      0.0969340309409293
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.05841527547742456,
+      0.010204859608410917,
+      0.11113287897638212
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.010204859608410917
+  },
+  {
+   "where": "m_M2/kept_after",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.1160962141045308,
+      0.010174722079523918,
+      0.21452543372092464
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.10415477639183612,
+      -0.0032394432969559926,
+      0.20611089248761028
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.09959508853409375,
+      -0.005870934169914984,
+      0.19910877508143413
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.10246014334773189,
+      -0.004028716294714617,
+      0.20257894263027976
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.010174722079523918
+  },
+  {
+   "where": "k_XAUUSD/[XAUUSD, plain trend rule minus no filter, none]/diff",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.021054078757951317,
+      -0.00980559713659831,
+      0.0542995769898162
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.03142928558315019,
+      -0.002450698134898322,
+      0.06709269454523385
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.0416527938275722,
+      0.00859890606472063,
+      0.07710727560470465
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.02361901067682115,
+      -0.009248265943617362,
+      0.05829039516799148
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.00980559713659831
+  },
+  {
+   "where": "g_XAUUSD/gb/after",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.06036270646047903,
+      -0.12111137279996158,
+      0.001986913432067136
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.07009578426498976,
+      -0.1293331952249965,
+      -0.008623686660067967
+     ],
+     "side": "below"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.06888283643875602,
+      -0.1299509484627676,
+      -0.004492720960373067
+     ],
+     "side": "below"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.07416870167238744,
+      -0.13745935395303155,
+      -0.00968295063955705
+     ],
+     "side": "below"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.00968295063955705
+  },
+  {
+   "where": "g_BTCUSDT/gb/best10",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.08066241268942607,
+      0.00967150707721718,
+      0.1581624271658733
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.07760746574193798,
+      0.0014826942495109847,
+      0.15614670557885676
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.07554335580167502,
+      -0.00019958760282470103,
+      0.1616261178812798
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.06944548443798924,
+      0.0009134804698854341,
+      0.13930130184756012
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.00967150707721718
+  },
+  {
+   "where": "filter/[G1 XRPUSDT trained on Bitcoin]/skill_after",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.06087079780629716,
+      0.0002586455545713369,
+      0.1259573610153858
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.0759155706348187,
+      0.005001450687073149,
+      0.14747829183851285
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.06385735203547585,
+      -0.0012936424806287174,
+      0.1301781018096132
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.07737851351135944,
+      0.008794018183076993,
+      0.1432003042943737
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.008794018183076993
+  },
+  {
+   "where": "p/[BNBUSDT, P2]/charts/H2/gain",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.057496839251417915,
+      -0.0006276058291534698,
+      0.11849105609455746
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.06844533625794356,
+      0.00871678273030552,
+      0.1303303288338808
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.0587123463775002,
+      -0.003829977078006603,
+      0.12324770094978177
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.06809915603906412,
+      0.005653867570209887,
+      0.1327136708835903
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.00871678273030552
+  },
+  {
+   "where": "n/[Bitcoin and Ethereum 2017 to 2019, N5 H1, cost rule and filter, new]/with_",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.11347083037601462,
+      0.0086590210038389,
+      0.21748564678296967
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.10100012408089729,
+      -0.001719648035487563,
+      0.19892855366555118
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.09900580477337508,
+      -0.0013393584049183655,
+      0.1953826323472378
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.0976953130570225,
+      -0.003193987011840141,
+      0.19417908170977524
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.0086590210038389
+  },
+  {
+   "where": "p/[SOLUSDT, P2]/charts/H4/gain",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.07994292910825744,
+      -0.008401153111262456,
+      0.17514789873431633
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.08763635548072925,
+      -0.0015693318381288341,
+      0.18155279640554392
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.08719852051218714,
+      -0.00574247185431195,
+      0.18750040823328987
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.09625792587114462,
+      0.0015780328322537933,
+      0.1979436425308193
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.008401153111262456
+  },
+  {
+   "where": "k_XRPUSDT/[XRPUSDT, plain trend rule, none]/mean",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.05496385953056583,
+      0.00784059710580351,
+      0.10100807347632423
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.0486854764417958,
+      -6.577222099706951e-05,
+      0.09597462927523909
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.05416377170123649,
+      0.005648003160892789,
+      0.10144788970669424
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.04917461293683171,
+      0.0017738492765474922,
+      0.09559891535428373
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.00784059710580351
+  },
+  {
+   "where": "p/[Gold 2006 to 2026, all years]/charts/H4/trailing",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.11271646647347264,
+      0.000794114137396806,
+      0.2324059215490676
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.12092347667980329,
+      0.006993833326022205,
+      0.24341496109438177
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.1181514501682844,
+      0.007188593384865248,
+      0.2382089625522324
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.10960941605840002,
+      -0.0013481936507708612,
+      0.2285553978566336
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.007188593384865248
+  },
+  {
+   "where": "p/[Gold 2006 to 2026, all years]/charts/H2/own",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.05260859118727221,
+      -0.006957783832628906,
+      0.11260848642008858
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.05825646759901216,
+      0.00030769282662704154,
+      0.1180317110395813
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.05062019436524586,
+      -0.006872637186187182,
+      0.10863973843003007
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.050169645997944066,
+      -0.006460103883241472,
+      0.10712325378571606
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.006957783832628906
+  },
+  {
+   "where": "p/[DE30EUR, P3]/charts/H2/own",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.06689457417245766,
+      -0.13811611176934957,
+      0.0065810883868462
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.067335133664391,
+      -0.13550245878596515,
+      0.002505742723531173
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.0674945716858483,
+      -0.13561994997549193,
+      0.0022519815063823194
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.07180013273345387,
+      -0.1378292385537875,
+      -0.002836251597411131
+     ],
+     "side": "below"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.0065810883868462
+  },
+  {
+   "where": "n/[Ethereum 2017 to 2019, N2 cost rule, new]/without",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.03141643845201088,
+      -0.06958895676311112,
+      0.0063384771610673005
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.03170024840765067,
+      -0.06846633594747896,
+      0.004960397893142274
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.03392461208520226,
+      -0.07027208349881435,
+      0.0025575759637870526
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.037758246808865414,
+      -0.07429678154455807,
+      -0.0008812437327325111
+     ],
+     "side": "below"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.0063384771610673005
+  },
+  {
+   "where": "n/[Ethereum 2017 to 2019, N4 trailing exit, new]/without",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.03141643845201088,
+      -0.06958895676311112,
+      0.0063384771610673005
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.03170024840765067,
+      -0.06846633594747896,
+      0.004960397893142274
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.03392461208520226,
+      -0.07027208349881435,
+      0.0025575759637870526
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.037758246808865414,
+      -0.07429678154455807,
+      -0.0008812437327325111
+     ],
+     "side": "below"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.0063384771610673005
+  },
+  {
+   "where": "k_BNBUSDT/[BNBUSDT, learning filter, none]/mean",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.04496104280961121,
+      -0.004340282950406171,
+      0.09510047099918503
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.0584330152840634,
+      0.005828042881427205,
+      0.11065095800163675
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.050178707410202625,
+      -0.00033723905062756163,
+      0.099431953259295
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.04383624789989123,
+      -0.003595430478237111,
+      0.09103617508933855
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.005828042881427205
+  },
+  {
+   "where": "p/[SOLUSDT, P2]/charts/H2/trailing",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.10545949387823898,
+      0.0022477962973106113,
+      0.20876492561017873
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.09612668128446719,
+      -0.00560074358683848,
+      0.20028875545590208
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.09931688930159309,
+      -0.002274555481679387,
+      0.20300634212857455
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.09641828160702305,
+      -0.005744987200633482,
+      0.20062558088257054
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.005744987200633482
+  },
+  {
+   "where": "p/[WTICOUSD, P3]/charts/H2/own",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.07982365481062222,
+      0.005422432053439149,
+      0.14744186904747883
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.07572986734962033,
+      0.004533057838179405,
+      0.14273129229731848
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.06687181724686432,
+      -0.002526813572417215,
+      0.13165568196731584
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.07115361547149793,
+      0.0016379004675027506,
+      0.13618385789974932
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.005422432053439149
+  },
+  {
+   "where": "ce_BTCUSDT_M10/F/after/with_",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.039368457646769175,
+      -0.08010309038731249,
+      0.003265931943732031
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.03559199239350002,
+      -0.07451484015256062,
+      0.005041716719377293
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.03792711141626451,
+      -0.07674996981470866,
+      0.0021537746305619943
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.040149644445668806,
+      -0.078505356837928,
+      -0.0009445673486993378
+     ],
+     "side": "below"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.005041716719377293
+  },
+  {
+   "where": "p/[XRPUSDT, P2]/charts/H4/trailing",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.1597123460663921,
+      -0.3015659238008899,
+      -0.005037880107762041
+     ],
+     "side": "below"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.1582946024736453,
+      -0.3029905253866434,
+      0.0018145187427586486
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.1593451206801636,
+      -0.301306895711053,
+      -0.00278746396943177
+     ],
+     "side": "below"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.15680675675165096,
+      -0.29630085145157115,
+      0.00012182736082454223
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.005037880107762041
+  },
+  {
+   "where": "exits_costs/[Gold, 3R, trailing from 1R at 1R]/before",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.02442883364206478,
+      0.0034250884798130835,
+      0.04534037162169951
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.02574519368609946,
+      0.004915818407377102,
+      0.04679140794992679
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.020689845932763243,
+      -0.00045593712914894545,
+      0.041959172183067224
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.023149732658704677,
+      0.0024296365802800495,
+      0.0437156227819004
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.004915818407377102
+  },
+  {
+   "where": "p/[SOLUSDT, P2]/charts/H1/gain",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.058857618040493095,
+      0.0031800508138545374,
+      0.12213598542571334
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.061195438161108166,
+      0.004332588003980496,
+      0.12530104686624352
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.05599282598630835,
+      -0.002506613005318555,
+      0.12192382727006593
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.0636003992366658,
+      0.0045179085732778,
+      0.12989975635668669
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.0045179085732778
+  },
+  {
+   "where": "p/[Gold 2006 to 2026, all years]/charts/H4/gain",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.057741404727575815,
+      -0.004458784578975337,
+      0.12435100780206697
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      0.06528366356000442,
+      0.0011335150676454202,
+      0.13504723856254253
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.061210011211832165,
+      -0.003006704986510366,
+      0.1311150183405989
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.06152747606398968,
+      -0.004275356864756041,
+      0.13146820706307333
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.004458784578975337
+  },
+  {
+   "where": "p/[XAGUSD, P3]/charts/H4/gain",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.06975621579510144,
+      0.00440630684095749,
+      0.13797734225054215
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.06642374184535316,
+      0.0013574696911061658,
+      0.13378450632120917
+     ],
+     "side": "above"
+    },
+    "repeat 3": {
+     "interval": [
+      0.06729039529552122,
+      -0.00040519224521083614,
+      0.13734589623573767
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      0.06785853154184526,
+      0.000870053648214937,
+      0.13692797042660235
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.00440630684095749
+  },
+  {
+   "where": "n/[Bitcoin and Ethereum 2017 to 2019, N2 cost rule, new]/without",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.028426177785002716,
+      -0.05840920739659175,
+      0.0010150449994105486
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.02734996736808959,
+      -0.056274486259150894,
+      0.0008361575871173539
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.028924887526403868,
+      -0.05714596953805487,
+      -0.0013163952268967134
+     ],
+     "side": "below"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.03188397626443545,
+      -0.06025804834842656,
+      -0.004233032200326519
+     ],
+     "side": "below"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.004233032200326519
+  },
+  {
+   "where": "n/[Bitcoin and Ethereum 2017 to 2019, N4 trailing exit, new]/without",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.028426177785002716,
+      -0.05840920739659175,
+      0.0010150449994105486
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.02734996736808959,
+      -0.056274486259150894,
+      0.0008361575871173539
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.028924887526403868,
+      -0.05714596953805487,
+      -0.0013163952268967134
+     ],
+     "side": "below"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.03188397626443545,
+      -0.06025804834842656,
+      -0.004233032200326519
+     ],
+     "side": "below"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.004233032200326519
+  },
+  {
+   "where": "k_ETHUSDT/[ETHUSDT, no filter, 10]/mean",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.02837805895107116,
+      -0.0607753121271667,
+      0.0031189143419321293
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.035583006186024384,
+      -0.06898743682331582,
+      -0.003067106446400821
+     ],
+     "side": "below"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.03373940196887104,
+      -0.06435416125662112,
+      -0.003666463018990039
+     ],
+     "side": "below"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.031246368250792564,
+      -0.06444290254969658,
+      0.0001731548660101715
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.003666463018990039
+  },
+  {
+   "where": "k_XAUUSD/[XAUUSD, plain trend rule, 10]/mean",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.05377150868454877,
+      -0.10563088327603389,
+      -0.0027264738223618436
+     ],
+     "side": "below"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.05132637949241311,
+      -0.10603187074158808,
+      0.0026877616193563126
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.04982695907792677,
+      -0.10264132831283278,
+      0.003411735099054384
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.05137967007975602,
+      -0.10403207015134347,
+      0.0008563968971538895
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.003411735099054384
+  },
+  {
+   "where": "n/[Ethereum 2017 to 2019, N2 cost rule, new]/gain",
+   "draws": {
+    "first run": {
+     "interval": [
+      0.01652953259780357,
+      0.0021463489840275107,
+      0.03138631099571781
+     ],
+     "side": "above"
+    },
+    "repeat 2": {
+     "interval": [
+      0.014647934620438955,
+      -0.0005756843693553612,
+      0.030562687240953325
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      0.016306760306441,
+      0.0016110801217969495,
+      0.03156388037101171
+     ],
+     "side": "above"
+    },
+    "repeat 4": {
+     "interval": [
+      0.01483643456592472,
+      0.0002766841136607558,
+      0.03010573266819432
+     ],
+     "side": "above"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.0021463489840275107
+  },
+  {
+   "where": "p/[Eight other markets 2010 to 2026, P3]/charts/H1/trailing",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.028710763189691124,
+      -0.05930060492245552,
+      0.0014763091396107157
+     ],
+     "side": "includes zero"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.02990479295597411,
+      -0.06000715476405211,
+      0.00026532364950623697
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.028309785261924823,
+      -0.058755052546155456,
+      0.0019188633883634456
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.029938488223019054,
+      -0.05981727559439442,
+      -0.00035158275495360156
+     ],
+     "side": "below"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.0019188633883634456
+  },
+  {
+   "where": "ce_BTCUSDT_M15/D/all_after",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.032387496858187426,
+      -0.06256954244955183,
+      -0.0006125393690110226
+     ],
+     "side": "below"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.03090069499559092,
+      -0.061036642393815725,
+      0.001355762101563674
+     ],
+     "side": "includes zero"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.03478495989326252,
+      -0.06647356763506844,
+      -0.0009361700943255009
+     ],
+     "side": "below"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.030987993809559675,
+      -0.061172636322578494,
+      0.0007317266419575397
+     ],
+     "side": "includes zero"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.001355762101563674
+  },
+  {
+   "where": "n/[Ethereum 2020 to 2026, used]/charts/M30/after",
+   "draws": {
+    "first run": {
+     "interval": [
+      -0.04802257724434242,
+      -0.09584223450077861,
+      -0.0012570211856557394
+     ],
+     "side": "below"
+    },
+    "repeat 2": {
+     "interval": [
+      -0.04621466744590561,
+      -0.09206992035873515,
+      -0.0004151251435868489
+     ],
+     "side": "below"
+    },
+    "repeat 3": {
+     "interval": [
+      -0.044994389880729825,
+      -0.09011770968846125,
+      0.0005090143303988812
+     ],
+     "side": "includes zero"
+    },
+    "repeat 4": {
+     "interval": [
+      -0.0455339538037684,
+      -0.09114229217889702,
+      -0.0009577002842552393
+     ],
+     "side": "below"
+    }
+   },
+   "largest_distance_of_the_nearest_end_from_zero": 0.0012570211856557394
+  }
+ ]
+}

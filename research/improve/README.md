@@ -14,11 +14,14 @@ and tests D and T take every signal of those settings once, with one standard ex
 
 **Five changes help, each a little. The best combinations lift the average setting from a clear loss to about break-even. None gives a proven profit.**
 
+*Run again on 25 December 2026:* every test was repeated three times, each with a fresh draw of 400 random settings on the same prices. This answer held each time. One cell of the table changed (the learning
+filter on gold in the later years). Section 9 has the outcome. The figures in this report are those of the first run.
+
 | Change | What it takes | Gain per trade, Bitcoin 2020 to 2026 | Gain, gold 2019 to 2026 | Gain, Bitcoin and Ethereum 2017 to 2019 | Gain, gold 2006 to 2018 | Confirmed? |
 |---|---|---|---|---|---|---|
 | Slower chart: H1 instead of M5 | Inputs | +0.082R [+0.025 +0.140] | +0.122R [+0.056 +0.190] | +0.153R [+0.060 +0.247] | +0.145R [+0.090 +0.200] | Yes |
 | New exit: no target, and once a trade is 1R ahead the stop follows 1R behind (M5 to H1 together) | Inputs | +0.023R [+0.012 +0.033] | +0.033R [+0.017 +0.049] | +0.040R [+0.023 +0.057] | +0.028R [+0.014 +0.041] | Yes, but see below for Bitcoin on H1 and gold on M5 |
-| A learning filter that skips weak signals | A new EA version | +0.062R [+0.018 +0.102] (2022 to 2026) | +0.054R [-0.010 +0.121] (2022 to 2026) | +0.100R [+0.053 +0.147] | +0.063R [+0.027 +0.099] | Yes; on gold not in the later years |
+| A learning filter that skips weak signals | A new EA version | +0.062R [+0.018 +0.102] (2022 to 2026) | +0.054R [-0.010 +0.121] (2022 to 2026) | +0.100R [+0.053 +0.147] | +0.063R [+0.027 +0.099] | Yes; on gold in the later years it depends on the draw of settings (section 9) |
 | Skip a signal when costs take more than 10% of the stop | Inputs: `MinSL_Points` at about ten times the round-trip cost | +0.013R [+0.007 +0.019] | +0.081R [+0.059 +0.104] | +0.009R [-0.001 +0.018] | +0.045R [+0.027 +0.062] | On gold only |
 | The EA's own higher-timeframe filter | Inputs, already on in 28 of the 32 presets | +0.020R [+0.009 +0.031] | +0.010R [-0.005 +0.024] | +0.031R [+0.017 +0.047] | +0.008R [-0.003 +0.018] | On Bitcoin and Ethereum only |
 
@@ -95,7 +98,7 @@ and keeps a signal if its forecast is as good as the best 30% of the training ye
 | Gold | -0.112, PF 0.84 | -0.099, PF 0.86 | -0.058 [-0.131 +0.014], PF 0.92 | +0.054 [-0.010 +0.121] | 2 of 5 |
 
 - **The plan asked for more:** kept trades above zero after costs with the whole interval. The filter missed that bar on every market in these years. It picks better trades; it does not make a profit.
-- In 2026 alone it changed almost nothing on Bitcoin: -0.007R with it, -0.009R without it.
+- In 2026 alone it changed almost nothing on Bitcoin: -0.007R with it, -0.009R without it. With other draws of settings it was worse in 2026 in two cases and better in one (section 9).
 - The largest fall on Bitcoin (all five charts added up, 20 USD spread) shrinks from 722R to 120R, partly because it takes a third fewer trades.
 - On the earlier years (trained on the later years, so a test of skill, not a forecast): Bitcoin and Ethereum from -0.020R to +0.080R [+0.030 +0.129], PF 1.12; gold from -0.129R to -0.066R [-0.109 -0.025], PF 0.91.
 - On slow charts it is not certain: gold on H1 to H4 from -0.019R to +0.035R [-0.068 +0.137] (2010 to 2026), 27 markets on H2 and H4 from -0.049R to -0.030R [-0.068 +0.009] (2013 to 2026).
@@ -149,3 +152,27 @@ and keeps a signal if its forecast is as good as the best 30% of the training ye
 `get_data.py` downloads the prices, `core.py` holds the signals, costs and trade simulation, `checks.py` compares it with `hump_engine.py`. A, B: `run_ab.py`, `sum_ab.py`, `run_gold2006.py`. C to F and the
 signals for G: `run_ce.py`. G and its checks: `run_g.py`, `sig.py`, `filt.py`, `cut.py`. `run_h.py`, `run_i.py`, `run_j.py`, `run_k.py`, `run_l.py`, `run_m.py` are named after their part. N, T, P: `run_n.py`,
 `run_n6.py`, `run_t.py`, `sum_n.py`, `sum_p.py`, `sides.py`, `far.py`; `slip.py` for the fill of the stops. `python3 tables.py` prints the tables of the answer and of sections 1 to 3 from `../results/improve/`.
+The repeats: `REPEAT.md` holds their plan and their result. `run_all.sh` runs every test in a working folder of its own (`LOMA_SEED` picks another draw of settings), `pool_n.py` adds draws up, `repeat.py` judges
+them, `sweep.py` compares every interval of the result files, `overlap.py` counts the signals the draws share. Their results are in `../results/improve/repeat/`.
+
+## 9. Run again on 25 December 2026
+
+The user asked for one more run. What would be run, and the rule for "the same result", were committed before the repeats were run (`REPEAT.md`).
+
+- **The first run again**, with the same settings: every number of the result files came out equal.
+- **Three repeats**, each with a fresh draw of 400 settings on the same prices. All seven statements of the rule held in each of them: H1 is better than M5; the new exit is better than the settings' own exits;
+  the learning filter picks better trades; the cost rule helps on gold; the higher-timeframe filter helps on the coins; the best combinations end at about break-even, with a PF below 1.3; on Bitcoin H1 the
+  new exit is not confirmed. In section 4 no comparison of tests A and C to F came out differently.
+- **How much such a repeat tests.** A fresh draw finds nearly the same signals: 92% to 96% of the first run's are in each repeat. So the repeats show that the main answer does not hinge on which 400 settings are drawn. They are not new
+  samples of the market, least of all for the learning filter.
+- **Where it ends up**, first run and then repeats 2, 3 and 4. Bitcoin on M5 -0.083R, then -0.079R, -0.083R, -0.083R; on H1 -0.001R, then +0.002R, -0.002R, -0.002R; on H1 with the new exit +0.005R, then +0.004R,
+  +0.004R, +0.002R. Gold on M5 -0.163R, then -0.161R, -0.163R, -0.164R; on H1 -0.041R, then -0.037R, -0.042R, -0.045R; on H1 with the new exit +0.026R, then +0.030R, +0.026R, +0.017R.
+- **Changed: the learning filter on gold 2022 to 2026.** Its gain is above zero with the whole interval in two of the four draws (+0.065R [+0.002 +0.130] and +0.063R [+0.006 +0.123]) and not in the other two
+  (+0.054R [-0.010 +0.121] and +0.044R [-0.022 +0.107]). So that cell depends on the draw. It is a narrow call: +0.002R sits on the line. The trades the filter keeps on gold lose in every draw (-0.058R to -0.071R,
+  PF 0.90 to 0.92).
+- **Reads differently in a repeat.** The filter's single years: on Bitcoin it was better in 5, 4, 3 and 5 of 5 years, and in 2026 alone it was worse in two draws (-0.040R against -0.011R, -0.052R against
+  -0.013R). At half the Bitcoin spread the trades it keeps were above zero with the whole interval in one draw of four (+0.047R [+0.003 +0.089], PF 1.07). On the 27 markets (H2 and H4) it gained nothing in one
+  draw. In the check with shuffled results (section 5) none of twelve shuffled filters showed skill before costs; after costs two of them did, because a shuffled filter still keeps signals that cost less.
+  `REPEAT.md` has the full list and the figures of every draw.
+- **What a repeat cannot show.** The prices were the same. The repeats show that the scripts give the same numbers again and that the answer did not hinge on which 400 settings were drawn. They cannot find an
+  error that is in the scripts every time, they do not show that a change works on new days, and the intervals are as wide as before.

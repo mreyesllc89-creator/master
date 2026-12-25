@@ -1,0 +1,7 @@
+Bitcoin, the other coins and gold in the later years: 696032 signals in the first run; also in each repeat 94.8%, 93.7%, 95.3%; all draws together hold 1.10 times the signals of one
+27 markets, and gold on slow charts: 163892 signals in the first run; also in each repeat 93.9%, 92.2%, 92.8%; all draws together hold 1.12 times the signals of one
+Bitcoin, the other coins and gold in the earlier years: 230547 signals in the first run; also in each repeat 95.1%, 94.1%, 95.6%; all draws together hold 1.10 times the signals of one
+BTCUSDT 2022 to 2026, no filter: 10405, 10440, 10609, 10379 trades; of the first run's also in each repeat 82%, 83%, 83%
+BTCUSDT 2022 to 2026, learning filter: 6703, 6508, 6617, 6701 trades; of the first run's also in each repeat 56%, 56%, 57%
+XAUUSD 2022 to 2026, no filter: 7286, 7145, 7341, 7194 trades; of the first run's also in each repeat 79%, 81%, 80%
+XAUUSD 2022 to 2026, learning filter: 4834, 4828, 4780, 4776 trades; of the first run's also in each repeat 56%, 57%, 57%
