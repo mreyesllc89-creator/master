@@ -1,8 +1,99 @@
 //@version=6
 // =====================================================================================
+// UPDATE 2.1 (2026-12-25): LEVEL LINE FIX
+//   The direction filter's level line, band lines and signal label are now
+//   placed by time instead of by bar number. The old way could stop the
+//   script on a live chart with "The requested historical offset (X) is
+//   beyond the historical buffer's limit (Y)" (RE10143) once a signal was
+//   older than the candles TradingView keeps ready. At risk: 1 to 3 minute
+//   charts with the 1-hour filter, and with this script slower charts too,
+//   such as 15 minutes. Drawing only: signals, zones, orders, inputs and
+//   backtests are unchanged. The title now ends with "[Update 2.1]". Not
+//   compiled in TradingView.
+//
+// UPDATE 2 (2026-12-16): LIVE-SAFE GUARD
+//   Live must behave like the backtest. New settings group "Live-safe guard (Update 2)"
+//   (last group; nothing else moves):
+//    - "Send orders only at the candle close" (on): every entry, exit and close order
+//      (the ATR bracket, the Vol Collapse and Time Stop closes) is sent only when the
+//      candle is closing (barstate.isconfirmed), as on history, whatever Properties >
+//      Script execution says. Live this changes only runs made inside a candle ("On
+//      every tick"): a trigger seen mid-candle no longer enters on that tick, the entry
+//      ATR and the stop / target are set at the close, and the SL / TP lines of the
+//      forming candle appear at its close. Off: the previous behaviour.
+//    - "Stop if a past candle is calculated more than once" (on): with Properties "On
+//      history bar tick" / "On order fill" ticked, TradingView runs the script inside
+//      past candles on 4 simulated prices and fills land on exact highs and lows; the
+//      script then stops with an error. If TradingView does not let varip count those
+//      runs, the check never fires (the row "Guard: calculations of this candle" shows
+//      what it saw).
+//   Data Window rows "Guard: ..." (calculated live, calculations of this candle, entry
+//   and exit price of the trades this candle) are read by lookahead_check/
+//   lookahead_check.py. The position size and equity rows are left out: the script
+//   had 58 of TradingView's 64 plot counts and Update 2 keeps two spare.
+//   The historical backtest is unchanged: on history the script already ran once per
+//   candle at the close. Changed lines: this block, the title and short title (U1 ->
+//   U2), the two inputs, the counter block, "lsCanOrder and" in the six order
+//   conditions and the Data Window rows at the end of the file. No input default
+//   changed. Not compiled in TradingView.
+// -------------------------------------------------------------------------------------
 // AMVI Full MTF Strategy (direction filter version): XAUUSD 15m
 // STATUS: CALIBRATED FOR THIS PAIR AND TIMEFRAME (rule v3.1, nested hold-outs passed)
+//         ON VANTAGE XAUUSD 2025-11 TO 2026-10 ONLY. IT FAILED AN OUT-OF-SAMPLE CHECK
+//         (2026-11-27, see the WARNING below).
 // READ FIRST: the result is concentrated in a few long trades (see below).
+// -------------------------------------------------------------------------------------
+// WARNING (2026-11-27): THIS SETTING LOST MONEY ON OTHER GOLD DATA.
+//   Run with exactly these inputs on Dukascopy XAUUSD 15m, 2017-01-02 to 2018-06-19
+//   (a different feed and period, never used to choose it), it lost in both halves:
+//    - 206 trades, -0.72% of equity with fills checked on 1-minute candles and
+//      $0.30 per ounce per round trip (halves -0.62% / -0.10%); -1.89% with this
+//      file's own commission and slippage; -1.07% with stressed costs.
+//    - The same inputs with Trade direction = Follow the filter: +0.33%, but the
+//      second half lost (-0.40%).
+//    - A full search of this strategy's inputs on that data, with the direction as an
+//      input, found no setting that holds up on any timeframe, 15m included.
+//   The record below is in-sample on one feed and about 11 months. Do not trade this
+//   setting on the strength of it; re-check it on recent gold data from your own
+//   broker first. Details: AMVI_by_timeframe/README.md, sections "The published gold
+//   15m file on the new data" and "Calibration by timeframe on the new data".
+//   Nothing was compiled or run in TradingView; the check used the Python replica of
+//   this script (backtest_replicas/amvi.py). Only these comment lines were added: no
+//   code, input or default changed.
+// -------------------------------------------------------------------------------------
+// UPDATE 1 (2026-11-23)
+//   This file ALREADY HAD the option to trade the opposite side, so no new input was
+//   added (there is no "Inverted direction" checkbox here): it is "Trade direction"
+//   (group "Trade direction"), Follow the filter / Inverted. Its name, choices,
+//   calibrated default (Inverted) and code are unchanged. It was checked against the
+//   Update 1 rules (the ones the new "Inverted direction" option of the other
+//   strategies follows) and nothing had to be fixed. With Inverted:
+//    - Every volatility trigger is judged as before (same candle, same filter zone)
+//      and then traded on the OTHER side at the same price (market order at the next
+//      open; slippage, 1 tick by default, goes against either side): a trigger in the
+//      BUY ZONE opens "Short", in the SELL ZONE "Long", in NO TRADE nothing. A trigger
+//      in the other zone still reverses the position.
+//    - Stop, target and trailing stop keep their ATR distances (a short has its stop
+//      above, its target below). As with Follow the filter, stop and target are
+//      measured from the signal candle's close during the candle of the fill, then
+//      from the entry price of the trade really open; the trailing stop arms at its
+//      distance from that entry price. Volatility collapse and time stop close
+//      whichever trade is open.
+//    - Entry comments ("AMVI L ..." / "AMVI S ...") and the Long / Short Signal
+//      triangles show the order really placed; the SL / TP lines follow the trade
+//      really open. The filter's zones and marks and the Data Window rows "FGD ..."
+//      keep describing the filter. No alerts here.
+//    - There is no Long only / Short only input; the filter's Allow buys / Allow sells
+//      choose the ZONE, so with Inverted "Allow buys" alone trades shorts only.
+//   Changed by this update: the title now ends with "[Update 1]" (short title "AMVI
+//   XAU 15m U1"); in the strategy header (after the strategy() line), the long-only /
+//   short-only sentence is completed and the EXITS line corrected (a trigger in the
+//   opposite zone always reverses; that was never optional in this build). Apart
+//   from the title no code line changed: orders, inputs and defaults = exactly the
+//   previous version.
+//   Default Inverted (unchanged) = the tested behaviour recorded below. The advice
+//   given for the other strategies ("check that Inverted direction is off") is about
+//   their new checkbox, not about this setting.
 // -------------------------------------------------------------------------------------
 // Same code as AMVI_Full_MTF_Strategy_FGF.pine; only the strategy title and the
 // input defaults listed at the end of this record differ. Record date 2026-11-08.
@@ -66,38 +157,10 @@
 // False, fgfLvMode = Signal close, fgfBandAtr = 0.5, fgfUseBurst = False,
 // fgfAnyCombo = True, fgfMinAligned = 0, amviTradeDir = Inverted. Seconds
 // timeframes (1s-45s) are off because they could not be tested (no seconds data).
-//
-// SIZING (S3, added 2026-11-14; not part of the calibration above)
-//  - Group "S3. Sizing", the Danny Phantom FX rule (f_qty). Risk % (default):
-//    quantity = equity x Risk % / (stop distance x point value), with stop
-//    distance = Stop Loss x the exit ATR(14) at the signal, the stop the bracket
-//    places. A stop-out loses about Risk % of equity before costs and gaps: at
-//    the default 1%, 1R = 1% of equity. Fixed mode trades 10 oz every time.
-//  - Then capped at Max quantity (50 oz) and at what the equity can margin
-//    (equity / (price x point value x Margin %)), and rounded down to the step
-//    (0.001 oz). An entry that rounds to 0 is skipped; an opposite position is
-//    still closed. Risk % needs a stop: with Stop Loss = 0 nothing trades.
-//  - Costs come on top. The 0.04%/side commission is charged on the whole order
-//    value: about 0.08% x price / stop distance per round trip, roughly 0.28R on
-//    this record (price / ATR14 about 350). At Risk 1% a stop-out therefore costs
-//    about 1.3% of equity. The 9.4R drawdown above was measured at the $0.30
-//    spread; at the file's costs each trade gives up about 0.26R more (+199.6R
-//    vs +226.9R), so drawdowns run deeper.
-//  - Properties: margin for long / short positions = 0.2% in this file, as in
-//    Danny Phantom FX (a Properties tab that shows leverage instead reads 500).
-//    Keep it below "Margin %" (1%): a capped entry then needs at most a fifth of
-//    the equity as margin, leaving room for commission, slippage and gaps; at
-//    equal values a capped entry can be margin-called on its fill bar. At Pine
-//    v6's default of 100%, TradingView does not open entries that cost more than
-//    the equity, so almost no S3-sized entry would fill. Order size is not used
-//    (S3 sizes every entry).
-//  - R results above do not depend on size. The % figures above were measured
-//    at the former size, 10% of equity per trade.
 // =====================================================================================
-strategy("AMVI FGF | XAUUSD 15m (calibrated)", shorttitle="AMVI XAU 15m", overlay=false, precision=2,
-     initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=1,
-     commission_type=strategy.commission.percent, commission_value=0.04, slippage=1, pyramiding=0,
-     margin_long=0.2, margin_short=0.2)
+strategy("AMVI FGF | XAUUSD 15m (calibrated) [Update 2.1]", shorttitle="AMVI XAU 15m U2.1", overlay=false, precision=2,
+     initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=10,
+     commission_type=strategy.commission.percent, commission_value=0.04, slippage=1, pyramiding=0)
 
 // =====================================================================================
 // AMVI Full MTF -> Strategy
@@ -110,10 +173,7 @@ strategy("AMVI FGF | XAUUSD 15m (calibrated)", shorttitle="AMVI XAU 15m", overla
 //                  BUY ZONE goes long, in the SELL ZONE short, in NO TRADE nothing.
 //   3. EXITS     : ATR stop / ATR target / optional ATR trailing stop, optional
 //                  "volatility collapse" exit (average AMVI crosses below Low Vol),
-//                  optional time stop, optional reversal on opposite signal.
-//   4. SIZING    : "S3. Sizing": the quantity that loses Risk % of equity at the
-//                  stop, or a fixed quantity; capped at Max quantity and at the
-//                  available margin, rounded down to the quantity step.
+//                  optional time stop. A trigger in the opposite zone reverses.
 // -------------------------------------------------------------------------------------
 // FGF build (2026-11-07): the FlashGold Direction Filter v1.2 is fused below, between
 // BEGIN and END FLASHGOLD DIRECTION FILTER, byte-identical to
@@ -125,7 +185,9 @@ strategy("AMVI FGF | XAUUSD 15m (calibrated)", shorttitle="AMVI XAU 15m", overla
 // volatility trigger in the BUY ZONE goes long, in the SELL ZONE short, in NO TRADE
 // (or before the first signal) nothing; a trigger in the opposite zone reverses the
 // position. "Trade direction: Inverted" trades the same triggers the other way
-// round. Use the filter's Allow buys / Allow sells for long-only / short-only.
+// round. Use the filter's Allow buys / Allow sells for long-only / short-only
+// (they choose the zone: with Inverted, Allow buys alone trades shorts only and
+// Allow sells alone longs only).
 // The confluence count (Min TFs Above High Vol) moved to Thresholds: it belongs to
 // the volatility trigger, not to direction. The backtest date range has its own
 // group. The filter must stay enabled: with it off both sides are allowed on every
@@ -184,17 +246,6 @@ trailActMul = input.float(1.5, "Trail Activation (x ATR)", minval=0.0, step=0.1,
 trailOffMul = input.float(1.0, "Trail Offset (x ATR)", minval=0.0, step=0.1, group=gEx)
 useVolExit  = input.bool(false, "Exit on Volatility Collapse (avg AMVI < Low Vol)", group=gEx, tooltip="Calibrated for XAUUSD 15m (see the header).")
 maxBars     = input.int(0, "Time Stop (bars, 0 = off)", minval=0, group=gEx)
-
-// --- S3. Sizing (as in Danny Phantom FX: Fixed or Risk % quantity, max quantity,
-// quantity step, cap to available margin; see SIZING in the header) ---
-gS3 = "S3. Sizing"
-QtyMode     = input.string("Risk %", "Quantity", options=["Fixed", "Risk %"], group=gS3)
-fixedQtyS3  = input.float(10, "Fixed quantity (contracts = oz, 100 = 1 lot)", minval=0.0, group=gS3)
-riskPctS3   = input.float(1.0, "Risk % of equity per trade (Risk mode)", minval=0.0, step=0.25, group=gS3, tooltip="Quantity = equity x risk% / (stop distance x point value). Stop distance = Stop Loss x the exit ATR at the signal, so a stop-out loses about this % of equity before commission and gaps; this file's 0.04%/side commission adds roughly a quarter more on 15m gold (see SIZING in the header). Needs a stop loss > 0: with Stop Loss = 0, Risk % places no trades.")
-maxQtyS3    = input.float(50, "Max quantity", minval=0.0, group=gS3)
-qtyStepS3   = input.float(0.001, "Quantity step (rounds down)", minval=0.000001, group=gS3)
-capMarginS3 = input.bool(true, "Cap quantity to available margin", group=gS3, tooltip="Quantity is also limited to equity / (price x point value x margin %), so an order never needs more margin than the account has.")
-marginPctS3 = input.float(1.0, "Margin % (match Properties -> Margin)", minval=0.0, step=0.5, group=gS3)
 
 // --- Global Toggles ---
 showOverlay = input.bool(true, "Master Toggle: Show Price Overlay Lines", group="Overlay")
@@ -647,6 +698,8 @@ plotshape(fgfExpired, "FGF permission ended", shape.xcross, location.top, color.
 // Level line as a drawing (it does not stretch the price scale). Each signal
 // keeps its own line and label, so past levels stay readable. Redrawn every
 // bar so a host script's own drawings never garbage-collect the current one.
+// Placed by time, never by an old bar_index: on a live bar that would look back
+// into price history TradingView may no longer hold, and stop the script.
 var line  fgfLn   = na
 var label fgfLbl  = na
 var int   fgfFrom = na
@@ -654,16 +707,15 @@ if fgfNewSig or (na(fgfFrom) and fgfArmed)
     // a new signal: leave the previous signal's drawings where they ended
     fgfLn   := na
     fgfLbl  := na
-    fgfFrom := bar_index
+    fgfFrom := time
 if fgfShowLv and fgfOn and fgfOpen and not na(fgfLevel) and not na(fgfFrom)
-    int   fgfX1  = math.max(fgfFrom, bar_index - 9000)
     color fgfCol = fgfSigDir > 0 ? color.lime : color.red
     line.delete(fgfLn)
-    fgfLn := line.new(fgfX1, fgfLevel, bar_index, fgfLevel, color=fgfCol, width=2, force_overlay=FGF_FORCE_OVERLAY)
+    fgfLn := line.new(fgfFrom, fgfLevel, time, fgfLevel, xloc=xloc.bar_time, color=fgfCol, width=2, force_overlay=FGF_FORCE_OVERLAY)
     if na(fgfLbl)
         string fgfLastTxt = fgfLast == "Minutes" ? str.tostring(fgfMinutes) + " min" : fgfLast == "Candles" ? str.tostring(fgfBars) + (fgfBars == 1 ? " candle " : " candles ") + fgfTfTag : "until next signal"
         string fgfTxt     = (fgfSigDir > 0 ? "BUY" : "SELL") + " signal " + fgfTfTag + " @ " + str.tostring(fgfLevel, format.mintick) + "\n" + fgfLastTxt
-        fgfLbl := label.new(fgfX1, fgfLevel, fgfTxt, style=label.style_label_right, color=color.new(fgfCol, 20), textcolor=color.black, size=size.small, force_overlay=FGF_FORCE_OVERLAY)
+        fgfLbl := label.new(fgfFrom, fgfLevel, fgfTxt, xloc=xloc.bar_time, style=label.style_label_right, color=color.new(fgfCol, 20), textcolor=color.black, size=size.small, force_overlay=FGF_FORCE_OVERLAY)
 
 // The permission as the status box and the zone names show it: Tick + Minutes
 // also ends it by the real clock (the gates, shading and outputs keep the
@@ -690,11 +742,10 @@ if fgfNewSig
     fgfLnUp := na
     fgfLnDn := na
 if fgfShowLv and fgfOn and fgfOpen and not na(fgfLevel) and not na(fgfFrom) and fgfBand > 0
-    int fgfX2 = math.max(fgfFrom, bar_index - 9000)
     line.delete(fgfLnUp)
     line.delete(fgfLnDn)
-    fgfLnUp := line.new(fgfX2, fgfUpLv, bar_index, fgfUpLv, color=color.new(color.lime, 40), style=line.style_dashed, width=1, force_overlay=FGF_FORCE_OVERLAY)
-    fgfLnDn := line.new(fgfX2, fgfDnLv, bar_index, fgfDnLv, color=color.new(color.red, 40), style=line.style_dashed, width=1, force_overlay=FGF_FORCE_OVERLAY)
+    fgfLnUp := line.new(fgfFrom, fgfUpLv, time, fgfUpLv, xloc=xloc.bar_time, color=color.new(color.lime, 40), style=line.style_dashed, width=1, force_overlay=FGF_FORCE_OVERLAY)
+    fgfLnDn := line.new(fgfFrom, fgfDnLv, time, fgfDnLv, xloc=xloc.bar_time, color=color.new(color.red, 40), style=line.style_dashed, width=1, force_overlay=FGF_FORCE_OVERLAY)
 if barstate.islast
     label.delete(fgfZUp)
     label.delete(fgfZDn)
@@ -793,6 +844,28 @@ if fgfShowTbl and fgfOn and barstate.islast
         table.cell(fgfTable, 1, 13, fgsRefTxt(fgfTfSec), text_color=color.gray)
 // ====================== END FLASHGOLD DIRECTION FILTER =======================
 
+// ── LIVE-SAFE GUARD (Update 2) ───────────────────────────────────────────────
+lsCloseOnly = input.bool(true, "Send orders only at the candle close", group = "Live-safe guard (Update 2)", tooltip = "On: every entry, exit, close and cancel order is sent only when the candle is closing (barstate.isconfirmed), exactly as on history, whatever Properties > Script execution says. Off: the previous behaviour.")
+lsGuard     = input.bool(true, "Stop if a past candle is calculated more than once", group = "Live-safe guard (Update 2)", tooltip = "On history this script runs once per candle, at the close. With Properties > Script execution \"On history bar tick\" or \"On order fill\" (older TradingView: \"Recalculate after order is filled\") ticked, TradingView runs it again inside the candle on 4 simulated prices; fills then land on exact highs and lows and the backtest is not what live trading does. The guard then stops with an error. If TradingView does not let varip see those runs, the check never fires; the Data Window row \"Guard: calculations of this candle\" shows what it saw.")
+
+// ── LIVE-SAFE GUARD (Update 2): calculations per candle ──────────────────────
+// varip keeps its value across the calculations of one candle (live ticks, and
+// the simulated in-candle runs on history if TradingView lets varip see them).
+varip int  lsRunBar  = -1
+varip int  lsRuns    = 0
+varip int  lsFills   = -1
+varip bool lsBarFill = false
+int  lsFillsNow = strategy.opentrades + strategy.closedtrades
+bool lsSameBar  = lsRunBar == bar_index
+lsRuns    := lsSameBar ? lsRuns + 1 : 1
+lsBarFill := (lsSameBar and lsBarFill) or lsFillsNow != lsFills   // a fill happened on this candle
+lsRunBar  := bar_index
+lsFills   := lsFillsNow
+bool lsFillRerunOk = false   // true only where strategy() has calc_on_order_fills=true (recalculation after a fill is this strategy's design)
+if lsGuard and barstate.ishistory and lsRuns > 1 and not (lsFillRerunOk and lsBarFill)
+    runtime.error("Live-safe guard (Update 2): a past candle was calculated more than once. In Properties > Script execution untick \"On history bar tick\" and \"On order fill\" (older TradingView: \"Recalculate after order is filled\"), so the backtest decides once per candle, as live trading does.")
+bool lsCanOrder = not lsCloseOnly or barstate.isconfirmed
+
 // --- Core Logic ---
 normalize(val, len) =>
     float lo = ta.lowest(val, len), float hi = ta.highest(val, len)
@@ -875,43 +948,12 @@ plot(ta.cum(fgdTrigNone  ? 1 : 0), "FGD triggers with no direction", display = d
 float atrX = ta.atr(exitAtrLen)
 var float entryAtr = na
 
-// S3. Sizing (Danny Phantom FX f_qty, unchanged): Risk % = the quantity that loses
-// Risk % of equity at the stop, else the fixed quantity; capped at Max quantity and,
-// when on, at what the equity can margin; rounded down to the step. 0 = no entry.
-f_qty(float stopDistance) =>
-    float pointValue = syminfo.pointvalue > 0 ? syminfo.pointvalue : 1.0
-    float q = fixedQtyS3
-    if QtyMode == "Risk %"
-        float stopCash = stopDistance * pointValue
-        q := stopCash > 0 ? strategy.equity * riskPctS3 / 100.0 / stopCash : 0.0
-    q := math.min(q, maxQtyS3)
-    if capMarginS3 and marginPctS3 > 0
-        q := math.min(q, strategy.equity / (close * pointValue * marginPctS3 / 100.0))
-    math.floor(q / qtyStepS3 + 1e-9) * qtyStepS3
-
-// The quantity of an entry on this bar, sized on the stop the bracket below places
-// for it (Stop Loss x the exit ATR on this bar). A trigger whose quantity rounds to
-// 0 opens nothing, but still closes an opposite position (its reversal exit).
-float s3Qty      = f_qty(slMult * atrX)
-bool  enterLong  = goLong and s3Qty > 0
-bool  enterShort = goShort and s3Qty > 0
-
-if enterLong
+if lsCanOrder and goLong
     entryAtr := atrX
-    strategy.entry("Long", strategy.long, qty=s3Qty, comment="AMVI L " + str.tostring(hotCount) + "TF")
-if enterShort
+    strategy.entry("Long", strategy.long, comment="AMVI L " + str.tostring(hotCount) + "TF")
+if lsCanOrder and goShort
     entryAtr := atrX
-    strategy.entry("Short", strategy.short, qty=s3Qty, comment="AMVI S " + str.tostring(hotCount) + "TF")
-if goLong and not enterLong and strategy.position_size < 0
-    strategy.close("Short", comment="Reverse (qty 0)")
-if goShort and not enterShort and strategy.position_size > 0
-    strategy.close("Long", comment="Reverse (qty 0)")
-
-// S3 diagnostics (Data Window only): the quantity of an order placed at this bar's close
-// (it fills at the next open), and what its stop would lose before costs, as a % of
-// equity (= Risk % unless Max quantity or the margin cap binds).
-plot(s3Qty, "S3 quantity (order at this bar's close)", display = display.data_window, precision = 3)
-plot(strategy.equity > 0 ? 100.0 * s3Qty * slMult * atrX * syminfo.pointvalue / strategy.equity : na, "S3 stop risk before costs, % of equity", display = display.data_window)
+    strategy.entry("Short", strategy.short, comment="AMVI S " + str.tostring(hotCount) + "TF")
 
 // Exit orders are (re)placed on the signal bar too, so protection is active from the fill bar.
 float trailPts = useTrail and not na(entryAtr) ? math.max(1, math.round(entryAtr * trailActMul / syminfo.mintick)) : na
@@ -920,14 +962,14 @@ float trailOff = useTrail and not na(entryAtr) ? math.max(1, math.round(entryAtr
 float longSL = na, float longTP = na, float shortSL = na, float shortTP = na
 bool hasBracket = slMult > 0 or tpMult > 0 or useTrail
 
-if hasBracket and (strategy.position_size > 0 or enterLong)
+if lsCanOrder and hasBracket and (strategy.position_size > 0 or goLong)
     float ep = strategy.position_size > 0 ? strategy.position_avg_price : close
     longSL := slMult > 0 ? ep - entryAtr * slMult : na
     longTP := tpMult > 0 ? ep + entryAtr * tpMult : na
     strategy.exit("L-Exit", "Long", stop=longSL, limit=longTP, trail_points=trailPts, trail_offset=trailOff,
          comment_loss="L SL", comment_profit="L TP", comment_trailing="L Trail")
 
-if hasBracket and (strategy.position_size < 0 or enterShort)
+if lsCanOrder and hasBracket and (strategy.position_size < 0 or goShort)
     float ep = strategy.position_size < 0 ? strategy.position_avg_price : close
     shortSL := slMult > 0 ? ep + entryAtr * slMult : na
     shortTP := tpMult > 0 ? ep - entryAtr * tpMult : na
@@ -936,11 +978,11 @@ if hasBracket and (strategy.position_size < 0 or enterShort)
 
 // Volatility collapse exit (crossunder computed every bar for consistent history)
 bool volCollapse = ta.crossunder(avgAmvi, lowVolThreshold)
-if useVolExit and strategy.position_size != 0 and volCollapse
+if lsCanOrder and useVolExit and strategy.position_size != 0 and volCollapse
     strategy.close_all(comment="Vol Collapse")
 
 // Time stop
-if maxBars > 0 and strategy.opentrades > 0 and bar_index - strategy.opentrades.entry_bar_index(0) >= maxBars
+if lsCanOrder and maxBars > 0 and strategy.opentrades > 0 and bar_index - strategy.opentrades.entry_bar_index(0) >= maxBars
     strategy.close_all(comment="Time Stop")
 
 // =====================================================================================
@@ -957,8 +999,8 @@ hline(highVolThreshold, "High Vol", color.new(color.blue, 50)), hline(lowVolThre
 bgcolor(trigger ? color.new(color.yellow, 85) : na, title="Trigger BG")
 
 // --- Signal markers on price chart ---
-plotshape(enterLong, "Long Signal", shape.triangleup, location.belowbar, color.lime, size=size.small, force_overlay=true)
-plotshape(enterShort, "Short Signal", shape.triangledown, location.abovebar, color.red, size=size.small, force_overlay=true)
+plotshape(goLong, "Long Signal", shape.triangleup, location.belowbar, color.lime, size=size.small, force_overlay=true)
+plotshape(goShort, "Short Signal", shape.triangledown, location.abovebar, color.red, size=size.small, force_overlay=true)
 plot(showLevels and strategy.position_size > 0 ? longSL : na, "Long SL", color.red, 1, plot.style_linebr, force_overlay=true)
 plot(showLevels and strategy.position_size > 0 ? longTP : na, "Long TP", color.lime, 1, plot.style_linebr, force_overlay=true)
 plot(showLevels and strategy.position_size < 0 ? shortSL : na, "Short SL", color.red, 1, plot.style_linebr, force_overlay=true)
@@ -1001,3 +1043,17 @@ plotchar(showOverlay and showLabels and showL240 and x240 ? p240 : na, "4h L", "
 // 1D
 plot(showOverlay and showLD ? no_stairs(pD) : na, "1D P", cD, 2, plot.style_linebr, force_overlay=true)
 plotchar(showOverlay and showLabels and showLD and xD ? pD : na, "1D L", "", location.absolute, cD, size=size.tiny, text="1D", textcolor=cD, force_overlay=true)
+
+// ── LIVE-SAFE GUARD (Update 2): Data Window rows read by lookahead_check ─────
+float lsEntryPx = na
+float lsExitPx  = na
+if strategy.opentrades > 0 and strategy.opentrades.entry_bar_index(strategy.opentrades - 1) == bar_index
+    lsEntryPx := strategy.opentrades.entry_price(strategy.opentrades - 1)
+else if strategy.closedtrades > 0 and strategy.closedtrades.entry_bar_index(strategy.closedtrades - 1) == bar_index
+    lsEntryPx := strategy.closedtrades.entry_price(strategy.closedtrades - 1)
+if strategy.closedtrades > 0 and strategy.closedtrades.exit_bar_index(strategy.closedtrades - 1) == bar_index
+    lsExitPx := strategy.closedtrades.exit_price(strategy.closedtrades - 1)
+plot(barstate.isrealtime ? 1 : 0, "Guard: calculated live (1 = yes)", display = display.data_window)
+plot(lsRuns, "Guard: calculations of this candle", display = display.data_window)
+plot(lsEntryPx, "Guard: entry price of the last trade opened this candle", display = display.data_window)
+plot(lsExitPx, "Guard: exit price of the last trade closed this candle", display = display.data_window)

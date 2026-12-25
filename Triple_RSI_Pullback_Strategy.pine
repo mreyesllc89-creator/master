@@ -1,0 +1,90 @@
+//@version=5
+// ----------------------------------------------------------------------------
+//  UPDATE 2 (2026-12-16): LIVE-SAFE GUARD
+//    Live must behave like the backtest. New settings group "Live-safe guard
+//    (Update 2)" (last group; no existing setting moves):
+//    - "Send orders only at the candle close" (on): the entry and the exit
+//      are sent only when the candle is closing, as on history, whatever
+//      Properties > Script execution says. This script has no
+//      calc_on_every_tick, so live it already decided once per candle at the
+//      close unless Properties made it run on every tick; then a buy or an
+//      exit could be sent on an RSI value that still changes by the close.
+//      Now they wait for the close, as on history. Off: the previous
+//      behaviour. There is no stop or target in this script, so no bracket
+//      state to protect.
+//    - "Stop if a past candle is calculated more than once" (on): with
+//      Properties "On history bar tick" / "On order fill" ticked, TradingView
+//      runs the script inside past candles on 4 simulated prices; the script
+//      then stops with an error.
+//    Data Window rows "Guard: ..." (calculated live, calculations of this
+//    candle, entry/exit price this candle, position size, equity) are read by
+//    lookahead_check/lookahead_check.py. With process_orders_on_close the
+//    entry fills at the signal candle's close, so the entry-price row says so
+//    in its title.
+//    The historical backtest is unchanged: on history the script already ran
+//    once per candle at the close. Not compiled in TradingView. The title now
+//    ends with "[Update 2]"; the script has no short title.
+// ----------------------------------------------------------------------------
+strategy("Triple RSI Pullback [Update 2]", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.01, process_orders_on_close=true)
+
+rsiLen   = input.int(5, "RSI length", minval=1)
+maLen    = input.int(200, "Trend MA length", minval=1)
+useEma   = input.bool(false, "Use EMA instead of SMA")
+entryLvl = input.float(30, "Buy when RSI below")
+priorLvl = input.float(60, "RSI 3 days ago below")
+exitLvl  = input.float(50, "Sell when RSI above")
+
+// ── LIVE-SAFE GUARD (Update 2) ───────────────────────────────────────────────
+lsCloseOnly = input.bool(true, "Send orders only at the candle close", group = "Live-safe guard (Update 2)", tooltip = "On: every entry, exit, close and cancel order is sent only when the candle is closing (barstate.isconfirmed), exactly as on history, whatever Properties > Script execution says. Off: the previous behaviour.")
+lsGuard     = input.bool(true, "Stop if a past candle is calculated more than once", group = "Live-safe guard (Update 2)", tooltip = "On history this script runs once per candle, at the close. With Properties > Script execution \"On history bar tick\" or \"On order fill\" (older TradingView: \"Recalculate after order is filled\") ticked, TradingView runs it again inside the candle on 4 simulated prices; fills then land on exact highs and lows and the backtest is not what live trading does. The guard then stops with an error. If TradingView does not let varip see those runs, the check never fires; the Data Window row \"Guard: calculations of this candle\" shows what it saw.")
+
+// ── LIVE-SAFE GUARD (Update 2): calculations per candle ──────────────────────
+// varip keeps its value across the calculations of one candle (live ticks, and
+// the simulated in-candle runs on history if TradingView lets varip see them).
+varip int  lsRunBar  = -1
+varip int  lsRuns    = 0
+varip int  lsFills   = -1
+varip bool lsBarFill = false
+int  lsFillsNow = strategy.opentrades + strategy.closedtrades
+bool lsSameBar  = lsRunBar == bar_index
+lsRuns    := lsSameBar ? lsRuns + 1 : 1
+lsBarFill := (lsSameBar and lsBarFill) or lsFillsNow != lsFills   // a fill happened on this candle
+lsRunBar  := bar_index
+lsFills   := lsFillsNow
+bool lsFillRerunOk = false   // true only where strategy() has calc_on_order_fills=true (recalculation after a fill is this strategy's design)
+if lsGuard and barstate.ishistory and lsRuns > 1 and not (lsFillRerunOk and lsBarFill)
+    runtime.error("Live-safe guard (Update 2): a past candle was calculated more than once. In Properties > Script execution untick \"On history bar tick\" and \"On order fill\" (older TradingView: \"Recalculate after order is filled\"), so the backtest decides once per candle, as live trading does.")
+bool lsCanOrder = not lsCloseOnly or barstate.isconfirmed
+
+r  = ta.rsi(close, rsiLen)
+ma = useEma ? ta.ema(close, maLen) : ta.sma(close, maLen)
+
+down3   = r < r[1] and r[1] < r[2] and r[2] < r[3]
+longCond = r < entryLvl and down3 and r[3] < priorLvl and close > ma
+exitCond = r > exitLvl
+
+if lsCanOrder and longCond and strategy.position_size == 0
+    strategy.entry("Long", strategy.long)
+if lsCanOrder and exitCond and strategy.position_size > 0
+    strategy.close("Long")
+
+plot(ma, "Trend MA", color.orange, 2)
+plotshape(longCond and strategy.position_size == 0, "Buy", shape.triangleup, location.belowbar, color.green, size=size.small)
+alertcondition(longCond, "Triple RSI buy", "Triple RSI BUY on {{ticker}} at {{close}}")
+alertcondition(exitCond, "Triple RSI sell", "Triple RSI SELL on {{ticker}} at {{close}}")
+
+// ── LIVE-SAFE GUARD (Update 2): Data Window rows read by lookahead_check ─────
+float lsEntryPx = na
+float lsExitPx  = na
+if strategy.opentrades > 0 and strategy.opentrades.entry_bar_index(strategy.opentrades - 1) == bar_index
+    lsEntryPx := strategy.opentrades.entry_price(strategy.opentrades - 1)
+else if strategy.closedtrades > 0 and strategy.closedtrades.entry_bar_index(strategy.closedtrades - 1) == bar_index
+    lsEntryPx := strategy.closedtrades.entry_price(strategy.closedtrades - 1)
+if strategy.closedtrades > 0 and strategy.closedtrades.exit_bar_index(strategy.closedtrades - 1) == bar_index
+    lsExitPx := strategy.closedtrades.exit_price(strategy.closedtrades - 1)
+plot(barstate.isrealtime ? 1 : 0, "Guard: calculated live (1 = yes)", display = display.data_window)
+plot(lsRuns, "Guard: calculations of this candle", display = display.data_window)
+plot(lsEntryPx, "Guard: entry price of the last trade opened this candle (fills at the signal close by design)", display = display.data_window)
+plot(lsExitPx, "Guard: exit price of the last trade closed this candle", display = display.data_window)
+plot(strategy.position_size, "Guard: position size", display = display.data_window)
+plot(strategy.equity, "Guard: equity", display = display.data_window)
