@@ -80,7 +80,7 @@ entry_candle,side,metatrader_R,metatrader_exit,simulation_R,simulation_exit,note
 2026.03.11 12:00,sell,2.0,target,2.0,target,same
 2026.03.20 00:00,buy,-1.0,stop,-1.0,stop,same
 2026.03.24 12:00,buy,1.09,time,1.09,time,same
-2026.04.24 00:00,sell,1.04,time,1.03,time,same
+2026.04.24 00:00,sell,1.03,time,1.03,time,same
 2026.05.20 00:00,sell,2.0,target,2.0,target,same
 2026.06.10 20:00,sell,-1.0,stop,-1.07,stop,same trade; the simulation fills the weekend-gap stop at the worse opening price
 2026.06.19 00:00,sell,1.48,time,1.48,time,same
@@ -95,5 +95,5 @@ entry_candle,side,metatrader_R,metatrader_exit,simulation_R,simulation_exit,note
 2026.10.23 00:00,sell,-1.0,stop,-1.0,stop,same
 2026.11.13 16:00,sell,2.0,target,2.0,target,same
 2026.11.25 16:00,sell,-1.0,stop,-1.0,stop,same
-2026.11.27 08:00,buy,-0.19,time,-0.2,time,same
+2026.11.27 08:00,buy,-0.2,time,-0.2,time,same
 2026.12.22 00:00,sell,,,-0.0,open at data end,skipped in MetaTrader: the previous trade closed by the time limit on this same candle

@@ -6,6 +6,7 @@ input string RatesFile="fgf_xau_m1_2024.bin";
 input int    Digits_=2;
 input bool   WithSwap=false;              // longs -6.5 %/yr, shorts +1.5 %/yr, triple on Wednesday
 input string DoneFile="fgf_makegold_done.txt";
+input int    TradeFrom=3600;              // trading opens this many seconds after midnight (prices start at 3600 = 01:00)
 
 void Fail(const string why){ Print("MakeGold FAILED: ",why," err=",GetLastError()); int h=FileOpen(DoneFile,FILE_WRITE|FILE_TXT|FILE_ANSI); if(h!=INVALID_HANDLE){ FileWriteString(h,"FAILED "+why+"\r\n"); FileClose(h);} }
 
@@ -21,8 +22,8 @@ void OnStart()
    if(!CustomSymbolSetDouble(SymName,SYMBOL_TRADE_TICK_SIZE,pt)){ ok=false; bad+="SYMBOL_TRADE_TICK_SIZE("+IntegerToString(GetLastError())+") "; ResetLastError(); }
    if(!CustomSymbolSetDouble(SymName,SYMBOL_TRADE_CONTRACT_SIZE,100.0)){ ok=false; bad+="SYMBOL_TRADE_CONTRACT_SIZE("+IntegerToString(GetLastError())+") "; ResetLastError(); }
    if(!CustomSymbolSetDouble(SymName,SYMBOL_TRADE_TICK_VALUE,100.0*pt)){ ok=false; bad+="SYMBOL_TRADE_TICK_VALUE("+IntegerToString(GetLastError())+") "; ResetLastError(); }
-   if(!CustomSymbolSetDouble(SymName,SYMBOL_VOLUME_MIN,0.01)){ ok=false; bad+="SYMBOL_VOLUME_MIN("+IntegerToString(GetLastError())+") "; ResetLastError(); }
    if(!CustomSymbolSetDouble(SymName,SYMBOL_VOLUME_STEP,0.01)){ ok=false; bad+="SYMBOL_VOLUME_STEP("+IntegerToString(GetLastError())+") "; ResetLastError(); }
+   if(!CustomSymbolSetDouble(SymName,SYMBOL_VOLUME_MIN,0.01)){ ok=false; bad+="SYMBOL_VOLUME_MIN("+IntegerToString(GetLastError())+") "; ResetLastError(); }
    if(!CustomSymbolSetDouble(SymName,SYMBOL_VOLUME_MAX,500.0)){ ok=false; bad+="SYMBOL_VOLUME_MAX("+IntegerToString(GetLastError())+") "; ResetLastError(); }
    if(!CustomSymbolSetString(SymName,SYMBOL_CURRENCY_BASE,"USD")){ ok=false; bad+="SYMBOL_CURRENCY_BASE("+IntegerToString(GetLastError())+") "; ResetLastError(); }
    if(!CustomSymbolSetString(SymName,SYMBOL_CURRENCY_PROFIT,"USD")){ ok=false; bad+="SYMBOL_CURRENCY_PROFIT("+IntegerToString(GetLastError())+") "; ResetLastError(); }
@@ -43,7 +44,7 @@ void OnStart()
    for(int d=1; d<=5; d++)               // Mon-Fri 01:00-24:00 server time
      {
       if(!CustomSymbolSetSessionQuote(SymName,(ENUM_DAY_OF_WEEK)d,0,(datetime)3600,(datetime)86400)) se++;
-      if(!CustomSymbolSetSessionTrade(SymName,(ENUM_DAY_OF_WEEK)d,0,(datetime)3600,(datetime)86400)) se++;
+      if(!CustomSymbolSetSessionTrade(SymName,(ENUM_DAY_OF_WEEK)d,0,(datetime)TradeFrom,(datetime)86400)) se++;
      }
    string sess="";
    for(int d=0; d<7; d++)

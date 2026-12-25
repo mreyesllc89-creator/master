@@ -41,7 +41,7 @@ void OnStart()
          int f=FileOpen(fn,FILE_WRITE|FILE_TXT|FILE_ANSI);
          if(f!=INVALID_HANDLE)
            {
-            FileWriteString(f,"time,active,buy_ok,sell_ok,level,signal,ended,zone,confirmed,score\r\n");
+            FileWriteString(f,"time,active,buy_ok,sell_ok,level,signal,ended,zone,confirmed\r\n");
             for(int x=0; x<cnt && ok; x++)
                FileWriteString(f,StringFormat("%s,%s,%s,%s,%s,%s,%s,%s,%s\r\n",TimeToString(tm[x],TIME_DATE|TIME_MINUTES),V(A[x][0],0),V(A[x][1],0),V(A[x][2],0),V(A[x][3],5),V(A[x][4],0),V(A[x][5],0),V(A[x][6],0),V(A[x][7],0)));
             FileClose(f);

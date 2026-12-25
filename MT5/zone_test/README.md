@@ -37,15 +37,21 @@ Both cost figures are assumptions, not a broker's rates.
 
 ![Balance in both windows](results/balance_switch_off_vs_default.png)
 
-**The last 2024 trade was cut off.** It was still open when the 2024 data ended and counts +0.87R here. In a
-separate simulation whose data runs on into 2025 it closed at +0.07R before swap. With that ending 2024
-would be about +2.65 % and the average over both years about +0.24R.
+**The last 2024 trade was cut off.** It was still open at +0.83R when the 2024 data ended. In the simulation from
+another session (see "What was checked"), whose data runs on into 2025, the same trade closed at +0.07R, both
+before swap. With that ending 2024 would be about +2.65 % and the average over both years about +0.24R. Both
+default-input runs also ended with an open trade: −0.56R in 2024 and +1.06R in 2026.
 
-All figures are from version 3 of the test tool, the one in this folder. Version 1 entered one zone start it
+All figures are from version 3 of the test tool; the folder holds version 4. Version 1 entered one zone start it
 should have skipped: on 15 June 2026 a stop and a new entry fell on the same first price of the week. With that
-mistake the 2026 result was +1.73 % instead of +2.57 % (before commission); 2024 and the default-input runs were
-not affected. Version 2 fixed it. Version 3 adds only the lock described under "Running it" and a warning when the
-deposit is too small; all six runs came out identical.
+mistake the 2026 result was +1.73 % instead of +2.57 %, and the MetaTrader-ATR run of 2026 was +1.14 % instead of
++5.20 % (all before commission). 2024 and the default-input runs were not affected. Version 2 fixed it. Version 3
+starts only in the Strategy Tester. Version 4 waits when a broker's trading opens after the first price of the day
+and warns when a result is not complete. All six runs came out identical in versions 2 and 3; version 4 is being run.
+
+The tool cannot see a zone that starts on the last candle before the test window. That happened once in each
+default-input run. In a checker's simulation that takes those two trades, the default inputs end at −1.18 % (2024)
+and −2.24 % (2026) after commission. The switch-off runs have no such case.
 
 ## What the numbers do not show
 
@@ -55,8 +61,8 @@ deposit is too small; all six runs came out identical.
 - **Not a test on unseen data.** The combination came out of earlier simulations on gold from 2023 to
   2026, which contain both windows. These runs show that MetaTrader reproduces the logic on that
   history. They do not test it on new prices.
-- **Two of four years.** 2023 and 2025 were not run in MetaTrader. In the separate simulation 2023 made +7.1R
-  and 2025 only +1.3R (before swap), so the two years shown here are not the weak ones.
+- **Two of four years.** 2023 and 2025 were not run in MetaTrader. In the other session's simulation 2023 (from
+  March) made +7.1R, about as much as 2024, and 2025 only +1.3R (before swap). So the one weak year is missing here.
 - **Two one-way markets.** Gold rose 28.6 % in the 2024 window and fell about 27 % in the 2026 window.
   The 29 trades in the direction of the year's move made +13.9R, the 14 against it lost 2.6R.
   Entries at random candles with the same number of buys and sells averaged +0.16R in a checker's
@@ -72,7 +78,8 @@ deposit is too small; all six runs came out identical.
 - **Late exits carry half the total.** The 8 trades that ended by the 100-candle limit or by the end of
   the data hold +5.6R of the +11.3R.
 - **Fills are idealised.** The price model fills every stop exactly at its level and has no delay. On
-  real ticks the stops slip by about 0.003R per trade on average; the one weekend-gap stop by 0.07R.
+  real ticks the 21 stops slip by about 0.006R each (0.003R averaged over all 43 trades). More than half of
+  that is one weekend-gap stop, which slips by 0.07R.
 - **Costs are assumptions.** Commission 0.07 USD per ounce and swap −6.5 % / +1.5 % a year are not a
   broker's rates. Swap is the largest cost, about 0.04R per trade.
 - **Account size.** Stops were 24–57 USD per ounce in 2024 and 88–378 in 2026. The smallest lot (0.01)
@@ -89,22 +96,29 @@ deposit is too small; all six runs came out identical.
   (`backtest_replicas/fgf.py`) on every candle of both years, switch off and on.
 - On an ordinary chart (not the tester) the indicator holds the same values as in the tester on every
   closed candle of both years (`results/plain_chart/`).
-- Every trade was re-derived from the raw ticks by a separate simulation written without sight of
+- Every trade was re-derived from the raw ticks by a checker's program written without sight of
   MetaTrader's trade list; MetaTrader's net profit was reproduced to the cent.
-- The trades were compared with a separate simulation of the same setup on 2023–2026 data (97 trades, written in
-  another session, not in MetaTrader). 42 of the 43 trades are in both lists: same entry candle, same direction.
+- The trades were compared with the simulation from another session: the same setup on 2023–2026 data, 97 trades,
+  its own program instead of MetaTrader. 42 of the 43 trades are in both lists: same entry candle, same direction.
   In 40 of them the exit and the result agree as well. The other two are the trade cut off at the end of 2024 and
   the weekend-gap stop (−1.00R here, −1.07R there). One trade is only here, because the simulation still held a
-  trade from before this window. `results/metatrader_vs_simulation.csv` lists every trade side by side.
+  trade from before this window. One is only there: on 22 December 2026 it opened on the candle on which the
+  previous trade reached its time limit, which this test does not allow. It stood at about 0R when the data ended.
+  Both programs use the same price source, candle clock and indicator code. So this checks how the trades are
+  handled, not the prices or the indicator. `results/metatrader_vs_simulation.csv` lists every trade side by side
+  (results after commission, before swap).
 - Not tested: the indicator updating tick by tick on a chart connected to a broker. All checks are on
   closed candles; what it shows on the candle still forming can change until that candle closes.
+- Not tested either: opening the chart while the market is closed. In the offline MetaTrader used here the indicator
+  stayed empty on a fresh chart until prices arrived, unless its 1-hour and 2-hour data had been loaded before.
 
 ## Files
 
-- `FGF_ZoneTester_v3.mq5`: the test tool. It is not a trading robot.
+- `FGF_ZoneTester_v4.mq5`: the test tool. It is not a trading robot.
 - `results/<run>/`: `fgf_<run>_signals.csv` (every zone start and what was done),
   `fgf_<run>_deals.csv` (every deal), `fgf_<run>_bars.csv` (each closed candle as the tool read it),
-  `fgf_<run>_final.csv` (all candles at the end of the test), MetaTrader's `report.htm`.
+  `fgf_<run>_final.csv` (all candles at the end of the test), MetaTrader's `report.htm` with its pictures
+  (`fgf_report_<run>*.png`), and the settings of the run (`inputs.set`, `tester.ini`).
 - `results/trades_switch_off.csv`, `trades_default_inputs.csv`, `trades_metatrader_atr.csv`: one row per trade.
 - `results/balance_switch_off_vs_default.png`: the chart above. `results/plain_chart/`: the indicator's
   values on an ordinary chart, and a screenshot.
@@ -114,14 +128,23 @@ deposit is too small; all six runs came out identical.
 
 ## Running it in your own MetaTrader 5
 
-1. Put `FGF_ZoneTester_v3.mq5` in `MQL5\Experts\FGF\` and compile it in MetaEditor.
-2. Put the indicator's `FlashGold_Direction_Filter_v1_2.ex5` in `MQL5\Indicators\FGF\`. The tool loads it
-   from that folder.
-3. Strategy Tester: expert `FGF\FGF_ZoneTester_v3`, your gold symbol, H4, your dates. The default inputs are
-   the combination above.
-   **Set the deposit to 100,000 USD or more.** With MetaTrader's usual 10,000 the 2026 test took no trade at all,
-   because even the smallest order (0.01 lot) would have risked more than 0.5 %. The tool says so in the Journal.
-4. The result files appear in the common data folder (File → Open Common Data Folder → `Files`).
+1. In MetaTrader: File → Open Data Folder. Put the indicator's `FlashGold_Direction_Filter_v1_2.ex5` in
+   `MQL5\Indicators\FGF\` and `FGF_ZoneTester_v4.mq5` in `MQL5\Experts\FGF\`. Create the `FGF` folders if they are
+   missing. The indicator file is in the folder `MT5` of the branch `claude/peaceful-ramanujan-3aqz4w`.
+2. Open `FGF_ZoneTester_v4.mq5` in MetaEditor and press Compile (F7).
+3. In the Strategy Tester choose the expert `FGF\FGF_ZoneTester_v4`, your gold symbol, H4 and your dates. Set the
+   deposit to **1,000,000** and the modelling to **1 minute OHLC**, as here, or to "Every tick based on real ticks".
+   "Open prices only" does not work with this indicator. The default inputs are the combination above.
+4. After the test, read the Journal tab of the Strategy Tester. A line with **WARNING** means that the result is not
+   complete, for example because the deposit is too small or the broker refused an order.
+5. The result files are in `%APPDATA%\MetaQuotes\Terminal\Common\Files` (paste that into the address bar of a Windows
+   folder). Give the input `InpTag` a new name for each test, or the next test replaces the files.
+
+A deposit of 1,000,000 gives the percentages in the table. With MetaTrader's usual 10,000 the 2026 test took no trade
+at all, because even the smallest order (0.01 lot) would have risked more than 0.5 %.
+
+The figures above hold for a gold symbol with a price step of 0.01. With 3 digits or a step of 0.1 the indicator's
+input "Spread pts" means another amount, so its zones and the trades differ. The tool prints a NOTE in that case.
 
 The tool only starts in the Strategy Tester. On a normal chart it shows a message, refuses to start and is removed
 from the chart (tested), so it cannot place an order on a real account.

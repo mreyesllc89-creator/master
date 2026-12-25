@@ -1,11 +1,11 @@
-"""Balance after each closed trade, switch off against default inputs, both test windows.  usage: balance_chart.py <runs dir> <out.png>"""
+"""Balance after each closed trade, switch off against default inputs, both test windows.  usage: balance_chart.py <results folder> <out.png>"""
 import sys, pandas as pd, numpy as np
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt, matplotlib.dates as mdates
 runs, out = sys.argv[1], sys.argv[2]
 SURF, TEXT, TEXT2, GRID = '#ffffff', '#191919', '#666666', '#e6e6e6'
-SERIES = [('Switch off (the tested combination)', '#257de0', 'trades_h24_h26.csv', ('h24', 'h26')),
-          ('Default inputs', '#f47230', 'trades_e24_e26.csv', ('e24', 'e26'))]
+SERIES = [('Switch off (the tested combination)', '#257de0', 'trades_switch_off.csv', ('h24', 'h26')),
+          ('Default inputs', '#f47230', 'trades_default_inputs.csv', ('e24', 'e26'))]
 WIN = [('2024', pd.Timestamp('2024-02-05'), pd.Timestamp('2024-12-31 23:59')), ('2026', pd.Timestamp('2026-02-05'), pd.Timestamp('2026-12-24 02:00'))]
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 9, 'text.color': TEXT, 'axes.labelcolor': TEXT2, 'xtick.color': TEXT2, 'ytick.color': TEXT2})
 fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.3), dpi=200, sharey=True, facecolor=SURF)

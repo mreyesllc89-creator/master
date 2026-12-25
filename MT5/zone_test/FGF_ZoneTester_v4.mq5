@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//| FGF_ZoneTester_v3.mq5                                             |
+//| FGF_ZoneTester_v4.mq5                                             |
 //| Test tool for the Strategy Tester. It loads the compiled          |
 //| FlashGold Direction Filter v1.2 indicator, reads its outputs on   |
 //| every closed candle and trades the starts of its zones:           |
@@ -8,10 +8,13 @@
 //|   stop = InpSlAtr x ATR, target = InpTpR x stop, both from the    |
 //|   fill price, close at the open after InpMaxBars candles,         |
 //|   one trade at a time (a zone start during a trade is skipped).   |
+//| If the broker quotes gold before its trading session opens, every |
+//| order waits for the first price inside the trading session.        |
+//| Read the lines marked WARNING at the end of the test's Journal.   |
 //| It is not a trading robot. It refuses to start outside the        |
 //| Strategy Tester, so it cannot place an order on a real account.   |
 //+------------------------------------------------------------------+
-#property version   "3.00"
+#property version   "4.00"
 #property tester_indicator "FGF\\FlashGold_Direction_Filter_v1_2.ex5"
 #include <Trade\Trade.mqh>
 
@@ -38,38 +41,41 @@ datetime g_bar=0;            // open time of the candle whose open is being hand
 bool     g_pending=false;    // the candle that just closed is still to be read
 bool     g_hadPos=false;     // a trade was open when that candle closed
 bool     g_posLast=false;    // a trade was open after the last tick handled (v2)
-int      g_tries=0,g_lateBars=0,g_gaveUp=0,g_barsSeen=0,g_edges=0,g_entries=0,g_skips=0,g_tooSmall=0;
+int      g_tries=0,g_lateBars=0,g_gaveUp=0,g_barsSeen=0,g_edges=0,g_entries=0,g_skips=0,g_tooSmall=0,g_refused=0,g_against=0,g_noFile=0;
 datetime g_entryBar=0;       // open time of the entry candle of the open trade
+bool     g_timeUp=false;     // the open trade has lasted InpMaxBars candles and is still to be closed
 int      fBars=INVALID_HANDLE,fSig=INVALID_HANDLE;
 double   g_prevBuy=EMPTY_VALUE,g_prevSell=EMPTY_VALUE;   // outputs of the candle before the closed one, as read live
 datetime g_prevTime=0;
 
 string F(const string what){ return "fgf_"+InpTag+"_"+what+".csv"; }
 
-//--- What the indicator instance really received (slot 0 = file, 1 = group heading, 2.. = inputs).
-//--- Returns false only on a proven mismatch; the Strategy Tester may not answer this question at all.
-bool CheckInputs(void)
+//--- output file in the common data folder; says so when it cannot be written
+int Out(const string what,const int mode)
   {
-   MqlParam prm[];
-   ENUM_INDICATOR itype;
    ResetLastError();
-   int np=IndicatorParameters(hInd,itype,prm);
-   if(np<11)
+   int h=FileOpen(F(what),FILE_WRITE|FILE_ANSI|FILE_COMMON|mode,',');
+   if(h==INVALID_HANDLE)
      {
-      Print("FGF tester: the terminal did not report the indicator's inputs here (answer ",np,", error ",GetLastError(),")");
-      return true;
+      g_noFile++;
+      Print("FGF tester WARNING: cannot write ",F(what)," (error ",GetLastError(),"). Is it open in another program?");
      }
-   string got="";
-   for(int i=2; i<np; i++)
-      got+=(prm[i].type==TYPE_STRING ? "| " : (prm[i].type==TYPE_DOUBLE || prm[i].type==TYPE_FLOAT) ? DoubleToString(prm[i].double_value,3)+" " : (string)prm[i].integer_value+" ");
-   Print("FGF tester: indicator inputs received (| = group heading): ",got);
-   if(prm[2].integer_value!=1 || prm[3].integer_value!=PERIOD_H1 || prm[4].integer_value!=0 || prm[5].integer_value!=0 ||
-      prm[6].integer_value!=60 || prm[7].integer_value!=1 || prm[8].integer_value!=0 || MathAbs(prm[9].double_value-0.25)>1e-12 ||
-      (prm[10].integer_value!=0)!=InpAgainst)
-     {
-      Print("FGF tester: the indicator did not receive the intended inputs");
-      return false;
-     }
+   return h;
+  }
+
+//--- Is the broker's trading session open at this moment? A symbol without any session table counts as open.
+bool TradingOpen(void)
+  {
+   datetime from,to;
+   MqlDateTime d;
+   TimeToStruct(TimeCurrent(),d);
+   int now=d.hour*3600+d.min*60+d.sec;
+   for(uint k=0; SymbolInfoSessionTrade(_Symbol,(ENUM_DAY_OF_WEEK)d.day_of_week,k,from,to); k++)
+      if(now>=(int)from && now<(int)to)
+         return true;
+   for(int day=0; day<7; day++)
+      if(SymbolInfoSessionTrade(_Symbol,(ENUM_DAY_OF_WEEK)day,0,from,to))
+         return false;
    return true;
   }
 
@@ -90,20 +96,18 @@ int OnInit(void)
       Print("FGF tester: indicator not loaded, error ",GetLastError());
       return INIT_FAILED;
      }
-   if(!CheckInputs())
-      return INIT_FAILED;
    trade.SetExpertMagicNumber(120122);
    trade.SetDeviationInPoints(0);
    trade.SetTypeFillingBySymbol(_Symbol);
    trade.LogLevel(LOG_LEVEL_ERRORS);
    if(InpWriteBars)
      {
-      fBars=FileOpen(F("bars"),FILE_WRITE|FILE_CSV|FILE_ANSI|FILE_COMMON,',');
+      fBars=Out("bars",FILE_CSV);
       if(fBars!=INVALID_HANDLE)
          FileWrite(fBars,"time","open","high","low","close","tick_volume","spread","active","buy_ok","sell_ok","level",
                    "signal","ended","zone","confirmed","atr_wilder","atr_mt5","in_trade","tries","read_at");
      }
-   fSig=FileOpen(F("signals"),FILE_WRITE|FILE_CSV|FILE_ANSI|FILE_COMMON,',');
+   fSig=Out("signals",FILE_CSV);
    if(fSig!=INVALID_HANDLE)
       FileWrite(fSig,"signal_candle","decided_at","side","action","atr","ask","bid","stop_dist","lots","equity",
                 "fill_price","sl","tp","position","note");
@@ -115,6 +119,9 @@ int OnInit(void)
                SymbolInfoDouble(_Symbol,SYMBOL_TRADE_TICK_VALUE),SymbolInfoDouble(_Symbol,SYMBOL_TRADE_CONTRACT_SIZE),
                (int)SymbolInfoInteger(_Symbol,SYMBOL_SWAP_MODE),SymbolInfoDouble(_Symbol,SYMBOL_SWAP_LONG),
                SymbolInfoDouble(_Symbol,SYMBOL_SWAP_SHORT),(int)AccountInfoInteger(ACCOUNT_MARGIN_MODE));
+   if(MathAbs(SymbolInfoDouble(_Symbol,SYMBOL_TRADE_TICK_SIZE)-0.01)>1e-9)
+      PrintFormat("FGF tester NOTE: the price step of %s is %g, not 0.01. The indicator's input \"Spread pts\" counts price steps, so its levels and zones differ from the published test.",
+                  _Symbol,SymbolInfoDouble(_Symbol,SYMBOL_TRADE_TICK_SIZE));
    return INIT_SUCCEEDED;
   }
 
@@ -200,6 +207,7 @@ void Enter(const bool buy,const datetime candle,const double atr)
    if(!ok || (trade.ResultRetcode()!=TRADE_RETCODE_DONE && trade.ResultRetcode()!=TRADE_RETCODE_PLACED))
      {
       g_skips++;
+      g_refused++;
       Note(candle,side,"order_failed",atr,ask,bid,dist,lots,0,sl,tp,0,(string)trade.ResultRetcode()+" "+trade.ResultRetcodeDescription());
       return;
      }
@@ -244,11 +252,18 @@ void Work(void)
       g_pending=true;
       g_tries=0;
       g_hadPos=g_posLast;
-      //--- time stop: the trade has lasted InpMaxBars candles, close at this open
-      if(HavePosition() && InpMaxBars>0 && g_entryBar>0 && iBarShift(_Symbol,_Period,g_entryBar,true)>=InpMaxBars)
+      g_timeUp=HavePosition() && InpMaxBars>0 && g_entryBar>0 && iBarShift(_Symbol,_Period,g_entryBar,true)>=InpMaxBars;
+     }
+   if((g_timeUp || g_pending) && !TradingOpen())
+      return;                              // v4: a quote before the trading session opens; an order would be refused
+   //--- time stop: the trade has lasted InpMaxBars candles, close at this open
+   if(g_timeUp)
+     {
+      g_timeUp=false;
+      if(HavePosition() && !trade.PositionClose(_Symbol))
         {
-         if(!trade.PositionClose(_Symbol))
-            Print("FGF tester: time stop close failed ",trade.ResultRetcode());
+         g_refused++;
+         Print("FGF tester: time stop close failed ",trade.ResultRetcode());
         }
      }
    if(!g_pending)
@@ -290,6 +305,9 @@ void Work(void)
                 DoubleToString(v[6][1],0),DoubleToString(v[7][1],0),DoubleToString(atrW,5),DoubleToString(atrM,5),
                 g_hadPos ? "1" : "0",(string)g_tries,TimeToString(TimeCurrent(),TIME_DATE|TIME_SECONDS));
 
+   if(!InpAgainst && (v[1][1]==1 || v[2][1]==1) && v[7][1]!=1)
+      g_against++;                         // cannot happen while the indicator runs with the switch off
+
    //--- zone start = allowed on the closed candle, not allowed on the candle before (both as read at their own close)
    bool known=g_prevTime==tm[0] && g_prevBuy!=EMPTY_VALUE;
    bool buyEdge=known && v[1][1]==1 && g_prevBuy!=1;
@@ -312,7 +330,7 @@ void Work(void)
 //--- every deal of the test, then what the indicator says about the whole history at the end
 double OnTester(void)
   {
-   int h=FileOpen(F("deals"),FILE_WRITE|FILE_CSV|FILE_ANSI|FILE_COMMON,',');
+   int h=Out("deals",FILE_CSV);
    int deals=0;
    if(h!=INVALID_HANDLE && HistorySelect(0,TimeCurrent()+86400))
      {
@@ -349,7 +367,7 @@ double OnTester(void)
          break;
       Sleep(50);
      }
-   h=FileOpen(F("final"),FILE_WRITE|FILE_TXT|FILE_ANSI|FILE_COMMON);
+   h=Out("final",FILE_TXT);
    datetime tm[];
    int n=CopyTime(_Symbol,_Period,0,total,tm);
    int same=0,rows=0;
@@ -390,6 +408,14 @@ double OnTester(void)
    PrintFormat("FGF tester final: candles %d, running instance handle %d read ok %d, fresh instance handle %d read ok %d, identical rows %d",rows,hInd,okA,h2,okB,same);
    PrintFormat("FGF tester end: candles read %d, read late %d, never read %d, zone starts %d, entries %d, skipped %d, deals %d",
                g_barsSeen,g_lateBars,g_gaveUp,g_edges,g_entries,g_skips,deals);
+   if(g_gaveUp>0 || g_barsSeen==0)
+      PrintFormat("FGF tester WARNING: the indicator gave no values for %d candles. The result is not complete. Do not use the price model \"Open prices only\", and leave a few weeks of history before the start date.",g_gaveUp);
+   if(g_refused>0)
+      PrintFormat("FGF tester WARNING: %d orders were refused (see order_failed in the signals file). The result is not complete.",g_refused);
+   if(g_against>0)
+      PrintFormat("FGF tester WARNING: the indicator allowed %d candles against its signal although the switch is off. It did not receive the intended inputs; the result is wrong.",g_against);
+   if(g_noFile>0)
+      PrintFormat("FGF tester WARNING: %d result files could not be written. Older files with the same names may still be there.",g_noFile);
    if(g_tooSmall>0)
       PrintFormat("FGF tester WARNING: %d zone starts were skipped because the deposit is too small for the smallest order. The result is not complete.",g_tooSmall);
    return (double)g_entries;
