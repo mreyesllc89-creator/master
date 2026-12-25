@@ -5,10 +5,11 @@
 //   placed by time instead of by bar number. The old way could stop the
 //   script on a live chart with "The requested historical offset (X) is
 //   beyond the historical buffer's limit (Y)" (RE10143) once a signal was
-//   older than the candles TradingView keeps ready. Most at risk: charts much
-//   faster than the filter timeframe (1 to 3 minutes with the 1-hour filter).
-//   Drawing only: signals, zones, orders, inputs and backtests are unchanged.
-//   The title now ends with "[Update 2.1]". Not compiled in TradingView.
+//   older than the candles TradingView keeps ready. At risk: 1 to 3 minute
+//   charts with the 1-hour filter, and with this script slower charts too,
+//   such as 15 minutes. Drawing only: signals, zones, orders, inputs and
+//   backtests are unchanged. The title now ends with "[Update 2.1]". Not
+//   compiled in TradingView.
 //
 // UPDATE 2 (2026-12-16): LIVE-SAFE GUARD
 //   Live must behave like the backtest. New settings group "Live-safe guard (Update 2)"

@@ -5,7 +5,8 @@ Each numbered update is marked in the script itself, so versions can't be mixed 
 - the script's title ends with the update number, for example `[Update 1]`;
 - the header at the top of the file starts with a block `UPDATE 1 (date)` saying what changed.
 
-A script without a number in its title is older than Update 1.
+A script without a number in its title is older than Update 1, except the indicator (v1.2.1) and
+Northstar v1 (v1.1).
 
 ## Update 1 (2026-11-23): Inverted direction
 
@@ -235,14 +236,15 @@ reported the error, and neither the error nor the fix has been seen on a live ch
 (`xloc.bar_time`), so no old candle should have to be looked up. TradingView's documentation gives
 this way for points far back, and the author of
 [another published script](https://www.tradingview.com/script/aagow1P4-Premarket-High-Low-Prior-Day-High-Low-Opening-Price/)
-reports that it cured the same error on 1 and 2 minute charts. The lines sit where they sat before.
-The only visible difference: a line may now start more than 9,000 candles back, where it used to be
-cut.
+reports that it cured the same error on 1 and 2 minute charts. TradingView's page on the error
+suggests a larger store instead; that only moves the limit. The lines sit where they sat before. The
+only visible difference: a line may now start more than 9,000 candles back, where it used to be cut.
 
 **What was checked.** Old and new versions ran side by side offline, in three third-party Pine engines
 on Binance BTC candles from June to December 2026. All 61 strategies made the same trades. The
-indicator gave the same signals, with its lines and labels on the same candles. Nothing was compiled
-in TradingView: if it reports an error when you paste a file, send it over.
+indicator gave the same signals, with its lines and labels on the same candles. On gold, the
+FlashGold Direction Strategy made the same 390 trades. Nothing was compiled in TradingView: if it
+reports an error when you paste a file, send it over.
 
 **Telling the versions apart.** The number in the title gets ".1", and so does the number in the short
 title:
@@ -254,14 +256,17 @@ title:
 | [FlashGold_Direction_Filter_v1_2.pine](FlashGold_Direction_Filter_v1_2.pine), the indicator | FlashGold Direction Filter | FlashGold Direction Filter v1.2.1 |
 | [Northstar_Fresh_Breaks_v1.pine](Northstar/Northstar_Fresh_Breaks_v1.pine) | Northstar \| Fresh Breaks v1 | Northstar \| Fresh Breaks v1.1 |
 
+Three scripts have no number in the short title and look the same on the chart as before:
+`AMVI XAU15 INV`, `AMVI XAU15 INV 1/C v3` and `Northstar`. For those, check the title in the code.
+
 File names are unchanged. The strategies without the direction filter do not have this code and stay
-at `[Update 2]`. The MetaTrader version in [MT5/](MT5/) is not affected.
+at `[Update 2]`. The MetaTrader version of the filter does not have this error.
 
 **After updating in TradingView:**
 
 - Paste the new code over the old code in the same saved script. Your inputs then stay as they are,
-  because none was added, moved or changed. Colours and other Style settings can go back to the
-  defaults; set them again if they do. Added as a new script, it starts with all defaults.
+  because none was added, moved or changed. Open Settings once and check inputs, Properties
+  (commission, slippage, order size) and Style. Added as a new script, it starts with all defaults.
 - Alerts keep running the version they were created with, so delete and create again the alerts of any
   script you update. For a strategy, do that while it has no open trade: the new alert calculates its
   position again from past candles, and that can differ from the trade really open.
