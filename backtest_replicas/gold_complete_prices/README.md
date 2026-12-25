@@ -47,7 +47,20 @@ After that `sets/complete` is a folder like the one the older scripts were writt
 | `price_sets.py` | Three price sets: `first` (as the first version had them), `bid` (the same minutes, bid instead of ask) and `complete` |
 | `work_folder.sh` | A work folder with the replicas and all candles for one price set |
 | `moved_prices.py` | Candles from prices in which every minute is moved by about 10 cents at random |
-| `single_settings.py` | Scores a list of settings as the calibrations do, for the runs on moved prices |
+| `single_settings.py` | Scores a list of settings as the calibrations do: for the runs on moved prices, and with two dates for other years than the tested ones |
+| `trailing_singles.py` | The same for single settings of the trailing sweeps |
 | `jobs.sh` | Runs a list of commands, several at a time |
 
+| Result table in `results/` | What is in it |
+|---|---|
+| `defaults_by_price_set.csv` | Every strategy at its default settings: timeframe, direction, filter off and on, on the three price sets |
+| `defaults_moved_prices.csv` | The same on the 24 price sets with moved prices: lowest, median and highest result |
+| `calibration_bests_moved_prices.csv` | The best gold settings of the calibrations, and the ones the rule would pick, on the 24 moved price sets |
+| `trailing_bests_moved_prices.csv` | The best gold settings of the trailing sweeps on the 24 moved price sets |
+| `time_search_moved_prices.csv` | The best gold settings of the time search on the 24 moved price sets |
+
+Every setting of the calibrations and sweeps is in the `.csv.gz` files next to the strategy pages, on the complete prices.
+
 **One process per price set.** `fgf.py` and `fgds.py` remember candles between runs of one process. A second price set in the same process silently gets the candles of the first. That is why every price set has its own folder and its own processes here.
+
+**Never copy a finished work folder.** Several of the older scripts (`xpw.py`, `run_tf.py`, `build_bars.py` and `build_vol.py` among them) have their folder's path written inside, and `work_folder.sh` sets it. In a copied folder they would go on reading the candles of the original, without a warning. Make a new folder with `work_folder.sh` instead.

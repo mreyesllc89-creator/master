@@ -1,0 +1,45 @@
+strategy,tf_minutes,filter,role,setting,trades,net_pct,first_half,second_half,runs,net_lowest,net_median,net_highest,runs_net_positive,runs_both_halves_positive
+XPW trailing TP,1,off,best,"activation 0.02%, offset 0.01%, no stop loss",31291,-44.18,-25.01,-25.56,24,-46.23,-45.305,-44.64,0,0
+XPW trailing TP,1,on,best,"activation 0%, offset 0.01%, no stop loss",11300,-19.99,-10.79,-10.31,24,-23.63,-23.36,-23.07,0,0
+XPW trailing TP,5,off,best,"activation 0.05%, offset 0.01%, no stop loss",11605,-19.31,-10.35,-10.0,24,-23.45,-20.395,-17.93,0,0
+XPW trailing TP,5,on,best,"activation 0.02%, offset 0.01%, stop loss 0.25%",4402,-7.3,-3.68,-3.75,24,-9.07,-8.06,-6.88,0,0
+XPW trailing TP,15,off,best,"activation 0.02%, offset 0.01%, no stop loss",5592,-8.84,-4.74,-4.3,24,-10.17,-9.36,-8.09,0,0
+XPW trailing TP,15,on,best,"activation 0.02%, offset 0.01%, stop loss 0.25%",2265,-3.55,-1.85,-1.73,24,-4.35,-3.855,-3.12,0,0
+XPW trailing TP,30,off,best,"activation 0.2%, offset 0.01%, stop loss 1%",3268,-2.09,-2.97,0.91,24,-6.72,-3.145,-0.85,0,0
+XPW trailing TP,30,on,best,"activation 0.02%, offset 0.01%, stop loss 0.25%",1394,-2.05,-1.3,-0.77,24,-2.63,-2.33,-1.93,0,0
+XPW trailing TP,60,off,best,"activation 0.3%, offset 0.01%, stop loss 0.1%",1877,-2.17,-1.66,-0.52,24,-4.39,-3.445,-1.89,0,0
+XPW trailing TP,60,on,best,"activation 0.5%, offset 0.01%, stop loss 0.1%",866,-1.27,-1.06,-0.21,24,-2.91,-1.895,-1.32,0,0
+XPW trailing TP,120,off,best,"activation 0.5%, offset 1.5%, no stop loss",871,6.85,-1.01,7.94,24,-4.85,2.555,7.16,20,2
+XPW trailing TP,120,on,best,"activation 0.5%, offset 1.5%, no stop loss",422,2.56,-0.81,3.39,24,-3.73,-0.04,3.12,12,4
+XPW trailing TP,240,off,best,"activation 0%, offset 1.5%, no stop loss",548,1.83,-2.63,4.58,24,-2.53,1.895,6.14,18,1
+XPW trailing TP,240,on,best,"activation 0.5%, offset 0.01%, stop loss 0.5%",248,0.22,-0.13,0.34,24,-0.16,0.62,1.3,21,14
+ApexForge,1,off,best,"trail 0.5% / 0.05%, target kept",4109,-1.1388,-0.4593,-0.6827,24,-1.2239,-1.1797,-1.1274,0,0
+ApexForge,1,on,best,"trail 0.2% / 0.05%, target kept",2533,-0.6893,-0.2746,-0.4158,24,-0.7433,-0.693,-0.6085,0,0
+ApexForge,5,off,best,"trail 0.3% / 0.05%, target kept",1079,0.0234,0.0316,-0.0083,24,-0.0575,0.0543,0.148,20,10
+ApexForge,5,on,best,"trail 0.3% / 0.05%, target kept",725,0.0225,0.0122,0.0103,24,0.0012,0.05,0.1535,24,13
+ApexForge,15,off,best,"trail 0.2% / 1%, target kept",350,0.0092,-0.0015,0.0107,24,-0.1255,-0.0347,0.0694,8,1
+ApexForge,15,on,best,"trail 0% / 0.2%, target kept",361,-0.029,-0.0107,-0.0183,24,-0.0641,-0.046,-0.0164,0,0
+ApexForge,30,off,best,"trail 0% / 1%, target kept",212,0.0084,-0.0148,0.0232,24,-0.0491,0.0212,0.1042,17,9
+ApexForge,30,on,best,"trail 0% / 1%, target kept",150,0.0009,-0.0112,0.0121,24,-0.0288,0.0305,0.0997,21,10
+ApexForge,60,off,best,"trail 0.2% / 0.5%, target kept",114,0.0915,0.0212,0.0703,24,0.0087,0.0806,0.1184,24,18
+ApexForge,60,off,pick,"trail 0.02% / 0.5%, target kept",120,0.0648,0.0319,0.0329,24,0.0106,0.0503,0.0865,24,20
+ApexForge,60,on,best,"trail 0.02% / 0.5%, target kept",50,0.0244,0.0146,0.0098,24,-0.0247,0.0163,0.0626,20,15
+ApexForge,120,off,best,"trail 0.3% / 0.3%, target kept",39,0.0302,0.015,0.0153,24,-0.0003,0.0229,0.0518,23,19
+ApexForge,120,on,best,"trail 3% / 0.05%, target kept",17,0.0528,0.0841,-0.0313,24,0.031,0.0591,0.0888,24,1
+ApexForge,240,off,best,"trail 0.5% / 0.05%, target kept",6,0.0135,0.0045,0.0091,24,-0.011,-0.0086,0.0145,11,11
+ApexForge,240,on,best,"trail 0.5% / 0.05%, target kept",1,0.0045,0.0045,0.0,24,-0.0194,0.0,0.0098,11,5
+HRD,1,off,best,"trail 0.05% / 0.05%, TP 4%, time exit 100",15100,-83.2856,-60.9279,-57.2216,24,-90.8612,-90.1505,-89.1803,0,0
+HRD,1,on,best,"trail 0.05% / 0.05%, TP 4%, time exit 100",6256,-51.5388,-31.2449,-29.5163,24,-64.1955,-62.0017,-59.9595,0,0
+HRD,5,off,best,"trail 0.1% / 0.05%, TP 4%, time exit 100",3610,-30.5941,-15.8621,-17.5094,24,-39.1586,-35.0591,-31.0473,0,0
+HRD,5,on,best,"trail 0.15% / 0.05%, TP 4%, time exit 100",1542,-15.465,-6.487,-9.6009,24,-19.5314,-16.7432,-13.3226,0,0
+HRD,15,off,best,"trail 0.3% / 0.05%, TP 4%, time exit 20",1348,-12.7578,-3.6267,-9.4747,24,-18.8141,-15.0818,-9.3248,0,0
+HRD,15,on,best,"trail 0.02% / 0.05%, TP 4%, time exit 100",652,-6.696,-3.7685,-3.0421,24,-10.7555,-9.1912,-7.3743,0,0
+HRD,30,off,best,"trail 0.2% / 0.05%, TP 4%, time exit 5",807,-4.3786,-1.8551,-2.5712,24,-8.7843,-6.2735,-4.3595,0,0
+HRD,30,on,best,"trail 0% / 0.2%, TP 4%, time exit 100",382,-0.7576,-0.5818,-0.1768,24,-4.24,-2.5968,-0.9455,0,0
+HRD,60,off,best,"trail 0.1% / 0.3%, TP 4%, time exit 5",399,-1.1697,-1.7673,0.6083,24,-3.6993,-1.4229,0.4638,2,0
+HRD,60,on,best,"trail 0.1% / 0.2%, TP 4%, time exit 5",165,0.3291,-0.3341,0.6654,24,-0.6941,-0.0931,1.0471,10,1
+HRD,120,off,best,"trail 0.5% / 0.3%, TP 4%, time exit 100",219,0.7109,1.1607,-0.4446,24,-1.9459,-0.2305,3.3725,11,7
+HRD,120,on,best,"trail 0% / 0.5%, no TP, time exit 100",59,1.6944,0.4756,1.213,24,-2.3622,0.0746,2.0591,12,3
+HRD,240,off,best,"trail 0.3% / 1%, TP 4%, time exit 20",121,2.661,3.9784,-1.267,24,-0.2897,2.0312,4.6609,22,2
+HRD,240,on,best,"trail 0.02% / 0.75%, TP 4%, time exit 20",44,2.5619,1.8458,0.7031,24,0.0573,2.8391,5.6603,24,20
+XPW trailing TP,240,off,first pick,"activation 0.75%, offset 0.05%, stop loss 0.5%",548,-0.97,-1.0,0.03,24,-2.9,-1.125,0.24,4,1

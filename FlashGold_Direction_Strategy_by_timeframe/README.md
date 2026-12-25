@@ -6,11 +6,13 @@ File tested: [`FlashGold_Direction_Strategy.pine`](../FlashGold_Direction_Strate
 
 "Inverted" is the file's own input "Trade direction: Inverted", which it had before Update 1 (Update 1 only numbered the file). It takes the opposite side on the same candle with the same stop and target distances.
 
-- **Data.** BTCUSD: Bitstamp, 2024-11-17 to 2026-11-17. XAUUSD: Dukascopy, 2017-01-02 to 2018-06-19.
+- **Data.** BTCUSD: Bitstamp, 2024-11-17 to 2026-11-17. XAUUSD: 2017-01-02 to 2018-06-19, complete prices (see the note on gold prices below).
 - **The filter is always on.** This strategy trades the filter's zones, so with the filter off it takes no trade at all.
 - **"As TradingView shows"** has no costs: the file's Properties are commission 0 and slippage 0. **"1-minute fills with our costs"** is the realistic figure: stop and target checked on 1-minute candles, gold $0.30 per ounce per round trip, BTC 0.02% per side + $0.20.
 - **Trades** are counted on the 1-minute view; an account that can no longer size a trade stops trading there, so the counts can be lower than in TradingView's view.
 - **How it was tested.** A new Python replica: two builds written independently agree on all 3.8 million trades of 1,760 test cases, and an audit against the Pine found no defect.
+
+**Gold prices (recalculated in December 2026).** The gold results in this section use complete prices: the bid of the Dukascopy ticks, and for the hour 00:00 to 01:00 UTC, which that source lacks on every day, 1-minute candles of a second source. The earlier version of this page used the same ticks without that hour, and the ask instead of the bid. Old and new numbers side by side, how much a few cents matter, and the code: [GOLD_COMPLETE_PRICES.md](../GOLD_COMPLETE_PRICES.md). Bitcoin results are unchanged.
 
 ### BTCUSD
 
@@ -26,19 +28,21 @@ File tested: [`FlashGold_Direction_Strategy.pine`](../FlashGold_Direction_Strate
 
 ### XAUUSD
 
-| TF | Trades normal / inverted | As TradingView shows: normal / inverted | 1-minute fills with our costs: normal / inverted | Inverted, both halves (1-minute fills, our costs) | PF inverted (same) |
-|---|---|---|---|---|---|
-| 1m | 2,586 / 2,776 | -82.0% / +148.6% | -100.0% / **-100.0%** | -100.0% / -17.0% | 0.16 |
-| 5m | 4,650 / 5,442 | -73.6% / +108.2% | -100.0% / **-100.0%** | -99.9% / -98.8% | 0.35 |
-| 15m | 4,257 / 4,257 | -47.0% / +55.8% | -99.8% / **-99.4%** | -91.6% / -92.3% | 0.53 |
-| 30m | 2,995 / 2,995 | -46.4% / +15.4% | -96.3% / **-92.1%** | -72.4% / -71.5% | 0.60 |
-| 1h | 1,473 / 1,473 | +2.0% / +2.8% | -60.0% / **-59.7%** | -37.0% / -36.1% | 0.73 |
-| 2h | 1,041 / 1,041 | -19.6% / +20.3% | -50.6% / **-24.5%** | -14.1% / -12.2% | 0.88 |
-| 4h | 703 / 703 | -10.4% / +22.1% | -28.3% / **-2.7%** | +8.7% / -10.5% | 0.98 |
+| TF | Trades normal / inverted | As TradingView shows: normal / inverted | 1-minute fills with our costs: normal / inverted | Inverted, both halves (1-minute fills, our costs) | PF inverted (same) | Same fills and costs, prices moved by about 10 cents at random, 24 runs: normal / inverted, lowest to highest |
+|---|---|---|---|---|---|---|
+| 1m | 2,611 / 2,753 | -76.5% / +144.5% | -100.0% / **-100.0%** | -100.0% / -21.0% | 0.15 | -100.0 / -100.0 |
+| 5m | 4,701 / 5,274 | -74.4% / +116.3% | -100.0% / **-100.0%** | -100.0% / -98.0% | 0.34 | -100.0 / -100.0 |
+| 15m | 4,488 / 4,488 | -40.0% / +28.6% | -99.9% / **-99.7%** | -94.3% / -94.1% | 0.50 | -99.8 to -99.5 / -99.7 to -99.4 |
+| 30m | 3,135 / 3,135 | -36.3% / +8.1% | -96.3% / **-93.8%** | -76.1% / -74.1% | 0.58 | -95.4 to -92.0 / -94.5 to -91.9 |
+| 1h | 1,539 / 1,539 | +30.6% / -12.9% | -50.4% / **-67.7%** | -47.2% / -38.8% | 0.68 | -61.8 to -35.3 / -75.0 to -61.2 |
+| 2h | 1,075 / 1,075 | -12.4% / +19.4% | -46.7% / **-25.8%** | -18.7% / -8.7% | 0.87 | -50.9 to -24.7 / -46.7 to -21.4 |
+| 4h | 723 / 723 | -16.4% / +25.4% | -33.4% / **-0.1%** | +6.3% / -6.0% | 1.00 | -35.7 to -22.9 / -23.3 to +5.6 |
+
+The last column repeats the 1-minute result on 24 price sets in which every minute is moved by a random amount (normal distribution, standard deviation $0.10; the two real sources used here differ by 5 cents on average). It shows how much of a gold result hangs on a few cents. On 1m a move of that size is as large as the usual step from one close to the next, so there the moved runs are a noisier market, and the result on the unmoved prices can lie outside their range.
 
 ### What it shows
 
-- **Every default setting loses with realistic costs, in both directions, on every timeframe of both pairs.** The least bad are gold 4h inverted (-2.7%), BTC 4h normal (-9.2%) and BTC 4h inverted (-12.0%).
+- **Every default setting loses with realistic costs, in both directions, on every timeframe of both pairs.** The least bad are gold 4h inverted (-0.1%; -23.3% to +5.6% in the runs with moved prices, and -2.7% on the earlier prices), BTC 4h normal (-9.2%) and BTC 4h inverted (-12.0%).
 - **1m to 15m: the account is wiped out** in both directions on both pairs.
 - **TradingView's own view favours inverted almost everywhere** (BTC 1h: -35.0% normal, +99.5% inverted, no costs). Most of that disappears with costs: the strategy trades often, and the costs are larger than the edge.
 - **BTC 1m and 5m "as TradingView shows" are not results.** Without costs, both directions grow the account many times over by stacking the file's 50-unit maximum on a tiny stop; with costs the same settings lose everything.
@@ -98,23 +102,48 @@ How to read the table:
 
 #### XAUUSD
 
+Complete prices (recalculated in December 2026). The first version of this table lacked the hour from 00:00 to 01:00 UTC on every day and used the ask instead of the bid; what changed is summed up in [GOLD_COMPLETE_PRICES.md](../GOLD_COMPLETE_PRICES.md). The Bitcoin table is unchanged.
+
 | TF | Different results | Positive in both halves: normal / inverted | Typical result: normal / inverted | Best normal (halves, trades) | Best inverted (halves, trades) | Forward hold-out | Reverse hold-out | Chosen on one half, result on the other: first to second / second to first | Verdict |
 |---|---|---|---|---|---|---|---|---|---|
-| 1m | 12,915 | 0 / 0 | -100.00% / -100.00% | -36.05% (-19.56% / -20.49%, 144 trades) | -24.10% (-12.40% / -13.36%, 302 trades) | -48.60% vs -81.96%, 0% positive: FAIL | -49.72% vs -91.42%, 0% positive: FAIL | none / none | no setting: no setting is positive in both halves with 30+ trades in each |
-| 5m | 16,564 | 9 / 4 | -99.93% / -99.82% | +51.38% (+33.87% / +13.08%, 443 trades) | +28.75% (+10.73% / +16.27%, 322 trades) | -27.25% vs -72.17%, 8% positive: FAIL | -36.99% vs -76.33%, 10% positive: FAIL | -13.15% / -17.40% | no setting: none of the 13 best candidates sits on a plateau |
-| 15m | 16,422 | 72 / 22 | -87.91% / -87.77% | +299.05% (+74.22% / +129.04%, 98 trades) | +64.27% (+23.16% / +33.38%, 110 trades) | -9.83% vs -51.78%, 20% positive: FAIL | -16.14% vs -51.08%, 20% positive: FAIL | -2.14% / -9.20% | no setting: none of the 40 best candidates sits on a plateau |
-| 30m | 16,937 | 208 / 16 | -61.81% / -65.76% | +63.52% (+24.09% / +31.77%, 496 trades) | +34.60% (+18.26% / +13.82%, 167 trades) | -12.90% vs -35.96%, 10% positive: FAIL | -18.45% vs -35.53%, 8% positive: FAIL | -19.49% / -6.21% | no setting: none of the 40 best candidates sits on a plateau |
-| 1h | 16,419 | 275 / 40 | -33.61% / -41.14% | +53.85% (+31.24% / +17.24%, 285 trades) | +24.90% (+11.78% / +11.73%, 103 trades) | -19.19% vs -21.31%, 8% positive: FAIL | -20.56% vs -20.36%, 0% positive: FAIL | -25.32% / -12.94% | no setting: none of the 40 best candidates sits on a plateau |
-| 2h | 16,637 | 534 / 62 | -17.26% / -27.62% | +58.24% (+25.13% / +26.46%, 379 trades) | +17.76% (+9.89% / +7.16%, 83 trades) | -6.71% vs -11.90%, 18% positive: FAIL | -6.28% vs -11.89%, 28% positive: FAIL | -7.47% / -13.37% | no setting: forward hold-out failed; reverse hold-out failed; nested forward pick failed; nested reverse pick failed |
-| 4h | 15,275 | 896 / 155 | -5.30% / -15.29% | +85.86% (+29.91% / +43.06%, 221 trades) | +33.59% (+13.23% / +17.98%, 618 trades) | -1.55% vs -5.26%, 35% positive: FAIL | +2.90% vs -4.50%, 52% positive: FAIL | -12.75% / +5.70% | no setting: forward hold-out failed; reverse hold-out failed; nested forward pick failed |
+| 1m | 12,956 | 0 / 3 | -100.00% / -100.00% | -32.98% (-19.24% / -17.01%, 155 trades) | +17.82% (+7.39% / +9.71%, 295 trades) | -25.72% vs -81.67%, 15% positive: FAIL | -31.53% vs -91.42%, 15% positive: FAIL | none / none | no setting: none of the 3 best candidates sits on a plateau |
+| 5m | 16,579 | 7 / 10 | -99.95% / -99.84% | +30.98% (+21.87% / +7.48%, 326 trades) | +28.03% (+11.72% / +14.60%, 166 trades) | -16.77% vs -73.26%, 22% positive: FAIL | -28.05% vs -76.89%, 5% positive: FAIL | none / -14.86% | no setting: none of the 17 best candidates sits on a plateau |
+| 15m | 16,492 | 42 / 20 | -90.21% / -88.20% | +58.93% (+25.01% / +27.13%, 500 trades) | +41.95% (+18.91% / +19.38%, 170 trades) | -18.80% vs -53.55%, 20% positive: FAIL | -23.69% vs -52.47%, 15% positive: FAIL | -3.29% / -14.40% | no setting: none of the 40 best candidates sits on a plateau |
+| 30m | 16,994 | 141 / 39 | -64.64% / -66.69% | +41.55% (+18.78% / +19.17%, 141 trades) | +68.06% (+14.29% / +47.05%, 184 trades) | -13.11% vs -37.72%, 10% positive: FAIL | -14.51% vs -36.63%, 12% positive: FAIL | -1.43% / -19.68% | no setting: forward hold-out failed; reverse hold-out failed; nested forward pick failed; nested reverse pick failed |
+| 1h | 16,636 | 204 / 50 | -37.72% / -41.27% | +46.31% (+26.33% / +15.82%, 90 trades) | +37.06% (+15.96% / +18.19%, 243 trades) | -13.92% vs -23.36%, 25% positive: FAIL | -16.18% vs -21.13%, 8% positive: FAIL | +0.59% / -35.36% | no setting: forward hold-out failed; reverse hold-out failed; nested reverse pick failed |
+| 2h | 16,851 | 419 / 102 | -18.06% / -26.55% | +35.96% (+16.14% / +17.07%, 187 trades) | +31.60% (+13.39% / +16.05%, 314 trades) | -5.75% vs -12.50%, 30% positive: FAIL | -1.83% vs -11.86%, 48% positive: FAIL | -4.50% / +13.49% | no setting: forward hold-out failed; reverse hold-out failed; nested forward pick failed |
+| 4h | 15,656 | 721 / 213 | -7.32% / -14.74% | +61.85% (+22.45% / +32.17%, 190 trades) | +34.19% (+12.20% / +19.59%, 133 trades) | -2.32% vs -5.55%, 38% positive: FAIL | +6.15% vs -4.87%, 70% positive: pass | -20.57% / +8.63% | no setting: forward hold-out failed; nested forward pick failed |
+
+**How firm are the best gold settings?** Each was run again on 24 price sets in which every minute is moved by about 10 cents at random. The last two columns show the best setting of the first version of this page (prices without the hour from 00:00 to 01:00 UTC, ask instead of bid) and what the same setting makes with complete prices.
+
+| TF | Direction | Best setting with complete prices: net (halves) | Same setting, 24 moved runs: net, lowest to highest | Positive in both halves in | Best setting of the first version: halves then | The same setting with complete prices |
+|---|---|---|---|---|---|---|
+| 1m | normal | -32.98% (-19.24% / -17.01%) | -36.28% to -29.05% | 0 of 24 | -19.56% / -20.49% | the same setting is best |
+| 1m | inverted | +17.82% (+7.39% / +9.71%) | -36.84% to +70.68% | 4 of 24 | -12.40% / -13.36% | the same setting is best |
+| 5m | normal | +30.98% (+21.87% / +7.48%) | -8.62% to +63.41% | 14 of 24 | +33.87% / +13.08% | +12.51% / -15.96% |
+| 5m | inverted | +28.03% (+11.72% / +14.60%) | -16.20% to +23.96% | 7 of 24 | +10.73% / +16.27% | +3.07% / +14.05% |
+| 15m | normal | +58.93% (+25.01% / +27.13%) | +19.35% to +59.22% | 24 of 24 | +74.22% / +129.04% | -18.38% / -10.89% |
+| 15m | inverted | +41.95% (+18.91% / +19.38%) | +7.08% to +47.34% | 18 of 24 | +23.16% / +33.38% | -5.88% / -15.10% |
+| 30m | normal | +41.55% (+18.78% / +19.17%) | -17.10% to +80.72% | 9 of 24 | +24.09% / +31.77% | +0.16% / +13.17% |
+| 30m | inverted | +68.06% (+14.29% / +47.05%) | +13.35% to +62.15% | 11 of 24 | +18.26% / +13.82% | +5.74% / +15.70% |
+| 1h | normal | +46.31% (+26.33% / +15.82%) | +15.97% to +59.28% | 23 of 24 | +31.24% / +17.24% | +7.80% / -2.73% |
+| 1h | inverted | +37.06% (+15.96% / +18.19%) | +6.40% to +46.69% | 23 of 24 | +11.78% / +11.73% | +6.47% / +11.04% |
+| 2h | normal | +35.96% (+16.14% / +17.07%) | +20.68% to +42.43% | 24 of 24 | +25.13% / +26.46% | +11.92% / +14.70% |
+| 2h | inverted | +31.60% (+13.39% / +16.05%) | -40.73% to +3.04% | 1 of 24 | +9.89% / +7.16% | +2.86% / +2.22% |
+| 4h | normal | +61.85% (+22.45% / +32.17%) | -8.87% to +40.54% | 15 of 24 | +29.91% / +43.06% | +29.16% / +20.16% |
+| 4h | inverted | +34.19% (+12.20% / +19.59%) | -17.17% to +18.99% | 8 of 24 | +13.23% / +17.98% | +18.03% / +8.02% |
+
+With complete prices another setting is best in 12 of the 14 cases. 12 of the earlier bests were profitable in both halves; with complete prices 8 of them still are. 13 new bests are profitable in both halves. In the moved runs 2 of them stay so every time, and 6 of them do so in fewer than half of the runs.
 
 ### What it shows
 
 - **No setting passes on any timeframe of either pair, in either direction.**
 - **The typical setting loses on every timeframe, in both directions.** On 1m and 5m most settings lose the whole account.
-- **The best settings look very large only in-sample** (BTC 5m normal +661%, BTC 30m inverted +407%, at 0.5% risk per trade compounding). Settings chosen on one half do not carry over: of the 40 best of one half, at most 53% are profitable on the other, and of the 25 single settings chosen on one half, 5 were profitable on the other.
-- **Closest: BTC 4h and BTC 2h.** On BTC 4h the 40 best of the first half average +7.7% on the second, but only 50% of them are profitable (60% needed). On BTC 2h the settings chosen on one half were profitable on the other in both directions (+2.9% and +1.1%), but no setting has enough profitable neighbours and both hold-outs fail.
-- **Direction.** On gold, normal has far more profitable settings than inverted on every timeframe from 5m up (gold 4h: 896 against 155). On BTC it goes both ways: normal on 5m to 1h, inverted on 2h and 4h. Neither carries from one half to the other.
+- **Gold 1m, inverted: a profit that a few cents take away.** With complete prices 3 settings are now profitable in both halves there. The best makes +18%. In the runs with moved prices it makes anything from -37% to +71%, a profit in 7 of 24. With stressed costs ($0.50 + 1 tick per side) it loses 18%. In four earlier periods of the same length, starting in January 2012, 2013, 2014 and 2015, it makes +80%, +28%, -14% and -22%. It cannot be relied on.
+- **The best settings look very large only in-sample** (BTC 5m normal +661%, BTC 30m inverted +407%, at 0.5% risk per trade compounding). Settings chosen on one half do not carry over: of the 40 best of one half, at most 50% are profitable on the other (one exception, gold 4h, see below), and of the 24 single settings chosen on one half, 7 were profitable on the other.
+- **Closest: gold 4h, which passes one of the two hold-outs.** The 40 best of the second half average +6.2% on the first, and 70% of them are profitable. The other way round it fails: -2.3%, and only 38% profitable. The single settings chosen on one half made -20.6% and +8.6% on the other. On the first gold prices this cell passed neither.
+- **Also near: BTC 4h and BTC 2h.** On BTC 4h the 40 best of the first half average +7.7% on the second, but only 50% of them are profitable (60% needed). On BTC 2h the settings chosen on one half were profitable on the other in both directions (+2.9% and +1.1%), but no setting has enough profitable neighbours and both hold-outs fail.
+- **Direction.** On gold, normal has more profitable settings than inverted on 15m, 30m, 1h, 2h and 4h (4h: 721 against 213), and inverted on 1m and 5m. On BTC it goes both ways: normal on 5m to 1h, inverted on 2h and 4h. Neither carries from one half to the other.
 
 ### Data
 
