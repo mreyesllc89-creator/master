@@ -275,4 +275,4 @@ The years 2020 to 2025 come from other accounts: ten presets picked before each 
 | Every trade of 2026 | `../results/best10/trades_2026_*.csv` (one minute), `ticks_2026_*.csv` (finer prices; `_weekdays`: Bitcoin without weekend prices) |
 | The account simulation | `../results/best10/account/`: `results.json`, every trade with its lots (`positions_*.csv`), the picture |
 | The Monte Carlo | `../results/best10/account/`: `montecarlo.json`, `montecarlo.csv` (the end that 1 to 99 of 100 years stay below, and the largest drop that as many years exceed), `montecarlo_2026.png` |
-| Both in one picture | `../results/best10/account/results_chart.png`, drawn by `results_chart.py` |
+| In one picture | `../results/best10/account/`: `results_simple.png` (three columns), `results_chart.png` (account, months, Monte Carlo), both drawn by `results_chart.py` |

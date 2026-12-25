@@ -48,6 +48,7 @@
 
 | File | What is in it |
 |---|---|
+| `results_simple.png` | the shortest version: profit or loss in 2026, in a normal and in a bad year |
 | `results_chart.png` | the account, its months and the Monte Carlo in one picture |
 | `account_2026.png`, `montecarlo_2026.png` | the two pictures above |
 | `positions_0.5pct.csv`, `positions_1pct.csv` | every trade with its lots, one row each |
