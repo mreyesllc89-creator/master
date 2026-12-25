@@ -229,11 +229,12 @@ days, with the direction filter on:
 - Not at risk as delivered, because the direction filter is off by default: GVLiveV2, the
   DannyPhantomFX files per timeframe, and XPW v2.4 in Fresh_Breaks.
 
-This comes from TradingView's documentation and from measuring how old the signals get. Nobody
-reported the error, and neither the error nor the fix has been seen on a live chart yet.
+This comes from TradingView's documentation and from measuring how old the signals get. A small test
+script confirmed it on a live TradingView chart on 2026-12-25: a line drawn from a bar number 1,000
+candles back stopped the script with this error, and the same line drawn by time did not.
 
 **The fix.** The level line, the band lines and the signal's label are now placed by time
-(`xloc.bar_time`), so no old candle should have to be looked up. TradingView's documentation gives
+(`xloc.bar_time`), so no old candle has to be looked up. TradingView's documentation gives
 this way for points far back, and the author of
 [another published script](https://www.tradingview.com/script/aagow1P4-Premarket-High-Low-Prior-Day-High-Low-Opening-Price/)
 reports that it cured the same error on 1 and 2 minute charts. TradingView's page on the error
@@ -243,8 +244,9 @@ only visible difference: a line may now start more than 9,000 candles back, wher
 **What was checked.** Old and new versions ran side by side offline, in three third-party Pine engines
 on Binance BTC candles from June to December 2026. All 61 strategies made the same trades. The
 indicator gave the same signals, with its lines and labels on the same candles. On gold, the
-FlashGold Direction Strategy made the same 390 trades. Nothing was compiled in TradingView: if it
-reports an error when you paste a file, send it over.
+FlashGold Direction Strategy made the same 390 trades. In TradingView the indicator v1.2.1 loads
+without an error; the strategies have not been loaded there yet. If TradingView reports an error when
+you paste a file, send it over.
 
 **Telling the versions apart.** The number in the title gets ".1", and so does the number in the short
 title:
