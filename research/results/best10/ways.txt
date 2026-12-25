@@ -1,0 +1,19 @@
+Six ways to pick the best, tried on the years before 2026 (Bitcoin 2020 to 2025, gold 2011 to 2025). Gain per trade over the average setting in the year after the pick, in R; (standard error over the 21 market years)
+own record and similar settings     five picks +0.047 (0.023), better in 12 of 21; best 2% +0.065 (0.028); best 5% +0.056 (0.025); best 10% +0.050 (0.022)
+                                      BTCUSD: five picks +0.050 a trade, PF 1.10, 1184 trades; average setting +0.022; the same picks before the pick +0.401
+                                      XAUUSD: five picks +0.090 a trade, PF 1.18, 1956 trades; average setting +0.036; the same picks before the pick +0.195
+own record                          five picks +0.031 (0.021), better in 14 of 21; best 2% +0.055 (0.027); best 5% +0.051 (0.024); best 10% +0.040 (0.020)
+                                      BTCUSD: five picks +0.024 a trade, PF 1.05, 1202 trades; average setting +0.022; the same picks before the pick +0.418
+                                      XAUUSD: five picks +0.072 a trade, PF 1.14, 2259 trades; average setting +0.036; the same picks before the pick +0.204
+similar settings                    five picks +0.056 (0.021), better in 15 of 21; best 2% +0.062 (0.025); best 5% +0.051 (0.024); best 10% +0.049 (0.022)
+                                      BTCUSD: five picks +0.057 a trade, PF 1.11, 1141 trades; average setting +0.022; the same picks before the pick +0.342
+                                      XAUUSD: five picks +0.096 a trade, PF 1.19, 2131 trades; average setting +0.036; the same picks before the pick +0.153
+own record, last three years        five picks +0.022 (0.021), better in 13 of 21; best 2% +0.046 (0.023); best 5% +0.044 (0.020); best 10% +0.039 (0.018)
+                                      BTCUSD: five picks +0.014 a trade, PF 1.03, 1185 trades; average setting +0.022; the same picks before the pick +0.359
+                                      XAUUSD: five picks +0.064 a trade, PF 1.12, 2010 trades; average setting +0.036; the same picks before the pick +0.164
+similar settings, last three years  five picks +0.041 (0.023), better in 12 of 21; best 2% +0.029 (0.021); best 5% +0.038 (0.017); best 10% +0.038 (0.016)
+                                      BTCUSD: five picks +0.029 a trade, PF 1.06, 1062 trades; average setting +0.022; the same picks before the pick +0.302
+                                      XAUUSD: five picks +0.082 a trade, PF 1.16, 2096 trades; average setting +0.036; the same picks before the pick +0.119
+worst third                         five picks +0.016 (0.020), better in 10 of 21; best 2% +0.078 (0.026); best 5% +0.061 (0.023); best 10% +0.048 (0.019)
+                                      BTCUSD: five picks +0.044 a trade, PF 1.09, 979 trades; average setting +0.022; the same picks before the pick +0.400
+                                      XAUUSD: five picks +0.039 a trade, PF 1.07, 1839 trades; average setting +0.036; the same picks before the pick +0.204
