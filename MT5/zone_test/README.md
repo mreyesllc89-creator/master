@@ -41,7 +41,7 @@ Both cost figures are assumptions, not a broker's rates.
 **The last 2024 trade was cut off.** It was still open at +0.83R when the 2024 data ended. In the simulation from
 another session (see "What was checked"), whose data runs on into 2025, the same trade closed at +0.07R, both
 before swap. With that ending 2024 would be about +2.65 % and the average over both years about +0.24R. Both
-default-input runs also ended with an open trade: −0.58R in 2024 and +1.03R in 2026 (before commission and swap).
+default-input runs also ended with an open trade: −0.58R in 2024 and +1.03R in 2026 (after commission, before swap).
 
 All figures are from version 4 of the test tool, the one in this folder. Version 1 entered one zone start it
 should have skipped: on 15 June 2026 a stop and a new entry fell on the same first price of the week. With that
@@ -143,7 +143,7 @@ and −2.24 % (2026) after commission. The switch-off runs have no such case.
    missing. The indicator file is in the folder `MT5` of the branch `claude/peaceful-ramanujan-3aqz4w`.
 2. Open `FGF_ZoneTester_v4.mq5` in MetaEditor and press Compile (F7).
 3. In the Strategy Tester choose the expert `FGF\FGF_ZoneTester_v4`, your gold symbol, H4 and your dates. Set the
-   deposit to **1,000,000** and the modelling to **1 minute OHLC**, as here. The other tick models were not tried.
+   deposit to **1,000,000** and the modelling to **1 minute OHLC**, as here. The two "Every tick" models were not tried.
    With "Open prices only" MetaTrader stops the test at once, because the indicator needs 1-hour and 2-hour candles.
    The default inputs are the combination above.
 4. After the test, read the Journal tab of the Strategy Tester. A line with **WARNING** means that the result is not
@@ -158,8 +158,10 @@ will give other ones. With MetaTrader's usual 10,000 the 2026 test took no trade
 order (0.01 lot) would have risked more than 0.5 %. The 2024 test skipped 4 zone starts and ended at +7.21 % instead
 of +3.04 %: a better-looking result, but not the result of the setup.
 
-The figures above hold for a gold symbol with a price step of 0.01. With 3 digits or a step of 0.1 the indicator's
-input "Spread pts" means another amount, so its zones and the trades differ. The tool prints a NOTE in that case.
+The figures above hold for a gold symbol with a price step of 0.01. With another step the indicator's input
+"Spread pts" means another amount, so its zones can differ. On a 3-digit copy of the 2026 data there was one more
+zone start and the same 20 trades (+2.58 % instead of +2.56 %). A step of 0.1 was not tried. The tool prints a NOTE
+when the step is not 0.01.
 
 The tool only starts in the Strategy Tester. On a normal chart it shows a message, refuses to start and is removed
 from the chart (tested), so it cannot place an order on a real account.

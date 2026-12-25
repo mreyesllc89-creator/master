@@ -1,4 +1,4 @@
-entry_candle,side,metatrader_R,metatrader_exit,simulation_R,simulation_exit,note
+entry_candle,side,metatrader_R_before_overnight_fee,metatrader_exit,simulation_R_before_overnight_fee,simulation_exit,note
 2023.03.20 00:00,buy,,,-1.0,stop,year not run in MetaTrader
 2023.03.23 08:00,buy,,,0.39,time,year not run in MetaTrader
 2023.05.12 12:00,sell,,,2.0,target,year not run in MetaTrader
