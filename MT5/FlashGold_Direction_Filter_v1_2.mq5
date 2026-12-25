@@ -14,7 +14,11 @@
 //   5 ended   6 zone (1 buy, -1 sell, 0 no trade, 2 filter off)
 //   7 signal confirmed  8 direction score, next candle
 // EMPTY_VALUE in buffer 0 = still loading other timeframes: no answer yet.
-#property version "1.22"
+//
+// 1.23: same signals, zones, inputs and buffers as 1.22. The drawing is much
+// faster, and old drawings no longer stay behind (quick timeframe changes,
+// restart, template). Those left by earlier versions are removed as well.
+#property version "1.23"
 #property description "FlashGold Direction Filter v1.2: signal levels, ATR band, TDI zones and direction score."
 #property indicator_chart_window
 #property indicator_buffers 9
@@ -102,6 +106,14 @@ input ENUM_TIMEFRAMES fgfZTf6=PERIOD_M2;        // Zone 6 timeframe
 #define FGF_NODIR    99      // no TDI value on this candle
 #define FGF_MAXSHADE 500     // shaded stretches kept on the chart
 #define FGF_MAXSIG   160     // past signals kept on the chart
+#define FGF_GROUPS   6       // shade, level, marks, zone names, status box, end marks
+
+//--- names of the drawings: FGF_SET, the instance, "_", and the group or FGF_MARK
+#define FGF_SET      "FGFset_"
+#define FGF_MARK     "mark"
+#define FGF_MARKTYPE OBJ_ELLIPSE   // a type hardly used, so the marks are found quickly
+#define FGF_OLDSET   "FGF12_"      // the drawings of version 1.22 and before
+#define FGF_OLDNAME  "FlashGold Direction Filter v1.2 ["
 
 double bufActive[],bufBuy[],bufSell[],bufLevel[],bufSignal[],bufEnded[],bufZone[],bufConfirmed[],bufScore[];
 
@@ -244,6 +256,14 @@ struct FgfGate
    int               zone;
   };
 
+//--- the drawings of one group, as they were last sent to the chart
+struct FgfSlots
+  {
+   int               type[];    // object type, -1 = none
+   string            sent[];    // its properties as text
+   bool              used[];    // part of the drawing being made
+  };
+
 CFgfTf   g_tf[8];
 int      g_slots=0,g_filterSlot=-1,g_parentSlot=-1,g_childSlot[6];
 FgfPoint g_filter[];     // one per filter candle
@@ -261,7 +281,26 @@ ulong    g_refreshAt=0;  // when a chart refresh was asked for (ms, 0 = not)
 datetime g_now=0;        // server clock at the last calculation
 long     g_chart=-1;
 string   g_drawKey="";
-int      g_drawn[5];     // objects in use: shade, level, marks, zone names, table
+FgfSlots g_slot[FGF_GROUPS];
+int      g_stretchNo[];  // number of the shaded stretch each chart candle is in
+int      g_signalNo[];   // number of its signal
+double   g_top=0;        // upper edge of the shade
+int      g_width=0,g_height=0,g_back=0;   // the chart's size and background
+bool     g_marked=false; // something of ours is on the chart
+bool     g_sent=false;   // something was sent since the last redraw
+bool     g_refused=false;// the chart did not take an object
+bool     g_boxUnder=false;   // a new object lies over the status box
+bool     g_again=false;  // draw again without waiting for a tick
+ulong    g_lookAt=0;     // when to look at the chart again (ms)
+int      g_looks=0,g_sweeps=0,g_silent=0;    // looks and clean-ups so far, looks in a row without an answer
+bool     g_mute=false;   // the chart left a question unanswered at this look
+bool     g_sizeDue=false;// the chart's size must be asked
+int      g_event=0;      // chart events: questions about its size still to be asked
+ulong    g_eventAt=0;    // ... the next one not before (ms)
+bool     g_wide=false;   // ... the last one was about the width
+ulong    g_timerAt=0;    // the last timer event (ms)
+ulong    g_priceAt=0;    // the last price (ms)
+int      g_turn=0,g_type=0,g_repairs=0,g_checkIn=0;   // see FgfDamaged
 
 //+------------------------------------------------------------------+
 //| Helpers                                                          |
@@ -619,78 +658,383 @@ void FgfJudge(const int i,const datetime time,const double open,const double clo
 //+------------------------------------------------------------------+
 //| Drawings                                                         |
 //+------------------------------------------------------------------+
-bool FgfAttachedTo(const long chartId)
+//--- Asking a chart anything (a property, an object, its indicators) makes the
+//--- indicator wait, and a chart that two programs ask at the same moment can stop
+//--- answering, sometimes for good; each question then waits 3 seconds. Commands
+//--- are only sent off and do no harm. So the indicator remembers what it has
+//--- drawn and sends changes only. Once drawn, it asks one thing every 5 seconds,
+//--- and in timer events: at a price, other programs are busy with the chart.
+
+//--- was the question answered? (ResetLastError before it)
+bool FgfAnswered(void)
   {
-   if(chartId<=0)
-      return false;
-   for(int i=ChartIndicatorsTotal(chartId,0)-1; i>=0; i--)
-      if(ChartIndicatorName(chartId,0,i)==g_shortName)
-         return true;
+   if(GetLastError()!=ERR_CHART_NO_REPLY)
+      return true;
+   g_mute=true;      // this chart is not asked again until the next look
    return false;
   }
 
-//--- the chart that shows this very instance (-1: used through iCustom only)
-long FgfDisplayChart(void)
+//--- does a chart show this copy?
+bool FgfListed(const long chart)
   {
-   if(FgfAttachedTo(g_chart))
-      return g_chart;
-   for(long id=ChartFirst(); id>=0; id=ChartNext(id))
-      if(FgfAttachedTo(id))
-         return id;
-   return -1;
+   ResetLastError();
+   bool found=ChartWindowFind(chart,g_shortName)>=0;
+   return FgfAnswered() && found;
   }
 
-void FgfClearDrawings(void)
+string FgfName(const int group,const int slot,const int type)
   {
-   if(g_chart>0)
+   return g_prefix+IntegerToString(group)+"_"+IntegerToString(slot)+"_"+IntegerToString(type);
+  }
+
+//--- One by one, because these are commands. ObjectsDeleteAll is a question, and
+//--- gets no answer when the indicator is unloaded in the middle of a drawing.
+void FgfDrop(const int group)
+  {
+   for(int i=ArraySize(g_slot[group].type)-1; i>=0; i--)
+      if(g_slot[group].type[i]>=0)
+        {
+         ObjectDelete(g_chart,FgfName(group,i,g_slot[group].type[i]));
+         g_slot[group].type[i]=-1;
+        }
+  }
+
+void FgfClearDrawings(const bool keepMark=false)
+  {
+   if(g_chart>0 && g_marked)
      {
-      ObjectsDeleteAll(g_chart,g_prefix);
+      for(int g=0; g<FGF_GROUPS; g++)
+         FgfDrop(g);
+      if(!keepMark)
+         ObjectDelete(g_chart,g_prefix+FGF_MARK);
       ChartRedraw(g_chart);
      }
-   ArrayInitialize(g_drawn,0);
+   g_marked=false;
    g_drawKey="";
+  }
+
+//--- the hidden object that marks a copy's drawings: always there, sent first
+void FgfMark(void)
+  {
+   string name=g_prefix+FGF_MARK;
+   g_marked=ObjectCreate(g_chart,name,FGF_MARKTYPE,0,0,0) || g_marked;
+   ObjectSetInteger(g_chart,name,OBJPROP_TIMEFRAMES,OBJ_NO_PERIODS);
+   ObjectSetInteger(g_chart,name,OBJPROP_SELECTABLE,false);
+   ObjectSetInteger(g_chart,name,OBJPROP_HIDDEN,true);
+  }
+
+//--- Remove the drawings of copies that no longer run on this chart: left behind
+//--- by version 1.22 and before, or brought back by a restart or a template.
+void FgfSweep(void)
+  {
+   string copy[];
+   string names="";
+   int n=0,gone=0;
+   bool own=false;
+   ResetLastError();
+   for(int i=ObjectsTotal(g_chart,0,FGF_MARKTYPE)-1; i>=0 && GetLastError()==0; i--)
+     {
+      string name=ObjectName(g_chart,i,0,FGF_MARKTYPE);
+      int a=StringLen(FGF_SET),b=StringLen(name)-StringLen(FGF_MARK)-1;
+      own=own || name==g_prefix+FGF_MARK;
+      if(b<=a || StringFind(name,FGF_SET)!=0 || StringSubstr(name,b)!="_"+FGF_MARK || name==g_prefix+FGF_MARK)
+         continue;
+      ArrayResize(copy,n+1);
+      copy[n++]=StringSubstr(name,a,b-a);
+     }
+   if(!FgfAnswered())
+      return;
+   if(g_marked && !own)
+      FgfMark();   // deleted by something else
+   //--- the copies that do run here (asked last: a copy is listed before it draws)
+   ResetLastError();
+   for(int i=ChartIndicatorsTotal(g_chart,0)-1; i>=0 && GetLastError()==0; i--)
+      names+=ChartIndicatorName(g_chart,0,i)+"\n";
+   if(!FgfAnswered())
+      return;
+   bool complete=GetLastError()==0 && StringFind(names,g_shortName)>=0;
+   for(int i=0; i<=n && complete && !g_mute; i++)   // the last one: version 1.22 and before
+      if(StringFind(names,i<n ? "["+copy[i]+"]" : FGF_OLDNAME)<0)
+        {
+         ResetLastError();
+         int deleted=ObjectsDeleteAll(g_chart,i<n ? FGF_SET+copy[i]+"_" : FGF_OLDSET);
+         if(FgfAnswered() && deleted>0)
+            gone+=deleted;
+        }
+   if(!g_mute)
+      g_sweeps++;
+   if(gone>0)
+     {
+      Print("FlashGold filter: removed ",gone," old drawings that were left on this chart");
+      ChartRedraw(g_chart);
+     }
+  }
+
+//--- size and background of the chart; true = changed
+bool FgfSize(void)
+  {
+   int w=0,h=0,bg=0;
+   g_sizeDue=false;
+   ResetLastError();
+   w=(int)ChartGetInteger(g_chart,CHART_WIDTH_IN_PIXELS);
+   if(w>0 && GetLastError()==0)
+      h=(int)ChartGetInteger(g_chart,CHART_HEIGHT_IN_PIXELS,0);
+   if(h>0 && GetLastError()==0)
+      bg=(int)ChartGetInteger(g_chart,CHART_COLOR_BACKGROUND);
+   if(!FgfAnswered())
+      g_sizeDue=true;   // asked again at the next look
+   if(GetLastError()!=0 || w<=0 || h<=0)
+      return false;
+   bool changed=w!=g_width || h!=g_height || bg!=g_back;
+   g_width=w; g_height=h; g_back=bg;
+   return changed;
+  }
+
+//--- is a drawing on the chart, with the text that was sent? (no answer = yes)
+bool FgfThere(const int group,const int slot)
+  {
+   int type=g_slot[group].type[slot];
+   string name=FgfName(group,slot,type);
+   bool there;
+   ResetLastError();
+   if(type==OBJ_TEXT || type==OBJ_LABEL)
+     {
+      string text=ObjectGetString(g_chart,name,OBJPROP_TEXT),sent=g_slot[group].sent[slot];   // "sent" ends with it
+      StringTrimRight(text); StringTrimRight(sent);
+      int at=StringLen(sent)-StringLen(text);
+      there=text!="" && at>=0 && StringSubstr(sent,at)==text;
+     }
+   else
+      there=ObjectFind(g_chart,name)>=0;
+   int error=GetLastError();   // 4100 to 4199: no answer, or the chart was closed
+   return !FgfAnswered() || there || (error>=4100 && error<4200);
+  }
+
+//--- the number of drawings of a type (-1: all), and one of them by chance
+int FgfCount(const int type,int &group,int &slot)
+  {
+   int count=0;
+   for(int g=0; g<FGF_GROUPS; g++)
+      for(int i=ArraySize(g_slot[g].type)-1; i>=0; i--)
+         if(g_slot[g].type[i]>=0 && (type<0 || g_slot[g].type[i]==type))
+           {
+            count++;
+            if(MathRand()%count==0)   // so each of them has the same chance
+              {
+               group=g; slot=i;
+              }
+           }
+   return count;
+  }
+
+//--- Is everything still there that was sent? One question: is one of the drawings
+//--- there (in turn a text of the status box and any), or, every second time, are
+//--- there enough objects of a type (the next one)? true = no: all is drawn again
+bool FgfDamaged(void)
+  {
+   if(!g_marked || --g_checkIn>0)
+      return false;
+   int types[7]={OBJ_LABEL,OBJ_RECTANGLE,OBJ_TREND,OBJ_TEXT,OBJ_ARROW_UP,OBJ_ARROW_DOWN,OBJ_RECTANGLE_LABEL};
+   int type=0,count=0,group=0,slot=0;
+   bool bad=false;
+   g_turn++;
+   if(g_turn%2==0)
+     {
+      if((g_turn%4==0 && FgfCount(OBJ_LABEL,group,slot)>0) || FgfCount(-1,group,slot)>0)
+         bad=!FgfThere(group,slot);
+     }
+   else
+     {
+      for(int k=0; k<7 && count==0; k++)
+        {
+         type=types[g_type];
+         g_type=(g_type+1)%7;
+         count=FgfCount(type,group,slot);
+        }
+      if(count==0)
+         return false;   // nothing drawn
+      ResetLastError();
+      int shown=ObjectsTotal(g_chart,0,type);
+      bad=FgfAnswered() && GetLastError()==0 && shown<count;
+     }
+   //--- something else may delete them again and again: then look less often
+   g_repairs=bad ? MathMin(g_repairs+6,24) : MathMax(g_repairs-1,0);
+   g_checkIn=g_repairs>18 ? 10 : 1;
+   if(bad)
+     {
+      for(int g=0; g<FGF_GROUPS; g++)
+         FgfDrop(g);
+      FgfMark();
+      g_drawKey="";
+     }
+   return bad;
+  }
+
+//--- The chart that shows this very instance (-1: used through iCustom only); in
+//--- between two looks the last answer holds. One question every 5 seconds, in
+//--- turn: is the copy still shown, is everything drawn still there, what is the
+//--- background, is everything there. Old drawings and the chart's size as well,
+//--- four times at the start and then every 5 minutes.
+long FgfDisplayChart(void)
+  {
+   if(GetTickCount64()<g_lookAt)
+      return g_chart;
+   int turn=++g_looks%4;
+   bool all=g_chart<=0 || g_sweeps<4 || g_looks%60==0;
+   long id=g_chart,own=g_chart>0 ? g_chart : ChartID();
+   g_mute=false;
+   if(all || turn==0 || g_silent>0)   // after no answer this is asked first
+     {
+      id=FgfListed(own) ? own : g_mute ? g_chart : -1;   // no answer does not mean "gone"
+      if(id<0 && !g_mute && (g_chart>0 || g_looks%3==0))   // a program may have put it on another chart
+         for(long c=ChartFirst(); c>=0 && id<0; c=ChartNext(c))
+            if(c!=own && FgfListed(c))
+               id=c;
+     }
+   if(id>0 && id==g_chart && !g_mute)
+     {
+      if(all)
+         FgfSweep();
+      else if(turn==2)
+        {
+         ResetLastError();
+         int back=(int)ChartGetInteger(g_chart,CHART_COLOR_BACKGROUND);
+         if(FgfAnswered() && GetLastError()==0 && back!=g_back)
+            g_sizeDue=true;
+        }
+      if(all || g_width<=0)
+         g_sizeDue=true;
+      if((all || turn%2==1) && !g_mute && FgfDamaged())
+         g_again=true;
+     }
+   int wait=id>0 ? (g_sweeps<3 ? 900 : 4900) : g_looks<10 ? 200 : g_looks<20 ? 900 : 29900;
+   g_silent=g_mute ? MathMin(g_silent+1,6) : 0;
+   g_lookAt=GetTickCount64()+(g_mute ? 2000*g_silent*g_silent : wait);
+   return id;
+  }
+
+//--- find the chart and take it over; false = there is nothing to draw on
+bool FgfOnChart(const bool timer=false)
+  {
+   if(timer)
+      g_timerAt=GetTickCount64();
+   else if(g_chart>0 && GetTickCount64()-g_timerAt<5000)
+      return true;      // the timer asks
+   long id=FgfDisplayChart();
+   if(id!=g_chart)
+     {
+      FgfClearDrawings();
+      g_chart=id;
+      g_width=0; g_height=0; g_sweeps=0;
+      if(id>0)
+        {
+         FgfSweep();
+         g_sizeDue=true;
+         g_again=true;
+        }
+     }
+   //--- A chart event can mean a new size. Moving prices cause such events, too, at
+   //--- times every second: then one question every 5 seconds, about what the status
+   //--- box depends on (width and height in turn if it depends on both).
+   if(id>0 && g_event>0 && !g_mute && GetTickCount64()>=g_eventAt)
+     {
+      bool calm=GetTickCount64()>g_eventAt+10000;
+      bool onWidth=fgfTblPos<=FGF_BOTTOM_RIGHT || fgfTblPos>=FGF_TOP_CENTER;
+      bool onHeight=fgfTblPos!=FGF_TOP_RIGHT && fgfTblPos!=FGF_TOP_LEFT && fgfTblPos!=FGF_TOP_CENTER;
+      g_event=calm ? 0 : g_event-1;
+      g_eventAt=GetTickCount64()+4900;
+      g_wide=onWidth && !(onHeight && g_wide);
+      ResetLastError();
+      int size=calm ? 0 : (int)ChartGetInteger(g_chart,g_wide ? CHART_WIDTH_IN_PIXELS : CHART_HEIGHT_IN_PIXELS);
+      if(calm || !FgfAnswered() || (GetLastError()==0 && size>0 && size!=(g_wide ? g_width : g_height)))
+         g_sizeDue=true;
+     }
+   if(id>0 && g_sizeDue && !g_mute && FgfSize())
+     {
+      g_again=true;
+      g_eventAt=0;      // the window is being changed: follow it closely
+     }
+   return id>0;
   }
 
 //--- mix a color into the chart background (MT5 objects have no opacity)
 color FgfBlend(const color c,const double share)
   {
-   int bg=(int)ChartGetInteger(g_chart,CHART_COLOR_BACKGROUND),fg=(int)c,out=0;
+   int fg=(int)c,out=0;
    for(int s=0; s<24; s+=8)
      {
-      double v=((fg>>s)&255)*share+((bg>>s)&255)*(1.0-share);
+      double v=((fg>>s)&255)*share+((g_back>>s)&255)*(1.0-share);
       out|=((int)MathRound(v))<<s;
      }
    return (color)out;
   }
 
-//--- name of the next object of a group, created when it does not exist
-string FgfObject(const int group,int &used,const ENUM_OBJECT type)
+//--- The object of a slot. true = new or changed: its properties must be sent.
+//--- "want" holds these properties as text, and ends with the object's text.
+bool FgfPut(const int group,const int slot,const ENUM_OBJECT type,const string want,string &name)
   {
-   string slot=g_prefix+IntegerToString(group)+"_"+IntegerToString(used++)+"_",name=slot+IntegerToString((int)type);
-   if(ObjectFind(g_chart,name)<0)
+   int have=ArraySize(g_slot[group].type);
+   if(slot>=have)
      {
-      ObjectsDeleteAll(g_chart,slot);   // the slot held another type
-      ObjectCreate(g_chart,name,type,0,0,0);
+      ArrayResize(g_slot[group].type,slot+1,512);
+      ArrayResize(g_slot[group].sent,slot+1,512);
+      ArrayResize(g_slot[group].used,slot+1,512);
+      for(int i=have; i<=slot; i++)
+        {
+         g_slot[group].type[i]=-1; g_slot[group].sent[i]=""; g_slot[group].used[i]=false;
+        }
+     }
+   g_slot[group].used[slot]=true;
+   int was=g_slot[group].type[slot];
+   if(was==(int)type && g_slot[group].sent[slot]==want)
+      return false;
+   name=FgfName(group,slot,(int)type);
+   if(was!=(int)type)
+     {
+      if(was>=0)
+         ObjectDelete(g_chart,FgfName(group,slot,was));
+      g_slot[group].type[slot]=-1;
+      if(!g_marked)
+         FgfMark();
+      if(!g_marked || !ObjectCreate(g_chart,name,type,0,0,0))
+        {
+         g_refused=true;
+         g_boxUnder=true;   // the missing part must not come to lie over the rest
+         return false;
+        }
       ObjectSetInteger(g_chart,name,OBJPROP_SELECTABLE,false);
       ObjectSetInteger(g_chart,name,OBJPROP_HIDDEN,true);
       ObjectSetString(g_chart,name,OBJPROP_TOOLTIP,"\n");
+      g_slot[group].type[slot]=(int)type;
+      if(group!=0 && group!=4)
+         g_boxUnder=true;   // new objects lie over older ones
      }
-   return name;
+   g_slot[group].sent[slot]=want;
+   g_sent=true;
+   return true;
   }
 
-//--- delete what a group no longer uses. Names carry the slot number, so a
-//--- slot whose type changed is found by its number too.
-void FgfTrim(const int group,const int used)
+//--- delete what the drawing just made no longer uses
+void FgfTrim(const int group)
   {
-   for(int i=used; i<g_drawn[group]; i++)
-      ObjectsDeleteAll(g_chart,g_prefix+IntegerToString(group)+"_"+IntegerToString(i)+"_");
-   g_drawn[group]=used;
+   for(int i=ArraySize(g_slot[group].type)-1; i>=0; i--)
+     {
+      if(!g_slot[group].used[i] && g_slot[group].type[i]>=0)
+        {
+         ObjectDelete(g_chart,FgfName(group,i,g_slot[group].type[i]));
+         g_slot[group].type[i]=-1;
+         g_sent=true;
+        }
+      g_slot[group].used[i]=false;
+     }
   }
 
-void FgfText(const int group,int &used,const datetime t,const double price,const string text,
+void FgfText(const int group,const int slot,const datetime t,const double price,const string text,
              const color c,const ENUM_ANCHOR_POINT anchor)
   {
-   string name=FgfObject(group,used,OBJ_TEXT);
+   string name;
+   if(!FgfPut(group,slot,OBJ_TEXT,StringFormat("%I64d|%.15G|%d|%d|",(long)t,price,(int)c,(int)anchor)+text,name))
+      return;
    ObjectMove(g_chart,name,0,t,price);
    ObjectSetString(g_chart,name,OBJPROP_TEXT,text);
    ObjectSetString(g_chart,name,OBJPROP_FONT,"Arial");
@@ -699,10 +1043,12 @@ void FgfText(const int group,int &used,const datetime t,const double price,const
    ObjectSetInteger(g_chart,name,OBJPROP_ANCHOR,anchor);
   }
 
-void FgfLine(int &used,const datetime t1,const datetime t2,const double price,
+void FgfLine(const int slot,const datetime t1,const datetime t2,const double price,
              const color c,const ENUM_LINE_STYLE style,const int width)
   {
-   string name=FgfObject(1,used,OBJ_TREND);
+   string name;
+   if(!FgfPut(1,slot,OBJ_TREND,StringFormat("%I64d|%I64d|%.15G|%d|%d|%d",(long)t1,(long)t2,price,(int)c,(int)style,width),name))
+      return;
    ObjectMove(g_chart,name,0,t1,price);
    ObjectMove(g_chart,name,1,t2,price);
    ObjectSetInteger(g_chart,name,OBJPROP_COLOR,c);
@@ -713,15 +1059,21 @@ void FgfLine(int &used,const datetime t1,const datetime t2,const double price,
 
 string FgfPrice(const double v) { return v==FGF_NA ? "-" : DoubleToString(v,g_digits); }
 
-//--- shade, levels and marks: redrawn when a candle, signal or zone changes
+//--- Shade, levels and marks: gone through when a candle, signal or zone changes.
+//--- A stretch and a signal keep their slot while shown, so old ones cost nothing.
 void FgfDrawHistory(void)
   {
-   int n=ArraySize(g_gate),used=0;
+   int n=ArraySize(g_gate),stretches=0;
    datetime next=g_time[n-1]+PeriodSeconds();
+   string name;
+   if(g_top<g_high[n-1]*10 || g_high[n-1]<=0)
+      g_top=g_high[n-1]*100;      // upper edge of the shade, far above the chart
+   color cBuy=FgfBlend(clrGreen,0.15),cSell=FgfBlend(clrRed,0.15),cNone=FgfBlend(clrGray,0.12);
+   color cUp=FgfBlend(clrLime,0.6),cDn=FgfBlend(clrRed,0.6);
 
    //--- shade: one background rectangle per stretch of the same zone
    if(fgfShowBg && fgfOn)
-      for(int e=n-1; e>=0 && used<FGF_MAXSHADE; )
+      for(int e=n-1; e>=0 && stretches<FGF_MAXSHADE; )
         {
          int s=e;
          while(s>0 && g_gate[s-1].open==g_gate[e].open && g_gate[s-1].zone==g_gate[e].zone)
@@ -729,25 +1081,30 @@ void FgfDrawHistory(void)
          if(g_gate[e].open)
            {
             int z=g_gate[e].zone;
-            string name=FgfObject(0,used,OBJ_RECTANGLE);
-            ObjectMove(g_chart,name,0,g_time[s],0);
-            ObjectMove(g_chart,name,1,e<n-1 ? g_time[e+1] : next,g_high[n-1]*100);
-            ObjectSetInteger(g_chart,name,OBJPROP_COLOR,
-                             FgfBlend(z>0 ? clrGreen : z<0 ? clrRed : clrGray,z==0 ? 0.12 : 0.15));
-            ObjectSetInteger(g_chart,name,OBJPROP_FILL,true);
-            ObjectSetInteger(g_chart,name,OBJPROP_BACK,true);
+            color c=z>0 ? cBuy : z<0 ? cSell : cNone;
+            datetime x2=e<n-1 ? g_time[e+1] : next;
+            if(FgfPut(0,g_stretchNo[e]%FGF_MAXSHADE,OBJ_RECTANGLE,StringFormat("%I64d|%I64d|%.15G|%d",(long)g_time[s],(long)x2,g_top,(int)c),name))
+              {
+               ObjectMove(g_chart,name,0,g_time[s],0);
+               ObjectMove(g_chart,name,1,x2,g_top);
+               ObjectSetInteger(g_chart,name,OBJPROP_COLOR,c);
+               ObjectSetInteger(g_chart,name,OBJPROP_FILL,true);
+               ObjectSetInteger(g_chart,name,OBJPROP_BACK,true);
+              }
+            stretches++;
            }
          e=s-1;
         }
-   FgfTrim(0,used);
+   FgfTrim(0);
 
    //--- each signal's level, band edges and mark, newest first
-   int lines=0,marks=0,signals=0;
+   int signals=0;
    int to=n-1;                    // last candle of the signal being drawn
    for(int i=n-1; i>=0 && fgfOn && signals<FGF_MAXSIG; i--)
      {
+      int slot=g_signalNo[i]%FGF_MAXSIG;
       if(g_gate[i].expired)
-         FgfText(2,marks,g_time[i],g_high[i],"x FGF end",clrOrange,ANCHOR_LOWER);
+         FgfText(5,slot,g_time[i],g_high[i],"x FGF end",clrOrange,ANCHOR_LOWER);
       if(!g_gate[i].p.at || (i>0 && g_gate[i-1].p.id==g_gate[i].p.id))
          continue;
       int stop=to;                // the last candle the permission was open
@@ -759,27 +1116,31 @@ void FgfDrawHistory(void)
       if(fgfShowLv && stop>=i)
         {
          datetime x2=stop==n-1 ? next : g_time[stop+1];
-         FgfLine(lines,g_time[i],x2,lv,c,STYLE_SOLID,2);
+         FgfLine(slot*4,g_time[i],x2,lv,c,STYLE_SOLID,2);
          if(g_gate[i].band>0)
            {
-            FgfLine(lines,g_time[i],x2,g_gate[i].upLv,FgfBlend(clrLime,0.6),STYLE_DASH,1);
-            FgfLine(lines,g_time[i],x2,g_gate[i].dnLv,FgfBlend(clrRed,0.6),STYLE_DASH,1);
+            FgfLine(slot*4+1,g_time[i],x2,g_gate[i].upLv,cUp,STYLE_DASH,1);
+            FgfLine(slot*4+2,g_time[i],x2,g_gate[i].dnLv,cDn,STYLE_DASH,1);
            }
-         FgfText(1,lines,g_time[i],lv,(buy ? "BUY" : "SELL")+" signal "+g_tag+" @ "+FgfPrice(lv)+" ",c,ANCHOR_RIGHT);
+         FgfText(1,slot*4+3,g_time[i],lv,(buy ? "BUY" : "SELL")+" signal "+g_tag+" @ "+FgfPrice(lv)+" ",c,ANCHOR_RIGHT);
         }
       if(fgfSigMark && g_gate[i].newSig)
         {
-         string name=FgfObject(2,marks,buy ? OBJ_ARROW_UP : OBJ_ARROW_DOWN);
-         ObjectMove(g_chart,name,0,g_time[i],buy ? g_low[i] : g_high[i]);
-         ObjectSetInteger(g_chart,name,OBJPROP_ANCHOR,buy ? ANCHOR_TOP : ANCHOR_BOTTOM);
-         ObjectSetInteger(g_chart,name,OBJPROP_COLOR,c);
-         ObjectSetInteger(g_chart,name,OBJPROP_WIDTH,2);
+         double y=buy ? g_low[i] : g_high[i];
+         if(FgfPut(2,slot,buy ? OBJ_ARROW_UP : OBJ_ARROW_DOWN,StringFormat("%I64d|%.15G|%d",(long)g_time[i],y,(int)c),name))
+           {
+            ObjectMove(g_chart,name,0,g_time[i],y);
+            ObjectSetInteger(g_chart,name,OBJPROP_ANCHOR,buy ? ANCHOR_TOP : ANCHOR_BOTTOM);
+            ObjectSetInteger(g_chart,name,OBJPROP_COLOR,c);
+            ObjectSetInteger(g_chart,name,OBJPROP_WIDTH,2);
+           }
         }
       signals++;
       to=i-1;
      }
-   FgfTrim(1,lines);
-   FgfTrim(2,marks);
+   FgfTrim(1);
+   FgfTrim(2);
+   FgfTrim(5);
   }
 
 //--- a zone's edge as text (the last price that is not allowed, or the first
@@ -835,21 +1196,19 @@ void FgfDrawStatus(void)
    bool open=g.open && !(fgfCheck==FGF_TICK && fgfLast==FGF_MINUTES && g_now>=g.endAt);
    bool upOn=fgfAllowBuy && (fgfAgainst || side>0),dnOn=fgfAllowSell && (fgfAgainst || side<0);
 
-   int used=0;
    if(fgfShowLv && fgfOn && open && g.p.px!=FGF_NA)
      {
       datetime t=g_time[n-1]+3*PeriodSeconds();
-      FgfText(3,used,t,g.upLv,(upOn ? "BUY ZONE " : "NO TRADE ")+FgfEdge(g,true),upOn ? clrLime : clrGray,ANCHOR_LEFT_LOWER);
-      FgfText(3,used,t,g.dnLv,(dnOn ? "SELL ZONE " : "NO TRADE ")+FgfEdge(g,false),dnOn ? clrRed : clrGray,ANCHOR_LEFT_UPPER);
+      FgfText(3,0,t,g.upLv,(upOn ? "BUY ZONE " : "NO TRADE ")+FgfEdge(g,true),upOn ? clrLime : clrGray,ANCHOR_LEFT_LOWER);
+      FgfText(3,1,t,g.dnLv,(dnOn ? "SELL ZONE " : "NO TRADE ")+FgfEdge(g,false),dnOn ? clrRed : clrGray,ANCHOR_LEFT_UPPER);
       if(g.band>0)
-         FgfText(3,used,t,g.p.px,"NO TRADE (band)",clrGray,ANCHOR_LEFT);
+         FgfText(3,2,t,g.p.px,"NO TRADE (band)",clrGray,ANCHOR_LEFT);
      }
-   FgfTrim(3,used);
+   FgfTrim(3);
 
-   used=0;
    if(!fgfShowTbl || !fgfOn)
      {
-      FgfTrim(4,used);
+      FgfTrim(4);
       return;
      }
    bool buy=open && g.buyOk,sell=open && g.sellOk,conf=open && g.sigOk;
@@ -913,7 +1272,7 @@ void FgfDrawStatus(void)
       rowH=MathMax(rowH,(int)h+3);
      }
    int boxW=wa+wb+24,boxH=g_rows*rowH+8;
-   int cw=(int)ChartGetInteger(g_chart,CHART_WIDTH_IN_PIXELS),ch=(int)ChartGetInteger(g_chart,CHART_HEIGHT_IN_PIXELS,0);
+   int cw=g_width,ch=g_height;
    int x=6,y=20;   // below the symbol title
    if(fgfTblPos<=FGF_BOTTOM_RIGHT) x=cw-boxW-6;
    else if(fgfTblPos>=FGF_TOP_CENTER) x=(cw-boxW)/2;
@@ -921,40 +1280,43 @@ void FgfDrawStatus(void)
    else if(fgfTblPos==FGF_BOTTOM_RIGHT || fgfTblPos==FGF_BOTTOM_LEFT || fgfTblPos==FGF_BOTTOM_CENTER) y=ch-boxH-6;
    x=MathMax(0,x); y=MathMax(0,y);
 
-   string box=FgfObject(4,used,OBJ_RECTANGLE_LABEL);
-   ObjectSetInteger(g_chart,box,OBJPROP_XDISTANCE,x);
-   ObjectSetInteger(g_chart,box,OBJPROP_YDISTANCE,y);
-   ObjectSetInteger(g_chart,box,OBJPROP_XSIZE,boxW);
-   ObjectSetInteger(g_chart,box,OBJPROP_YSIZE,boxH);
-   ObjectSetInteger(g_chart,box,OBJPROP_BGCOLOR,C'20,20,20');
-   ObjectSetInteger(g_chart,box,OBJPROP_BORDER_TYPE,BORDER_FLAT);
-   ObjectSetInteger(g_chart,box,OBJPROP_COLOR,clrDimGray);
+   if(g_boxUnder)
+      FgfDrop(4);   // sent again as a whole, so it lies on top
+   g_boxUnder=false;
+   string name;
+   if(FgfPut(4,0,OBJ_RECTANGLE_LABEL,StringFormat("%d|%d|%d|%d",x,y,boxW,boxH),name))
+     {
+      ObjectSetInteger(g_chart,name,OBJPROP_XDISTANCE,x);
+      ObjectSetInteger(g_chart,name,OBJPROP_YDISTANCE,y);
+      ObjectSetInteger(g_chart,name,OBJPROP_XSIZE,boxW);
+      ObjectSetInteger(g_chart,name,OBJPROP_YSIZE,boxH);
+      ObjectSetInteger(g_chart,name,OBJPROP_BGCOLOR,C'20,20,20');
+      ObjectSetInteger(g_chart,name,OBJPROP_BORDER_TYPE,BORDER_FLAT);
+      ObjectSetInteger(g_chart,name,OBJPROP_COLOR,clrDimGray);
+     }
    for(int i=0; i<g_rows*2; i++)
      {
-      string name=FgfObject(4,used,OBJ_LABEL);
-      ObjectSetInteger(g_chart,name,OBJPROP_XDISTANCE,x+6+(i%2)*(wa+12));
-      ObjectSetInteger(g_chart,name,OBJPROP_YDISTANCE,y+4+(i/2)*rowH);
+      int cx=x+6+(i%2)*(wa+12),cy=y+4+(i/2)*rowH;
+      if(!FgfPut(4,i+1,OBJ_LABEL,StringFormat("%d|%d|%d|",cx,cy,(int)g_cellColor[i])+g_cell[i],name))
+         continue;
+      ObjectSetInteger(g_chart,name,OBJPROP_XDISTANCE,cx);
+      ObjectSetInteger(g_chart,name,OBJPROP_YDISTANCE,cy);
       ObjectSetString(g_chart,name,OBJPROP_FONT,"Arial");
       ObjectSetInteger(g_chart,name,OBJPROP_FONTSIZE,8);
       ObjectSetInteger(g_chart,name,OBJPROP_COLOR,g_cellColor[i]);
       ObjectSetString(g_chart,name,OBJPROP_TEXT,g_cell[i]);
      }
-   FgfTrim(4,used);
+   FgfTrim(4);
   }
 
 void FgfRender(void)
   {
-   long id=FgfDisplayChart();
-   if(id!=g_chart)
-     {
-      FgfClearDrawings();
-      g_chart=id;
-     }
-   if(id<=0)
+   if(!FgfOnChart())
       return;   // used through iCustom only: buffers, no drawings
+   g_again=false; g_refused=false;
    int n=ArraySize(g_gate);
    string key=StringFormat("%d|%I64d|%d|%d|%d|%I64d",n,(long)g_time[n-1],g_gate[n-1].p.id,g_gate[n-1].zone,
-                           (int)g_gate[n-1].open,ChartGetInteger(id,CHART_COLOR_BACKGROUND));
+                           (int)g_gate[n-1].open,(long)g_back);
    if(g_gate[n-1].newSig || g_gate[n-1].expired)   // its mark follows the forming candle
       key+="|"+DoubleToString(g_high[n-1],g_digits)+"|"+DoubleToString(g_low[n-1],g_digits);
    if(key!=g_drawKey)
@@ -963,7 +1325,14 @@ void FgfRender(void)
       g_drawKey=key;
      }
    FgfDrawStatus();
-   ChartRedraw(id);
+   if(g_refused)      // try again at the next tick or second
+     {
+      g_drawKey="";
+      g_again=true;
+     }
+   if(g_sent)
+      ChartRedraw(g_chart);
+   g_sent=false;
   }
 
 //+------------------------------------------------------------------+
@@ -978,7 +1347,10 @@ int OnInit(void)
       return INIT_PARAMETERS_INCORRECT;
      }
    g_slots=0; g_ready=false; g_live=true; g_refreshAt=0; g_chart=-1; g_drawKey="";
-   ArrayInitialize(g_drawn,0);
+   g_top=0; g_marked=false; g_sent=false; g_boxUnder=false; g_again=false;
+   g_lookAt=0; g_looks=0; g_sweeps=0; g_silent=0; g_mute=false; g_sizeDue=false; g_timerAt=0;
+   g_event=0; g_eventAt=0; g_priceAt=0;
+   g_repairs=0; g_checkIn=0;
    g_filterSlot=FgfAddTf(fgfTf);
    g_parentSlot=FgfAddTf(fgfParentTf);
    bool use[6]={false,false,false,false,false,false};
@@ -1009,14 +1381,18 @@ int OnInit(void)
       PlotIndexSetDouble(i,PLOT_EMPTY_VALUE,EMPTY_VALUE);
       PlotIndexSetString(i,PLOT_LABEL,labels[i]);
      }
-   //--- a name of its own: chart, moment of loading, a few more digits
+   //--- a name of its own: chart, moment of loading, a few more digits, and what
+   //--- differs between two copies loaded on one chart at the same moment
    string instance=IntegerToString(ChartID()%1000000)+IntegerToString((long)(GetTickCount64()%100000000))+
-                   IntegerToString((long)(GetMicrosecondCount()%1000));
-   g_prefix="FGF12_"+instance+"_";
-   g_shortName="FlashGold Direction Filter v1.2 ["+instance+"]";
+                   IntegerToString((long)(GetMicrosecondCount()%1000))+
+                   IntegerToString(g_filterSec/60)+IntegerToString((int)fgfTblPos);
+   g_prefix=FGF_SET+instance+"_";
+   g_shortName="FlashGold Direction Filter v1.23 ["+instance+"]";
    IndicatorSetString(INDICATOR_SHORTNAME,g_shortName);
    IndicatorSetInteger(INDICATOR_DIGITS,g_digits);
-   if(!EventSetTimer(1))
+   if(EventSetTimer(1))
+      g_timerAt=GetTickCount64();
+   else
       Print("FlashGold filter: no display timer (error ",GetLastError(),"), drawings update on ticks only");
    return INIT_SUCCEEDED;
   }
@@ -1040,6 +1416,7 @@ int OnCalculate(const int rates_total,const int prev_calculated,const datetime &
   {
    ArraySetAsSeries(time,false); ArraySetAsSeries(open,false); ArraySetAsSeries(high,false);
    ArraySetAsSeries(low,false); ArraySetAsSeries(close,false);
+   g_priceAt=GetTickCount64();
    if(rates_total<1)
       return 0;
    if(g_tick<=0 && !FgfLoadTick())
@@ -1077,18 +1454,23 @@ int OnCalculate(const int rates_total,const int prev_calculated,const datetime &
      }
    if(ArrayResize(g_gate,rates_total,1000)!=rates_total || ArrayResize(g_pick,rates_total,1000)!=rates_total ||
       ArrayResize(g_time,rates_total,1000)!=rates_total || ArrayResize(g_high,rates_total,1000)!=rates_total ||
-      ArrayResize(g_low,rates_total,1000)!=rates_total)
+      ArrayResize(g_low,rates_total,1000)!=rates_total || ArrayResize(g_stretchNo,rates_total,1000)!=rates_total ||
+      ArrayResize(g_signalNo,rates_total,1000)!=rates_total)
      {
       Print("FlashGold filter: not enough memory for the chart history");
       return FgfNotReady();
      }
-   if(start==0)
-      g_drawKey="";
+   if(start==0 || load)
+      g_drawKey="";      // candles judged again: all drawings are gone through
 
    for(int i=start; i<rates_total; i++)
      {
       g_time[i]=time[i]; g_high[i]=high[i]; g_low[i]=low[i];
       FgfJudge(i,time[i],open[i],close[i],i>0 ? close[i-1] : FGF_NA,live && i==rates_total-1);
+      bool first=i==0;
+      g_stretchNo[i]=(first ? 0 : g_stretchNo[i-1])+
+                     (g_gate[i].open && (first || !g_gate[i-1].open || g_gate[i-1].zone!=g_gate[i].zone) ? 1 : 0);
+      g_signalNo[i]=(first ? 0 : g_signalNo[i-1])+(g_gate[i].p.at>0 && (first || g_gate[i-1].p.id!=g_gate[i].p.id) ? 1 : 0);
       bufActive[i]=fgfOn && g_gate[i].open ? 1 : 0;
       bufBuy[i]=g_gate[i].buyOk ? 1 : 0;
       bufSell[i]=g_gate[i].sellOk ? 1 : 0;
@@ -1107,10 +1489,12 @@ int OnCalculate(const int rates_total,const int prev_calculated,const datetime &
 
 void OnTimer(void)
   {
+   //--- (before the data are complete, too: old drawings must not stay)
+   bool shown=FgfOnChart(true);
    if(g_ready)
      {
-      //--- attached to a chart after the calculation: draw now
-      if(FgfDisplayChart()!=g_chart)
+      //--- attached to a chart after the calculation, or changed there: draw now
+      if(shown && g_again)
          FgfRender();
       //--- The market shut while the last candle was forming. No tick will
       //--- finish it, so calculate again, as a reload would.
@@ -1129,23 +1513,33 @@ void OnTimer(void)
       if(CopyRates(_Symbol,g_tf[i].tf,0,1,x)<1 || SeriesInfoInteger(_Symbol,g_tf[i].tf,SERIES_SYNCHRONIZED)==0)
          ok=false;
      }
-   long id=ok ? FgfDisplayChart() : -1;
-   if(id>0)
-     {
-      g_refreshAt=GetTickCount64();
-      ChartSetSymbolPeriod(id,ChartSymbol(id),ChartPeriod(id));
-     }
+   if(!ok || g_chart<=0 || g_mute)
+      return;
+   string symbol=ChartSymbol(g_chart);
+   ENUM_TIMEFRAMES tf=symbol!="" ? ChartPeriod(g_chart) : PERIOD_CURRENT;
+   g_refreshAt=GetTickCount64();
+   if(tf!=PERIOD_CURRENT)   // the chart answered
+      ChartSetSymbolPeriod(g_chart,symbol,tf);
   }
 
 void OnChartEvent(const int id,const long &lparam,const double &dparam,const string &sparam)
   {
-   if(id==CHARTEVENT_CHART_CHANGE && g_ready)
+   if(id!=CHARTEVENT_CHART_CHANGE)
+      return;
+   g_event=2;         // the timer asks for the size, or this event if no timer runs
+   if(GetTickCount64()-g_timerAt>=5000 && GetTickCount64()-g_priceAt>=5000)
+      g_eventAt=0;    // neither timer events nor prices: nothing else would ask later
+   if(g_chart<=0 && !g_mute)
+      g_lookAt=0;     // perhaps just put on this chart
+   if(FgfOnChart() && g_ready && g_again)
       FgfRender();
   }
 
 void OnDeinit(const int reason)
   {
    EventKillTimer();
-   FgfClearDrawings();
+   //--- A template saved with this copy brings back its drawings of that time,
+   //--- even those it no longer knows: the mark lets the next copy remove them.
+   FgfClearDrawings(reason==REASON_TEMPLATE);
   }
 //+------------------------------------------------------------------+
