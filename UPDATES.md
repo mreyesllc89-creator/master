@@ -203,3 +203,65 @@ The indicator `FlashGold_Direction_Filter_v1_2.pine` places no orders and is unc
 
 The results pages (`*_by_timeframe/README.md`, `PERFORMANCE_BY_TIMEFRAME.md`, `CALIBRATION_SUMMARY.md`)
 still hold: the guard changes no historical result.
+
+## Update 2.1 and 3.1 (2026-12-25): level line fix
+
+A drawing fix in every script that carries the FlashGold Direction Filter: 62 files, the indicator
+and 61 strategies. No signal, zone, order, input or backtest changes.
+
+**What was wrong.** The filter draws its level line and the two dashed band lines from the candle of
+the last signal to the current candle, and redraws them on every candle. It placed them by bar
+number. For that TradingView looks up the time of the old candle, and on a live chart it only keeps a
+limited number of past candles ready: it sizes that store while the chart loads and does not enlarge
+it live. Once the signal in force was older than the store, the script could stop with *"The requested
+historical offset (X) is beyond the historical buffer's limit (Y)"*
+([RE10143](https://www.tradingview.com/pine-script-docs/errors/RE10143/)). A strategy or an alert that
+stops this way does nothing more until it is started again.
+
+**Who was at risk.** Charts much faster than the filter timeframe, left running live for hours or
+days, with the direction filter on:
+
+- With the default 1-hour filter: 1 to 3 minute charts. 5-minute charts were borderline. At 15 minutes
+  and higher no signal got old enough.
+- The eight AMVI files, on slower charts too, such as 15 minutes: they do not ask TradingView for a
+  minimum store, so it could be smaller there.
+- Not at risk as delivered, because the direction filter is off by default: GVLiveV2, the
+  DannyPhantomFX files per timeframe, and XPW v2.4 in Fresh_Breaks.
+
+This comes from TradingView's documentation and from measuring how old the signals get. Nobody
+reported the error, and neither the error nor the fix has been seen on a live chart yet.
+
+**The fix.** The level line, the band lines and the signal's label are now placed by time
+(`xloc.bar_time`), so no old candle should have to be looked up. TradingView's documentation gives
+this way for points far back, and the author of
+[another published script](https://www.tradingview.com/script/aagow1P4-Premarket-High-Low-Prior-Day-High-Low-Opening-Price/)
+reports that it cured the same error on 1 and 2 minute charts. The lines sit where they sat before.
+The only visible difference: a line may now start more than 9,000 candles back, where it used to be
+cut.
+
+**What was checked.** Old and new versions ran side by side offline, in three third-party Pine engines
+on Binance BTC candles from June to December 2026. All 61 strategies made the same trades. The
+indicator gave the same signals, with its lines and labels on the same candles. Nothing was compiled
+in TradingView: if it reports an error when you paste a file, send it over.
+
+**Telling the versions apart.** The number in the title gets ".1", and so does the number in the short
+title:
+
+| Files | Title before | Title now |
+|---|---|---|
+| Strategies with the direction filter, Northstar v2 included | `[Update 2]` | `[Update 2.1]` |
+| Everything in [Fresh_Breaks/](Fresh_Breaks/README.md) (Update 3 = the fresh-break switch) | `[Update 3]` | `[Update 3.1]` |
+| [FlashGold_Direction_Filter_v1_2.pine](FlashGold_Direction_Filter_v1_2.pine), the indicator | FlashGold Direction Filter | FlashGold Direction Filter v1.2.1 |
+| [Northstar_Fresh_Breaks_v1.pine](Northstar/Northstar_Fresh_Breaks_v1.pine) | Northstar \| Fresh Breaks v1 | Northstar \| Fresh Breaks v1.1 |
+
+File names are unchanged. The strategies without the direction filter do not have this code and stay
+at `[Update 2]`. The MetaTrader version in [MT5/](MT5/) is not affected.
+
+**After updating in TradingView:**
+
+- Paste the new code over the old code in the same saved script. Your inputs then stay as they are,
+  because none was added, moved or changed. Colours and other Style settings can go back to the
+  defaults; set them again if they do. Added as a new script, it starts with all defaults.
+- Alerts keep running the version they were created with, so delete and create again the alerts of any
+  script you update. For a strategy, do that while it has no open trade: the new alert calculates its
+  position again from past candles, and that can differ from the trade really open.
