@@ -163,18 +163,19 @@ The user asked for one more run. What would be run, and the rule for "the same r
 - **Three repeats**, each with a fresh draw of 400 settings on the same prices. All seven statements of the rule held in each of them: H1 is better than M5; the new exit is better than the settings' own exits;
   the learning filter picks better trades; the cost rule helps on gold; the higher-timeframe filter helps on the coins; the best combinations end at about break-even, with a PF below 1.3; on Bitcoin H1 the
   new exit is not confirmed. In section 4 no comparison of tests A and C to F came out differently.
-- **How much such a repeat tests.** A fresh draw finds nearly the same signals: 92% to 96% of the first run's are in each repeat. So the repeats show that the main answer does not hinge on which 400 settings are drawn. They are not new
-  samples of the market, least of all for the learning filter.
+- **How much such a repeat tests.** A fresh draw finds nearly the same signals: 92% to 96% of the first run's are in each repeat, and 99.6% or more when each signal is counted by the settings that take it. So the
+  repeats show that the main answer does not hinge on which 400 settings are drawn. They are not new samples of the market. The learning filter changes more from draw to draw than the other tests: only 56% or 57%
+  of the trades it keeps are also in a repeat.
 - **Where it ends up**, first run and then repeats 2, 3 and 4. Bitcoin on M5 -0.083R, then -0.079R, -0.083R, -0.083R; on H1 -0.001R, then +0.002R, -0.002R, -0.002R; on H1 with the new exit +0.005R, then +0.004R,
   +0.004R, +0.002R. Gold on M5 -0.163R, then -0.161R, -0.163R, -0.164R; on H1 -0.041R, then -0.037R, -0.042R, -0.045R; on H1 with the new exit +0.026R, then +0.030R, +0.026R, +0.017R.
 - **Changed: the learning filter on gold 2022 to 2026.** Its gain is above zero with the whole interval in two of the four draws (+0.065R [+0.002 +0.130] and +0.063R [+0.006 +0.123]) and not in the other two
   (+0.054R [-0.010 +0.121] and +0.044R [-0.022 +0.107]). So that cell depends on the draw. It is a narrow call: +0.002R sits on the line. The trades the filter keeps on gold lose in every draw (-0.058R to -0.071R,
   PF 0.90 to 0.92).
-- **Reads differently in a repeat.** The filter's single years: on Bitcoin it was better in 5, 4, 3 and 5 of 5 years, and in 2026 alone it was worse in two draws (-0.040R against -0.011R, -0.052R against
-  -0.013R). At half the Bitcoin spread the trades it keeps were above zero with the whole interval in one draw of four (+0.047R [+0.003 +0.089], PF 1.07). On the 27 markets (H2 and H4) it gained nothing in one
-  draw. In the check with shuffled results (section 5) none of twelve shuffled filters showed skill before costs; after costs two of them did, because a shuffled filter still keeps signals that cost less.
-  `REPEAT.md` has the full list and the figures of every draw.
+- **Reads differently in a repeat.** The filter's single years: on Bitcoin it was better in 5, 4, 3 and 5 of 5 years, and in 2026 alone it was worse in two draws (-0.040R against -0.011R, -0.052R against -0.013R)
+  and better in one (-0.010R against -0.028R). At half the Bitcoin spread the trades it keeps were above zero with the whole interval in one draw of four with the model as planned (+0.047R [+0.003 +0.089], PF
+  1.07). On the 27 markets (H2 and H4) it gained nothing in one draw. In the check with shuffled results (section 5) none of twelve shuffled filters showed skill before costs; after costs two of them did (+0.069R
+  and +0.086R; before costs +0.039R and +0.052R, not clear), partly because even a shuffled filter keeps signals that cost less. `REPEAT.md` has the full list and the figures of every draw.
 - **2026 alone** (looked up afterwards, all four draws together, January to the middle of December). Bitcoin: M5 -0.029R, H1 +0.038R, H1 with the new exit +0.120R. Gold: M5 -0.075R, H1 -0.127R, H1 with the new exit
-  0.000R. So on gold the slower chart did worse in 2026, in every draw. Twelve months are too few to judge: the interval of every H1 figure includes zero.
-- **What a repeat cannot show.** The prices were the same. The repeats show that the scripts give the same numbers again and that the answer did not hinge on which 400 settings were drawn. They cannot find an
-  error that is in the scripts every time, they do not show that a change works on new days, and the intervals are as wide as before.
+  0.000R. So on gold the slower chart did worse in 2026 with the settings' own exits, in every draw. Twelve months are too few to judge: the interval of every H1 figure includes zero.
+- **What a repeat cannot show.** The prices were the same. The first run again shows that the scripts give the same numbers; the three repeats show that the main answer did not hinge on which 400 settings were
+  drawn. They cannot find an error that is in the scripts every time, they do not show that a change works on new days, and the intervals are as wide as before.
