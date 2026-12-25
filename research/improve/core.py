@@ -52,8 +52,8 @@ GRID = dict(big_mult=[1.0, 1.25, 1.5, 2.0, 2.5, 3.0], hist=[10, 20, 40], big_min
 HTF = dict(M1=("M15", "H1"), M2=("M15", "H1"), M3=("M30", "H4"), M5=("H1", "H4"), M10=("H1", "H4"), M15=("H4", "D1"), M30=("H4", "D1"), H1=("H4", "D1"), H2=("D1", None), H4=("D1", None), D1=(None, None))
 
 
-def settings(n=400, seed="loma-improve-2026-12-23"):
-    rng = random.Random(seed)
+def settings(n=400, seed=None):
+    rng = random.Random(seed or os.environ.get("LOMA_SEED") or "loma-improve-2026-12-23")        # LOMA_SEED: another draw of settings for a repeat (REPEAT.md)
     return [{k: rng.choice(v) for k, v in GRID.items()} for _ in range(n)]
 
 
