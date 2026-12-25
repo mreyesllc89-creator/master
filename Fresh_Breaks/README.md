@@ -11,6 +11,10 @@ run in TradingView yet; if one shows an error, send the message.
 because the old way could stop the script on a live chart. Titles end in `[Update 3.1]`; trades and
 results are unchanged. See [UPDATES.md](../UPDATES.md).
 
+**Update 3.2 (2026-12-25), the two risk-sized AMVI files only.** Properties margin is now 0.2% (was 1%), and
+the notes say that commission comes on top of the 1% risk. With the default settings no trade changes on
+15m gold. Titles end in `[Update 3.2]`. See [UPDATES.md](../UPDATES.md).
+
 ## What the switch does
 
 Settings > last group, **"Fresh breaks (Update 3)"**:

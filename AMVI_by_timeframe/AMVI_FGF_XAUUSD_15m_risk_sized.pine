@@ -1,5 +1,21 @@
 //@version=6
 // =====================================================================================
+// UPDATE 2.2 (2026-12-25): RISK SIZING, MARGIN AND COSTS
+//   The S3 sizing rule, its inputs and their defaults are unchanged.
+//    - Properties: margin for long / short positions is now 0.2% (was 1%), as in
+//      Danny Phantom FX, where the S3 sizing comes from. At 1%, the same as
+//      "Margin %", an entry sized by the margin cap had no room left for
+//      commission, slippage or a gap, and could be margin-called on the candle it
+//      filled. With the default inputs that cap never sets the quantity on 15m
+//      gold, so no trade changes there.
+//    - The SIZING notes below and the Risk % tooltip now say that commission comes
+//      on top: at Risk 1%, a stop-out costs about 1.3% of equity on this record.
+//    - The WARNING of the 15m file (this setting lost money on other gold data) is
+//      now in this header too. It matters most at this size.
+//   Changed lines: this block, the WARNING block, the title, the margin in the
+//   strategy() line, the Risk % tooltip and comments. The title now ends with
+//   "[Update 2.2]". Not compiled in TradingView.
+//
 // UPDATE 2.1 (2026-12-25): LEVEL LINE FIX
 //   The direction filter's level line, band lines and signal label are now
 //   placed by time instead of by bar number. The old way could stop the
@@ -40,6 +56,21 @@
 // AMVI Full MTF Strategy (direction filter version): XAUUSD 15m
 // STATUS: CALIBRATED FOR THIS PAIR AND TIMEFRAME (rule v3.1, nested hold-outs passed)
 // READ FIRST: the result is concentrated in a few long trades (see below).
+// -------------------------------------------------------------------------------------
+// WARNING (2026-11-27): THIS SETTING LOST MONEY ON OTHER GOLD DATA.
+//   With exactly these inputs on Dukascopy XAUUSD 15m, 2017-01-02 to 2018-06-19 (a
+//   different feed and period, never used to choose it), it lost in both halves:
+//   206 trades, -0.72% of equity at 10% of equity per trade, with fills checked on
+//   1-minute candles and $0.30 per ounce per round trip (halves -0.62% / -0.10%);
+//   -1.89% with the file's own commission and slippage. A full search of this
+//   strategy's inputs on that data found no setting that holds up on any timeframe,
+//   15m included. The record below is in-sample on one feed and about 11 months:
+//   re-check it on recent gold data from your own broker before trading it. S3
+//   sizing changes the size of each trade, not which trades are taken (unless a size
+//   rounds to 0). This file trades much larger (1% of equity at the stop, up to 50
+//   oz, against about 0.78 oz at 10% of equity), so the same trades would lose many
+//   times more as a % of equity. Details: AMVI_by_timeframe/README.md. Nothing was
+//   compiled or run in TradingView.
 // -------------------------------------------------------------------------------------
 // Same code as AMVI_Full_MTF_Strategy_FGF.pine; only the strategy title and the
 // input defaults listed at the end of this record differ. Record date 2026-11-08.
@@ -114,15 +145,30 @@
 //    (equity / (price x point value x Margin %)), and rounded down to the step
 //    (0.001 oz). An entry that rounds to 0 is skipped; an opposite position is
 //    still closed. Risk % needs a stop: with Stop Loss = 0 nothing trades.
-//  - Properties: Margin for long / short positions = 1% in this file; keep it
-//    equal to "Margin %". Order size is not used (S3 sizes every entry).
+//  - Costs come on top. The 0.04%/side commission is charged on the whole order
+//    value: 0.08% x price / stop distance per round trip. That is about 0.28R on
+//    this record (price / ATR14 about 350), and more when candles are small for
+//    the price (0.5R or more on the 2017-2018 gold data of the WARNING above). At
+//    Risk 1% a stop-out therefore costs about 1.3% of equity on this record, and
+//    eight full stop-outs in a row (the longest losing streak above) about 10%.
+//    The 9.4R drawdown above was measured at the $0.30 spread; at the file's costs
+//    each trade gives up about 0.26R more (+199.6R vs +226.9R), so drawdowns run
+//    deeper.
+//  - Properties: margin for long / short positions = 0.2% in this file, as in
+//    Danny Phantom FX (a Properties tab that shows leverage instead reads 500).
+//    Keep it below "Margin %" (1%): an entry sized by the margin cap then needs at
+//    most about a fifth of the equity as margin, which leaves room for commission,
+//    slippage and gaps. At equal values such an entry can be margin-called on the
+//    candle it fills. At Pine v6's default of 100%, TradingView does not open
+//    entries that cost more than the equity, so almost no S3-sized entry would
+//    fill. Order size is not used (S3 sizes every entry).
 //  - R results above do not depend on size. The % figures above were measured
 //    at the former size, 10% of equity per trade.
 // =====================================================================================
-strategy("AMVI FGF Inverted | XAUUSD 15m (calibrated, risk-sized) [Update 2.1]", shorttitle="AMVI XAU15 INV", overlay=false, precision=2,
+strategy("AMVI FGF Inverted | XAUUSD 15m (calibrated, risk-sized) [Update 2.2]", shorttitle="AMVI XAU15 INV", overlay=false, precision=2,
      initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=1,
      commission_type=strategy.commission.percent, commission_value=0.04, slippage=1, pyramiding=0,
-     margin_long=1, margin_short=1)
+     margin_long=0.2, margin_short=0.2)
 
 // =====================================================================================
 // AMVI Full MTF -> Strategy
@@ -215,7 +261,7 @@ maxBars     = input.int(0, "Time Stop (bars, 0 = off)", minval=0, group=gEx)
 gS3 = "S3. Sizing"
 QtyMode     = input.string("Risk %", "Quantity", options=["Fixed", "Risk %"], group=gS3)
 fixedQtyS3  = input.float(10, "Fixed quantity (contracts = oz, 100 = 1 lot)", minval=0.0, group=gS3)
-riskPctS3   = input.float(1.0, "Risk % of equity per trade (Risk mode)", minval=0.0, step=0.25, group=gS3, tooltip="Quantity = equity x risk% / (stop distance x point value). Stop distance = Stop Loss x the exit ATR at the signal, so a stop-out loses about this % of equity (before costs and gaps). Needs a stop loss > 0: with Stop Loss = 0, Risk % places no trades.")
+riskPctS3   = input.float(1.0, "Risk % of equity per trade (Risk mode)", minval=0.0, step=0.25, group=gS3, tooltip="Quantity = equity x risk% / (stop distance x point value). Stop distance = Stop Loss x the exit ATR at the signal, so a stop-out loses about this % of equity before commission and gaps. This file's 0.04%/side commission comes on top: about a quarter more on recent 15m gold (see SIZING in the header). Needs a stop loss > 0: with Stop Loss = 0, Risk % places no trades.")
 maxQtyS3    = input.float(50, "Max quantity", minval=0.0, group=gS3)
 qtyStepS3   = input.float(0.001, "Quantity step (rounds down)", minval=0.000001, group=gS3)
 capMarginS3 = input.bool(true, "Cap quantity to available margin", group=gS3, tooltip="Quantity is also limited to equity / (price x point value x margin %), so an order never needs more margin than the account has.")
@@ -954,8 +1000,10 @@ if lsCanOrder and goLong and not enterLong and strategy.position_size < 0
 if lsCanOrder and goShort and not enterShort and strategy.position_size > 0
     strategy.close("Long", comment="Reverse (qty 0)")
 
-// S3 diagnostics (Data Window only): the quantity an entry on this bar gets, and what
-// its stop would lose as a % of equity (= Risk % unless Max quantity or margin caps it).
+// S3 diagnostics (Data Window only): the quantity of an order sent at this bar's close
+// (it fills at the next open), and what its stop would lose before costs, as a % of
+// equity (= Risk % unless Max quantity or the margin cap binds). lookahead_check finds
+// these two rows by their exact titles: do not rename them.
 plot(s3Qty, "S3 quantity (entry on this bar)", display = display.data_window, precision = 3)
 plot(strategy.equity > 0 ? 100.0 * s3Qty * slMult * atrX * syminfo.pointvalue / strategy.equity : na, "S3 risk at the stop, % of equity", display = display.data_window)
 
