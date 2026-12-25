@@ -153,7 +153,7 @@ and keeps a signal if its forecast is as good as the best 30% of the training ye
 signals for G: `run_ce.py`. G and its checks: `run_g.py`, `sig.py`, `filt.py`, `cut.py`. `run_h.py`, `run_i.py`, `run_j.py`, `run_k.py`, `run_l.py`, `run_m.py` are named after their part. N, T, P: `run_n.py`,
 `run_n6.py`, `run_t.py`, `sum_n.py`, `sum_p.py`, `sides.py`, `far.py`; `slip.py` for the fill of the stops. `python3 tables.py` prints the tables of the answer and of sections 1 to 3 from `../results/improve/`.
 The repeats: `REPEAT.md` holds their plan and their result. `run_all.sh` runs every test in a working folder of its own (`LOMA_SEED` picks another draw of settings), `pool_n.py` adds draws up, `repeat.py` judges
-them, `sweep.py` compares every interval of the result files, `overlap.py` counts the signals the draws share. Their results are in `../results/improve/repeat/`.
+them, `sweep.py` compares every interval of the result files, `overlap.py` counts the signals the draws share, `years.py` gives every year. Their results are in `../results/improve/repeat/`.
 
 ## 9. Run again on 25 December 2026
 
@@ -174,5 +174,7 @@ The user asked for one more run. What would be run, and the rule for "the same r
   -0.013R). At half the Bitcoin spread the trades it keeps were above zero with the whole interval in one draw of four (+0.047R [+0.003 +0.089], PF 1.07). On the 27 markets (H2 and H4) it gained nothing in one
   draw. In the check with shuffled results (section 5) none of twelve shuffled filters showed skill before costs; after costs two of them did, because a shuffled filter still keeps signals that cost less.
   `REPEAT.md` has the full list and the figures of every draw.
+- **2026 alone** (looked up afterwards, all four draws together, January to the middle of December). Bitcoin: M5 -0.029R, H1 +0.038R, H1 with the new exit +0.120R. Gold: M5 -0.075R, H1 -0.127R, H1 with the new exit
+  0.000R. So on gold the slower chart did worse in 2026, in every draw. Twelve months are too few to judge: the interval of every H1 figure includes zero.
 - **What a repeat cannot show.** The prices were the same. The repeats show that the scripts give the same numbers again and that the answer did not hinge on which 400 settings were drawn. They cannot find an
   error that is in the scripts every time, they do not show that a change works on new days, and the intervals are as wide as before.

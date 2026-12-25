@@ -182,6 +182,24 @@ steady: in 2026 alone the trades it kept were between 0.039R worse and 0.018R be
 As in the first run, the new exit gained on every group of markets except Bitcoin since 2020, in every draw, and its average trade is above zero with the whole interval only for the two coins from 2017 to
 2019. All groups: `../results/improve/repeat/repeat.txt`.
 
+### 2026 alone
+
+Looked up after the repeats; not part of the plan and no statement of the rule. These months belong to the years that sections 1 and 2 of `README.md` already use, so this is a closer look at the same data, not a new
+test. Average trade after costs in R, January to the middle of December 2026. The interval and the PF are those of all four draws together.
+
+| | first run | repeat 2 | repeat 3 | repeat 4 | all four together |
+|---|---|---|---|---|---|
+| Bitcoin, M5 | -0.028 | -0.026 | -0.036 | -0.028 | -0.029 [-0.086 +0.026], PF 0.94 |
+| Bitcoin, H1 | +0.045 | +0.044 | +0.033 | +0.030 | +0.038 [-0.183 +0.257], PF 1.08 |
+| Bitcoin, H1 with the new exit | +0.130 | +0.111 | +0.125 | +0.113 | +0.120 [-0.146 +0.430], PF 1.23 |
+| Gold, M5 | -0.077 | -0.071 | -0.076 | -0.076 | -0.075 [-0.129 -0.019], PF 0.86 |
+| Gold, H1 | -0.112 | -0.124 | -0.131 | -0.142 | -0.127 [-0.273 +0.038], PF 0.77 |
+| Gold, H1 with the new exit | +0.017 | -0.006 | -0.000 | -0.012 | -0.000 [-0.328 +0.410], PF 1.00 |
+
+In every draw H1 did better than M5 on Bitcoin and worse than M5 on gold, and the new exit did better than the settings' own exits on H1 on both. Twelve months are too few to
+judge, though: the interval of every H1 figure and of every difference includes zero, in every draw. Single years swing widely. In 2023 Bitcoin lost 0.132R a trade on H1 and 0.238R with the new exit, while gold made
+0.136R and 0.293R. Every year and every draw: `../results/improve/repeat/years.txt` (`years.py`).
+
 ### Statements 11 and 12
 
 In each repeat none of the 10 comparisons of test A and none of the 32 of tests C to F came out differently from the first run. Limit order against market order over all five charts, first run and then
@@ -243,7 +261,7 @@ that the scripts make every time, they do not show that any change will work on 
 
 `../results/improve/repeat/repeat2`, `repeat3`, `repeat4`: the result files of each repeat, as in `../results/improve/` for the first run, with `draw.json` (seed and fingerprint of the settings).
 `all4`: tables N and P and the yearly sums of the settings for all four draws together. `repeat.txt` and `repeat.json`: the output of `repeat.py`. `sweep.txt` and `sweep.json`: the output of `sweep.py`.
-`overlap.txt`: the output of `overlap.py`, which needs the working folders of the runs (they are not in the repository).
+`overlap.txt` and `years.txt`: the output of `overlap.py` and `years.py`, which need the working folders of the runs (they are not in the repository).
 
 To run a repeat: `LOMA_PRICES=<folder with the prices> LOMA_IMPROVE=<new empty folder> LOMA_SEED=loma-improve-repeat-2 ./run_all.sh`, then
 `python3 -I repeat.py ../results/improve <repeat 2> <repeat 3> <repeat 4> [<all four together>]`. `pool_n.py` adds the draws up.
