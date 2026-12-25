@@ -147,7 +147,8 @@ and −2.24 % (2026) after commission. The switch-off runs have no such case.
    With "Open prices only" MetaTrader stops the test at once, because the indicator needs 1-hour and 2-hour candles.
    The default inputs are the combination above.
 4. After the test, read the Journal tab of the Strategy Tester. A line with **WARNING** means that the result is not
-   complete, for example because the deposit is too small or the broker refused an order.
+   complete or not right, for example because the deposit is too small, an order was larger than your broker allows,
+   or the broker refused an order.
 5. The result files are in `%APPDATA%\MetaQuotes\Terminal\Common\Files` (paste that into the address bar of a Windows
    folder). Give the input "Tag in the output file names" (`InpTag`) a new name for each test, or the next test
    replaces the files.

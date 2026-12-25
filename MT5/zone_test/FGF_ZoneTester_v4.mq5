@@ -41,7 +41,7 @@ datetime g_bar=0;            // open time of the candle whose open is being hand
 bool     g_pending=false;    // the candle that just closed is still to be read
 bool     g_hadPos=false;     // a trade was open when that candle closed
 bool     g_posLast=false;    // a trade was open after the last tick handled (v2)
-int      g_tries=0,g_lateBars=0,g_gaveUp=0,g_barsSeen=0,g_edges=0,g_entries=0,g_skips=0,g_tooSmall=0,g_refused=0,g_against=0,g_noFile=0;
+int      g_tries=0,g_lateBars=0,g_gaveUp=0,g_barsSeen=0,g_edges=0,g_entries=0,g_skips=0,g_tooSmall=0,g_refused=0,g_against=0,g_noFile=0,g_cut=0,g_closed=0;
 datetime g_entryBar=0;       // open time of the entry candle of the open trade
 bool     g_timeUp=false;     // the open trade has lasted InpMaxBars candles and is still to be closed
 int      fBars=INVALID_HANDLE,fSig=INVALID_HANDLE;
@@ -190,7 +190,9 @@ void Enter(const bool buy,const datetime candle,const double atr)
    double perLot=dist/tick*SymbolInfoDouble(_Symbol,SYMBOL_TRADE_TICK_VALUE);
    double step=SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_STEP);
    double lots=MathFloor(g_equityBefore*InpRiskPct/100.0/perLot/step+1e-9)*step;
-   lots=MathMin(lots,SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_MAX));
+   double most=SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_MAX);
+   bool cut=lots>most;                     // the symbol does not allow an order this large
+   lots=MathMin(lots,most);
    if(lots<SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_MIN))
      {
       g_skips++;
@@ -226,6 +228,8 @@ void Enter(const bool buy,const datetime candle,const double atr)
         }
      }
    g_entries++;
+   if(cut)
+      g_cut++;
    g_entryBar=g_bar;
    Note(candle,side,"enter",atr,ask,bid,dist,lots,fill,sl,tp,pos,note);
   }
@@ -246,8 +250,13 @@ void Work(void)
       return;
    if(t0!=g_bar)
      {
-      if(g_pending)
-         g_gaveUp++;                       // the last candle was never read
+      if(g_pending)                        // the last candle was never read
+        {
+         if(g_tries==0)
+            g_closed++;                    // trading was closed all the time
+         else
+            g_gaveUp++;                    // the indicator had no values
+        }
       g_bar=t0;
       g_pending=true;
       g_tries=0;
@@ -408,10 +417,14 @@ double OnTester(void)
    PrintFormat("FGF tester final: candles %d, running instance handle %d read ok %d, fresh instance handle %d read ok %d, identical rows %d",rows,hInd,okA,h2,okB,same);
    PrintFormat("FGF tester end: candles read %d, read late %d, never read %d, zone starts %d, entries %d, skipped %d, deals %d",
                g_barsSeen,g_lateBars,g_gaveUp,g_edges,g_entries,g_skips,deals);
-   if(g_gaveUp>0 || g_barsSeen==0)
+   if(g_gaveUp>0 || (g_barsSeen==0 && g_closed==0))
       PrintFormat("FGF tester WARNING: the indicator gave no values for %d candles. The result is not complete. Do not use the price model \"Open prices only\", and leave a few weeks of history before the start date.",g_gaveUp);
+   if(g_closed>0)
+      PrintFormat("FGF tester WARNING: %d candles could not be used, because trading was closed during the whole next candle. The result is not complete.",g_closed);
    if(g_refused>0)
-      PrintFormat("FGF tester WARNING: %d orders were refused (see order_failed in the signals file). The result is not complete.",g_refused);
+      PrintFormat("FGF tester WARNING: %d orders were refused (see order_failed in the signals file, or 'time stop close failed' in this Journal). The result is not complete.",g_refused);
+   if(g_cut>0)
+      PrintFormat("FGF tester WARNING: %d orders were cut to the symbol's largest size (%.2f lots). The account percentages are wrong. Use a smaller deposit.",g_cut,SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_MAX));
    if(g_against>0)
       PrintFormat("FGF tester WARNING: the indicator allowed %d candles against its signal although the switch is off. It did not receive the intended inputs; the result is wrong.",g_against);
    if(g_noFile>0)
