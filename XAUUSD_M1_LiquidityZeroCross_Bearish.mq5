@@ -499,16 +499,23 @@ int OnInit()
       if(!FGF_PassInputs)
          g_hFGF = iCustom(_Symbol, fgfTf, FGF_IndicatorName);   // indicator defaults
       else
-         //--- all 53 inputs, in the indicator's declaration order (input groups are
-         //    not parameters). Display inputs are off: the handle is not drawn.
+         //--- all 53 inputs, in the indicator's declaration order. Each of its 5 "input group"
+         //    lines takes a parameter slot of its own (a string), so "" is passed there: 58 values.
+         //    Without them the values land in the wrong inputs and iCustom reports no error.
+         //    Display inputs are off: the handle is not drawn.
          g_hFGF = iCustom(_Symbol, fgfTf, FGF_IndicatorName,
+                          "",                                            // group "Direction filter"
                           true, FGF_FilterTF, FGF_LevelMode, FGF_Window, FGF_Minutes, FGF_Candles,
                           FGF_CheckMode, FGF_BandAtr, FGF_Against, true, true,
                           false, false, false, false, 0,                 // shade, level, marks, box, box pos
+                          "",                                            // group "Direction score"
                           false, 500, 10,                                // direction score
+                          "",                                            // group "FlashGold signal: core"
                           25.0, 50.0, FGF_HoldBars, 5.0, true,           // spread, entry dist, hold, hold fav, one/bar
+                          "",                                            // group "FlashGold signal: burst / direction"
                           0, FGF_BurstAtr, 0.25, 0.1, 172.0,             // unit ATR, burst, entry dist, hold fav, burst pts
                           true, FGF_AnyCombo, 60, false,                 // use burst, any combo, drift bars, use drift
+                          "",                                            // group "FlashGold signal: TDI trade zone"
                           FGF_UseZones, FGF_ParentTF, 14, 2, FGF_MinAligned, false, true, true,
                           true, PERIOD_H1, true, PERIOD_H2, true, PERIOD_H4,
                           false, PERIOD_H8, false, PERIOD_M1, false, PERIOD_M2);
