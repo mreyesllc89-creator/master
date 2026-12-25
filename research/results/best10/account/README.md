@@ -48,11 +48,12 @@
 
 | File | What is in it |
 |---|---|
-| `account_2026.png`, `montecarlo_2026.png` | the two pictures |
+| `results_chart.png` | the account, its months and the Monte Carlo in one picture |
+| `account_2026.png`, `montecarlo_2026.png` | the two pictures above |
 | `positions_0.5pct.csv`, `positions_1pct.csv` | every trade with its lots, one row each |
 | `results.json` | all figures of the simulation: months, start dates, other deposits, weekends, earlier years |
 | `montecarlo.json`, `montecarlo.csv` | all figures of the Monte Carlo. In the CSV the line that begins with 5 means: 5 of 100 years end below this amount, and 5 of 100 have a bigger drop than this one (only about half of them are the same years) |
-| `account_best10.py`, `montecarlo_best10.py` | the two scripts. They run only inside the repository (`research/improve/`), with its other scripts and with price files that are not included |
+| `account_best10.py`, `montecarlo_best10.py`, `results_chart.py` | the scripts. They run only inside the repository (`research/improve/`), with its other scripts and with price files that are not included |
 
 Columns of the trade tables: preset, time of entry (broker server time, New York + 7 hours), buy or sell, lots, entry price, first stop, time of exit, exit price, result in R and in USD, both after all costs (1R = the amount risked), account just before the entry with open trades included.
 
