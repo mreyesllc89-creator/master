@@ -1,6 +1,7 @@
 The drawings of the same charts, saved as templates, compared property by property (tools/compare_tpl.py).
 The lines "only in" of the cases 4 and 5 are the status box at the lower edge of the chart: the window with 1.23 was 19 pixels lower than the
 window with 1.22 (542 and 561), so the box is 19 pixels higher. With the box moved by these 19 pixels nothing is different.
+The "hidden mark" is one invisible object on every chart with 1.23. It lets the next copy find and remove old drawings.
 
 0a: 1321 drawings in 1.22, 1321 in 1.23 (+1 hidden mark), 13378 properties; only in 1.22: 0, only in 1.23: 0
 0b: 1321 drawings in 1.22, 1321 in 1.23 (+1 hidden mark), 13380 properties; only in 1.22: 0, only in 1.23: 0

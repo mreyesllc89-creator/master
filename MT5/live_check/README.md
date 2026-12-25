@@ -89,7 +89,8 @@ takes 5 to 7 seconds here. If the next click comes earlier, old drawings stay fo
 - After the calmer mouse clicks signal texts and arrows were doubled, the zone colours were mixed (brown), and a second
   box was visible at times.
 
-**What to do:** use [version 1.23](../v1_23/README.md). It also removes what is stuck on a chart already.
+**What to do:** use [version 1.23](../v1_23/README.md). On every chart that has the indicator it also removes what is
+stuck already. If you have removed the indicator from a chart and old boxes stayed there, add it once more.
 
 If you stay with 1.22: wait about ten seconds before the next click, or leave the indicator's chart on one timeframe. The
 answer is the same on all of them. If a second box, doubled texts or brown areas appear, close that chart, open a new one
@@ -126,10 +127,11 @@ script was questioning the same chart many times a second. With plain mouse clic
 chart went black for a few seconds, twice for about ten, but it always came back.
 
 The cause is known now. When two programs question the same chart at the same moment, MetaTrader can stop answering for
-that chart for good. In normal use that could be the indicator together with an expert advisor or a trade panel. This
-version asks 27 questions for every price, so it is easily hit: in a special test the chart froze in 3 of 3 tries within
-8 seconds. Version 1.23 asks about 14 to 26 questions a minute and passed the same test 6 times. If a chart stands still,
-close it and open a new one.
+that chart for good (seen under Linux, not checked on Windows). In normal use that could be the indicator together with an
+expert advisor or a trade panel. This version asks 27 questions for every price, so it is easily hit: in a stress test,
+with a script that asked without a pause, the chart froze in 3 of 3 tries within 8 seconds. Version 1.23 asks about 14
+questions a minute, 26 in a busy market, and passed the same test in 6 tries of 45 seconds. If a chart stands still, close
+it, open a new one and add the indicator again.
 
 ### 4. Smaller points
 

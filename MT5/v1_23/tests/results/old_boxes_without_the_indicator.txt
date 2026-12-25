@@ -1,0 +1,9 @@
+A chart with two sets of old drawings of 1.22, from which the indicator was removed: 1.23 is added once and removed again (tools/Adopt2.mq5).
+
+[run b FGF\Adopt2] 81s
+PERIOD_M15, no indicator on the chart (0): 2906 objects, 2906 of them old drawings, 0 status boxes
+   1.23 added (yes): clean after 10.3 s; 1323 objects, 0 old drawings, 1 status box
+   1.23 removed again: 0 objects, 0 old drawings, 0 status boxes
+PERIOD_H1, no indicator on the chart (0): 2906 objects, 2906 of them old drawings, 0 status boxes
+   1.23 added (yes): clean after 10.2 s; 1323 objects, 0 old drawings, 1 status box
+   1.23 removed again: 0 objects, 0 old drawings, 0 status boxes

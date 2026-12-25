@@ -299,6 +299,7 @@ int      g_event=0;      // chart events: questions about its size still to be a
 ulong    g_eventAt=0;    // ... the next one not before (ms)
 bool     g_wide=false;   // ... the last one was about the width
 ulong    g_timerAt=0;    // the last timer event (ms)
+ulong    g_priceAt=0;    // the last price (ms)
 int      g_turn=0,g_type=0,g_repairs=0,g_checkIn=0;   // see FgfDamaged
 
 //+------------------------------------------------------------------+
@@ -933,16 +934,19 @@ bool FgfOnChart(const bool timer=false)
         }
      }
    //--- A chart event can mean a new size. Moving prices cause such events, too, at
-   //--- times every second: then width and height are asked in turn, every 5 seconds.
+   //--- times every second: then one question every 5 seconds, about what the status
+   //--- box depends on (width and height in turn if it depends on both).
    if(id>0 && g_event>0 && !g_mute && GetTickCount64()>=g_eventAt)
      {
-      bool calm=GetTickCount64()>g_eventAt+30000;
+      bool calm=GetTickCount64()>g_eventAt+10000;
+      bool onWidth=fgfTblPos<=FGF_BOTTOM_RIGHT || fgfTblPos>=FGF_TOP_CENTER;
+      bool onHeight=fgfTblPos!=FGF_TOP_RIGHT && fgfTblPos!=FGF_TOP_LEFT && fgfTblPos!=FGF_TOP_CENTER;
       g_event=calm ? 0 : g_event-1;
       g_eventAt=GetTickCount64()+4900;
-      g_wide=!g_wide;
+      g_wide=onWidth && !(onHeight && g_wide);
       ResetLastError();
       int size=calm ? 0 : (int)ChartGetInteger(g_chart,g_wide ? CHART_WIDTH_IN_PIXELS : CHART_HEIGHT_IN_PIXELS);
-      if(calm || !FgfAnswered() || (GetLastError()==0 && size!=(g_wide ? g_width : g_height)))
+      if(calm || !FgfAnswered() || (GetLastError()==0 && size>0 && size!=(g_wide ? g_width : g_height)))
          g_sizeDue=true;
      }
    if(id>0 && g_sizeDue && !g_mute && FgfSize())
@@ -1345,7 +1349,7 @@ int OnInit(void)
    g_slots=0; g_ready=false; g_live=true; g_refreshAt=0; g_chart=-1; g_drawKey="";
    g_top=0; g_marked=false; g_sent=false; g_boxUnder=false; g_again=false;
    g_lookAt=0; g_looks=0; g_sweeps=0; g_silent=0; g_mute=false; g_sizeDue=false; g_timerAt=0;
-   g_event=0; g_eventAt=0;
+   g_event=0; g_eventAt=0; g_priceAt=0;
    g_repairs=0; g_checkIn=0;
    g_filterSlot=FgfAddTf(fgfTf);
    g_parentSlot=FgfAddTf(fgfParentTf);
@@ -1412,6 +1416,7 @@ int OnCalculate(const int rates_total,const int prev_calculated,const datetime &
   {
    ArraySetAsSeries(time,false); ArraySetAsSeries(open,false); ArraySetAsSeries(high,false);
    ArraySetAsSeries(low,false); ArraySetAsSeries(close,false);
+   g_priceAt=GetTickCount64();
    if(rates_total<1)
       return 0;
    if(g_tick<=0 && !FgfLoadTick())
@@ -1522,6 +1527,8 @@ void OnChartEvent(const int id,const long &lparam,const double &dparam,const str
    if(id!=CHARTEVENT_CHART_CHANGE)
       return;
    g_event=2;         // the timer asks for the size, or this event if no timer runs
+   if(GetTickCount64()-g_timerAt>=5000 && GetTickCount64()-g_priceAt>=5000)
+      g_eventAt=0;    // neither timer events nor prices: nothing else would ask later
    if(g_chart<=0 && !g_mute)
       g_lookAt=0;     // perhaps just put on this chart
    if(FgfOnChart() && g_ready && g_again)

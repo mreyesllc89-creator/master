@@ -1,0 +1,32 @@
+The robot XAUUSD_M1_LiquidityZeroCross_Bearish_FGF loads the indicator by its file name, with the default inputs. Its own copy is version 1.20.
+Is anything different when 1.23 takes the place of 1.20?
+
+=== all 9 values on six timeframes: every candle the charts hold (2 January to 25 December 2026, at most about 100,000 candles), then price by price (tools/Compare120.mq5)
+[run b FGF\Compare120] 112s
+ready: yes after 0.4 s and 1 prices
+PERIOD_M1, whole history: 100001 candles, 0 different values 
+PERIOD_M3, whole history: 100000 candles, 0 different values 
+PERIOD_M5, whole history: 67347 candles, 0 different values 
+PERIOD_M15, whole history: 22450 candles, 0 different values 
+PERIOD_H1, whole history: 5629 candles, 0 different values 
+PERIOD_H4, whole history: 1472 candles, 0 different values 
+whole history: 2672091 values, 0 different
+price by price from 2026.12.14 14:17 to 2026.12.15 01:33: 2465 prices, 2465 looks at 6 timeframes (newest 3 candles, 9 buffers: 399330 values); not the same within 1.5 s: 0; needed more than 0.25 s: 0; sell allowed on M1 at 1536 of them, changed 15 times
+time spent waiting for A (version 1.20 (test name FGF_120)): 90.4 s, longest 0.033 s; for B (the indicator 1.23 (test name FGF_123)): 0.4 s, longest 0.004 s
+
+=== the robot itself in the Strategy Tester with its settings file XLZC_Bearish_M3_H1_NY_FGF.set, its log line by line (tools/robot_lines.py). 1.20 is very slow in the tester, so its runs were stopped early
+from 2026.02.02 00:00:00 to 2026.05.11 11:42:40 (one run was stopped early)
+   FGF_120: 1839 lines, 3 trades, 8 times stopped by the filter
+   FGF_123: 1839 lines, 3 trades, 8 times stopped by the filter
+   0 lines different
+from 2026.10.05 00:00:00 to 2026.10.26 13:44:40 (one run was stopped early)
+   FGF_120: 524 lines, 5 trades, 6 times stopped by the filter
+   FGF_123: 524 lines, 5 trades, 6 times stopped by the filter
+   0 lines different
+
+=== three charts show 1.23 while a program loads it invisibly again and again, as a robot does: do all charts still answer? (tools/RobotUse.mq5)
+[run b FGF\RobotUse] 159s
+the indicator 1.23 (test name FGF_123): 3 charts show it, 750 prices on each of 3 symbols in 150 s; loaded invisibly 15 times, first answer after 0.24 s on average, longest 0.93 s; read 731 times, not ready 19 times, longest wait 108.3 ms
+   chart 1 XAUUSD_V4 PERIOD_M15: 1323 objects, error 0, answered after 0.4 ms
+   chart 2 XAUUSD_V4 PERIOD_H1: 1323 objects, error 0, answered after 0.2 ms
+   chart 3 XAUUSD_V2 PERIOD_M5: 1323 objects, error 0, answered after 0.2 ms

@@ -1,20 +1,42 @@
 14 window sizes, 5 prices a second: how soon the status box is at the right place again (tools/ResizeBusy.mq5).
+"start: box right: no" = MetaTrader had not loaded the indicator yet when the test began.
 
-[run b FGF\ResizeBusy] 160s
-start: box right: yes
-       x=819, box 307 wide, chart 1132 wide
-resize  1 to 700 x 450: chart 632 wide, box right after 0.8 s
-resize  2 to 1017 x 661: chart 949 wide, box right after 2.9 s
+=== width and height changed
+[run b FGF\ResizeBusy] 162s
+start: box right: no
+       x=-1, box 0 wide, chart 1132 wide
+resize  1 to 700 x 450: chart 632 wide, box right after 2.7 s
+resize  2 to 1017 x 661: chart 949 wide, box right after 0.6 s
 resize  3 to 1334 x 522: chart 1266 wide, box right after 0.4 s
 resize  4 to 951 x 733: chart 883 wide, box right after 0.8 s
 resize  5 to 1268 x 594: chart 1200 wide, box right after 0.4 s
-resize  6 to 885 x 455: chart 817 wide, box right after 2.5 s
-resize  7 to 1202 x 666: chart 1134 wide, box right after 0.2 s
-resize  8 to 819 x 527: chart 751 wide, box right after 0.6 s
-resize  9 to 1136 x 738: chart 1068 wide, box right after 5.1 s
+resize  6 to 885 x 455: chart 817 wide, box right after 2.6 s
+resize  7 to 1202 x 666: chart 1134 wide, box right after 4.3 s
+resize  8 to 819 x 527: chart 751 wide, box right after 1.4 s
+resize  9 to 1136 x 738: chart 1068 wide, box right after 2.1 s
 resize 10 to 753 x 599: chart 685 wide, box right after 2.5 s
-resize 11 to 1070 x 460: chart 1002 wide, box right after 3.7 s
+resize 11 to 1070 x 460: chart 1002 wide, box right after 3.8 s
 resize 12 to 1387 x 671: chart 1319 wide, box right after 0.4 s
 resize 13 to 1004 x 532: chart 936 wide, box right after 0.6 s
-resize 14 to 1321 x 743: chart 1253 wide, box right after 2.1 s
-14 of 14 followed, 1.6 s on average, longest 5.1 s; 760 prices sent
+resize 14 to 1321 x 743: chart 1253 wide, box right after 2.3 s
+14 of 14 followed, 1.8 s on average, longest 4.3 s; 770 prices sent
+
+=== only the width changed
+[run b FGF\ResizeBusy] 155s
+start: box right: no
+       x=-1, box 0 wide, chart 1132 wide
+resize  1 to 700 x 700: chart 632 wide, box right after 2.3 s
+resize  2 to 1017 x 700: chart 949 wide, box right after 0.8 s
+resize  3 to 1334 x 700: chart 1266 wide, box right after 0.4 s
+resize  4 to 951 x 700: chart 883 wide, box right after 1.0 s
+resize  5 to 1268 x 700: chart 1200 wide, box right after 1.3 s
+resize  6 to 885 x 700: chart 817 wide, box right after 2.7 s
+resize  7 to 1202 x 700: chart 1134 wide, box right after 1.0 s
+resize  8 to 819 x 700: chart 751 wide, box right after 0.6 s
+resize  9 to 1136 x 700: chart 1068 wide, box right after 1.0 s
+resize 10 to 753 x 700: chart 685 wide, box right after 2.3 s
+resize 11 to 1070 x 700: chart 1002 wide, box right after 0.8 s
+resize 12 to 1387 x 700: chart 1319 wide, box right after 0.4 s
+resize 13 to 1004 x 700: chart 936 wide, box right after 0.6 s
+resize 14 to 1321 x 700: chart 1253 wide, box right after 2.3 s
+14 of 14 followed, 1.3 s on average, longest 2.7 s; 734 prices sent
