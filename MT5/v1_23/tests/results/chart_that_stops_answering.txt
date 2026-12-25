@@ -1,0 +1,20 @@
+A test script questions the chart without a pause while the indicator runs and prices come in (tools/Freeze.mq5), 45 seconds a round with 1.23.
+"no answer" = the chart had stopped answering.
+
+=== 1.23 as delivered, MetaTrader copy A
+[run a FGF\Freeze] 153s
+a script asks without a pause, version 1.23, round 1: 16007 questions from the script, 0 rounds of the asking indicator, 0 clicks; no answer 0 times (first after -1 ms, after click -1), worst 77.1 ms
+a script asks without a pause, version 1.23, round 2: 6980 questions from the script, 0 rounds of the asking indicator, 0 clicks; no answer 0 times (first after -1 ms, after click -1), worst 75.8 ms
+a script asks without a pause, version 1.23, round 3: 8176 questions from the script, 0 rounds of the asking indicator, 0 clicks; no answer 0 times (first after -1 ms, after click -1), worst 75.7 ms
+
+=== 1.23 as delivered, MetaTrader copy B
+[run b FGF\Freeze] 153s
+a script asks without a pause, version 1.23, round 1: 15718 questions from the script, 0 rounds of the asking indicator, 0 clicks; no answer 0 times (first after -1 ms, after click -1), worst 72.3 ms
+a script asks without a pause, version 1.23, round 2: 7483 questions from the script, 0 rounds of the asking indicator, 0 clicks; no answer 0 times (first after -1 ms, after click -1), worst 75.8 ms
+a script asks without a pause, version 1.23, round 3: 8572 questions from the script, 0 rounds of the asking indicator, 0 clicks; no answer 0 times (first after -1 ms, after click -1), worst 76.3 ms
+
+=== 1.22 for comparison
+b script asks without a pause, version 1.22, round 1: 8 questions from the script, 0 rounds of the asking indicator, 0 clicks; no answer 4 times (first after 3163 ms, after click 0), worst 3156.9 ms
+b script asks without a pause, version 1.22, round 2: 773 questions from the script, 0 rounds of the asking indicator, 0 clicks; no answer 4 times (first after 4329 ms, after click 0), worst 3161.7 ms
+b script asks without a pause, version 1.22, round 3: 3562 questions from the script, 0 rounds of the asking indicator, 0 clicks; no answer 4 times (first after 7803 ms, after click 0), worst 3158.0 ms
+

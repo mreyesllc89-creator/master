@@ -1,0 +1,38 @@
+1.22 and 1.23 on two charts of the same symbol: every value of the 9 buffers after loading and after new prices (tools/Compare2.mq5).
+Sum: 2,604,402 values, 0 different.
+
+=== MetaTrader copy A
+[run a FGF\Compare2] 104s
+0 M15, default inputs
+ | 1.22: window 1246 x 561, box from y=20 to 163, 398 pixels above the lower edge | 1.23: window 1246 x 542, box from y=20 to 163, 379 pixels above the lower edge
+   after loading: values read ok 1, 206181 compared, 0 different; objects 1322 and 1323; saved 1
+ | 1.22: window 1246 x 561, box from y=20 to 163, 398 pixels above the lower edge | 1.23: window 1246 x 542, box from y=20 to 163, 379 pixels above the lower edge
+   after prices until 2026.12.21 01:14:40 (16929 ms, 0 late): values read ok 1, 206190 compared, 0 different; objects 1322 and 1323; saved 1
+1 H4, trading against the signal off
+ | 1.22: window 1246 x 561, box from y=20 to 163, 398 pixels above the lower edge | 1.23: window 1246 x 542, box from y=20 to 163, 379 pixels above the lower edge
+   after loading: values read ok 1, 13491 compared, 0 different; objects 987 and 988; saved 1
+ | 1.22: window 1246 x 561, box from y=20 to 163, 398 pixels above the lower edge | 1.23: window 1246 x 542, box from y=20 to 163, 379 pixels above the lower edge
+   after prices until 2026.12.21 01:29:40 (5628 ms, 0 late): values read ok 1, 13491 compared, 0 different; objects 987 and 988; saved 1
+2 M15, permission lasts 120 minutes
+ | 1.22: window 1246 x 561, box from y=20 to 163, 398 pixels above the lower edge | 1.23: window 1246 x 542, box from y=20 to 163, 379 pixels above the lower edge
+   after loading: values read ok 1, 206199 compared, 0 different; objects 1420 and 1421; saved 1
+ | 1.22: window 1246 x 561, box from y=20 to 163, 398 pixels above the lower edge | 1.23: window 1246 x 542, box from y=20 to 163, 379 pixels above the lower edge
+   after prices until 2026.12.21 01:44:40 (9496 ms, 0 late): values read ok 1, 206208 compared, 0 different; objects 1420 and 1421; saved 1
+
+=== MetaTrader copy B
+[run b FGF\Compare2] 96s
+3 M5, permission lasts 2 candles, price at candle close
+ | 1.22: window 1246 x 561, box from y=20 to 163, 398 pixels above the lower edge | 1.23: window 1246 x 542, box from y=20 to 163, 379 pixels above the lower edge
+   after loading: values read ok 1, 618534 compared, 0 different; objects 1454 and 1455; saved 1
+ | 1.22: window 1246 x 561, box from y=20 to 163, 398 pixels above the lower edge | 1.23: window 1246 x 542, box from y=20 to 163, 379 pixels above the lower edge
+   after prices until 2026.12.21 01:14:40 (17620 ms, 0 late): values read ok 1, 618561 compared, 0 different; objects 1456 and 1457; saved 1
+4 M15, level at signal close, 240 minutes, candle open, no band, box bottom left, score shown
+ | 1.22: window 1246 x 561, box from y=337 to 555, 6 pixels above the lower edge | 1.23: window 1246 x 542, box from y=318 to 536, 6 pixels above the lower edge
+   after loading: values read ok 1, 206190 compared, 0 different; objects 1078 and 1079; saved 1
+ | 1.22: window 1246 x 561, box from y=337 to 555, 6 pixels above the lower edge | 1.23: window 1246 x 542, box from y=318 to 536, 6 pixels above the lower edge
+   after prices until 2026.12.21 01:29:40 (7712 ms, 0 late): values read ok 1, 206199 compared, 0 different; objects 1078 and 1079; saved 1
+5 H1, 4H filter, 3 candles, wide band, no sells, no shade, box bottom center
+ | 1.22: window 1246 x 561, box from y=412 to 555, 6 pixels above the lower edge | 1.23: window 1246 x 542, box from y=393 to 536, 6 pixels above the lower edge
+   after loading: values read ok 1, 51579 compared, 0 different; objects 896 and 897; saved 1
+ | 1.22: window 1246 x 561, box from y=412 to 555, 6 pixels above the lower edge | 1.23: window 1246 x 542, box from y=393 to 536, 6 pixels above the lower edge
+   after prices until 2026.12.21 01:44:40 (4361 ms, 0 late): values read ok 1, 51579 compared, 0 different; objects 896 and 897; saved 1

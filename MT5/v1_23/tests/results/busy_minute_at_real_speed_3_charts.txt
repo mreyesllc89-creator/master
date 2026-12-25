@@ -1,0 +1,16 @@
+The busiest minute of 21 December 2026 at its real speed on three charts (../live_check/tools/TrueSpeed.mq5), version 1.23 as delivered.
+The same with 1.22: ../../live_check/results/true_speed_current_version_3_charts.txt
+
+[run a FGF\TrueSpeed] 191s
+the indicator 1.23 (test name FGF_123) on 3 chart(s) M15,M5,H4, ready after 61552 ms; sending 1284 real prices from 2026.12.21 02:59:00 to 2026.12.21 03:00:59 at true speed
+PERIOD_M15: status box first seen 201 ms after the first price
+PERIOD_M5: status box first seen 201 ms after the first price
+PERIOD_H4: status box first seen 201 ms after the first price
+PERIOD_M15: new signal on the chart 274 ms after the first price of the new hour: BUY 2026.12.21 03:00 @ 3689.04  (before: BUY 2026.12.21 02:00 @ 3677.54)
+PERIOD_M5: new signal on the chart 350 ms after the first price of the new hour: BUY 2026.12.21 03:00 @ 3689.04  (before: BUY 2026.12.21 02:00 @ 3677.54)
+PERIOD_H4: new signal on the chart 351 ms after the first price of the new hour: BUY 2026.12.21 03:00 @ 3689.04  (before: BUY 2026.12.21 02:00 @ 3677.54)
+all prices sent in 119.8 s; the candles had the last one 0 ms later
+candles: 583 looks, half of them at most 0 ms behind, 95 of 100 at most 0 ms, worst 77 ms; more than 1 s behind in 0 %, more than 5 s in 0 %
+status box PERIOD_M15: 192 looks, half of them at most 0 ms behind, 95 of 100 at most 24 ms, worst 66 ms; more than 1 s behind in 0 %, more than 5 s in 0 %
+status box PERIOD_M5: 197 looks, half of them at most 0 ms behind, 95 of 100 at most 41 ms, worst 124 ms; more than 1 s behind in 0 %, more than 5 s in 0 %
+status box PERIOD_H4: 194 looks, half of them at most 0 ms behind, 95 of 100 at most 3 ms, worst 71 ms; more than 1 s behind in 0 %, more than 5 s in 0 %

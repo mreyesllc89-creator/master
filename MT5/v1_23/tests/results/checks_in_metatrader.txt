@@ -1,0 +1,85 @@
+49 checks on real MetaTrader charts with prices coming in (tools/Check123.mq5), version 1.23 as delivered.
+
+=== something else deletes the drawings; background and window size changed
+[run a FGF\Check123] 51s
+Drawings deleted by something else, background and size changed
+   ok    start: running 1322 (BUY ZONE - buys allowed, no sells)
+   ok    everything deleted: back after 3330 ms, 1322 of 1322 objects
+   ok    text of the status box deleted: back after 2893 ms, 1322 of 1322 objects
+   ok    all level lines deleted: back after 7832 ms, 1322 of 1322 objects
+   ok    background white: shade changed from 000026 to D9D9FF after 14883 ms
+   ok    window from 1246 to 732 pixels wide: box from x=933 to x=419, box width 307
+   ok    indicator removed: 0 objects left
+7 checks ok, 0 FAILED; 299 prices sent
+
+=== chart templates
+[run a FGF\Check123] 43s
+Chart template with the drawings in it, status box on
+   ok    indicator loaded, everything drawn after 927 ms
+   ok    new chart: running 1322 (BUY ZONE - buys allowed, no sells)
+   ok    template saved with the drawings
+   ok    applied to the same chart: clean after 579 ms
+   ok    same chart, 3 s later: running 1322 (BUY ZONE - buys allowed, no sells)
+   ok    applied to a new chart (H1): clean after 1077 ms
+   ok    new chart, 3 s later: running 1322 (BUY ZONE - buys allowed, no sells)
+   ok    timeframe click: clean after 534 ms
+   ok    after the click: running 1322 (BUY ZONE - buys allowed, no sells)
+Chart template with the drawings in it, status box off
+   ok    indicator loaded, everything drawn after 417 ms
+   ok    new chart: running 1304 (-)
+   ok    template saved with the drawings
+   ok    applied to the same chart: clean after 560 ms
+   ok    same chart, 3 s later: running 1304 (-)
+   ok    applied to a new chart (H1): clean after 926 ms
+   ok    new chart, 3 s later: running 1304 (-)
+   ok    timeframe click: clean after 499 ms
+   ok    after the click: running 1304 (-)
+18 checks ok, 0 FAILED; 236 prices sent
+
+=== template saved with 1.22
+[run a FGF\Check123] 14s
+Template saved with version 1.22 and all its drawings, now used with 1.23
+   directly after applying: not saved
+   ok    clean after 1082 ms
+   ok    3 s later: running 1322 (BUY ZONE - buys allowed, no sells)
+2 checks ok, 0 FAILED; 63 prices sent
+
+=== quick timeframe clicks, 10 to 50 thousandths of a second apart
+[run b FGF\Check123] 28s
+   ok    PERIOD_M30 (last asked for PERIOD_M30): 43 timeframe clicks, one every 10 ms: clean 1048 ms after the last one: running 1322 (BUY ZONE - buys allowed, no sells)
+   ok       1.5 s later: running 1322 (BUY ZONE - buys allowed, no sells)
+   ok    PERIOD_M30 (last asked for PERIOD_M15): 40 timeframe clicks, one every 20 ms: clean 979 ms after the last one: running 1322 (BUY ZONE - buys allowed, no sells)
+   ok       1.5 s later: running 1322 (BUY ZONE - buys allowed, no sells)
+   ok    PERIOD_H8 (last asked for PERIOD_M15): 40 timeframe clicks, one every 50 ms: clean 1179 ms after the last one: running 1280 (BUY ZONE - buys allowed, no sells)
+   ok       1.5 s later: running 1280 (BUY ZONE - buys allowed, no sells)
+   ok    indicator removed: 0 objects left
+7 checks ok, 0 FAILED; 139 prices sent
+
+=== quick timeframe clicks, 0.15 to 1.5 seconds apart
+[run b FGF\Check123] 47s
+   ok    PERIOD_M15 (last asked for PERIOD_M15): 30 timeframe clicks, one every 150 ms: clean 213 ms after the last one: running 1322 (BUY ZONE - buys allowed, no sells)
+   ok       1.5 s later: running 1322 (BUY ZONE - buys allowed, no sells)
+   ok    PERIOD_M15 (last asked for PERIOD_M15): 20 timeframe clicks, one every 400 ms: clean 146 ms after the last one: running 1322 (BUY ZONE - buys allowed, no sells)
+   ok       1.5 s later: running 1322 (BUY ZONE - buys allowed, no sells)
+   ok    PERIOD_D1 (last asked for PERIOD_D1): 8 timeframe clicks, one every 1500 ms: clean 154 ms after the last one: running 979 (BUY ZONE - buys allowed, no sells)
+   ok       1.5 s later: running 979 (BUY ZONE - buys allowed, no sells)
+   ok    indicator removed: 0 objects left
+7 checks ok, 0 FAILED; 260 prices sent
+
+=== 1.22 and 1.23 on one chart
+[run b FGF\Check123] 31s
+1.23 together with a copy of 1.22 on one chart
+   ok    both drawn after 7443 ms
+   ok    12 s later: running 1321 (BUY ZONE - buys allowed, no sells), running 1322 (BUY ZONE - buys allowed, no sells)
+   ok    1.23 removed, 1.22 stays: running 1321 (BUY ZONE - buys allowed, no sells)
+3 checks ok, 0 FAILED; 169 prices sent
+
+=== two copies of 1.23 on one chart
+[run b FGF\Check123] 30s
+Two copies of 1.23 on one chart (1H and 4H filter)
+   ok    both drawn after 885 ms
+   ok    12 s later: running 1322 (BUY ZONE - buys allowed, no sells), running 1322 (BUY ZONE - buys allowed, no sells)
+   ok    one of them removed: running 1322 (BUY ZONE - buys allowed, no sells)
+   ok    4 s later: running 1322 (BUY ZONE - buys allowed, no sells)
+   ok    the other one removed too: 0 objects left
+5 checks ok, 0 FAILED; 153 prices sent

@@ -1,0 +1,6 @@
+Strategy Tester, gold, 5 February to 25 December 2026, "Allow trading against the signal" off: the files written with 1.23 compared line by line with those written with 1.22.
+
+bars: 1,374 lines, 0 different
+deals: 42 lines, 0 different
+zones at the end: 1,518 lines, 0 different
+signals: 79 lines, 0 different

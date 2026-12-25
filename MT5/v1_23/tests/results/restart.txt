@@ -1,0 +1,96 @@
+Three charts, five quick clicks each, MetaTrader closed and started again: 1.23 (fgf_n1.tpl), 1.22 (fgf_swa.tpl) and no indicator (nothing).
+MetaTrader itself saved only two of the three charts when it was closed this way, also without any indicator.
+After these rounds of 1.22 the chart did not answer the counting script within 60 seconds.
+This series was run before the last small corrections (window size, charts that do not answer).
+
+=== MetaTrader copy A
+XAUUSD_R1 nothing: [run a FGF\Prepare] 29s
+XAUUSD_R1 nothing: chart 1: 0 objects, 0 status boxes; chart 2: 0 objects, 0 status boxes; chart 3: 0 objects, 0 status boxes; 
+   saved at closing: XAUUSD_R1 M1,XAUUSD_R1 M15
+   8 s | XAUUSD_R1 PERIOD_M1: 0 objects, 0 of them not from the indicator; indicators: 
+   8 s | XAUUSD_R1 PERIOD_M15: 0 objects, 0 of them not from the indicator; indicators: 
+   saved again:      XAUUSD_R1 M1,XAUUSD_R1 M15
+XAUUSD_R2 fgf_n1.tpl: [run a FGF\Prepare] 30s
+XAUUSD_R2 fgf_n1.tpl: chart 1: 1323 objects, 1 status boxes; chart 2: 1323 objects, 1 status boxes; chart 3: 1323 objects, 1 status boxes; 
+   saved at closing: XAUUSD_R2 M1,XAUUSD_R2 M15
+   8 s | XAUUSD_R2 PERIOD_M1: 1323 objects, 0 of them not from the indicator; indicators: FlashGold Direction Filter v1.23 [3563658788782464600]; 
+   8 s | XAUUSD_R2 PERIOD_M15: 1323 objects, 0 of them not from the indicator; indicators: FlashGold Direction Filter v1.23 [472844878908019600]; 
+   saved again:      XAUUSD_R2 M1,XAUUSD_R2 M15
+XAUUSD_R3 fgf_swa.tpl: [run a FGF\Prepare] 38s
+XAUUSD_R3 fgf_swa.tpl: chart 1: 1322 objects, 1 status boxes; chart 2: 1322 objects, 1 status boxes; chart 3: 4583 objects, 3 status boxes; 
+   saved at closing: XAUUSD_R3 M1,XAUUSD_R3 H1
+   saved again:      XAUUSD_R3 M1,XAUUSD_R3 H1,EURUSD H1
+XAUUSD_R4 nothing: [run a FGF\Prepare] 32s
+XAUUSD_R4 nothing: chart 1: 0 objects, 0 status boxes; chart 2: 0 objects, 0 status boxes; chart 3: 0 objects, 0 status boxes; 
+   saved at closing: XAUUSD_R4 M1,XAUUSD_R4 H1
+   8 s | XAUUSD_R4 PERIOD_M1: 0 objects, 0 of them not from the indicator; indicators: 
+   8 s | XAUUSD_R4 PERIOD_H1: 0 objects, 0 of them not from the indicator; indicators: 
+   saved again:      XAUUSD_R4 M1,XAUUSD_R4 H1
+XAUUSD_R5 fgf_n1.tpl: [run a FGF\Prepare] 31s
+XAUUSD_R5 fgf_n1.tpl: chart 1: 1323 objects, 1 status boxes; chart 2: 1323 objects, 1 status boxes; chart 3: 1323 objects, 1 status boxes; 
+   saved at closing: XAUUSD_R5 M1,XAUUSD_R5 M15
+   8 s | XAUUSD_R5 PERIOD_M1: 1323 objects, 0 of them not from the indicator; indicators: FlashGold Direction Filter v1.23 [664872899374565600]; 
+   8 s | XAUUSD_R5 PERIOD_M15: 1323 objects, 0 of them not from the indicator; indicators: FlashGold Direction Filter v1.23 [5964858994096304600]; 
+   saved again:      XAUUSD_R5 M1,XAUUSD_R5 M15
+XAUUSD_R6 fgf_swa.tpl: [run a FGF\Prepare] 38s
+XAUUSD_R6 fgf_swa.tpl: chart 1: 1322 objects, 1 status boxes; chart 2: 1322 objects, 1 status boxes; chart 3: 5012 objects, 3 status boxes; 
+   saved at closing: XAUUSD_R6 M1,XAUUSD_R6 H1
+   saved again:      XAUUSD_R6 M1,XAUUSD_R6 H1,EURUSD H1
+XAUUSD_R7 nothing: [run a FGF\Prepare] 32s
+XAUUSD_R7 nothing: chart 1: 0 objects, 0 status boxes; chart 2: 0 objects, 0 status boxes; chart 3: 0 objects, 0 status boxes; 
+   saved at closing: XAUUSD_R7 M1,XAUUSD_R7 H1
+   8 s | XAUUSD_R7 PERIOD_M1: 0 objects, 0 of them not from the indicator; indicators: 
+   8 s | XAUUSD_R7 PERIOD_H1: 0 objects, 0 of them not from the indicator; indicators: 
+   saved again:      XAUUSD_R7 M1,XAUUSD_R7 H1
+XAUUSD_R8 fgf_n1.tpl: [run a FGF\Prepare] 31s
+XAUUSD_R8 fgf_n1.tpl: chart 1: 1323 objects, 1 status boxes; chart 2: 1323 objects, 1 status boxes; chart 3: 1323 objects, 1 status boxes; 
+   saved at closing: XAUUSD_R8 M1,XAUUSD_R8 M15
+   8 s | XAUUSD_R8 PERIOD_M1: 1323 objects, 0 of them not from the indicator; indicators: FlashGold Direction Filter v1.23 [5917519198640969600]; 
+   8 s | XAUUSD_R8 PERIOD_M15: 1323 objects, 0 of them not from the indicator; indicators: FlashGold Direction Filter v1.23 [3405699198902202600]; 
+   saved again:      XAUUSD_R8 M1,XAUUSD_R8 M15
+
+=== MetaTrader copy B
+XAUUSD_R1 fgf_n1.tpl: [run b FGF\Prepare] 29s
+XAUUSD_R1 fgf_n1.tpl: chart 1: 1323 objects, 1 status boxes; chart 2: 1323 objects, 1 status boxes; chart 3: 1323 objects, 1 status boxes; 
+   saved at closing: XAUUSD_R1 M1,XAUUSD_R1 M15
+   8 s | XAUUSD_R1 PERIOD_M1: 1323 objects, 0 of them not from the indicator; indicators: FlashGold Direction Filter v1.23 [5327188746193541600]; 
+   8 s | XAUUSD_R1 PERIOD_M15: 1323 objects, 0 of them not from the indicator; indicators: FlashGold Direction Filter v1.23 [185058874654658600]; 
+   saved again:      XAUUSD_R1 M1,XAUUSD_R1 M15
+XAUUSD_R2 nothing: [run b FGF\Prepare] 29s
+XAUUSD_R2 nothing: chart 1: 0 objects, 0 status boxes; chart 2: 0 objects, 0 status boxes; chart 3: 0 objects, 0 status boxes; 
+   saved at closing: XAUUSD_R2 M1,XAUUSD_R2 M15
+   8 s | XAUUSD_R2 PERIOD_M1: 0 objects, 0 of them not from the indicator; indicators: 
+   8 s | XAUUSD_R2 PERIOD_M15: 0 objects, 0 of them not from the indicator; indicators: 
+   saved again:      XAUUSD_R2 M1,XAUUSD_R2 M15
+XAUUSD_R3 fgf_n1.tpl: [run b FGF\Prepare] 29s
+XAUUSD_R3 fgf_n1.tpl: chart 1: 1323 objects, 1 status boxes; chart 2: 1323 objects, 1 status boxes; chart 3: 1323 objects, 1 status boxes; 
+   saved at closing: XAUUSD_R3 M1,XAUUSD_R3 M15
+   8 s | XAUUSD_R3 PERIOD_M1: 1323 objects, 0 of them not from the indicator; indicators: FlashGold Direction Filter v1.23 [5012758842315742600]; 
+   8 s | XAUUSD_R3 PERIOD_M15: 1323 objects, 0 of them not from the indicator; indicators: FlashGold Direction Filter v1.23 [2583678842689351600]; 
+   saved again:      XAUUSD_R3 M1,XAUUSD_R3 M15
+XAUUSD_R4 fgf_swa.tpl: [run b FGF\Prepare] 39s
+XAUUSD_R4 fgf_swa.tpl: chart 1: 1322 objects, 1 status boxes; chart 2: 1322 objects, 1 status boxes; chart 3: 4845 objects, 3 status boxes; 
+   saved at closing: XAUUSD_R4 M1,XAUUSD_R4 H1
+   saved again:      XAUUSD_R4 M1,XAUUSD_R4 H1,EURUSD H1
+XAUUSD_R5 nothing: [run b FGF\Prepare] 31s
+XAUUSD_R5 nothing: chart 1: 0 objects, 0 status boxes; chart 2: 0 objects, 0 status boxes; chart 3: 0 objects, 0 status boxes; 
+   saved at closing: XAUUSD_R5 M1,XAUUSD_R5 H1
+   8 s | XAUUSD_R5 PERIOD_M1: 0 objects, 0 of them not from the indicator; indicators: 
+   8 s | XAUUSD_R5 PERIOD_H1: 0 objects, 0 of them not from the indicator; indicators: 
+   saved again:      XAUUSD_R5 M1,XAUUSD_R5 H1
+XAUUSD_R6 fgf_n1.tpl: [run b FGF\Prepare] 29s
+XAUUSD_R6 fgf_n1.tpl: chart 1: 1323 objects, 1 status boxes; chart 2: 1323 objects, 1 status boxes; chart 3: 1323 objects, 1 status boxes; 
+   saved at closing: XAUUSD_R6 M1,XAUUSD_R6 M15
+   8 s | XAUUSD_R6 PERIOD_M1: 1323 objects, 0 of them not from the indicator; indicators: FlashGold Direction Filter v1.23 [7608969045687988600]; 
+   8 s | XAUUSD_R6 PERIOD_M15: 1323 objects, 0 of them not from the indicator; indicators: FlashGold Direction Filter v1.23 [6197519046129454600]; 
+   saved again:      XAUUSD_R6 M1,XAUUSD_R6 M15
+XAUUSD_R7 fgf_swa.tpl: [run b FGF\Prepare] 40s
+XAUUSD_R7 fgf_swa.tpl: chart 1: 1843 objects, 1 status boxes; chart 2: 1322 objects, 1 status boxes; chart 3: 3966 objects, 3 status boxes; 
+   saved at closing: XAUUSD_R7 H4,XAUUSD_R7 M15
+   saved again:      XAUUSD_R7 H4,XAUUSD_R7 M15,EURUSD H1
+XAUUSD_R8 nothing: [run b FGF\Prepare] 31s
+XAUUSD_R8 nothing: chart 1: 0 objects, 0 status boxes; chart 2: 0 objects, 0 status boxes; chart 3: 0 objects, 0 status boxes; 
+   saved at closing: XAUUSD_R8 M1,XAUUSD_R8 H1
+   8 s | XAUUSD_R8 PERIOD_M1: 0 objects, 0 of them not from the indicator; indicators: 
+   8 s | XAUUSD_R8 PERIOD_H1: 0 objects, 0 of them not from the indicator; indicators: 
+   saved again:      XAUUSD_R8 M1,XAUUSD_R8 H1

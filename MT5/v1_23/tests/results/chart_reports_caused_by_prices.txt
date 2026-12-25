@@ -1,0 +1,17 @@
+MetaTrader sends "chart changed" reports while prices move, although nothing about the window has changed (tools/EvTick.mq5).
+
+=== 20 prices a second
+[run a FGF\EvTick] 155s
+5039 prices in the file, from 2026.12.21 02:59:00 to 2026.12.21 03:05:59
+PERIOD_M1, 6 seconds without prices: 0 events
+PERIOD_M1, 1199 prices in 60 seconds: 1055 calculations, 1 new candles, 44 events (chart size changed 0, price range 0, first candle 0, nothing 44)
+PERIOD_M15, 6 seconds without prices: 0 events
+PERIOD_M15, 1199 prices in 60 seconds: 1199 calculations, 0 new candles, 0 events (chart size changed 0, price range 0, first candle 0, nothing 0)
+
+=== 4 prices a second
+[run b FGF\EvTick] 154s
+5039 prices in the file, from 2026.12.21 02:59:00 to 2026.12.21 03:05:59
+PERIOD_M1, 6 seconds without prices: 0 events
+PERIOD_M1, 239 prices in 60 seconds: 96 calculations, 0 new candles, 2 events (chart size changed 0, price range 0, first candle 0, nothing 2)
+PERIOD_M15, 6 seconds without prices: 0 events
+PERIOD_M15, 239 prices in 60 seconds: 239 calculations, 1 new candles, 27 events (chart size changed 0, price range 0, first candle 0, nothing 27)

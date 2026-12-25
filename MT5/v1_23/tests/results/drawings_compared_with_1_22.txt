@@ -1,0 +1,32 @@
+The drawings of the same charts, saved as templates, compared property by property (tools/compare_tpl.py).
+The lines "only in" of the cases 4 and 5 are the status box at the lower edge of the chart: the window with 1.23 was 19 pixels lower than the
+window with 1.22 (542 and 561), so the box is 19 pixels higher. With the box moved by these 19 pixels nothing is different.
+
+0a: 1321 drawings in 1.22, 1321 in 1.23 (+1 hidden mark), 13378 properties; only in 1.22: 0, only in 1.23: 0
+0b: 1321 drawings in 1.22, 1321 in 1.23 (+1 hidden mark), 13380 properties; only in 1.22: 0, only in 1.23: 0
+1a: 986 drawings in 1.22, 986 in 1.23 (+1 hidden mark), 10041 properties; only in 1.22: 0, only in 1.23: 0
+1b: 986 drawings in 1.22, 986 in 1.23 (+1 hidden mark), 10041 properties; only in 1.22: 0, only in 1.23: 0
+2a: 1419 drawings in 1.22, 1419 in 1.23 (+1 hidden mark), 14459 properties; only in 1.22: 0, only in 1.23: 0
+2b: 1419 drawings in 1.22, 1419 in 1.23 (+1 hidden mark), 14459 properties; only in 1.22: 0, only in 1.23: 0
+3a: 1453 drawings in 1.22, 1453 in 1.23 (+1 hidden mark), 14831 properties; only in 1.22: 0, only in 1.23: 0
+3b: 1455 drawings in 1.22, 1455 in 1.23 (+1 hidden mark), 14854 properties; only in 1.22: 0, only in 1.23: 0
+4a: 1077 drawings in 1.22, 1077 in 1.23 (+1 hidden mark), 10707 properties; only in 1.22: 28, only in 1.23: 28
+     only 1.22 {'anchorpos': '0', 'angle': '0', 'color': '16777215', 'descr': 'FG filter 1H', 'fontnm': 'Arial', 'fontsz': '8', 'hidden': '1', 'pos_x': '12', 'pos_y': '341', 'refpoint': '0', 'selectable': '0', 'type': '102'}
+     only 1.22 {'anchorpos': '0', 'angle': '0', 'color': '42495', 'descr': 'NO TRADE - permission ended', 'fontnm': 'Arial', 'fontsz': '8', 'hidden': '1', 'pos_x': '176', 'pos_y': '341', 'refpoint': '0', 'selectable': '0', 'type': '102'}
+     only 1.23 {'anchorpos': '0', 'angle': '0', 'color': '16777215', 'descr': 'FG filter 1H', 'fontnm': 'Arial', 'fontsz': '8', 'hidden': '1', 'pos_x': '12', 'pos_y': '322', 'refpoint': '0', 'selectable': '0', 'type': '102'}
+     only 1.23 {'anchorpos': '0', 'angle': '0', 'color': '42495', 'descr': 'NO TRADE - permission ended', 'fontnm': 'Arial', 'fontsz': '8', 'hidden': '1', 'pos_x': '176', 'pos_y': '322', 'refpoint': '0', 'selectable': '0', 'type': '102'}
+4b: 1077 drawings in 1.22, 1077 in 1.23 (+1 hidden mark), 10707 properties; only in 1.22: 28, only in 1.23: 28
+     only 1.22 {'anchorpos': '0', 'angle': '0', 'color': '16777215', 'descr': 'FG filter 1H', 'fontnm': 'Arial', 'fontsz': '8', 'hidden': '1', 'pos_x': '12', 'pos_y': '341', 'refpoint': '0', 'selectable': '0', 'type': '102'}
+     only 1.22 {'anchorpos': '0', 'angle': '0', 'color': '42495', 'descr': 'NO TRADE - permission ended', 'fontnm': 'Arial', 'fontsz': '8', 'hidden': '1', 'pos_x': '176', 'pos_y': '341', 'refpoint': '0', 'selectable': '0', 'type': '102'}
+     only 1.23 {'anchorpos': '0', 'angle': '0', 'color': '16777215', 'descr': 'FG filter 1H', 'fontnm': 'Arial', 'fontsz': '8', 'hidden': '1', 'pos_x': '12', 'pos_y': '322', 'refpoint': '0', 'selectable': '0', 'type': '102'}
+     only 1.23 {'anchorpos': '0', 'angle': '0', 'color': '42495', 'descr': 'NO TRADE - permission ended', 'fontnm': 'Arial', 'fontsz': '8', 'hidden': '1', 'pos_x': '176', 'pos_y': '322', 'refpoint': '0', 'selectable': '0', 'type': '102'}
+5a: 895 drawings in 1.22, 895 in 1.23 (+1 hidden mark), 9213 properties; only in 1.22: 18, only in 1.23: 18
+     only 1.22 {'anchorpos': '0', 'angle': '0', 'color': '16777215', 'descr': 'FG filter 4H', 'fontnm': 'Arial', 'fontsz': '8', 'hidden': '1', 'pos_x': '471', 'pos_y': '416', 'refpoint': '0', 'selectable': '0', 'type': '102'}
+     only 1.22 {'anchorpos': '0', 'angle': '0', 'color': '42495', 'descr': 'NO TRADE - price at the level (band)', 'fontnm': 'Arial', 'fontsz': '8', 'hidden': '1', 'pos_x': '594', 'pos_y': '416', 'refpoint': '0', 'selectable': '0', 'type': '102'}
+     only 1.23 {'anchorpos': '0', 'angle': '0', 'color': '16777215', 'descr': 'FG filter 4H', 'fontnm': 'Arial', 'fontsz': '8', 'hidden': '1', 'pos_x': '471', 'pos_y': '397', 'refpoint': '0', 'selectable': '0', 'type': '102'}
+     only 1.23 {'anchorpos': '0', 'angle': '0', 'color': '42495', 'descr': 'NO TRADE - price at the level (band)', 'fontnm': 'Arial', 'fontsz': '8', 'hidden': '1', 'pos_x': '594', 'pos_y': '397', 'refpoint': '0', 'selectable': '0', 'type': '102'}
+5b: 895 drawings in 1.22, 895 in 1.23 (+1 hidden mark), 9213 properties; only in 1.22: 18, only in 1.23: 18
+     only 1.22 {'anchorpos': '0', 'angle': '0', 'color': '16777215', 'descr': 'FG filter 4H', 'fontnm': 'Arial', 'fontsz': '8', 'hidden': '1', 'pos_x': '471', 'pos_y': '416', 'refpoint': '0', 'selectable': '0', 'type': '102'}
+     only 1.22 {'anchorpos': '0', 'angle': '0', 'color': '42495', 'descr': 'NO TRADE - price at the level (band)', 'fontnm': 'Arial', 'fontsz': '8', 'hidden': '1', 'pos_x': '594', 'pos_y': '416', 'refpoint': '0', 'selectable': '0', 'type': '102'}
+     only 1.23 {'anchorpos': '0', 'angle': '0', 'color': '16777215', 'descr': 'FG filter 4H', 'fontnm': 'Arial', 'fontsz': '8', 'hidden': '1', 'pos_x': '471', 'pos_y': '397', 'refpoint': '0', 'selectable': '0', 'type': '102'}
+     only 1.23 {'anchorpos': '0', 'angle': '0', 'color': '42495', 'descr': 'NO TRADE - price at the level (band)', 'fontnm': 'Arial', 'fontsz': '8', 'hidden': '1', 'pos_x': '594', 'pos_y': '397', 'refpoint': '0', 'selectable': '0', 'type': '102'}

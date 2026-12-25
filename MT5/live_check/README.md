@@ -7,6 +7,9 @@ Run on 2026-12-25 with the unchanged indicator (v1.2, MetaTrader port 1.22, comm
 from Dukascopy fed in. It did not run on a broker account or on a Windows PC. The rules are the same there, but two
 things can differ: the signals a little (every broker has its own prices and server clock) and how *fast* it draws.
 
+**Update: [version 1.23](../v1_23/README.md) solves problems 1 and 2 below.** It gives the same signals and zones, so what
+this report says about them holds for 1.23 as well. "Current version" always means 1.22 here.
+
 ![What you see](01_what_you_see.png)
 
 ## What works
@@ -81,13 +84,16 @@ takes 5 to 7 seconds here. If the next click comes earlier, old drawings stay fo
 - **It adds up.** After those ten clicks 8,869 drawn objects were on the chart instead of 1,322, among them seven status
   boxes, six of them stuck. After 27 quick clicks it was 29,650, and every click took longer.
 - **Removing the indicator does not help.** 7,547 objects and the six old boxes were still there.
-- **Restarting MetaTrader does not help either.** The old boxes came back together with the chart.
+- **Restarting MetaTrader does not help either.** The old boxes came back together with the chart. A restart can even add
+  one: two charts with 3 and 2 boxes had 4 and 3 after it.
 - After the calmer mouse clicks signal texts and arrows were doubled, the zone colours were mixed (brown), and a second
   box was visible at times.
 
-**What to do:** wait about ten seconds before the next click, or leave the indicator's chart on one timeframe. The answer is
-the same on all of them. If a second box, doubled texts or brown areas appear, close that chart, open a new one and add
-the indicator again. (Every new chart in these tests started clean.)
+**What to do:** use [version 1.23](../v1_23/README.md). It also removes what is stuck on a chart already.
+
+If you stay with 1.22: wait about ten seconds before the next click, or leave the indicator's chart on one timeframe. The
+answer is the same on all of them. If a second box, doubled texts or brown areas appear, close that chart, open a new one
+and add the indicator again. (Every new chart in these tests started clean.)
 
 ### 2. The drawing is slow and can make the chart late
 
@@ -117,8 +123,13 @@ copy only sends what has changed.
 
 In four test runs the chart froze and the indicator did not appear again until the chart was closed. In all four a test
 script was questioning the same chart many times a second. With plain mouse clicks this did not happen (27 clicks): the
-chart went black for a few seconds, twice for about ten, but it always came back. So it is not known whether this can
-happen in normal use. If it does, close that chart and open a new one.
+chart went black for a few seconds, twice for about ten, but it always came back.
+
+The cause is known now. When two programs question the same chart at the same moment, MetaTrader can stop answering for
+that chart for good. In normal use that could be the indicator together with an expert advisor or a trade panel. This
+version asks 27 questions for every price, so it is easily hit: in a special test the chart froze in 3 of 3 tries within
+8 seconds. Version 1.23 asks about 14 to 26 questions a minute and passed the same test 6 times. If a chart stands still,
+close it and open a new one.
 
 ### 4. Smaller points
 
@@ -132,24 +143,23 @@ happen in normal use. If it does, close that chart and open a new one.
 
 ## The lighter copy
 
-`tools/make_fast.py` turns the indicator's source into a test version that sends the chart only what has changed. It is
-an experiment to prove the cause, not a release, and it is not on the indicator's own branch.
+**This was the experiment. The finished version is [1.23](../v1_23/README.md).**
+
+`tools/make_fast.py` turns the indicator's source into a test version that sends the chart only what has changed. It was
+made to prove the cause.
 
 In MetaTrader it was compared with the current version in four set-ups (15-minute and 4-hour default display, "against
 the signal" off, permission for 120 minutes, permission for 2 candles judged at the candle close), after loading and
 after new prices: 1,883,007 values and all drawn objects were identical, not one difference. A separate reviewer also ran
 both sources against each other in a simulation: 649 random set-ups, 1,161,865 comparisons, no difference.
 
-**It is not ready to use yet.** The reviewer found these gaps, to be closed first:
+The reviewer found these gaps in it. All of them are closed in version 1.23:
 
 - Drawings that are deleted by hand do not come back. In the current version they do.
 - When the chart does not answer, it must wait longer before it asks again, and it must not delete its drawings.
 - A second click within half a second could leave an old drawing behind too (simulated, not seen in MetaTrader).
 - After a new signal the newest arrow can lie over the text of the status box (seen in MetaTrader).
 - Window size and background colour have to be checked again regularly, not only when MetaTrader reports a change.
-
-A repaired draft exists (`tools/fix_copy.py`). It compiles without errors and passed the simulation, but it has not been
-run in MetaTrader yet.
 
 ## Files
 
@@ -160,6 +170,6 @@ run in MetaTrader yet.
   - `mouse_clicks.sh` with `Feeder.mq5` clicks through the timeframes with the real mouse. `SwitchTest.mq5` (no prices) and
     `SwitchLive.mq5`/`SwitchLive2.mq5` (with prices) do it by script. `Leftovers.mq5` counts what stays behind.
   - `SettingsTest.mq5` tries the other inputs, `AfterRestart.mq5` checks the chart after a restart.
-  - `make_fast.py` makes the lighter copy, `CompareFast.mq5` compares it with the original, `fix_copy.py` is the repaired
-    draft.
+  - `make_fast.py` makes the lighter copy, `CompareFast.mq5` compares it with the original, `fix_copy.py` was the first
+    repaired draft on the way to version 1.23.
   - The other Python scripts evaluate the recordings and make the pictures.

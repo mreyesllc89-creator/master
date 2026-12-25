@@ -1,0 +1,37 @@
+14 clicks on the timeframe buttons with the real mouse, 2 seconds apart, prices coming in (../live_check/tools/mouse_clicks.sh).
+Every photo shows one status box; see after_14_quick_clicks.png.
+
+[run_script FGF\MakeGold] 13s
+journal: 15 loaded, 15 removed
+
+=== MetaTrader journal
+19:29:36.041	Indicators	custom indicator FGF_123 (XAUUSD_K6,M15) loaded succesfully
+19:29:42.235	Indicators	custom indicator FGF_123 (XAUUSD_K6,M1) loaded succesfully
+19:29:42.393	Indicators	custom indicator FGF_123 (XAUUSD_K6,M15) removed
+19:29:43.852	Indicators	custom indicator FGF_123 (XAUUSD_K6,M5) loaded succesfully
+19:29:44.105	Indicators	custom indicator FGF_123 (XAUUSD_K6,M1) removed
+19:29:45.487	Indicators	custom indicator FGF_123 (XAUUSD_K6,M30) loaded succesfully
+19:29:45.605	Indicators	custom indicator FGF_123 (XAUUSD_K6,M5) removed
+19:29:47.163	Indicators	custom indicator FGF_123 (XAUUSD_K6,H1) loaded succesfully
+19:29:47.168	Indicators	custom indicator FGF_123 (XAUUSD_K6,M30) removed
+19:29:48.847	Indicators	custom indicator FGF_123 (XAUUSD_K6,H4) loaded succesfully
+19:29:48.848	Indicators	custom indicator FGF_123 (XAUUSD_K6,H1) removed
+19:29:50.526	Indicators	custom indicator FGF_123 (XAUUSD_K6,Daily) loaded succesfully
+19:29:50.529	Indicators	custom indicator FGF_123 (XAUUSD_K6,H4) removed
+19:29:52.233	Indicators	custom indicator FGF_123 (XAUUSD_K6,M15) loaded succesfully
+19:29:52.329	Indicators	custom indicator FGF_123 (XAUUSD_K6,Daily) removed
+19:29:53.906	Indicators	custom indicator FGF_123 (XAUUSD_K6,M1) loaded succesfully
+19:29:53.997	Indicators	custom indicator FGF_123 (XAUUSD_K6,M15) removed
+19:29:55.531	Indicators	custom indicator FGF_123 (XAUUSD_K6,M5) loaded succesfully
+19:29:55.534	Indicators	custom indicator FGF_123 (XAUUSD_K6,M1) removed
+19:29:57.153	Indicators	custom indicator FGF_123 (XAUUSD_K6,M30) loaded succesfully
+19:29:57.158	Indicators	custom indicator FGF_123 (XAUUSD_K6,M5) removed
+19:29:58.856	Indicators	custom indicator FGF_123 (XAUUSD_K6,H1) loaded succesfully
+19:29:58.860	Indicators	custom indicator FGF_123 (XAUUSD_K6,M30) removed
+19:30:00.501	Indicators	custom indicator FGF_123 (XAUUSD_K6,H4) loaded succesfully
+19:30:00.502	Indicators	custom indicator FGF_123 (XAUUSD_K6,H1) removed
+19:30:02.245	Indicators	custom indicator FGF_123 (XAUUSD_K6,Daily) loaded succesfully
+19:30:02.249	Indicators	custom indicator FGF_123 (XAUUSD_K6,H4) removed
+19:30:03.891	Indicators	custom indicator FGF_123 (XAUUSD_K6,M15) loaded succesfully
+19:30:03.983	Indicators	custom indicator FGF_123 (XAUUSD_K6,Daily) removed
+19:30:38.079	Indicators	custom indicator FGF_123 (XAUUSD_K6,M15) removed
