@@ -1,0 +1,773 @@
+[
+ {
+  "tf": 1,
+  "name": "1m",
+  "verdict": "PAPER-TRADE",
+  "pick": {
+   "search|market": {
+    "total": 107.13053502739949,
+    "n": 145,
+    "fee": 14.31949453703799,
+    "dd": 29.161681899217832,
+    "weeks_pos": 0.9096,
+    "fill_rate": null
+   },
+   "search|limit": {
+    "total": 108.61249709743376,
+    "n": 136,
+    "fee": 9.178722047126701,
+    "dd": 27.782235690118696,
+    "weeks_pos": 0.919,
+    "fill_rate": 0.912751677852349
+   },
+   "untouched|market": {
+    "total": 54.781350072636464,
+    "n": 93,
+    "fee": 5.728153151694736,
+    "dd": 15.21917049158279,
+    "weeks_pos": 0.9276,
+    "fill_rate": null
+   },
+   "untouched|limit": {
+    "total": 55.08744118323851,
+    "n": 92,
+    "fee": 4.024404536262701,
+    "dd": 14.698403507241236,
+    "weeks_pos": 0.9314,
+    "fill_rate": 0.968421052631579
+   },
+   "fresh|market": {
+    "total": 17.020550561628475,
+    "n": 2,
+    "fee": 0.10911198829387528,
+    "dd": 1.0809514769357147,
+    "weeks_pos": null,
+    "fill_rate": null
+   },
+   "fresh|limit": {
+    "total": 17.05613027821645,
+    "n": 2,
+    "fee": 0.07353228286351106,
+    "dd": 1.0592366452547928,
+    "weeks_pos": null,
+    "fill_rate": 1.0
+   }
+  },
+  "group": {
+   "search|market": {
+    "mean": 154.83647477364056,
+    "share_positive": 1.0,
+    "n": 12
+   },
+   "search|limit": {
+    "mean": 162.39654926846637,
+    "share_positive": 1.0,
+    "n": 12
+   },
+   "untouched|market": {
+    "mean": 60.26218678630903,
+    "share_positive": 0.8333333333333334,
+    "n": 12
+   },
+   "untouched|limit": {
+    "mean": 68.92052475445384,
+    "share_positive": 0.8333333333333334,
+    "n": 12
+   },
+   "fresh|market": {
+    "mean": 28.539923459594103,
+    "share_positive": 0.75,
+    "n": 12
+   },
+   "fresh|limit": {
+    "mean": 28.80730864898428,
+    "share_positive": 0.8333333333333334,
+    "n": 12
+   }
+  }
+ },
+ {
+  "tf": 2,
+  "name": "2m",
+  "verdict": "NOT RECOMMENDED",
+  "pick": {
+   "search|market": {
+    "total": 11.964853894407314,
+    "n": 97,
+    "fee": 5.178617471106413,
+    "dd": 2.5599782648347595,
+    "weeks_pos": 0.9946,
+    "fill_rate": null
+   },
+   "search|limit": {
+    "total": 13.087690945131952,
+    "n": 92,
+    "fee": 2.188450300967008,
+    "dd": 2.422357754357952,
+    "weeks_pos": 0.9978,
+    "fill_rate": 0.9484536082474226
+   },
+   "untouched|market": {
+    "total": 1.252636127497678,
+    "n": 108,
+    "fee": 4.63739740988958,
+    "dd": 4.17328023273611,
+    "weeks_pos": 0.5956,
+    "fill_rate": null
+   },
+   "untouched|limit": {
+    "total": 2.6583013190402864,
+    "n": 105,
+    "fee": 2.1205825293153433,
+    "dd": 4.121790223118366,
+    "weeks_pos": 0.688,
+    "fill_rate": 0.9722222222222222
+   },
+   "fresh|market": {
+    "total": 0.3280789109758705,
+    "n": 5,
+    "fee": 0.17931000229608485,
+    "dd": 1.0223606639409832,
+    "weeks_pos": null,
+    "fill_rate": null
+   },
+   "fresh|limit": {
+    "total": 0.4293904398299996,
+    "n": 5,
+    "fee": 0.0779984802141335,
+    "dd": 1.015786130411039,
+    "weeks_pos": null,
+    "fill_rate": 1.0
+   }
+  },
+  "group": {
+   "search|market": {
+    "mean": 104.9562023644527,
+    "share_positive": 1.0,
+    "n": 25
+   },
+   "search|limit": {
+    "mean": 108.87268052100754,
+    "share_positive": 1.0,
+    "n": 25
+   },
+   "untouched|market": {
+    "mean": 53.95542958471661,
+    "share_positive": 0.72,
+    "n": 25
+   },
+   "untouched|limit": {
+    "mean": 55.173332363037616,
+    "share_positive": 0.72,
+    "n": 25
+   },
+   "fresh|market": {
+    "mean": 7.359640103961282,
+    "share_positive": 0.68,
+    "n": 25
+   },
+   "fresh|limit": {
+    "mean": 7.637295753201049,
+    "share_positive": 0.64,
+    "n": 25
+   }
+  }
+ },
+ {
+  "tf": 3,
+  "name": "3m",
+  "verdict": "USABLE",
+  "pick": {
+   "search|market": {
+    "total": 23.356471314116042,
+    "n": 79,
+    "fee": 5.622654449332198,
+    "dd": 2.8631644146497717,
+    "weeks_pos": 0.9958,
+    "fill_rate": null
+   },
+   "search|limit": {
+    "total": 24.163740499950574,
+    "n": 78,
+    "fee": 3.3153935953962628,
+    "dd": 2.794120482448484,
+    "weeks_pos": 0.9968,
+    "fill_rate": 0.9873417721518988
+   },
+   "untouched|market": {
+    "total": 20.641863591727986,
+    "n": 72,
+    "fee": 3.7147769936647674,
+    "dd": 2.8706370494114584,
+    "weeks_pos": 0.9988,
+    "fill_rate": null
+   },
+   "untouched|limit": {
+    "total": 20.747626448084443,
+    "n": 70,
+    "fee": 2.156825805387842,
+    "dd": 2.8056884832531277,
+    "weeks_pos": 0.999,
+    "fill_rate": 0.9722222222222222
+   },
+   "fresh|market": {
+    "total": 2.0979185367616813,
+    "n": 5,
+    "fee": 0.2191486468026765,
+    "dd": 1.031570001269015,
+    "weeks_pos": null,
+    "fill_rate": null
+   },
+   "fresh|limit": {
+    "total": 2.198474244913369,
+    "n": 5,
+    "fee": 0.11828489799246965,
+    "dd": 1.0223470168213153,
+    "weeks_pos": null,
+    "fill_rate": 1.0
+   }
+  },
+  "group": {
+   "search|market": {
+    "mean": 55.12545425456648,
+    "share_positive": 1.0,
+    "n": 25
+   },
+   "search|limit": {
+    "mean": 58.53896312576551,
+    "share_positive": 1.0,
+    "n": 25
+   },
+   "untouched|market": {
+    "mean": 18.602491743451374,
+    "share_positive": 0.8,
+    "n": 25
+   },
+   "untouched|limit": {
+    "mean": 20.456387078235704,
+    "share_positive": 0.8,
+    "n": 25
+   },
+   "fresh|market": {
+    "mean": 1.1974668177239505,
+    "share_positive": 0.56,
+    "n": 25
+   },
+   "fresh|limit": {
+    "mean": 1.318058108813359,
+    "share_positive": 0.52,
+    "n": 25
+   }
+  }
+ },
+ {
+  "tf": 5,
+  "name": "5m",
+  "verdict": "NOT RECOMMENDED",
+  "pick": {
+   "search|market": {
+    "total": 16.127089803720573,
+    "n": 68,
+    "fee": 4.512770163233121,
+    "dd": 5.163629367192348,
+    "weeks_pos": 0.96,
+    "fill_rate": null
+   },
+   "search|limit": {
+    "total": 19.340496754526104,
+    "n": 67,
+    "fee": 2.3635389891461265,
+    "dd": 4.967297927053706,
+    "weeks_pos": 0.98,
+    "fill_rate": 0.9852941176470589
+   },
+   "untouched|market": {
+    "total": -1.0058321252213975,
+    "n": 70,
+    "fee": 3.7945945920191697,
+    "dd": 6.652290396465665,
+    "weeks_pos": 0.4544,
+    "fill_rate": null
+   },
+   "untouched|limit": {
+    "total": -3.264424369673437,
+    "n": 67,
+    "fee": 2.061742936757271,
+    "dd": 7.472932537627814,
+    "weeks_pos": 0.3618,
+    "fill_rate": 0.9571428571428572
+   },
+   "fresh|market": {
+    "total": 0.0,
+    "n": 0,
+    "fee": 0.0
+   },
+   "fresh|limit": {
+    "total": 0.0,
+    "n": 0,
+    "fee": 0.0
+   }
+  },
+  "group": {
+   "search|market": {
+    "mean": 63.64526809837358,
+    "share_positive": 1.0,
+    "n": 25
+   },
+   "search|limit": {
+    "mean": 67.49496479197053,
+    "share_positive": 1.0,
+    "n": 25
+   },
+   "untouched|market": {
+    "mean": 26.9581008627547,
+    "share_positive": 0.76,
+    "n": 25
+   },
+   "untouched|limit": {
+    "mean": 30.98190929177864,
+    "share_positive": 0.8,
+    "n": 25
+   },
+   "fresh|market": {
+    "mean": 6.5396436784671685,
+    "share_positive": 0.68,
+    "n": 25
+   },
+   "fresh|limit": {
+    "mean": 2.4806027562362236,
+    "share_positive": 0.68,
+    "n": 25
+   }
+  }
+ },
+ {
+  "tf": 10,
+  "name": "10m",
+  "verdict": "NOT RECOMMENDED",
+  "pick": {
+   "search|market": {
+    "total": 14.552641721101251,
+    "n": 85,
+    "fee": 4.526593977661826,
+    "dd": 5.73520948727249,
+    "weeks_pos": 0.9526,
+    "fill_rate": null
+   },
+   "search|limit": {
+    "total": 18.350165624433107,
+    "n": 83,
+    "fee": 2.8874975892609114,
+    "dd": 4.134113810574707,
+    "weeks_pos": 0.9828,
+    "fill_rate": 0.9764705882352941
+   },
+   "untouched|market": {
+    "total": 8.704593166554794,
+    "n": 65,
+    "fee": 2.6339047454648536,
+    "dd": 6.372797645527326,
+    "weeks_pos": 0.8092,
+    "fill_rate": null
+   },
+   "untouched|limit": {
+    "total": 9.140859571779332,
+    "n": 63,
+    "fee": 1.689719413576609,
+    "dd": 6.753955592147675,
+    "weeks_pos": 0.8334,
+    "fill_rate": 0.984375
+   },
+   "fresh|market": {
+    "total": 2.3454855476533276,
+    "n": 6,
+    "fee": 0.1686040616611413,
+    "dd": 1.039329130868307,
+    "weeks_pos": null,
+    "fill_rate": null
+   },
+   "fresh|limit": {
+    "total": 2.414874711456974,
+    "n": 6,
+    "fee": 0.09891867388164954,
+    "dd": 1.0277012574493585,
+    "weeks_pos": null,
+    "fill_rate": 1.0
+   }
+  },
+  "group": {
+   "search|market": {
+    "mean": 58.05096795402636,
+    "share_positive": 1.0,
+    "n": 25
+   },
+   "search|limit": {
+    "mean": 59.73607065871135,
+    "share_positive": 1.0,
+    "n": 25
+   },
+   "untouched|market": {
+    "mean": 25.27417024964104,
+    "share_positive": 0.8,
+    "n": 25
+   },
+   "untouched|limit": {
+    "mean": 28.612976495044645,
+    "share_positive": 0.8,
+    "n": 25
+   },
+   "fresh|market": {
+    "mean": 3.817122396528727,
+    "share_positive": 0.64,
+    "n": 25
+   },
+   "fresh|limit": {
+    "mean": 2.285085333168553,
+    "share_positive": 0.6,
+    "n": 25
+   }
+  }
+ },
+ {
+  "tf": 15,
+  "name": "15m",
+  "verdict": "USABLE",
+  "pick": {
+   "search|market": {
+    "total": 21.139683331950888,
+    "n": 284,
+    "fee": 7.486572397116445,
+    "dd": 3.6851369924325956,
+    "weeks_pos": 0.9892,
+    "fill_rate": null
+   },
+   "search|limit": {
+    "total": 22.58154668226875,
+    "n": 282,
+    "fee": 4.453383253957881,
+    "dd": 3.582269851471656,
+    "weeks_pos": 0.9906,
+    "fill_rate": 0.9894736842105263
+   },
+   "untouched|market": {
+    "total": 19.694195696309098,
+    "n": 232,
+    "fee": 4.967416513503037,
+    "dd": 6.996379477935665,
+    "weeks_pos": 0.9854,
+    "fill_rate": null
+   },
+   "untouched|limit": {
+    "total": 16.459224595712726,
+    "n": 225,
+    "fee": 2.871030781484287,
+    "dd": 8.266171196853765,
+    "weeks_pos": 0.966,
+    "fill_rate": 0.9493670886075949
+   },
+   "fresh|market": {
+    "total": 2.520240051656158,
+    "n": 14,
+    "fee": 0.25882081269765816,
+    "dd": 2.034194822250782,
+    "weeks_pos": null,
+    "fill_rate": null
+   },
+   "fresh|limit": {
+    "total": 1.8961100920020493,
+    "n": 13,
+    "fee": 0.13395828362734105,
+    "dd": 2.024238276518639,
+    "weeks_pos": null,
+    "fill_rate": 0.9285714285714286
+   }
+  },
+  "group": {
+   "search|market": {
+    "mean": 26.704898312707343,
+    "share_positive": 1.0,
+    "n": 25
+   },
+   "search|limit": {
+    "mean": 28.796517876365538,
+    "share_positive": 1.0,
+    "n": 25
+   },
+   "untouched|market": {
+    "mean": 14.673561023195637,
+    "share_positive": 0.84,
+    "n": 25
+   },
+   "untouched|limit": {
+    "mean": 15.623959438813335,
+    "share_positive": 0.92,
+    "n": 25
+   },
+   "fresh|market": {
+    "mean": 0.12017002098822635,
+    "share_positive": 0.64,
+    "n": 25
+   },
+   "fresh|limit": {
+    "mean": 0.17184985738725675,
+    "share_positive": 0.64,
+    "n": 25
+   }
+  }
+ },
+ {
+  "tf": 30,
+  "name": "30m",
+  "verdict": "DO NOT TRADE",
+  "pick": {
+   "search|market": {
+    "total": 20.24160348825572,
+    "n": 74,
+    "fee": 2.201263585966122,
+    "dd": 3.348971776562472,
+    "weeks_pos": 0.9982,
+    "fill_rate": null
+   },
+   "search|limit": {
+    "total": 20.905245840461333,
+    "n": 74,
+    "fee": 1.5413765507608044,
+    "dd": 3.230064106926516,
+    "weeks_pos": 0.9986,
+    "fill_rate": 1.0
+   },
+   "untouched|market": {
+    "total": 4.834464121099577,
+    "n": 68,
+    "fee": 1.758778131409322,
+    "dd": 3.797606012619564,
+    "weeks_pos": 0.774,
+    "fill_rate": null
+   },
+   "untouched|limit": {
+    "total": 4.550633967451679,
+    "n": 66,
+    "fee": 1.18086845856598,
+    "dd": 3.7322458096338433,
+    "weeks_pos": 0.758,
+    "fill_rate": 0.9705882352941176
+   },
+   "fresh|market": {
+    "total": 0.31214634851467704,
+    "n": 3,
+    "fee": 0.0669384275518132,
+    "dd": 1.0329144542690667,
+    "weeks_pos": null,
+    "fill_rate": null
+   },
+   "fresh|limit": {
+    "total": 0.33264106581964925,
+    "n": 3,
+    "fee": 0.04650165566877347,
+    "dd": 1.0247332568927279,
+    "weeks_pos": null,
+    "fill_rate": 1.0
+   }
+  },
+  "group": {
+   "search|market": {
+    "mean": 32.62689920545556,
+    "share_positive": 1.0,
+    "n": 25
+   },
+   "search|limit": {
+    "mean": 34.41926537765979,
+    "share_positive": 1.0,
+    "n": 25
+   },
+   "untouched|market": {
+    "mean": 12.095231496028376,
+    "share_positive": 0.84,
+    "n": 25
+   },
+   "untouched|limit": {
+    "mean": 12.91051519058825,
+    "share_positive": 0.8,
+    "n": 25
+   },
+   "fresh|market": {
+    "mean": 1.5296985536756917,
+    "share_positive": 0.72,
+    "n": 25
+   },
+   "fresh|limit": {
+    "mean": 1.6643861711353052,
+    "share_positive": 0.72,
+    "n": 25
+   }
+  }
+ },
+ {
+  "tf": 60,
+  "name": "1h",
+  "verdict": "NOT RECOMMENDED",
+  "pick": {
+   "search|market": {
+    "total": 22.025099839760323,
+    "n": 101,
+    "fee": 4.196142649384792,
+    "dd": 3.22392466449884,
+    "weeks_pos": 1.0,
+    "fill_rate": null
+   },
+   "search|limit": {
+    "total": 23.403580021996287,
+    "n": 99,
+    "fee": 1.818063807866871,
+    "dd": 3.1411046118201806,
+    "weeks_pos": 1.0,
+    "fill_rate": 0.9801980198019802
+   },
+   "untouched|market": {
+    "total": 7.459770631731863,
+    "n": 98,
+    "fee": 3.5993122363146917,
+    "dd": 6.014959648388648,
+    "weeks_pos": 0.8554,
+    "fill_rate": null
+   },
+   "untouched|limit": {
+    "total": 8.406858057563678,
+    "n": 96,
+    "fee": 1.6429296842977124,
+    "dd": 5.8176782894535455,
+    "weeks_pos": 0.8816,
+    "fill_rate": 0.9795918367346939
+   },
+   "fresh|market": {
+    "total": 0.0,
+    "n": 0,
+    "fee": 0.0
+   },
+   "fresh|limit": {
+    "total": 0.0,
+    "n": 0,
+    "fee": 0.0
+   }
+  },
+  "group": {
+   "search|market": {
+    "mean": 35.114483883413655,
+    "share_positive": 1.0,
+    "n": 25
+   },
+   "search|limit": {
+    "mean": 38.25630142188903,
+    "share_positive": 1.0,
+    "n": 25
+   },
+   "untouched|market": {
+    "mean": 17.14895015618724,
+    "share_positive": 0.92,
+    "n": 25
+   },
+   "untouched|limit": {
+    "mean": 18.344579846662914,
+    "share_positive": 0.92,
+    "n": 25
+   },
+   "fresh|market": {
+    "mean": 1.0823628961202527,
+    "share_positive": 0.64,
+    "n": 25
+   },
+   "fresh|limit": {
+    "mean": 1.0815966693381924,
+    "share_positive": 0.64,
+    "n": 25
+   }
+  }
+ },
+ {
+  "tf": 240,
+  "name": "4h",
+  "verdict": "USABLE",
+  "pick": {
+   "search|market": {
+    "total": 35.240548562716214,
+    "n": 100,
+    "fee": 4.742080293118326,
+    "dd": 5.689364780546728,
+    "weeks_pos": 0.9978,
+    "fill_rate": null
+   },
+   "search|limit": {
+    "total": 37.522588828487805,
+    "n": 100,
+    "fee": 2.4607174499025253,
+    "dd": 5.52666700127859,
+    "weeks_pos": 0.9988,
+    "fill_rate": 1.0
+   },
+   "untouched|market": {
+    "total": 21.36791922337246,
+    "n": 69,
+    "fee": 2.502184798313192,
+    "dd": 8.276815630483105,
+    "weeks_pos": 0.98,
+    "fill_rate": null
+   },
+   "untouched|limit": {
+    "total": 21.276539351126374,
+    "n": 68,
+    "fee": 1.2646595707205857,
+    "dd": 8.087038482108875,
+    "weeks_pos": 0.9782,
+    "fill_rate": 0.9855072463768116
+   },
+   "fresh|market": {
+    "total": 4.993216186011522,
+    "n": 11,
+    "fee": 0.40412529334599506,
+    "dd": 1.0403574247726444,
+    "weeks_pos": null,
+    "fill_rate": null
+   },
+   "fresh|limit": {
+    "total": 5.198488917959208,
+    "n": 11,
+    "fee": 0.19890545780177246,
+    "dd": 1.0249262986672198,
+    "weeks_pos": null,
+    "fill_rate": 1.0
+   }
+  },
+  "group": {
+   "search|market": {
+    "mean": 36.79478090089806,
+    "share_positive": 1.0,
+    "n": 25
+   },
+   "search|limit": {
+    "mean": 38.99856525795236,
+    "share_positive": 1.0,
+    "n": 25
+   },
+   "untouched|market": {
+    "mean": 12.491101997883359,
+    "share_positive": 0.68,
+    "n": 25
+   },
+   "untouched|limit": {
+    "mean": 13.398759899237305,
+    "share_positive": 0.72,
+    "n": 25
+   },
+   "fresh|market": {
+    "mean": 3.8615370050406983,
+    "share_positive": 0.8,
+    "n": 25
+   },
+   "fresh|limit": {
+    "mean": 3.92032030035554,
+    "share_positive": 0.84,
+    "n": 25
+   }
+  }
+ }
+]

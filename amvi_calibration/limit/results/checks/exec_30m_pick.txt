@@ -1,0 +1,4 @@
+market, 0.05% on every fill (the lab rule)   search  +41.9R (175 tr) | untouched  +32.8R (175 tr) | fresh   +0.7R (8 tr)
+market, maker-priced targets                 search  +45.2R (175 tr) | untouched  +35.6R (175 tr) | fresh   +0.8R (8 tr)
+limit, 0.05% on every fill                   search  +38.3R (172 tr, 98% filled) | untouched  +30.2R (171 tr, 98% filled) | fresh   +0.7R (8 tr, 100% filled)
+limit, maker on limit fills (the file)       search  +47.1R (172 tr, 98% filled) | untouched  +37.6R (171 tr, 98% filled) | fresh   +1.0R (8 tr, 100% filled)

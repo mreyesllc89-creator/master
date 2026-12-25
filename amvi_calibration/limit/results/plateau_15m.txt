@@ -1,0 +1,9 @@
+chart 15m: 20 candidates, 584 neighbour backtests (58 took exactly the candidate's trades and are not counted)
+  row 11458: own halves +11.4 / +11.2R; 100% of 23 neighbours positive in both halves, their median worse-half steadiness t 1.30 (median worse half +7.7R, worst +1.6R); fragile: none
+  row 6048: own halves +7.0 / +15.1R; 100% of 22 neighbours positive in both halves, their median worse-half steadiness t 1.30 (median worse half +6.8R, worst +0.5R); fragile: none
+  row 11197: own halves +19.2 / +32.9R; 96% of 28 neighbours positive in both halves, their median worse-half steadiness t 1.47 (median worse half +16.8R, worst -2.1R); fragile: band
+  row 4584: own halves +7.1 / +5.9R; 96% of 28 neighbours positive in both halves, their median worse-half steadiness t 1.30 (median worse half +5.1R, worst -0.1R); fragile: conf
+  row 2411: own halves +14.8 / +28.5R; 96% of 26 neighbours positive in both halves, their median worse-half steadiness t 0.74 (median worse half +10.5R, worst -3.8R); fragile: weights
+  row 14456: own halves +9.2 / +4.5R; 93% of 30 neighbours positive in both halves, their median worse-half steadiness t 1.51 (median worse half +4.6R, worst -2.4R); fragile: exit_atr, max_bars
+  row 1161: own halves +20.5 / +14.6R; 91% of 23 neighbours positive in both halves, their median worse-half steadiness t 1.41 (median worse half +13.5R, worst -1.7R); fragile: conf, sd
+  row 6412: own halves +9.6 / +9.0R; 90% of 30 neighbours positive in both halves, their median worse-half steadiness t 1.08 (median worse half +6.5R, worst -3.4R); fragile: conf, high, max_bars

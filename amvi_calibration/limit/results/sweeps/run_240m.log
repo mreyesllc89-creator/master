@@ -1,0 +1,10 @@
+[240m] context ready in 17s; 16000 settings, 400 chunks
+[240m] 2000/16000  5s  (3 ms per setting)
+[240m] 4000/16000  11s  (3 ms per setting)
+[240m] 6000/16000  16s  (3 ms per setting)
+[240m] 8000/16000  21s  (3 ms per setting)
+[240m] 10000/16000  25s  (2 ms per setting)
+[240m] 12000/16000  29s  (2 ms per setting)
+[240m] 14000/16000  32s  (2 ms per setting)
+[240m] 16000/16000  35s  (2 ms per setting)
+[240m] done in 54s -> sweep_240m_seed1

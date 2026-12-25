@@ -1,0 +1,10 @@
+fresh period 2026-11-01 to 2026-12-21 (end exclusive), base costs; funding where published
+  1m PAPER-TRADE      pick +17.02R in   2 trades | 12 candidates as a group +28.54R ( 75% positive,   7.2 trades each) | 400 random with-the-filter: mean -51.33R, median  -5.04R,  27% positive, 90th percentile  +4.00R
+  2m NOT RECOMMENDED  pick  +0.33R in   5 trades | 25 candidates as a group  +7.36R ( 68% positive,   7.1 trades each) | 400 random with-the-filter: mean  -0.72R, median  -0.66R,  40% positive, 90th percentile  +5.22R
+  3m USABLE           pick  +2.10R in   5 trades | 25 candidates as a group  +1.20R ( 56% positive,   7.8 trades each) | 400 random with-the-filter: mean  -1.25R, median  -0.34R,  45% positive, 90th percentile  +5.62R
+  5m NOT RECOMMENDED  pick  +0.00R in   0 trades | 25 candidates as a group  +6.54R ( 68% positive,  10.2 trades each) | 400 random with-the-filter: mean  -2.65R, median  -0.55R,  44% positive, 90th percentile  +9.19R
+ 10m NOT RECOMMENDED  pick  +2.35R in   6 trades | 25 candidates as a group  +3.82R ( 64% positive,   8.3 trades each) | 400 random with-the-filter: mean  -0.29R, median  -0.52R,  43% positive, 90th percentile  +5.63R
+ 15m USABLE           pick  +2.52R in  14 trades | 25 candidates as a group  +0.12R ( 64% positive,   6.6 trades each) | 400 random with-the-filter: mean  -0.74R, median  -0.25R,  46% positive, 90th percentile  +6.96R
+ 30m DO NOT TRADE     pick  +0.31R in   3 trades | 25 candidates as a group  +1.53R ( 72% positive,   7.8 trades each) | 400 random with-the-filter: mean  +0.87R, median  +0.12R,  51% positive, 90th percentile  +8.45R
+  1h NOT RECOMMENDED  pick  +0.00R in   0 trades | 25 candidates as a group  +1.08R ( 64% positive,   8.4 trades each) | 400 random with-the-filter: mean  +1.49R, median  +0.64R,  59% positive, 90th percentile  +9.98R
+  4h USABLE           pick  +4.99R in  11 trades | 25 candidates as a group  +3.86R ( 80% positive,   9.1 trades each) | 400 random with-the-filter: mean  +2.33R, median  +1.25R,  71% positive, 90th percentile  +8.76R
