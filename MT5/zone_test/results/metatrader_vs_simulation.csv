@@ -1,0 +1,99 @@
+entry_candle,side,metatrader_R,metatrader_exit,simulation_R,simulation_exit,note
+2023.03.20 00:00,buy,,,-1.0,stop,year not run in MetaTrader
+2023.03.23 08:00,buy,,,0.39,time,year not run in MetaTrader
+2023.05.12 12:00,sell,,,2.0,target,year not run in MetaTrader
+2023.05.31 12:00,sell,,,-1.0,stop,year not run in MetaTrader
+2023.06.05 00:00,sell,,,0.71,time,year not run in MetaTrader
+2023.07.07 16:00,buy,,,2.0,target,year not run in MetaTrader
+2023.07.20 20:00,sell,,,2.0,target,year not run in MetaTrader
+2023.08.15 12:00,sell,,,-1.0,stop,year not run in MetaTrader
+2023.08.25 04:00,sell,,,-1.0,stop,year not run in MetaTrader
+2023.09.05 12:00,sell,,,2.0,target,year not run in MetaTrader
+2023.09.20 20:00,buy,,,-1.0,stop,year not run in MetaTrader
+2023.09.25 20:00,sell,,,2.0,target,year not run in MetaTrader
+2023.10.02 04:00,sell,,,-1.0,stop,year not run in MetaTrader
+2023.10.12 20:00,sell,,,-1.0,stop,year not run in MetaTrader
+2023.10.17 16:00,buy,,,2.0,target,year not run in MetaTrader
+2023.10.20 08:00,buy,,,-1.0,stop,year not run in MetaTrader
+2023.11.10 16:00,sell,,,-1.0,stop,year not run in MetaTrader
+2023.11.15 12:00,buy,,,2.0,target,year not run in MetaTrader
+2023.11.30 16:00,sell,,,-1.0,stop,year not run in MetaTrader
+2023.12.29 00:00,sell,,,2.0,target,year not run in MetaTrader
+2024.02.05 08:00,sell,-0.05,time,-0.05,time,same
+2024.03.05 20:00,buy,2.0,target,2.0,target,same
+2024.03.21 16:00,buy,-1.0,stop,-1.0,stop,same
+2024.03.22 04:00,buy,2.0,target,2.0,target,same
+2024.04.03 04:00,buy,2.0,target,2.0,target,same
+2024.04.12 04:00,buy,-1.0,stop,-1.0,stop,same
+2024.04.19 20:00,buy,-1.0,stop,-1.0,stop,same
+2024.04.23 08:00,sell,-1.0,stop,-1.0,stop,same
+2024.05.13 08:00,sell,-1.0,stop,-1.0,stop,same
+2024.05.16 04:00,buy,-1.0,stop,-1.0,stop,same
+2024.05.24 12:00,buy,-1.0,stop,-1.0,stop,same
+2024.06.12 00:00,buy,0.97,time,0.97,time,same
+2024.07.05 12:00,buy,2.0,target,2.0,target,same
+2024.07.15 00:00,sell,-1.0,stop,-1.0,stop,same
+2024.07.17 00:00,buy,-1.0,stop,-1.0,stop,same
+2024.07.19 12:00,sell,-1.0,stop,-1.0,stop,same
+2024.08.08 00:00,sell,-1.0,stop,-1.0,stop,same
+2024.09.05 16:00,buy,2.0,target,2.0,target,same
+2024.09.20 12:00,buy,0.92,time,0.92,time,same
+2024.10.17 04:00,buy,2.0,target,2.0,target,same
+2024.11.11 12:00,sell,2.0,target,2.0,target,same
+2024.11.20 04:00,buy,2.0,target,2.0,target,same
+2024.12.13 16:00,sell,0.83,open at data end,0.07,time,cut off at the end of the 2024 data; the simulation carried it into 2025
+2025.01.10 16:00,buy,,,2.0,target,year not run in MetaTrader
+2025.02.04 20:00,buy,,,2.0,target,year not run in MetaTrader
+2025.02.12 08:00,sell,,,-1.0,stop,year not run in MetaTrader
+2025.02.18 08:00,buy,,,-1.0,stop,year not run in MetaTrader
+2025.03.04 00:00,buy,,,2.0,target,year not run in MetaTrader
+2025.03.20 12:00,sell,,,-1.0,stop,year not run in MetaTrader
+2025.04.15 08:00,buy,,,2.0,target,year not run in MetaTrader
+2025.04.22 00:00,buy,,,-1.0,stop,year not run in MetaTrader
+2025.04.29 08:00,sell,,,-1.0,stop,year not run in MetaTrader
+2025.05.14 08:00,sell,,,-1.0,stop,year not run in MetaTrader
+2025.06.03 00:00,buy,,,-1.0,stop,year not run in MetaTrader
+2025.06.09 00:00,sell,,,-1.0,stop,year not run in MetaTrader
+2025.06.16 12:00,sell,,,2.0,target,year not run in MetaTrader
+2025.07.01 04:00,buy,,,2.0,target,year not run in MetaTrader
+2025.07.25 16:00,sell,,,-1.0,stop,year not run in MetaTrader
+2025.08.07 20:00,buy,,,-1.0,stop,year not run in MetaTrader
+2025.08.19 00:00,sell,,,-1.0,stop,year not run in MetaTrader
+2025.09.05 16:00,buy,,,2.0,target,year not run in MetaTrader
+2025.09.19 20:00,buy,,,2.0,target,year not run in MetaTrader
+2025.10.03 00:00,buy,,,2.0,target,year not run in MetaTrader
+2025.10.08 12:00,buy,,,-1.0,stop,year not run in MetaTrader
+2025.10.13 08:00,buy,,,2.0,target,year not run in MetaTrader
+2025.10.22 04:00,sell,,,-0.65,time,year not run in MetaTrader
+2025.11.20 08:00,sell,,,-1.0,stop,year not run in MetaTrader
+2025.12.01 20:00,sell,,,-1.0,stop,year not run in MetaTrader
+2025.12.12 16:00,buy,,,-1.0,stop,year not run in MetaTrader
+2025.12.16 08:00,sell,,,-1.0,stop,year not run in MetaTrader
+2025.12.22 08:00,buy,,,-1.0,stop,year not run in MetaTrader
+2025.12.31 08:00,sell,,,-1.0,stop,year not run in MetaTrader
+2026.01.05 08:00,buy,,,2.0,target,before the MetaTrader window
+2026.01.20 16:00,buy,,,2.0,target,before the MetaTrader window
+2026.01.27 08:00,buy,,,2.0,target,before the MetaTrader window
+2026.01.29 04:00,buy,,,-1.0,stop,before the MetaTrader window
+2026.02.03 16:00,buy,,,0.55,time,before the MetaTrader window
+2026.02.06 00:00,sell,-1.0,stop,,,only in MetaTrader: the simulation still held the trade of 2026.02.03
+2026.03.11 12:00,sell,2.0,target,2.0,target,same
+2026.03.20 00:00,buy,-1.0,stop,-1.0,stop,same
+2026.03.24 12:00,buy,1.09,time,1.09,time,same
+2026.04.24 00:00,sell,1.04,time,1.03,time,same
+2026.05.20 00:00,sell,2.0,target,2.0,target,same
+2026.06.10 20:00,sell,-1.0,stop,-1.07,stop,same trade; the simulation fills the weekend-gap stop at the worse opening price
+2026.06.19 00:00,sell,1.48,time,1.48,time,same
+2026.07.16 08:00,sell,-1.0,stop,-1.0,stop,same
+2026.07.23 00:00,sell,-1.0,stop,-1.0,stop,same
+2026.08.11 04:00,buy,2.0,target,2.0,target,same
+2026.08.26 12:00,sell,2.0,target,2.0,target,same
+2026.09.02 04:00,sell,-1.0,stop,-1.0,stop,same
+2026.09.07 08:00,sell,2.0,target,2.0,target,same
+2026.09.30 00:00,buy,-1.0,stop,-1.0,stop,same
+2026.10.09 04:00,buy,-1.0,stop,-1.0,stop,same
+2026.10.23 00:00,sell,-1.0,stop,-1.0,stop,same
+2026.11.13 16:00,sell,2.0,target,2.0,target,same
+2026.11.25 16:00,sell,-1.0,stop,-1.0,stop,same
+2026.11.27 08:00,buy,-0.19,time,-0.2,time,same
+2026.12.22 00:00,sell,,,-0.0,open at data end,skipped in MetaTrader: the previous trade closed by the time limit on this same candle
