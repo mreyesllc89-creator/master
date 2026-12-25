@@ -1,0 +1,1455 @@
+{
+ "what": "all ten presets on one hedging account, 1 January to 16 December 2026",
+ "costs": "ticks_2026_*.csv",
+ "risk": {
+  "0.5": {
+   "start": "2026-01-01",
+   "risk_percent": 0.5,
+   "deposit": 10000.0,
+   "end": 13008.88,
+   "result": 3008.88,
+   "result_percent": 30.09,
+   "trades": 247,
+   "won_percent": 50.2,
+   "pf": 1.441,
+   "total_R": 60.04,
+   "open_at_end": 0,
+   "biggest_drop": {
+    "percent": 13.18,
+    "usd": 1660.44,
+    "top": "2026-03-30 01:50",
+    "low": "2026-05-21 20:55",
+    "back_at_the_top": "2026-11-17 17:53"
+   },
+   "biggest_drop_closed_percent": 10.57,
+   "lowest_equity": 9939.39,
+   "worst_day_percent": -2.42,
+   "best_day_percent": 7.73,
+   "most_open": 8,
+   "positions_worth_at_most_x_equity": 4.19,
+   "lowest_margin_level_percent": 2387,
+   "skipped": [],
+   "cut_for_margin": 0,
+   "overnight_charges_usd": 428.05,
+   "months": {
+    "2026-01": {
+     "result": 2034.59,
+     "percent": 20.35,
+     "account": 12034.59
+    },
+    "2026-02": {
+     "result": 133.89,
+     "percent": 1.11,
+     "account": 12168.48
+    },
+    "2026-03": {
+     "result": -2.39,
+     "percent": -0.02,
+     "account": 12166.09
+    },
+    "2026-04": {
+     "result": -713.18,
+     "percent": -5.86,
+     "account": 11452.91
+    },
+    "2026-05": {
+     "result": -415.19,
+     "percent": -3.63,
+     "account": 11037.73
+    },
+    "2026-06": {
+     "result": 886.83,
+     "percent": 8.03,
+     "account": 11924.55
+    },
+    "2026-07": {
+     "result": -136.11,
+     "percent": -1.14,
+     "account": 11788.45
+    },
+    "2026-08": {
+     "result": 337.09,
+     "percent": 2.86,
+     "account": 12125.53
+    },
+    "2026-09": {
+     "result": -84.37,
+     "percent": -0.7,
+     "account": 12041.16
+    },
+    "2026-10": {
+     "result": -277.29,
+     "percent": -2.3,
+     "account": 11763.88
+    },
+    "2026-11": {
+     "result": 1391.02,
+     "percent": 11.82,
+     "account": 13154.9
+    },
+    "2026-12": {
+     "result": -146.02,
+     "percent": -1.11,
+     "account": 13008.88
+    }
+   },
+   "presets": [
+    {
+     "preset": "Bitcoin 1",
+     "trades": 24,
+     "usd": 878.74,
+     "lots": [
+      0.02,
+      0.24
+     ]
+    },
+    {
+     "preset": "Bitcoin 2",
+     "trades": 21,
+     "usd": 589.47,
+     "lots": [
+      0.03,
+      0.24
+     ]
+    },
+    {
+     "preset": "Bitcoin 3",
+     "trades": 36,
+     "usd": -56.46,
+     "lots": [
+      0.03,
+      0.11
+     ]
+    },
+    {
+     "preset": "Bitcoin 4",
+     "trades": 41,
+     "usd": 439.85,
+     "lots": [
+      0.02,
+      0.11
+     ]
+    },
+    {
+     "preset": "Bitcoin 5",
+     "trades": 25,
+     "usd": 517.75,
+     "lots": [
+      0.02,
+      0.35
+     ]
+    },
+    {
+     "preset": "Gold 1",
+     "trades": 21,
+     "usd": 356.44,
+     "lots": [
+      0.37,
+      1.56
+     ]
+    },
+    {
+     "preset": "Gold 2",
+     "trades": 17,
+     "usd": -307.6,
+     "lots": [
+      0.33,
+      1.24
+     ]
+    },
+    {
+     "preset": "Gold 3",
+     "trades": 26,
+     "usd": 94.51,
+     "lots": [
+      0.37,
+      2.28
+     ]
+    },
+    {
+     "preset": "Gold 4",
+     "trades": 21,
+     "usd": 104.59,
+     "lots": [
+      0.37,
+      1.56
+     ]
+    },
+    {
+     "preset": "Gold 5",
+     "trades": 15,
+     "usd": 391.6,
+     "lots": [
+      0.37,
+      2.26
+     ]
+    }
+   ],
+   "markets": {
+    "Bitcoin": {
+     "trades": 147,
+     "usd": 2369.36,
+     "R": 44.85
+    },
+    "Gold": {
+     "trades": 100,
+     "usd": 639.52,
+     "R": 15.19
+    }
+   }
+  },
+  "1": {
+   "start": "2026-01-01",
+   "risk_percent": 1.0,
+   "deposit": 10000.0,
+   "end": 16366.17,
+   "result": 6366.17,
+   "result_percent": 63.66,
+   "trades": 247,
+   "won_percent": 50.2,
+   "pf": 1.388,
+   "total_R": 60.04,
+   "open_at_end": 0,
+   "biggest_drop": {
+    "percent": 25.26,
+    "usd": 3933.97,
+    "top": "2026-03-30 01:50",
+    "low": "2026-05-21 20:55",
+    "back_at_the_top": "2026-11-19 23:18"
+   },
+   "biggest_drop_closed_percent": 20.79,
+   "lowest_equity": 9878.01,
+   "worst_day_percent": -4.83,
+   "best_day_percent": 15.79,
+   "most_open": 8,
+   "positions_worth_at_most_x_equity": 8.55,
+   "lowest_margin_level_percent": 1169,
+   "skipped": [],
+   "cut_for_margin": 0,
+   "overnight_charges_usd": 1018.18,
+   "months": {
+    "2026-01": {
+     "result": 4266.27,
+     "percent": 42.66,
+     "account": 14266.27
+    },
+    "2026-02": {
+     "result": 268.91,
+     "percent": 1.88,
+     "account": 14535.17
+    },
+    "2026-03": {
+     "result": -32.45,
+     "percent": -0.22,
+     "account": 14502.72
+    },
+    "2026-04": {
+     "result": -1726.48,
+     "percent": -11.9,
+     "account": 12776.24
+    },
+    "2026-05": {
+     "result": -881.91,
+     "percent": -6.9,
+     "account": 11894.34
+    },
+    "2026-06": {
+     "result": 1988.03,
+     "percent": 16.71,
+     "account": 13882.36
+    },
+    "2026-07": {
+     "result": -335.61,
+     "percent": -2.42,
+     "account": 13546.75
+    },
+    "2026-08": {
+     "result": 737.52,
+     "percent": 5.44,
+     "account": 14284.27
+    },
+    "2026-09": {
+     "result": -313.61,
+     "percent": -2.2,
+     "account": 13970.66
+    },
+    "2026-10": {
+     "result": -685.3,
+     "percent": -4.91,
+     "account": 13285.36
+    },
+    "2026-11": {
+     "result": 3463.16,
+     "percent": 26.07,
+     "account": 16748.52
+    },
+    "2026-12": {
+     "result": -382.34,
+     "percent": -2.28,
+     "account": 16366.17
+    }
+   },
+   "presets": [
+    {
+     "preset": "Bitcoin 1",
+     "trades": 24,
+     "usd": 2047.98,
+     "lots": [
+      0.05,
+      0.57
+     ]
+    },
+    {
+     "preset": "Bitcoin 2",
+     "trades": 21,
+     "usd": 1272.99,
+     "lots": [
+      0.08,
+      0.58
+     ]
+    },
+    {
+     "preset": "Bitcoin 3",
+     "trades": 36,
+     "usd": -239.72,
+     "lots": [
+      0.08,
+      0.25
+     ]
+    },
+    {
+     "preset": "Bitcoin 4",
+     "trades": 41,
+     "usd": 977.08,
+     "lots": [
+      0.06,
+      0.25
+     ]
+    },
+    {
+     "preset": "Bitcoin 5",
+     "trades": 25,
+     "usd": 1175.58,
+     "lots": [
+      0.05,
+      0.85
+     ]
+    },
+    {
+     "preset": "Gold 1",
+     "trades": 21,
+     "usd": 701.17,
+     "lots": [
+      0.78,
+      3.62
+     ]
+    },
+    {
+     "preset": "Gold 2",
+     "trades": 17,
+     "usd": -765.2,
+     "lots": [
+      0.79,
+      2.79
+     ]
+    },
+    {
+     "preset": "Gold 3",
+     "trades": 26,
+     "usd": 151.5,
+     "lots": [
+      0.8,
+      5.7
+     ]
+    },
+    {
+     "preset": "Gold 4",
+     "trades": 21,
+     "usd": 211.2,
+     "lots": [
+      0.78,
+      3.62
+     ]
+    },
+    {
+     "preset": "Gold 5",
+     "trades": 15,
+     "usd": 833.6,
+     "lots": [
+      0.78,
+      5.24
+     ]
+    }
+   ],
+   "markets": {
+    "Bitcoin": {
+     "trades": 147,
+     "usd": 5233.9,
+     "R": 44.85
+    },
+    "Gold": {
+     "trades": 100,
+     "usd": 1132.27,
+     "R": 15.19
+    }
+   }
+  }
+ },
+ "start_in_each_month": {
+  "0.5": [
+   {
+    "start": "2026-01-01",
+    "risk_percent": 0.5,
+    "end": 13008.88,
+    "result_percent": 30.09,
+    "trades": 247,
+    "pf": 1.441,
+    "total_R": 60.04,
+    "biggest_drop": {
+     "percent": 13.18,
+     "usd": 1660.44,
+     "top": "2026-03-30 01:50",
+     "low": "2026-05-21 20:55",
+     "back_at_the_top": "2026-11-17 17:53"
+    },
+    "lowest_equity": 9939.39,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 147,
+     "Gold": 100
+    }
+   },
+   {
+    "start": "2026-02-01",
+    "risk_percent": 0.5,
+    "end": 10650.54,
+    "result_percent": 6.51,
+    "trades": 221,
+    "pf": 1.124,
+    "total_R": 20.06,
+    "biggest_drop": {
+     "percent": 13.5,
+     "usd": 1411.64,
+     "top": "2026-03-30 01:50",
+     "low": "2026-05-21 20:55",
+     "back_at_the_top": "2026-11-20 17:10"
+    },
+    "lowest_equity": 9042.61,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 131,
+     "Gold": 90
+    }
+   },
+   {
+    "start": "2026-03-01",
+    "risk_percent": 0.5,
+    "end": 10554.31,
+    "result_percent": 5.54,
+    "trades": 211,
+    "pf": 1.11,
+    "total_R": 17.77,
+    "biggest_drop": {
+     "percent": 13.31,
+     "usd": 1372.98,
+     "top": "2026-03-30 01:50",
+     "low": "2026-05-21 20:55",
+     "back_at_the_top": "2026-11-19 23:20"
+    },
+    "lowest_equity": 8941.84,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 124,
+     "Gold": 87
+    }
+   },
+   {
+    "start": "2026-04-01",
+    "risk_percent": 0.5,
+    "end": 10592.1,
+    "result_percent": 5.92,
+    "trades": 192,
+    "pf": 1.127,
+    "total_R": 17.95,
+    "biggest_drop": {
+     "percent": 10.85,
+     "usd": 1093.4,
+     "top": "2026-04-02 16:40",
+     "low": "2026-05-21 20:55",
+     "back_at_the_top": "2026-11-08 23:56"
+    },
+    "lowest_equity": 8986.03,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 110,
+     "Gold": 82
+    }
+   },
+   {
+    "start": "2026-05-01",
+    "risk_percent": 0.5,
+    "end": 11227.45,
+    "result_percent": 12.27,
+    "trades": 165,
+    "pf": 1.303,
+    "total_R": 30.56,
+    "biggest_drop": {
+     "percent": 7.33,
+     "usd": 784.72,
+     "top": "2026-09-21 23:27",
+     "low": "2026-11-08 20:34",
+     "back_at_the_top": "2026-11-08 23:56"
+    },
+    "lowest_equity": 9547.92,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 96,
+     "Gold": 69
+    }
+   },
+   {
+    "start": "2026-06-01",
+    "risk_percent": 0.5,
+    "end": 11089.53,
+    "result_percent": 10.9,
+    "trades": 137,
+    "pf": 1.338,
+    "total_R": 25.47,
+    "biggest_drop": {
+     "percent": 7.4,
+     "usd": 780.82,
+     "top": "2026-09-21 23:27",
+     "low": "2026-11-08 20:34",
+     "back_at_the_top": "2026-11-08 23:56"
+    },
+    "lowest_equity": 9707.27,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 83,
+     "Gold": 54
+    }
+   },
+   {
+    "start": "2026-07-01",
+    "risk_percent": 0.5,
+    "end": 10967.58,
+    "result_percent": 9.68,
+    "trades": 114,
+    "pf": 1.369,
+    "total_R": 21.45,
+    "biggest_drop": {
+     "percent": 7.25,
+     "usd": 754.99,
+     "top": "2026-09-21 23:27",
+     "low": "2026-11-08 20:34",
+     "back_at_the_top": "2026-11-08 23:56"
+    },
+    "lowest_equity": 9650.73,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 69,
+     "Gold": 45
+    }
+   },
+   {
+    "start": "2026-08-01",
+    "risk_percent": 0.5,
+    "end": 10919.18,
+    "result_percent": 9.19,
+    "trades": 92,
+    "pf": 1.427,
+    "total_R": 20.55,
+    "biggest_drop": {
+     "percent": 7.17,
+     "usd": 742.45,
+     "top": "2026-09-21 23:27",
+     "low": "2026-11-08 20:34",
+     "back_at_the_top": "2026-11-08 23:56"
+    },
+    "lowest_equity": 9591.14,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 59,
+     "Gold": 33
+    }
+   },
+   {
+    "start": "2026-09-01",
+    "risk_percent": 0.5,
+    "end": 10704.91,
+    "result_percent": 7.05,
+    "trades": 77,
+    "pf": 1.407,
+    "total_R": 17.28,
+    "biggest_drop": {
+     "percent": 7.18,
+     "usd": 727.05,
+     "top": "2026-09-21 23:27",
+     "low": "2026-11-08 20:34",
+     "back_at_the_top": "2026-11-08 23:56"
+    },
+    "lowest_equity": 9401.81,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 47,
+     "Gold": 30
+    }
+   },
+   {
+    "start": "2026-10-01",
+    "risk_percent": 0.5,
+    "end": 10845.44,
+    "result_percent": 8.45,
+    "trades": 58,
+    "pf": 1.796,
+    "total_R": 18.88,
+    "biggest_drop": {
+     "percent": 5.45,
+     "usd": 549.95,
+     "top": "2026-10-02 04:13",
+     "low": "2026-11-08 20:34",
+     "back_at_the_top": "2026-11-08 23:56"
+    },
+    "lowest_equity": 9540.8,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 33,
+     "Gold": 25
+    }
+   },
+   {
+    "start": "2026-11-01",
+    "risk_percent": 0.5,
+    "end": 11033.04,
+    "result_percent": 10.33,
+    "trades": 40,
+    "pf": 2.45,
+    "total_R": 23.27,
+    "biggest_drop": {
+     "percent": 3.93,
+     "usd": 397.66,
+     "top": "2026-11-03 11:02",
+     "low": "2026-11-08 20:34",
+     "back_at_the_top": "2026-11-08 23:54"
+    },
+    "lowest_equity": 9720.96,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 26,
+     "Gold": 14
+    }
+   },
+   {
+    "start": "2026-12-01",
+    "risk_percent": 0.5,
+    "end": 9898.67,
+    "result_percent": -1.01,
+    "trades": 10,
+    "pf": 0.464,
+    "total_R": -2.3,
+    "biggest_drop": {
+     "percent": 2.34,
+     "usd": 234.73,
+     "top": "2026-12-01 14:33",
+     "low": "2026-12-14 02:26",
+     "back_at_the_top": "2026-12-14 16:59"
+    },
+    "lowest_equity": 9787.53,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 5,
+     "Gold": 5
+    }
+   }
+  ],
+  "1": [
+   {
+    "start": "2026-01-01",
+    "risk_percent": 1.0,
+    "end": 16366.17,
+    "result_percent": 63.66,
+    "trades": 247,
+    "pf": 1.388,
+    "total_R": 60.04,
+    "biggest_drop": {
+     "percent": 25.26,
+     "usd": 3933.97,
+     "top": "2026-03-30 01:50",
+     "low": "2026-05-21 20:55",
+     "back_at_the_top": "2026-11-19 23:18"
+    },
+    "lowest_equity": 9878.01,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 147,
+     "Gold": 100
+    }
+   },
+   {
+    "start": "2026-02-01",
+    "risk_percent": 1.0,
+    "end": 11430.06,
+    "result_percent": 14.3,
+    "trades": 221,
+    "pf": 1.135,
+    "total_R": 20.06,
+    "biggest_drop": {
+     "percent": 25.09,
+     "usd": 2729.36,
+     "top": "2026-03-30 01:50",
+     "low": "2026-05-21 20:55",
+     "back_at_the_top": "2026-11-19 23:18"
+    },
+    "lowest_equity": 8149.81,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 131,
+     "Gold": 90
+    }
+   },
+   {
+    "start": "2026-03-01",
+    "risk_percent": 1.0,
+    "end": 11283.27,
+    "result_percent": 12.83,
+    "trades": 211,
+    "pf": 1.128,
+    "total_R": 17.77,
+    "biggest_drop": {
+     "percent": 24.83,
+     "usd": 2650.91,
+     "top": "2026-03-30 01:50",
+     "low": "2026-05-21 20:55",
+     "back_at_the_top": "2026-11-19 22:30"
+    },
+    "lowest_equity": 8023.83,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 124,
+     "Gold": 87
+    }
+   },
+   {
+    "start": "2026-04-01",
+    "risk_percent": 1.0,
+    "end": 11329.44,
+    "result_percent": 13.29,
+    "trades": 192,
+    "pf": 1.143,
+    "total_R": 17.95,
+    "biggest_drop": {
+     "percent": 20.86,
+     "usd": 2124.47,
+     "top": "2026-04-02 16:40",
+     "low": "2026-05-21 20:55",
+     "back_at_the_top": "2026-09-21 22:35"
+    },
+    "lowest_equity": 8058.45,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 110,
+     "Gold": 82
+    }
+   },
+   {
+    "start": "2026-05-01",
+    "risk_percent": 1.0,
+    "end": 12786.79,
+    "result_percent": 27.87,
+    "trades": 165,
+    "pf": 1.323,
+    "total_R": 30.56,
+    "biggest_drop": {
+     "percent": 14.69,
+     "usd": 1701.23,
+     "top": "2026-09-21 23:27",
+     "low": "2026-11-08 20:34",
+     "back_at_the_top": "2026-11-08 23:56"
+    },
+    "lowest_equity": 9108.34,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 96,
+     "Gold": 69
+    }
+   },
+   {
+    "start": "2026-06-01",
+    "risk_percent": 1.0,
+    "end": 12223.09,
+    "result_percent": 22.23,
+    "trades": 137,
+    "pf": 1.326,
+    "total_R": 25.47,
+    "biggest_drop": {
+     "percent": 14.81,
+     "usd": 1645.22,
+     "top": "2026-09-21 23:27",
+     "low": "2026-11-08 20:34",
+     "back_at_the_top": "2026-11-08 23:56"
+    },
+    "lowest_equity": 9404.88,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 83,
+     "Gold": 54
+    }
+   },
+   {
+    "start": "2026-07-01",
+    "risk_percent": 1.0,
+    "end": 11886.27,
+    "result_percent": 18.86,
+    "trades": 114,
+    "pf": 1.341,
+    "total_R": 21.45,
+    "biggest_drop": {
+     "percent": 14.54,
+     "usd": 1548.46,
+     "top": "2026-09-21 23:27",
+     "low": "2026-11-08 20:34",
+     "back_at_the_top": "2026-11-08 23:56"
+    },
+    "lowest_equity": 9103.39,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 69,
+     "Gold": 45
+    }
+   },
+   {
+    "start": "2026-08-01",
+    "risk_percent": 1.0,
+    "end": 11829.21,
+    "result_percent": 18.29,
+    "trades": 92,
+    "pf": 1.401,
+    "total_R": 20.55,
+    "biggest_drop": {
+     "percent": 14.59,
+     "usd": 1544.96,
+     "top": "2026-09-21 23:27",
+     "low": "2026-11-08 20:34",
+     "back_at_the_top": "2026-11-08 23:56"
+    },
+    "lowest_equity": 9045.73,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 59,
+     "Gold": 33
+    }
+   },
+   {
+    "start": "2026-09-01",
+    "risk_percent": 1.0,
+    "end": 11408.71,
+    "result_percent": 14.09,
+    "trades": 77,
+    "pf": 1.393,
+    "total_R": 17.28,
+    "biggest_drop": {
+     "percent": 14.44,
+     "usd": 1492.06,
+     "top": "2026-09-21 23:27",
+     "low": "2026-11-08 20:34",
+     "back_at_the_top": "2026-11-08 23:56"
+    },
+    "lowest_equity": 8839.55,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 47,
+     "Gold": 30
+    }
+   },
+   {
+    "start": "2026-10-01",
+    "risk_percent": 1.0,
+    "end": 11838.46,
+    "result_percent": 18.38,
+    "trades": 58,
+    "pf": 1.803,
+    "total_R": 18.88,
+    "biggest_drop": {
+     "percent": 11.07,
+     "usd": 1127.11,
+     "top": "2026-10-02 04:13",
+     "low": "2026-11-08 20:34",
+     "back_at_the_top": "2026-11-08 23:56"
+    },
+    "lowest_equity": 9054.88,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 33,
+     "Gold": 25
+    }
+   },
+   {
+    "start": "2026-11-01",
+    "risk_percent": 1.0,
+    "end": 12198.01,
+    "result_percent": 21.98,
+    "trades": 40,
+    "pf": 2.4,
+    "total_R": 23.27,
+    "biggest_drop": {
+     "percent": 7.79,
+     "usd": 797.46,
+     "top": "2026-11-03 11:02",
+     "low": "2026-11-08 20:34",
+     "back_at_the_top": "2026-11-08 23:55"
+    },
+    "lowest_equity": 9440.83,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 26,
+     "Gold": 14
+    }
+   },
+   {
+    "start": "2026-12-01",
+    "risk_percent": 1.0,
+    "end": 9793.12,
+    "result_percent": -2.07,
+    "trades": 10,
+    "pf": 0.453,
+    "total_R": -2.3,
+    "biggest_drop": {
+     "percent": 4.64,
+     "usd": 465.91,
+     "top": "2026-12-01 14:33",
+     "low": "2026-12-14 02:26",
+     "back_at_the_top": null
+    },
+    "lowest_equity": 9578.6,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 5,
+     "Gold": 5
+    }
+   }
+  ]
+ },
+ "one_market_only": {
+  "Bitcoin": {
+   "0.5": {
+    "start": "2026-01-01",
+    "risk_percent": 0.5,
+    "end": 12170.99,
+    "result_percent": 21.71,
+    "trades": 147,
+    "pf": 1.637,
+    "total_R": 44.85,
+    "biggest_drop": {
+     "percent": 7.67,
+     "usd": 855.26,
+     "top": "2026-07-01 04:13",
+     "low": "2026-09-21 00:12",
+     "back_at_the_top": "2026-11-08 23:56"
+    },
+    "lowest_equity": 9806.24,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 147
+    }
+   },
+   "1": {
+    "start": "2026-01-01",
+    "risk_percent": 1.0,
+    "end": 14576.54,
+    "result_percent": 45.77,
+    "trades": 147,
+    "pf": 1.601,
+    "total_R": 44.85,
+    "biggest_drop": {
+     "percent": 15.75,
+     "usd": 1955.4,
+     "top": "2026-07-01 04:13",
+     "low": "2026-09-21 00:12",
+     "back_at_the_top": "2026-11-08 23:56"
+    },
+    "lowest_equity": 9591.73,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 147
+    }
+   }
+  },
+  "Gold": {
+   "0.5": {
+    "start": "2026-01-01",
+    "risk_percent": 0.5,
+    "end": 10653.73,
+    "result_percent": 6.54,
+    "trades": 100,
+    "pf": 1.223,
+    "total_R": 15.19,
+    "biggest_drop": {
+     "percent": 11.35,
+     "usd": 1349.86,
+     "top": "2026-01-29 01:40",
+     "low": "2026-06-05 14:52",
+     "back_at_the_top": null
+    },
+    "lowest_equity": 9939.39,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Gold": 100
+    }
+   },
+   "1": {
+    "start": "2026-01-01",
+    "risk_percent": 1.0,
+    "end": 11076.05,
+    "result_percent": 10.76,
+    "trades": 100,
+    "pf": 1.168,
+    "total_R": 15.19,
+    "biggest_drop": {
+     "percent": 21.31,
+     "usd": 2951.21,
+     "top": "2026-01-29 01:40",
+     "low": "2026-06-05 14:52",
+     "back_at_the_top": null
+    },
+    "lowest_equity": 9878.01,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Gold": 100
+    }
+   }
+  }
+ },
+ "no_bitcoin_prices_on_weekends": {
+  "0.5": {
+   "2026-01-01": {
+    "start": "2026-01-01",
+    "risk_percent": 0.5,
+    "end": 10485.95,
+    "result_percent": 4.86,
+    "trades": 203,
+    "pf": 1.09,
+    "total_R": 11.46,
+    "biggest_drop": {
+     "percent": 17.54,
+     "usd": 2066.57,
+     "top": "2026-02-03 21:02",
+     "low": "2026-06-01 09:01",
+     "back_at_the_top": null
+    },
+    "lowest_equity": 9714.23,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 103,
+     "Gold": 100
+    }
+   },
+   "2026-02-01": {
+    "start": "2026-02-01",
+    "risk_percent": 0.5,
+    "end": 9430.6,
+    "result_percent": -5.69,
+    "trades": 182,
+    "pf": 0.867,
+    "total_R": -14.88,
+    "biggest_drop": {
+     "percent": 17.22,
+     "usd": 1793.3,
+     "top": "2026-02-03 21:02",
+     "low": "2026-06-01 09:01",
+     "back_at_the_top": null
+    },
+    "lowest_equity": 8618.3,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 92,
+     "Gold": 90
+    }
+   }
+  },
+  "1": {
+   "2026-01-01": {
+    "start": "2026-01-01",
+    "risk_percent": 1.0,
+    "end": 10698.88,
+    "result_percent": 6.99,
+    "trades": 203,
+    "pf": 1.06,
+    "total_R": 11.46,
+    "biggest_drop": {
+     "percent": 33.4,
+     "usd": 4590.99,
+     "top": "2026-02-03 21:02",
+     "low": "2026-06-01 09:01",
+     "back_at_the_top": null
+    },
+    "lowest_equity": 9153.71,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 103,
+     "Gold": 100
+    }
+   },
+   "2026-02-01": {
+    "start": "2026-02-01",
+    "risk_percent": 1.0,
+    "end": 8434.98,
+    "result_percent": -15.65,
+    "trades": 182,
+    "pf": 0.811,
+    "total_R": -14.88,
+    "biggest_drop": {
+     "percent": 32.81,
+     "usd": 3551.07,
+     "top": "2026-02-03 21:02",
+     "low": "2026-06-01 09:01",
+     "back_at_the_top": null
+    },
+    "lowest_equity": 7272.12,
+    "open_at_end": 0,
+    "skipped": 0,
+    "trades_by_market": {
+     "Bitcoin": 92,
+     "Gold": 90
+    }
+   }
+  }
+ },
+ "prices_and_costs_of_the_main_test": {
+  "0.5": {
+   "start": "2026-01-01",
+   "risk_percent": 0.5,
+   "end": 13259.66,
+   "result_percent": 32.6,
+   "trades": 247,
+   "pf": 1.47,
+   "total_R": 64.56,
+   "biggest_drop": {
+    "percent": 11.92,
+    "usd": 1516.42,
+    "top": "2026-03-30 01:50",
+    "low": "2026-05-21 20:55",
+    "back_at_the_top": "2026-11-08 23:56"
+   },
+   "lowest_equity": 9939.03,
+   "open_at_end": 0,
+   "skipped": 0,
+   "trades_by_market": {
+    "Bitcoin": 147,
+    "Gold": 100
+   }
+  },
+  "1": {
+   "start": "2026-01-01",
+   "risk_percent": 1.0,
+   "end": 17381.31,
+   "result_percent": 73.81,
+   "trades": 247,
+   "pf": 1.435,
+   "total_R": 64.56,
+   "biggest_drop": {
+    "percent": 23.04,
+    "usd": 3669.8,
+    "top": "2026-03-30 01:50",
+    "low": "2026-05-21 20:55",
+    "back_at_the_top": "2026-11-08 23:56"
+   },
+   "lowest_equity": 9877.94,
+   "open_at_end": 0,
+   "skipped": 0,
+   "trades_by_market": {
+    "Bitcoin": 147,
+    "Gold": 100
+   }
+  }
+ },
+ "gold_lot_of_100_ounces": {
+  "0.5": {
+   "start": "2026-01-01",
+   "risk_percent": 0.5,
+   "end": 12291.42,
+   "result_percent": 22.91,
+   "trades": 188,
+   "pf": 1.546,
+   "total_R": 48.32,
+   "biggest_drop": {
+    "percent": 8.0,
+    "usd": 872.96,
+    "top": "2026-03-30 01:50",
+    "low": "2026-04-28 03:12",
+    "back_at_the_top": "2026-06-02 18:31"
+   },
+   "lowest_equity": 9812.94,
+   "open_at_end": 0,
+   "skipped": 80,
+   "trades_by_market": {
+    "Bitcoin": 147,
+    "Gold": 41
+   }
+  }
+ },
+ "other_deposits": {
+  "1000": {
+   "start": "2026-01-01",
+   "risk_percent": 0.5,
+   "end": 1194.69,
+   "result_percent": 19.47,
+   "trades": 126,
+   "pf": 1.583,
+   "total_R": 45.47,
+   "biggest_drop": {
+    "percent": 6.93,
+    "usd": 83.02,
+    "top": "2026-04-02 07:43",
+    "low": "2026-06-05 14:52",
+    "back_at_the_top": "2026-11-08 23:56"
+   },
+   "lowest_equity": 994.1,
+   "open_at_end": 0,
+   "skipped": 175,
+   "trades_by_market": {
+    "Bitcoin": 26,
+    "Gold": 100
+   }
+  },
+  "2000": {
+   "start": "2026-01-01",
+   "risk_percent": 0.5,
+   "end": 2349.7,
+   "result_percent": 17.49,
+   "trades": 203,
+   "pf": 1.332,
+   "total_R": 46.1,
+   "biggest_drop": {
+    "percent": 10.54,
+    "usd": 257.94,
+    "top": "2026-03-30 01:50",
+    "low": "2026-06-01 02:04",
+    "back_at_the_top": null
+   },
+   "lowest_equity": 1988.14,
+   "open_at_end": 0,
+   "skipped": 77,
+   "trades_by_market": {
+    "Bitcoin": 103,
+    "Gold": 100
+   }
+  },
+  "5000": {
+   "start": "2026-01-01",
+   "risk_percent": 0.5,
+   "end": 6549.88,
+   "result_percent": 31.0,
+   "trades": 247,
+   "pf": 1.487,
+   "total_R": 60.04,
+   "biggest_drop": {
+    "percent": 12.33,
+    "usd": 771.53,
+    "top": "2026-03-30 01:50",
+    "low": "2026-05-21 20:55",
+    "back_at_the_top": "2026-11-08 23:56"
+   },
+   "lowest_equity": 4970.2,
+   "open_at_end": 0,
+   "skipped": 0,
+   "trades_by_market": {
+    "Bitcoin": 147,
+    "Gold": 100
+   }
+  },
+  "10000": {
+   "start": "2026-01-01",
+   "risk_percent": 0.5,
+   "end": 13008.88,
+   "result_percent": 30.09,
+   "trades": 247,
+   "pf": 1.441,
+   "total_R": 60.04,
+   "biggest_drop": {
+    "percent": 13.18,
+    "usd": 1660.44,
+    "top": "2026-03-30 01:50",
+    "low": "2026-05-21 20:55",
+    "back_at_the_top": "2026-11-17 17:53"
+   },
+   "lowest_equity": 9939.39,
+   "open_at_end": 0,
+   "skipped": 0,
+   "trades_by_market": {
+    "Bitcoin": 147,
+    "Gold": 100
+   }
+  }
+ },
+ "bitcoin_leverage_from_which_no_trade_is_cut": {
+  "0.5": "1:5",
+  "1": "1:10"
+ },
+ "picked_before_each_year": {
+  "0.5": {
+   "years": {
+    "2020": {
+     "trades": 450,
+     "result_percent": 68.9,
+     "biggest_drop_closed_percent": 10.3,
+     "top": "2020-06-26",
+     "low": "2020-07-20"
+    },
+    "2021": {
+     "trades": 317,
+     "result_percent": -6.6,
+     "biggest_drop_closed_percent": 21.3,
+     "top": "2021-06-21",
+     "low": "2021-12-31"
+    },
+    "2022": {
+     "trades": 273,
+     "result_percent": 9.8,
+     "biggest_drop_closed_percent": 10.7,
+     "top": "2022-03-07",
+     "low": "2022-06-30"
+    },
+    "2023": {
+     "trades": 308,
+     "result_percent": 4.7,
+     "biggest_drop_closed_percent": 13.9,
+     "top": "2023-03-22",
+     "low": "2023-09-27"
+    },
+    "2024": {
+     "trades": 291,
+     "result_percent": 2.2,
+     "biggest_drop_closed_percent": 19.8,
+     "top": "2024-05-21",
+     "low": "2024-09-09"
+    },
+    "2025": {
+     "trades": 300,
+     "result_percent": 22.9,
+     "biggest_drop_closed_percent": 19.3,
+     "top": "2025-04-26",
+     "low": "2025-09-22"
+    },
+    "2026": {
+     "trades": 247,
+     "result_percent": 34.6,
+     "biggest_drop_closed_percent": 9.9,
+     "top": "2026-03-30",
+     "low": "2026-05-12"
+    }
+   },
+   "all_2020_to_2025": {
+    "trades": 1939,
+    "result_percent": 127.6,
+    "biggest_drop_closed_percent": 26.9,
+    "top": "2021-06-21",
+    "low": "2022-02-17"
+   },
+   "all_2021_to_2025": {
+    "trades": 1489,
+    "result_percent": 34.8,
+    "biggest_drop_closed_percent": 26.9,
+    "top": "2021-06-21",
+    "low": "2022-02-17"
+   }
+  },
+  "1": {
+   "years": {
+    "2020": {
+     "trades": 450,
+     "result_percent": 167.9,
+     "biggest_drop_closed_percent": 19.7,
+     "top": "2020-06-26",
+     "low": "2020-07-20"
+    },
+    "2021": {
+     "trades": 317,
+     "result_percent": -15.0,
+     "biggest_drop_closed_percent": 38.9,
+     "top": "2021-06-21",
+     "low": "2021-12-31"
+    },
+    "2022": {
+     "trades": 273,
+     "result_percent": 17.2,
+     "biggest_drop_closed_percent": 20.6,
+     "top": "2022-03-07",
+     "low": "2022-06-30"
+    },
+    "2023": {
+     "trades": 308,
+     "result_percent": 6.0,
+     "biggest_drop_closed_percent": 26.5,
+     "top": "2023-03-22",
+     "low": "2023-09-27"
+    },
+    "2024": {
+     "trades": 291,
+     "result_percent": 0.8,
+     "biggest_drop_closed_percent": 36.2,
+     "top": "2024-05-21",
+     "low": "2024-09-09"
+    },
+    "2025": {
+     "trades": 300,
+     "result_percent": 45.7,
+     "biggest_drop_closed_percent": 35.2,
+     "top": "2025-04-26",
+     "low": "2025-09-22"
+    },
+    "2026": {
+     "trades": 247,
+     "result_percent": 72.8,
+     "biggest_drop_closed_percent": 19.1,
+     "top": "2026-03-30",
+     "low": "2026-05-12"
+    }
+   },
+   "all_2020_to_2025": {
+    "trades": 1939,
+    "result_percent": 315.8,
+    "biggest_drop_closed_percent": 47.7,
+    "top": "2021-06-21",
+    "low": "2022-06-30"
+   },
+   "all_2021_to_2025": {
+    "trades": 1489,
+    "result_percent": 55.2,
+    "biggest_drop_closed_percent": 47.7,
+    "top": "2021-06-21",
+    "low": "2022-06-30"
+   }
+  }
+ }
+}

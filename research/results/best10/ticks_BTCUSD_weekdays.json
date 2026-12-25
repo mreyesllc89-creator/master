@@ -1,0 +1,145 @@
+{
+ "first": "2026-01-01 00:00:00",
+ "last": "2026-12-16 01:59:00",
+ "costs": "20 USD spread, 20% a year overnight",
+ "five": {
+  "trades": 103,
+  "average": -0.0362,
+  "sum": -3.73,
+  "pf": 0.937,
+  "won": 43.7,
+  "interval": [
+   -0.5122,
+   0.4197
+  ],
+  "drop": 22.2,
+  "months": {
+   "2026-01": -6.4,
+   "2026-02": 0.2,
+   "2026-03": -9.2,
+   "2026-04": -3.6,
+   "2026-05": -3.2,
+   "2026-06": 9.7,
+   "2026-07": -1.0,
+   "2026-08": 4.1,
+   "2026-09": -6.4,
+   "2026-10": -3.1,
+   "2026-11": 17.1,
+   "2026-12": -2.1
+  },
+  "against_the_list": {
+   "listed": 147,
+   "found": 52,
+   "only_in_the_list": {
+    "trades": 95,
+    "sum": 50.4
+   },
+   "only_here": {
+    "trades": 51,
+    "sum": -0.3
+   }
+  }
+ },
+ "picks": [
+  {
+   "no": 1,
+   "ticks": {
+    "trades": 16,
+    "average": 0.0379,
+    "sum": 0.61,
+    "pf": 1.073,
+    "won": 50.0
+   },
+   "minutes": {
+    "trades": 16,
+    "average": 0.0557,
+    "sum": 0.89,
+    "pf": 1.108,
+    "won": 50.0
+   },
+   "same_entry": 16,
+   "mean_gap": -0.0178,
+   "widest_gap": 0.14
+  },
+  {
+   "no": 2,
+   "ticks": {
+    "trades": 13,
+    "average": -0.3429,
+    "sum": -4.46,
+    "pf": 0.464,
+    "won": 38.5
+   },
+   "minutes": {
+    "trades": 13,
+    "average": -0.3288,
+    "sum": -4.27,
+    "pf": 0.478,
+    "won": 38.5
+   },
+   "same_entry": 13,
+   "mean_gap": -0.0142,
+   "widest_gap": 0.057
+  },
+  {
+   "no": 3,
+   "ticks": {
+    "trades": 27,
+    "average": 0.0203,
+    "sum": 0.55,
+    "pf": 1.04,
+    "won": 44.4
+   },
+   "minutes": {
+    "trades": 27,
+    "average": 0.0506,
+    "sum": 1.37,
+    "pf": 1.101,
+    "won": 44.4
+   },
+   "same_entry": 27,
+   "mean_gap": -0.0304,
+   "widest_gap": 0.391
+  },
+  {
+   "no": 4,
+   "ticks": {
+    "trades": 32,
+    "average": 0.0459,
+    "sum": 1.47,
+    "pf": 1.073,
+    "won": 40.6
+   },
+   "minutes": {
+    "trades": 32,
+    "average": 0.0564,
+    "sum": 1.81,
+    "pf": 1.091,
+    "won": 40.6
+   },
+   "same_entry": 32,
+   "mean_gap": -0.0106,
+   "widest_gap": 0.042
+  },
+  {
+   "no": 5,
+   "ticks": {
+    "trades": 15,
+    "average": -0.1264,
+    "sum": -1.9,
+    "pf": 0.773,
+    "won": 46.7
+   },
+   "minutes": {
+    "trades": 15,
+    "average": -0.1137,
+    "sum": -1.71,
+    "pf": 0.792,
+    "won": 46.7
+   },
+   "same_entry": 15,
+   "mean_gap": -0.0127,
+   "widest_gap": 0.057
+  }
+ ]
+}

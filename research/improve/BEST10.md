@@ -180,6 +180,44 @@ and 9 only on the ticks (-4.7R). Another broker's prices will change some trades
 
 In the years they were picked on there were also moments with all ten open at once.
 
+### On a $10,000 account
+
+A calculation on past prices, not a run in MetaTrader. All ten on one hedging account from 1 January, with the prices and costs of "Finer prices" above (Bitcoin second by second at a 20 USD spread, gold on ticks at VT Markets' costs):
+247 trades, +60.0R. Lots as the EA sizes them, open trades valued every minute, results compounded.
+
+![The account in 2026](../results/best10/account/account_2026.png)
+
+| | 0.5% risk per trade (as in the preset files) | 1% risk per trade |
+|---|---|---|
+| $10,000 become | **$13,009** (+30.1%) | **$16,366** (+63.7%) |
+| Largest drop on the way | 13.2%, 30 March to 21 May, made good on 17 November | 25.3%, same dates, made good on 19 November |
+| Worst day | -2.4% | -4.8% |
+| From Bitcoin, from gold | +$2,369, +$640 | +$5,234, +$1,132 |
+
+Month by month at 0.5% risk, open trades included. (The month table further up counts a trade in the month it was opened, so May is positive there: three Bitcoin sells of 30 and 31 May brought their $563 in June.)
+
+| | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Result in USD | +2,035 | +134 | -2 | -713 | -415 | +887 | -136 | +337 | -84 | -277 | +1,391 | -146 |
+| Account at the end | 12,035 | 12,168 | 12,166 | 11,453 | 11,038 | 11,925 | 11,788 | 12,126 | 12,041 | 11,764 | 13,155 | 13,009 |
+
+All at 0.5% risk unless 1% is named:
+
+- **January and November made +$3,426, the other ten months together -$417.** From the end of January to the end of October the account went from $12,035 to $11,764.
+- **Most years were much weaker than 2026.** Ten presets picked by the same rule at the start of each year would have made +69% in 2020, -7% in 2021, +10% in 2022, +5% in 2023, +2% in 2024
+  and +23% in 2025 (one-minute prices, closed trades; the ten in 2026, counted the same way: +35%).
+- **Expect deeper drops too.** Counted in closed trades the account fell 11% in 2026 (21% at 1% risk). With the presets picked before each year it fell 27% from June 2021 to February 2022
+  (48% to June 2022 at 1% risk), and about 20% in 2024 and in 2025.
+- **The start date decides a lot.** Started on 1 February the same account makes +6.5% by 16 December, on 1 March +5.5%, on 1 April +5.9%, on 1 November +10.3%, on 1 December -1.0%. The largest drop from 1 February on is 13.5%.
+- **With a broker that quotes no Bitcoin on weekends** $10,486 are left (+4.9%), all of it from January: started on 1 February the account loses 5.7% (15.7% at 1% risk). The largest drop is
+  17.5% (33.4% at 1% risk) and was not made good by 16 December.
+- On the prices and costs of the main test it ends at $13,260 (+32.6%, largest drop 11.9%).
+- **Small accounts.** With $10,000 and with $5,000 no trade is too small for the smallest lot. With $2,000 only 103 Bitcoin trades are made instead of 147, with $1,000 only 26; gold keeps its 100. Where a gold lot is 100 ounces, 41 gold trades
+  are made instead of 100, even with $10,000.
+- **Margin.** Up to 4.2 times the account was in the market at once (8.6 times at 1% risk). The margin is enough at a leverage of 1:100, and for Bitcoin down to 1:5 (1:10 at 1% risk).
+- **Assumed, because VT's own Bitcoin figures are not known:** the 20 USD spread, no commission, 1 BTC per lot. Assumed for both markets: a smallest lot of 0.01 and the overnight charges (20% a year on Bitcoin, 6% on gold), which cost
+  $428. One gold lot is 1 ounce, as on XAUUSD-ECNc. Compare all this with *Specification* in MT5. Slippage is left out.
+
 ## 6. What it means
 
 - The ten are worth a run in the Strategy Tester and on a demo account. They are not a proven edge, and nothing here is a reason to trade them live.
@@ -193,7 +231,8 @@ In the years they were picked on there were also moments with all ten open at on
 | What | Where |
 |---|---|
 | The ten presets, their table, a guide and a zip of it all | `../../presets/best10_h1/` |
-| Scripts | `best10.py` (the 1,600 settings, ways to pick, the pick, 2026, what stands behind it, Bitcoin's second source), `best10_ticks.py` (finer prices, gold's second source), `make_best10.py` (presets and zip), `best10_chart.py` (the picture) |
+| Scripts | `best10.py` (the 1,600 settings, ways to pick, the pick, 2026, what stands behind it, Bitcoin's second source), `best10_ticks.py` (finer prices, gold's second source), `make_best10.py` (presets and zip), `best10_chart.py` (the first picture), `account_best10.py` (the account) |
 | Every input of the ten, fixed before 2026 was opened | `../results/best10/picks.json` (commit `5e3b2cf`) |
 | Results of 2026 | `../results/best10/check_*.json`, `facts_2026.json`, `ticks_*.json`, `second_*.json` |
-| Every trade of 2026 | `../results/best10/trades_2026_*.csv` (one minute), `ticks_2026_*.csv` (finer prices) |
+| Every trade of 2026 | `../results/best10/trades_2026_*.csv` (one minute), `ticks_2026_*.csv` (finer prices; `_weekdays`: Bitcoin without weekend prices) |
+| The account simulation | `../results/best10/account/`: `results.json`, every trade with its lots (`positions_*.csv`), the picture |
