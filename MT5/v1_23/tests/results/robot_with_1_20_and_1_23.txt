@@ -24,9 +24,60 @@ from 2026.10.05 00:00:00 to 2026.10.26 13:44:40 (one run was stopped early)
    FGF_123: 524 lines, 5 trades, 6 times stopped by the filter
    0 lines different
 
+=== which copy does a program get that loads the indicator by its plain file name? (tools/WhichCopy.mq5, tools/which.sh)
+only in the subfolder Indicators\FGF: not found, error 4802
+1.23 directly in Indicators: loaded: FlashGold Direction Filter v1.23 [77475620073120640600]
+1.23 directly in Indicators and 1.20 beside the program: loaded: FlashGold Direction Filter v1.2 [MT5 20085039.8414]
+1.20 beside the program only: loaded: FlashGold Direction Filter v1.2 [MT5 20098022.5549]
+1.20 directly in Indicators and 1.23 beside the program: loaded: FlashGold Direction Filter v1.23 [20875820111031666600]
+
+=== parent timeframe set by the robot (FGF_PassInputs switched on), chart M3, filter timeframe H1 (tools/ParentTf.mq5). Version 1.20 / 1.23
+[run b FGF\ParentTf] 192s
+ready: yes after 1 prices, now 2026.12.14 01:00
+parent PERIOD_H1, finished candles: 100001 candles M3, 'sell allowed' different on 0 (0.0 %), level different on 0 (0.0 %) 
+parent PERIOD_H2, finished candles: 100001 candles M3, 'sell allowed' different on 0 (0.0 %), level different on 0 (0.0 %) 
+parent PERIOD_H4, finished candles: 100001 candles M3, 'sell allowed' different on 0 (0.0 %), level different on 0 (0.0 %) 
+parent PERIOD_D1, finished candles: 100001 candles M3, 'sell allowed' different on 0 (0.0 %), level different on 0 (0.0 %) 
+parent PERIOD_H1, price by price up to 2026.12.24 01:59: 2404 prices, 'sell allowed' different at 0, level different at 0; hours with a different level: 0 of 184, with a different 'sell allowed': 0
+parent PERIOD_H2, price by price up to 2026.12.24 01:59: 2404 prices, 'sell allowed' different at 65, level different at 156; hours with a different level: 14 of 184, with a different 'sell allowed': 9
+parent PERIOD_H4, price by price up to 2026.12.24 01:59: 2404 prices, 'sell allowed' different at 256, level different at 377; hours with a different level: 29 of 184, with a different 'sell allowed': 29
+parent PERIOD_D1, price by price up to 2026.12.24 01:59: 2404 prices, 'sell allowed' different at 408, level different at 1336; hours with a different level: 102 of 184, with a different 'sell allowed': 56
+      2026.12.14 10:20:00 parent PERIOD_D1: sell allowed 0 / 1, level 3682.35 / 3697.08
+      2026.12.14 10:25:00 parent PERIOD_D1: sell allowed 0 / 1, level 3682.35 / 3697.08
+      2026.12.14 10:30:00 parent PERIOD_D1: sell allowed 0 / 1, level 3682.35 / 3697.08
+      2026.12.14 10:35:00 parent PERIOD_D1: sell allowed 0 / 1, level 3682.35 / 3697.08
+      2026.12.14 10:40:00 parent PERIOD_D1: sell allowed 0 / 1, level 3682.35 / 3697.08
+      2026.12.14 10:45:00 parent PERIOD_D1: sell allowed 0 / 1, level 3682.35 / 3697.08
+
 === three charts show 1.23 while a program loads it invisibly again and again, as a robot does: do all charts still answer? (tools/RobotUse.mq5)
 [run b FGF\RobotUse] 159s
 the indicator 1.23 (test name FGF_123): 3 charts show it, 750 prices on each of 3 symbols in 150 s; loaded invisibly 15 times, first answer after 0.24 s on average, longest 0.93 s; read 731 times, not ready 19 times, longest wait 108.3 ms
    chart 1 XAUUSD_V4 PERIOD_M15: 1323 objects, error 0, answered after 0.4 ms
    chart 2 XAUUSD_V4 PERIOD_H1: 1323 objects, error 0, answered after 0.2 ms
    chart 3 XAUUSD_V2 PERIOD_M5: 1323 objects, error 0, answered after 0.2 ms
+
+=== three charts show 1.23 while a program uses 1.20 or 1.23 invisibly, loaded once: do all charts still answer? (tools/RobotUse.mq5)
+[run a FGF\RobotUse] 130s
+FGF\FGF_120: 3 charts show it, 600 prices on each of 3 symbols in 120 s; loaded invisibly 1 times, first answer after 1.29 s on average, longest 1.29 s; read 594 times, not ready 6 times, longest wait 223.7 ms
+   asked every 10 s whether the charts still answer: 11 times
+   chart 1 XAUUSD_W4 PERIOD_M15: 1323 objects, error 0, answered after 0.3 ms
+   chart 2 XAUUSD_W4 PERIOD_H1: 1323 objects, error 0, answered after 0.2 ms
+   chart 3 XAUUSD_W2 PERIOD_M5: 1323 objects, error 0, answered after 0.1 ms
+[run b FGF\RobotUse] 131s
+FGF\FGF_120: 3 charts show it, 600 prices on each of 3 symbols in 120 s; loaded invisibly 1 times, first answer after 1.18 s on average, longest 1.18 s; read 594 times, not ready 6 times, longest wait 233.2 ms
+   asked every 10 s whether the charts still answer: 11 times
+   chart 1 XAUUSD_W4 PERIOD_M15: 1323 objects, error 0, answered after 0.2 ms
+   chart 2 XAUUSD_W4 PERIOD_H1: 1323 objects, error 0, answered after 0.1 ms
+   chart 3 XAUUSD_W2 PERIOD_M5: 1323 objects, error 0, answered after 0.1 ms
+[run a FGF\RobotUse] 131s
+FGF\FGF_123: 3 charts show it, 600 prices on each of 3 symbols in 120 s; loaded invisibly 1 times, first answer after 0.72 s on average, longest 0.72 s; read 596 times, not ready 4 times, longest wait 32.6 ms
+   asked every 10 s whether the charts still answer: 11 times
+   chart 1 XAUUSD_W4 PERIOD_M15: 1323 objects, error 0, answered after 1.0 ms
+   chart 2 XAUUSD_W4 PERIOD_H1: 1323 objects, error 0, answered after 0.3 ms
+   chart 3 XAUUSD_W2 PERIOD_M5: 1323 objects, error 0, answered after 0.2 ms
+[run b FGF\RobotUse] 129s
+FGF\FGF_123: 3 charts show it, 600 prices on each of 3 symbols in 120 s; loaded invisibly 1 times, first answer after 0.53 s on average, longest 0.53 s; read 597 times, not ready 3 times, longest wait 571.4 ms
+   asked every 10 s whether the charts still answer: 11 times
+   chart 1 XAUUSD_W4 PERIOD_M15: 1323 objects, error 0, answered after 0.3 ms
+   chart 2 XAUUSD_W4 PERIOD_H1: 1323 objects, error 0, answered after 0.5 ms
+   chart 3 XAUUSD_W2 PERIOD_M5: 1323 objects, error 0, answered after 0.4 ms

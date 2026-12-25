@@ -1,5 +1,6 @@
 1.22 and 1.23 on two charts of the same symbol: every value of the 9 buffers after loading and after new prices (tools/Compare2.mq5).
 Sum: 2,604,402 values, 0 different.
+At the end: the delivered .ex5 itself against 1.22, 2,671,956 values of 2026 and 20,000 prices one by one, 0 different.
 
 === MetaTrader copy A
 [run a FGF\Compare2] 102s
@@ -36,3 +37,16 @@ Sum: 2,604,402 values, 0 different.
    after loading: values read ok 1, 51579 compared, 0 different; objects 896 and 897; saved 1
  | 1.22: window 1246 x 561, box from y=412 to 555, 6 pixels above the lower edge | 1.23: window 1246 x 542, box from y=393 to 536, 6 pixels above the lower edge
    after prices until 2026.12.21 01:44:40 (4107 ms, 0 late): values read ok 1, 51579 compared, 0 different; objects 896 and 897; saved 1
+
+=== the delivered .ex5 itself (REL) against 1.22 (FGF), both as a robot reads them: whole history, then price by price (tools/Compare120.mq5)
+[run a FGF\Compare120] 59s
+ready: yes after 0.8 s and 2 prices
+PERIOD_M1, whole history: 100001 candles, 0 different values 
+PERIOD_M3, whole history: 100001 candles, 0 different values 
+PERIOD_M5, whole history: 67347 candles, 0 different values 
+PERIOD_M15, whole history: 22450 candles, 0 different values 
+PERIOD_H1, whole history: 5616 candles, 0 different values 
+PERIOD_H4, whole history: 1469 candles, 0 different values 
+whole history: 2671956 values, 0 different
+price by price from 2026.12.14 01:00 to 2026.12.17 15:20: 20000 prices, 20000 looks at 6 timeframes (newest 3 candles, 9 buffers: 3240000 values); not the same within 1.5 s: 0; needed more than 0.25 s: 0; sell allowed on M1 at 6854 of them, changed 353 times
+time spent waiting for A (FGF\FlashGold_Direction_Filter_v1_2): 25.3 s, longest 0.051 s; for B (REL\FlashGold_Direction_Filter_v1_2): 2.8 s, longest 0.104 s

@@ -1,0 +1,303 @@
+Lost connection: on one symbol the prices around a full hour are missing, on another every price arrives. Then MetaTrader gets the missing minutes, as after
+a lost connection, and the prices go on. When does the indicator show the same on both symbols again? (tools/Gap.mq5 and tools/PrevProbe.mq5)
+Looked at with every price after the filling: all 9 values of the newest 60 candles on M1, M5, M15, H1 and H4 (with 1.20: M3 and M5). Real gold prices of 14 to
+24 December 2026 (open, high, low and close of every minute), sent as fast as MetaTrader takes them. Test symbols in an offline MetaTrader under Linux, not a broker's server.
+
+on the two symbols                                   | version | minutes missing | interruptions | other answer meanwhile | right with the first price | a few prices later | never
+two charts with 1.23; loaded as well: 1.23           | 1.23    |              12 |           170 |                     53 |                        170 |                  0 |     0
+two charts with 1.23; loaded as well: 1.23           | 1.23    |             105 |            88 |                     25 |                         88 |                  0 |     0
+two charts with 1.23; loaded as well: 1.23           | 1.23    |             185 |            48 |                     27 |                         48 |                  0 |     0
+no chart; loaded: 1.23                               | 1.23    |              12 |            60 |                     19 |                         60 |                  0 |     0
+no chart; loaded: 1.23 and 1.22                      | 1.23    |               2 |           150 |                     40 |                        150 |                  0 |     0
+no chart; loaded: 1.23 and 1.22                      | 1.22    |               2 |           150 |                     40 |                        150 |                  0 |     0
+no chart; loaded: 1.23 and 1.20                      | 1.23    |              12 |           103 |                     33 |                        103 |                  0 |     0
+no chart; loaded: 1.23 and 1.20                      | 1.20    |              12 |           103 |                     33 |                        103 |                  0 |     0
+two charts with 1.23; loaded as well: 1.23 and 1.22  | 1.23    |              12 |            75 |                     22 |                         73 |                  2 |     0
+two charts with 1.23; loaded as well: 1.23 and 1.22  | 1.22    |              12 |            75 |                     22 |                         73 |                  2 |     0
+two charts with 1.23; loaded as well: 1.23 and 1.22  | 1.23    |              12 |           102 |                     33 |                        101 |                  1 |     0
+two charts with 1.23; loaded as well: 1.23 and 1.22  | 1.22    |              12 |           102 |                     33 |                        101 |                  1 |     0
+two charts with 1.23; loaded as well: 1.23 and 1.22  | 1.23    |              12 |            98 |                     31 |                         95 |                  3 |     0
+two charts with 1.23; loaded as well: 1.23 and 1.22  | 1.22    |              12 |            98 |                     31 |                         94 |                  4 |     0
+
+1.23, all runs but the last three: 619 of 619 right with the first price. In the last three, where charts and copies of 1.22 came together: 269 of 275, the other 6 after 2 to 21 prices.
+1.22: 418 of 425, the other 7 after 2 to 21 prices. 1.20: 103 of 103.
+Why later: where the details were recorded, MetaTrader itself had not yet put the newest price into the candles or was not finished with calculating.
+MetaTrader asked for a full calculation directly after the filling on 4161 of 4161 charts and timeframes. At that moment the last closed hour never still had its old price (0 times).
+
+Two more runs with charts and copies of 1.22 together hung and were stopped after 520 seconds. A chart had evidently stopped answering: each question to such a chart waits about 3.16 seconds,
+and 1.22 asks with every price (see chart_that_stops_answering.txt). MetaTrader wrote "indicator is too slow, 3156 ms. rewrite the indicator, please" into the Experts log, 34 times about 1.22, 17 times about 1.23.
+In the runs without copies of 1.22 this did not happen.
+
+=== the drawings on the two charts, saved after every 10 interruptions (tools/gap_drawings.py)
+1.23 on both charts, missing from minute 5 to minute 50 of the next hour
+   after 10 interruptions: 1321 drawings without a gap, 1321 with one, 0 different
+   after 20 interruptions: 1321 drawings without a gap, 1321 with one, 0 different
+   after 30 interruptions: 1321 drawings without a gap, 1321 with one, 0 different
+   after 40 interruptions: 1321 drawings without a gap, 1321 with one, 0 different
+   after 50 interruptions: 1321 drawings without a gap, 1321 with one, 0 different
+   after 60 interruptions: 1321 drawings without a gap, 1321 with one, 0 different
+   together 7926 drawings on 6 pairs of charts, 0 different
+1.23 on both charts, missing from minute 20 to minute 145 of the next hour
+   after 10 interruptions: 1321 drawings without a gap, 1321 with one, 0 different
+   after 20 interruptions: 1321 drawings without a gap, 1321 with one, 0 different
+   after 30 interruptions: 1321 drawings without a gap, 1321 with one, 0 different
+   after 40 interruptions: 1321 drawings without a gap, 1321 with one, 0 different
+   together 5284 drawings on 4 pairs of charts, 0 different
+1.23 on both charts, 1.22 loaded invisibly as well, missing from minute 50 to minute 2 of the next hour
+   after 10 interruptions: 1321 drawings without a gap, 1321 with one, 0 different
+   after 20 interruptions: 1321 drawings without a gap, 1321 with one, 0 different
+   after 30 interruptions: 1321 drawings without a gap, 1321 with one, 0 different
+   after 40 interruptions: 1321 drawings without a gap, 1321 with one, 0 different
+   after 50 interruptions: 1321 drawings without a gap, 1321 with one, 0 different
+   after 60 interruptions: 1321 drawings without a gap, 1321 with one, 0 different
+   together 7926 drawings on 6 pairs of charts, 0 different
+
+=== two charts with 1.23; loaded as well: 1.23; missing from minute 50 to minute 2 of the next hour
+[run a FGF\Gap] 213s
+loading by the plain name, as the robot does (this copy has the file only in Indicators\FGF): not found, error 4802
+ready: yes after 0.4 s; the test starts at 2026.12.14 01:00
+hour 2026.12.14 02:00: prices 1, 440, 460, 480, 488; step 20; 0.0 s
+170 lost connections from minute 50 to minute 2 of the next hour, in 200 s
+   PERIOD_M1: MetaTrader asked for a full calculation 170 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_M5: MetaTrader asked for a full calculation 170 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_M15: MetaTrader asked for a full calculation 170 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_H1: MetaTrader asked for a full calculation 170 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_H4: MetaTrader asked for a full calculation 170 times directly after the filling, 0 times with a later price, 0 times not at all
+   at these full calculations the last closed hour had its final price already 342 times, still the old one 0 times, was not available 508 times
+   version 1.23: other answer than without a gap before the filling 53 times; after the filling the same again with the first price 170 times, later 0, not within 40 prices 0
+
+170 hours in which the prices from minute 55 on and the first price of the next hour arrived at once (fewer calculations than prices in 0 of them, 21.0 calculations on average)
+prices not worked through within 20 s: 0 times
+   version 1.23: other values than with every price in 0 of them
+
+=== two charts with 1.23; loaded as well: 1.23; missing from minute 5 to minute 50 of the next hour
+[run a FGF\Gap] 151s
+loading by the plain name, as the robot does (this copy has the file only in Indicators\FGF): not found, error 4802
+history of the three symbols at the start: the same (newest 1000 candles on each timeframe)
+ready: yes after 0.4 s; the test starts at 2026.12.14 01:00
+hour 2026.12.14 02:00: prices 1, 260, 460, 480, 680; step 20; 0.0 s
+88 lost connections from minute 5 to minute 50 of the next hour, in 137 s
+   PERIOD_M1: MetaTrader asked for a full calculation 88 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_M5: MetaTrader asked for a full calculation 88 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_M15: MetaTrader asked for a full calculation 88 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_H1: MetaTrader asked for a full calculation 88 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_H4: MetaTrader asked for a full calculation 88 times directly after the filling, 0 times with a later price, 0 times not at all
+   at these full calculations the last closed hour had its final price already 179 times, still the old one 0 times, was not available 261 times
+   version 1.23: other answer than without a gap before the filling 25 times; after the filling the same again with the first price 88 times, later 0, not within 40 prices 0
+
+88 hours in which the prices from minute 55 on and the first price of the next hour arrived at once (fewer calculations than prices in 0 of them, 21.0 calculations on average)
+prices not worked through within 20 s: 0 times
+   version 1.23: other values than with every price in 0 of them
+
+=== two charts with 1.23; loaded as well: 1.23; missing from minute 20 to minute 145 of the next hour
+[run b FGF\Gap] 106s
+loading by the plain name, as the robot does (this copy has the file only in Indicators\FGF): not found, error 4802
+history of the three symbols at the start: the same (newest 1000 candles on each timeframe)
+ready: yes after 0.4 s; the test starts at 2026.12.14 01:00
+hour 2026.12.14 02:00: prices 1, 320, 460, 480, 1060; step 20; 0.0 s
+48 lost connections from minute 20 to minute 145 of the next hour, in 91 s
+   PERIOD_M1: MetaTrader asked for a full calculation 48 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_M5: MetaTrader asked for a full calculation 48 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_M15: MetaTrader asked for a full calculation 48 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_H1: MetaTrader asked for a full calculation 48 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_H4: MetaTrader asked for a full calculation 48 times directly after the filling, 0 times with a later price, 0 times not at all
+   at these full calculations the last closed hour had its final price already 99 times, still the old one 0 times, was not available 141 times
+   version 1.23: other answer than without a gap before the filling 27 times; after the filling the same again with the first price 48 times, later 0, not within 40 prices 0
+
+48 hours in which the prices from minute 55 on and the first price of the next hour arrived at once (fewer calculations than prices in 0 of them, 21.0 calculations on average)
+prices not worked through within 20 s: 0 times
+   version 1.23: other values than with every price in 0 of them
+
+=== no chart; loaded: 1.23; missing from minute 50 to minute 2 of the next hour
+[run a FGF\Gap] 70s
+loading by the plain name, as the robot does (this copy has the file only in Indicators\FGF): not found, error 4802
+ready: yes after 0.4 s; the test starts at 2026.12.14 01:00
+hour 2026.12.14 02:00: prices 1, 440, 460, 480, 488; step 20; 0.0 s
+60 lost connections from minute 50 to minute 2 of the next hour, in 59 s
+   PERIOD_M1: MetaTrader asked for a full calculation 60 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_M5: MetaTrader asked for a full calculation 60 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_M15: MetaTrader asked for a full calculation 60 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_H1: MetaTrader asked for a full calculation 60 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_H4: MetaTrader asked for a full calculation 60 times directly after the filling, 0 times with a later price, 0 times not at all
+   at these full calculations the last closed hour had its final price already 200 times, still the old one 0 times, was not available 100 times
+   version 1.23: other answer than without a gap before the filling 19 times; after the filling the same again with the first price 60 times, later 0, not within 40 prices 0
+
+60 hours in which the prices from minute 55 on and the first price of the next hour arrived at once (fewer calculations than prices in 0 of them, 21.0 calculations on average)
+prices not worked through within 20 s: 0 times
+   version 1.23: other values than with every price in 0 of them
+
+=== no chart; loaded: 1.23 and 1.22; missing from minute 58 to minute 0 of the next hour
+[run b FGF\Gap] 170s
+loading by the plain name, as the robot does (this copy has the file only in Indicators\FGF): not found, error 4802
+ready: yes after 0.4 s; the test starts at 2026.12.14 01:00
+hour 2026.12.14 02:00: prices 1, 472, 476, 480, 480; step 20; 0.0 s
+150 lost connections from minute 58 to minute 0 of the next hour, in 159 s
+   PERIOD_M1: MetaTrader asked for a full calculation 150 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_M5: MetaTrader asked for a full calculation 150 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_M15: MetaTrader asked for a full calculation 150 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_H1: MetaTrader asked for a full calculation 150 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_H4: MetaTrader asked for a full calculation 150 times directly after the filling, 0 times with a later price, 0 times not at all
+   at these full calculations the last closed hour had its final price already 300 times, still the old one 0 times, was not available 450 times
+   version 1.23: other answer than without a gap before the filling 40 times; after the filling the same again with the first price 150 times, later 0, not within 40 prices 0
+
+   version 1.22: other answer than without a gap before the filling 40 times; after the filling the same again with the first price 150 times, later 0, not within 40 prices 0
+
+150 hours in which the prices from minute 59 on and the first price of the next hour arrived at once (fewer calculations than prices in 0 of them, 5.0 calculations on average)
+prices not worked through within 20 s: 0 times
+   version 1.23: other values than with every price in 0 of them
+
+   version 1.22: other values than with every price in 0 of them
+
+=== no chart; loaded: 1.23 and 1.20; missing from minute 50 to minute 2 of the next hour
+[run b FGF\Gap] 338s
+loading by the plain name, as the robot does (this copy has the file only in Indicators\FGF): not found, error 4802
+ready: yes after 0.8 s; the test starts at 2026.12.14 01:00
+hour 2026.12.14 02:00: prices 2, 440, 460, 480, 488; step 20; 0.0 s
+103 lost connections from minute 50 to minute 2 of the next hour, in 330 s
+   PERIOD_M3: MetaTrader asked for a full calculation 103 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_M5: MetaTrader asked for a full calculation 103 times directly after the filling, 0 times with a later price, 0 times not at all
+   at these full calculations the last closed hour had its final price already 166 times, still the old one 0 times, was not available 40 times
+   version 1.23: other answer than without a gap before the filling 33 times; after the filling the same again with the first price 103 times, later 0, not within 40 prices 0
+
+   version 1.20: other answer than without a gap before the filling 33 times; after the filling the same again with the first price 103 times, later 0, not within 40 prices 0
+
+103 hours in which the prices from minute 55 on and the first price of the next hour arrived at once (fewer calculations than prices in 0 of them, 21.0 calculations on average)
+prices not worked through within 20 s: 0 times
+   version 1.23: other values than with every price in 0 of them
+
+   version 1.20: other values than with every price in 0 of them
+
+=== two charts with 1.23; loaded as well: 1.23 and 1.22; missing from minute 50 to minute 2 of the next hour
+[run a FGF\Gap] 215s
+loading by the plain name, as the robot does (this copy has the file only in Indicators\FGF): not found, error 4802
+ready: yes after 0.4 s; the test starts at 2026.12.14 01:00
+hour 2026.12.14 02:00: prices 1, 440, 460, 480, 488; step 20; 0.0 s
+75 lost connections from minute 50 to minute 2 of the next hour, in 201 s
+   PERIOD_M1: MetaTrader asked for a full calculation 75 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_M5: MetaTrader asked for a full calculation 75 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_M15: MetaTrader asked for a full calculation 75 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_H1: MetaTrader asked for a full calculation 75 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_H4: MetaTrader asked for a full calculation 75 times directly after the filling, 0 times with a later price, 0 times not at all
+   at these full calculations the last closed hour had its final price already 150 times, still the old one 0 times, was not available 225 times
+   version 1.23: other answer than without a gap before the filling 22 times; after the filling the same again with the first price 73 times, later 2, not within 40 prices 0
+      2026.12.15 17:00: right after 21 prices
+      2026.12.16 20:00: right after 3 prices
+
+   version 1.22: other answer than without a gap before the filling 22 times; after the filling the same again with the first price 73 times, later 2, not within 40 prices 0
+      2026.12.15 17:00: right after 21 prices
+      2026.12.16 20:00: right after 3 prices
+
+75 hours in which the prices from minute 55 on and the first price of the next hour arrived at once (fewer calculations than prices in 0 of them, 21.0 calculations on average)
+prices not worked through within 20 s: 0 times
+   version 1.23: other values than with every price in 0 of them
+
+   version 1.22: other values than with every price in 0 of them
+
+=== two charts with 1.23; loaded as well: 1.23 and 1.22; missing from minute 50 to minute 2 of the next hour
+[run a FGF\Gap] 263s
+loading by the plain name, as the robot does (this copy has the file only in Indicators\FGF): not found, error 4802
+ready: yes after 0.4 s; the test starts at 2026.12.14 01:00
+hour 2026.12.14 02:00: prices 1, 440, 460, 480, 488; step 20; 0.0 s
+   2026.12.18 15:00 not right with the first price
+      version 1.23, 1 prices after the filling, PERIOD_M1: calculated 100926 of 100926 and 100000 of 100000; 0 values different; candles different: 1 2026.12.18 15:02 O 3656.80/3656.80 H 3656.80/3656.80 L 3655.94/3656.80 C 3655.94/3656.80
+      version 1.23, 1 prices after the filling, PERIOD_M5: calculated 68619 of 68619 and 68619 of 68619; 0 values different; candles different: 1 2026.12.18 15:00 O 3655.88/3655.88 H 3657.70/3657.70 L 3654.89/3654.89 C 3655.94/3656.80
+      version 1.23, 1 prices after the filling, PERIOD_M15: calculated 22874 of 22874 and 22874 of 22874; 0 values different; candles different: 1 2026.12.18 15:00 O 3655.88/3655.88 H 3657.70/3657.70 L 3654.89/3654.89 C 3655.94/3656.80
+      version 1.23, 1 prices after the filling, PERIOD_H1: calculated 5722 of 5722 and 0 of 5722; 0 values different; candles different: 1 2026.12.18 15:00 O 3655.88/3655.88 H 3657.70/3657.70 L 3654.89/3654.89 C 3655.94/3656.80
+      version 1.23, 1 prices after the filling, PERIOD_H4: calculated 1496 of 1496 and 1496 of 1496; 0 values different; candles different: 1 2026.12.18 12:00 O 3652.92/3652.92 H 3659.36/3659.36 L 3646.04/3646.04 C 3655.94/3656.80
+   2026.12.18 15:00 not right with the first price
+      version 1.22, 1 prices after the filling, PERIOD_M1: calculated 100926 of 100926 and 100000 of 100000; 0 values different; candles different: 1 2026.12.18 15:02 O 3656.80/3656.80 H 3656.80/3656.80 L 3655.94/3656.80 C 3655.94/3656.80
+      version 1.22, 1 prices after the filling, PERIOD_M5: calculated 68619 of 68619 and 68619 of 68619; 0 values different; candles different: 1 2026.12.18 15:00 O 3655.88/3655.88 H 3657.70/3657.70 L 3654.89/3654.89 C 3655.94/3656.80
+      version 1.22, 1 prices after the filling, PERIOD_M15: calculated 22874 of 22874 and 22874 of 22874; 0 values different; candles different: 1 2026.12.18 15:00 O 3655.88/3655.88 H 3657.70/3657.70 L 3654.89/3654.89 C 3655.94/3656.80
+      version 1.22, 1 prices after the filling, PERIOD_H1: calculated 5722 of 5722 and 0 of 5722; 0 values different; candles different: 1 2026.12.18 15:00 O 3655.88/3655.88 H 3657.70/3657.70 L 3654.89/3654.89 C 3655.94/3656.80
+      version 1.22, 1 prices after the filling, PERIOD_H4: calculated 1496 of 1496 and 1496 of 1496; 0 values different; candles different: 1 2026.12.18 12:00 O 3652.92/3652.92 H 3659.36/3659.36 L 3646.04/3646.04 C 3655.94/3656.80
+      version 1.23, 2 prices after the filling, PERIOD_M1: calculated 100926 of 100926 and 100000 of 100000; 0 values different; candles different: 1 2026.12.18 15:02 O 3656.80/3656.80 H 3656.80/3656.80 L 3655.94/3656.80 C 3655.94/3656.80
+      version 1.23, 2 prices after the filling, PERIOD_M5: calculated 68619 of 68619 and 68619 of 68619; 0 values different; candles different: 1 2026.12.18 15:00 O 3655.88/3655.88 H 3657.70/3657.70 L 3654.89/3654.89 C 3655.94/3656.80
+      version 1.23, 2 prices after the filling, PERIOD_M15: calculated 22874 of 22874 and 22874 of 22874; 0 values different; candles different: 1 2026.12.18 15:00 O 3655.88/3655.88 H 3657.70/3657.70 L 3654.89/3654.89 C 3655.94/3656.80
+      version 1.23, 2 prices after the filling, PERIOD_H1: calculated 5722 of 5722 and 5722 of 5722; 0 values different; candles different: 1 2026.12.18 15:00 O 3655.88/3655.88 H 3657.70/3657.70 L 3654.89/3654.89 C 3655.94/3656.80
+      version 1.23, 2 prices after the filling, PERIOD_H4: calculated 1496 of 1496 and 1496 of 1496; 0 values different; candles different: 1 2026.12.18 12:00 O 3652.92/3652.92 H 3659.36/3659.36 L 3646.04/3646.04 C 3655.94/3656.80
+      version 1.22, 2 prices after the filling, PERIOD_M1: calculated 100926 of 100926 and 100000 of 100000; 0 values different; candles different: 1 2026.12.18 15:02 O 3656.80/3656.80 H 3656.80/3656.80 L 3655.94/3656.80 C 3655.94/3656.80
+      version 1.22, 2 prices after the filling, PERIOD_M5: calculated 68619 of 68619 and 68619 of 68619; 0 values different; candles different: 1 2026.12.18 15:00 O 3655.88/3655.88 H 3657.70/3657.70 L 3654.89/3654.89 C 3655.94/3656.80
+      version 1.22, 2 prices after the filling, PERIOD_M15: calculated 22874 of 22874 and 22874 of 22874; 0 values different; candles different: 1 2026.12.18 15:00 O 3655.88/3655.88 H 3657.70/3657.70 L 3654.89/3654.89 C 3655.94/3656.80
+      version 1.22, 2 prices after the filling, PERIOD_H1: calculated 5722 of 5722 and 5722 of 5722; 0 values different; candles different: 1 2026.12.18 15:00 O 3655.88/3655.88 H 3657.70/3657.70 L 3654.89/3654.89 C 3655.94/3656.80
+      version 1.22, 2 prices after the filling, PERIOD_H4: calculated 1496 of 1496 and 0 of 1496; 0 values different; candles different: 1 2026.12.18 12:00 O 3652.92/3652.92 H 3659.36/3659.36 L 3646.04/3646.04 C 3655.94/3656.80
+102 lost connections from minute 50 to minute 2 of the next hour, in 251 s
+   PERIOD_M1: MetaTrader asked for a full calculation 102 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_M5: MetaTrader asked for a full calculation 102 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_M15: MetaTrader asked for a full calculation 102 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_H1: MetaTrader asked for a full calculation 102 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_H4: MetaTrader asked for a full calculation 102 times directly after the filling, 0 times with a later price, 0 times not at all
+   at these full calculations the last closed hour had its final price already 204 times, still the old one 0 times, was not available 306 times
+   version 1.23: other answer than without a gap before the filling 33 times; after the filling the same again with the first price 101 times, later 1, not within 40 prices 0
+      2026.12.18 15:00: right after 3 prices
+
+   version 1.22: other answer than without a gap before the filling 33 times; after the filling the same again with the first price 101 times, later 1, not within 40 prices 0
+      2026.12.18 15:00: right after 3 prices
+
+102 hours in which the prices from minute 55 on and the first price of the next hour arrived at once (fewer calculations than prices in 0 of them, 21.0 calculations on average)
+prices not worked through within 20 s: 0 times
+   version 1.23: other values than with every price in 0 of them
+
+   version 1.22: other values than with every price in 0 of them
+
+=== two charts with 1.23; loaded as well: 1.23 and 1.22; missing from minute 50 to minute 2 of the next hour
+[run a FGF\Gap] 345s
+loading by the plain name, as the robot does (this copy has the file only in Indicators\FGF): not found, error 4802
+ready: yes after 0.4 s; the test starts at 2026.12.14 01:00
+hour 2026.12.14 02:00: prices 1, 440, 460, 480, 488; step 20; 0.0 s
+not worked through after 20000 ms: XAUUSD_G1, last price sent 2026.12.15 06:47:30 3696.02, newest candle 2026.12.15 06:32 3698.80, bid 3696.02, calculated/candles: 100603/100603 100603/100603 67689/67689 67689/67689 22563/22564 22563/22564 5644/5644 5644/5644 1476/1476 1476/1476
+not worked through after 20000 ms: XAUUSD_G2, last price sent 2026.12.15 06:47:30 3696.02, newest candle 2026.12.15 06:07 3693.02, bid 3696.02, calculated/candles: 100001/100001 100001/100001 67683/67684 67683/67684 22562/22562 22562/22562 5644/5644 5644/5644 1476/1476 1476/1476
+not worked through after 20000 ms: XAUUSD_G3, last price sent 2026.12.15 06:47:30 3696.02, newest candle 2026.12.15 06:07 3693.02, bid 3696.02, calculated/candles: 96761/96761 96761/96761 67683/67684 67683/67684 22562/22562 22562/22562 5644/5644 5644/5644 1476/1476 1476/1476
+not worked through after 20000 ms: XAUUSD_G1, last price sent 2026.12.15 06:59:59 3702.40, newest candle 2026.12.15 06:47 3696.02, bid 3702.40, calculated/candles: 100606/100606 100606/100606 67692/67692 67692/67692 22565/22565 22565/22565 5644/5644 5644/5644 1476/1476 1476/1476
+   2026.12.17 13:00 not right with the first price
+      version 1.22, 1 prices after the filling, PERIOD_M1: calculated 100302 of 100302 and 100000 of 100000; 0 values different; candles different: 1 2026.12.17 13:02 O 3678.66/3678.66 H 3678.66/3678.66 L 3678.24/3678.66 C 3678.24/3678.66
+      version 1.22, 1 prices after the filling, PERIOD_M5: calculated 68319 of 68319 and 68319 of 68319; 0 values different; candles different: 1 2026.12.17 13:00 O 3677.38/3677.38 H 3679.18/3679.18 L 3676.92/3676.92 C 3678.24/3678.66
+      version 1.22, 1 prices after the filling, PERIOD_M15: calculated 22774 of 22774 and 22774 of 22774; 0 values different; candles different: 1 2026.12.17 13:00 O 3677.38/3677.38 H 3679.18/3679.18 L 3676.92/3676.92 C 3678.24/3678.66
+   2026.12.17 19:00 not right with the first price
+   2026.12.17 19:00 not right with the first price
+   2026.12.17 22:00 not right with the first price
+      version 1.23, 1 prices after the filling, PERIOD_M1: calculated 100500 of 100500 and 100000 of 100000; [candle 2026.12.17 22:02/22:02 value 1: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] [candle 2026.12.17 22:02/22:02 value 6: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] [candle 2026.12.17 22:02/22:02 value 7: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] 3 values different; candles different: 1 2026.12.17 22:02 O 3715.40/3715.40 H 3715.86/3715.40 L 3715.40/3715.40 C 3715.86/3715.40
+      version 1.23, 1 prices after the filling, PERIOD_M5: calculated 68427 of 68427 and 68427 of 68427; [candle 2026.12.17 22:00/22:00 value 1: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] [candle 2026.12.17 22:00/22:00 value 6: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] [candle 2026.12.17 22:00/22:00 value 7: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] 3 values different; candles different: 1 2026.12.17 22:00 O 3713.96/3713.96 H 3715.86/3715.50 L 3713.23/3713.23 C 3715.86/3715.40
+      version 1.23, 1 prices after the filling, PERIOD_M15: calculated 22810 of 22810 and 22810 of 22810; [candle 2026.12.17 22:00/22:00 value 1: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] [candle 2026.12.17 22:00/22:00 value 6: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] [candle 2026.12.17 22:00/22:00 value 7: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] 3 values different; candles different: 1 2026.12.17 22:00 O 3713.96/3713.96 H 3715.86/3715.50 L 3713.23/3713.23 C 3715.86/3715.40
+      version 1.23, 1 prices after the filling, PERIOD_H1: calculated 5706 of 5706 and 5706 of 5706; [candle 2026.12.17 22:00/22:00 value 1: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] [candle 2026.12.17 22:00/22:00 value 6: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] [candle 2026.12.17 22:00/22:00 value 7: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] 3 values different; candles different: 1 2026.12.17 22:00 O 3713.96/3713.96 H 3715.86/3715.50 L 3713.23/3713.23 C 3715.86/3715.40
+      version 1.23, 1 prices after the filling, PERIOD_H4: calculated 1492 of 1492 and 1492 of 1492; [candle 2026.12.17 20:00/20:00 value 1: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] [candle 2026.12.17 20:00/20:00 value 6: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] [candle 2026.12.17 20:00/20:00 value 7: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] 3 values different; candles different: 1 2026.12.17 20:00 O 3708.34/3708.34 H 3717.26/3717.26 L 3703.04/3703.04 C 3715.86/3715.40
+   2026.12.17 22:00 not right with the first price
+      version 1.22, 1 prices after the filling, PERIOD_M1: calculated 100500 of 100500 and 100000 of 100000; [candle 2026.12.17 22:02/22:02 value 1: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] [candle 2026.12.17 22:02/22:02 value 6: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] [candle 2026.12.17 22:02/22:02 value 7: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] 3 values different; candles different: 1 2026.12.17 22:02 O 3715.40/3715.40 H 3715.86/3715.40 L 3715.40/3715.40 C 3715.86/3715.40
+      version 1.22, 1 prices after the filling, PERIOD_M5: calculated 68427 of 68427 and 68427 of 68427; [candle 2026.12.17 22:00/22:00 value 1: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] [candle 2026.12.17 22:00/22:00 value 6: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] [candle 2026.12.17 22:00/22:00 value 7: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] 3 values different; candles different: 1 2026.12.17 22:00 O 3713.96/3713.96 H 3715.86/3715.50 L 3713.23/3713.23 C 3715.86/3715.40
+      version 1.22, 1 prices after the filling, PERIOD_M15: calculated 22810 of 22810 and 22810 of 22810; [candle 2026.12.17 22:00/22:00 value 1: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] [candle 2026.12.17 22:00/22:00 value 6: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] [candle 2026.12.17 22:00/22:00 value 7: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] 3 values different; candles different: 1 2026.12.17 22:00 O 3713.96/3713.96 H 3715.86/3715.50 L 3713.23/3713.23 C 3715.86/3715.40
+      version 1.22, 1 prices after the filling, PERIOD_H1: calculated 5706 of 5706 and 5706 of 5706; [candle 2026.12.17 22:00/22:00 value 1: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] [candle 2026.12.17 22:00/22:00 value 6: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] [candle 2026.12.17 22:00/22:00 value 7: 1.00 without gap, 0.00 with gap; close 3715.86/3715.40] 3 values different; candles different: 1 2026.12.17 22:00 O 3713.96/3713.96 H 3715.86/3715.50 L 3713.23/3713.23 C 3715.86/3715.40
+      version 1.22, 1 prices after the filling, PERIOD_H4: calculated 1492 of 1492 and 0 of 1492; 0 values different; candles different: 1 2026.12.17 20:00 O 3708.34/3708.34 H 3717.26/3717.26 L 3703.04/3703.04 C 3715.86/3715.40
+   2026.12.18 10:00 not right with the first price
+      version 1.23, 1 prices after the filling, PERIOD_M1: calculated 100732 of 100732 and 100000 of 100000; [candle 2026.12.18 10:02/10:02 value 2: 1.00 without gap, 0.00 with gap; close 3671.34/3672.24] [candle 2026.12.18 10:02/10:02 value 6: -1.00 without gap, 0.00 with gap; close 3671.34/3672.24] [candle 2026.12.18 10:02/10:02 value 7: 1.00 without gap, 0.00 with gap; close 3671.34/3672.24] 3 values different; candles different: 1 2026.12.18 10:02 O 3672.24/3672.24 H 3672.24/3672.24 L 3671.34/3672.24 C 3671.34/3672.24
+      version 1.23, 1 prices after the filling, PERIOD_M5: calculated 68559 of 68559 and 68559 of 68559; [candle 2026.12.18 10:00/10:00 value 2: 1.00 without gap, 0.00 with gap; close 3671.34/3672.24] [candle 2026.12.18 10:00/10:00 value 6: -1.00 without gap, 0.00 with gap; close 3671.34/3672.24] [candle 2026.12.18 10:00/10:00 value 7: 1.00 without gap, 0.00 with gap; close 3671.34/3672.24] 3 values different; candles different: 1 2026.12.18 10:00 O 3669.16/3669.16 H 3672.24/3672.24 L 3667.44/3667.44 C 3671.34/3672.24
+      version 1.23, 1 prices after the filling, PERIOD_M15: calculated 22854 of 22854 and 22854 of 22854; [candle 2026.12.18 10:00/10:00 value 2: 1.00 without gap, 0.00 with gap; close 3671.34/3672.24] [candle 2026.12.18 10:00/10:00 value 6: -1.00 without gap, 0.00 with gap; close 3671.34/3672.24] [candle 2026.12.18 10:00/10:00 value 7: 1.00 without gap, 0.00 with gap; close 3671.34/3672.24] 3 values different; candles different: 1 2026.12.18 10:00 O 3669.16/3669.16 H 3672.24/3672.24 L 3667.44/3667.44 C 3671.34/3672.24
+      version 1.23, 1 prices after the filling, PERIOD_H1: calculated 5717 of 5717 and 5717 of 5717; [candle 2026.12.18 10:00/10:00 value 2: 1.00 without gap, 0.00 with gap; close 3671.34/3672.24] [candle 2026.12.18 10:00/10:00 value 6: -1.00 without gap, 0.00 with gap; close 3671.34/3672.24] [candle 2026.12.18 10:00/10:00 value 7: 1.00 without gap, 0.00 with gap; close 3671.34/3672.24] 3 values different; candles different: 1 2026.12.18 10:00 O 3669.16/3669.16 H 3672.24/3672.24 L 3667.44/3667.44 C 3671.34/3672.24
+      version 1.23, 1 prices after the filling, PERIOD_H4: calculated 1495 of 1495 and 1495 of 1495; [candle 2026.12.18 08:00/08:00 value 2: 1.00 without gap, 0.00 with gap; close 3671.34/3672.24] [candle 2026.12.18 08:00/08:00 value 6: -1.00 without gap, 0.00 with gap; close 3671.34/3672.24] [candle 2026.12.18 08:00/08:00 value 7: 1.00 without gap, 0.00 with gap; close 3671.34/3672.24] 3 values different; candles different: 1 2026.12.18 08:00 O 3671.92/3671.92 H 3677.24/3677.24 L 3667.28/3667.28 C 3671.34/3672.24
+   2026.12.18 10:00 not right with the first price
+      version 1.22, 1 prices after the filling, PERIOD_M1: calculated 100732 of 100732 and 100000 of 100000; [candle 2026.12.18 10:02/10:02 value 2: 1.00 without gap, 0.00 with gap; close 3671.34/3672.24] [candle 2026.12.18 10:02/10:02 value 6: -1.00 without gap, 0.00 with gap; close 3671.34/3672.24] [candle 2026.12.18 10:02/10:02 value 7: 1.00 without gap, 0.00 with gap; close 3671.34/3672.24] 3 values different; candles different: 1 2026.12.18 10:02 O 3672.24/3672.24 H 3672.24/3672.24 L 3671.34/3672.24 C 3671.34/3672.24
+      version 1.22, 1 prices after the filling, PERIOD_M5: calculated 68559 of 68559 and 68559 of 68559; [candle 2026.12.18 10:00/10:00 value 2: 1.00 without gap, 0.00 with gap; close 3671.34/3672.24] [candle 2026.12.18 10:00/10:00 value 6: -1.00 without gap, 0.00 with gap; close 3671.34/3672.24] [candle 2026.12.18 10:00/10:00 value 7: 1.00 without gap, 0.00 with gap; close 3671.34/3672.24] 3 values different; candles different: 1 2026.12.18 10:00 O 3669.16/3669.16 H 3672.24/3672.24 L 3667.44/3667.44 C 3671.34/3672.24
+      version 1.22, 1 prices after the filling, PERIOD_M15: calculated 22854 of 22854 and 22854 of 22854; [candle 2026.12.18 10:00/10:00 value 2: 1.00 without gap, 0.00 with gap; close 3671.34/3672.24] [candle 2026.12.18 10:00/10:00 value 6: -1.00 without gap, 0.00 with gap; close 3671.34/3672.24] [candle 2026.12.18 10:00/10:00 value 7: 1.00 without gap, 0.00 with gap; close 3671.34/3672.24] 3 values different; candles different: 1 2026.12.18 10:00 O 3669.16/3669.16 H 3672.24/3672.24 L 3667.44/3667.44 C 3671.34/3672.24
+      version 1.22, 1 prices after the filling, PERIOD_H1: calculated 5717 of 5717 and 5717 of 5717; [candle 2026.12.18 10:00/10:00 value 2: 1.00 without gap, 0.00 with gap; close 3671.34/3672.24] [candle 2026.12.18 10:00/10:00 value 6: -1.00 without gap, 0.00 with gap; close 3671.34/3672.24] [candle 2026.12.18 10:00/10:00 value 7: 1.00 without gap, 0.00 with gap; close 3671.34/3672.24] 3 values different; candles different: 1 2026.12.18 10:00 O 3669.16/3669.16 H 3672.24/3672.24 L 3667.44/3667.44 C 3671.34/3672.24
+      version 1.22, 1 prices after the filling, PERIOD_H4: calculated 1495 of 1495 and 0 of 1495; 0 values different; candles different: 1 2026.12.18 08:00 O 3671.92/3671.92 H 3677.24/3677.24 L 3667.28/3667.28 C 3671.34/3672.24
+98 lost connections from minute 50 to minute 2 of the next hour, in 332 s
+   PERIOD_M1: MetaTrader asked for a full calculation 98 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_M5: MetaTrader asked for a full calculation 98 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_M15: MetaTrader asked for a full calculation 98 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_H1: MetaTrader asked for a full calculation 98 times directly after the filling, 0 times with a later price, 0 times not at all
+   PERIOD_H4: MetaTrader asked for a full calculation 98 times directly after the filling, 0 times with a later price, 0 times not at all
+   at these full calculations the last closed hour had its final price already 196 times, still the old one 0 times, was not available 294 times
+   version 1.23: other answer than without a gap before the filling 31 times; after the filling the same again with the first price 95 times, later 3, not within 40 prices 0
+      2026.12.17 19:00: right after 2 prices
+      2026.12.17 22:00: right after 2 prices
+      2026.12.18 10:00: right after 2 prices
+
+   version 1.22: other answer than without a gap before the filling 31 times; after the filling the same again with the first price 94 times, later 4, not within 40 prices 0
+      2026.12.17 13:00: right after 2 prices
+      2026.12.17 19:00: right after 2 prices
+      2026.12.17 22:00: right after 2 prices
+      2026.12.18 10:00: right after 2 prices
+
+98 hours in which the prices from minute 55 on and the first price of the next hour arrived at once (fewer calculations than prices in 0 of them, 21.0 calculations on average)
+prices not worked through within 20 s: 4 times
+   version 1.23: other values than with every price in 0 of them
+
+   version 1.22: other values than with every price in 0 of them

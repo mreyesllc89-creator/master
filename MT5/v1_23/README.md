@@ -44,7 +44,8 @@ Real MetaTrader 5 (build 6416) under Linux, offline, with real gold prices. Not 
 
 - **Same answers as 1.22.** Six different sets of inputs, after loading and after new prices: 2,604,402 values, no
   difference. All 14,304 drawings were the same, too. The Strategy Tester run of 2026 with "Allow trading against the
-  signal" off came out the same, line by line.
+  signal" off came out the same, line by line. At the end the delivered file itself was compared again: 2,671,956 values
+  of 2026 and 20,000 prices one by one, no difference.
 - **Own settings survive the update.** Charts with changed inputs and up to 4 stacked boxes: after the file was replaced
   each had the same inputs and one box.
 - **181 quick clicks by script** (0.01 to 1.5 seconds apart) and 14 with the real mouse: always clean.
@@ -61,12 +62,24 @@ Real MetaTrader 5 (build 6416) under Linux, offline, with real gold prices. Not 
   tries within 8 seconds, 1.23 in none of 6 tries of 45 seconds. 1.23 reads from the chart about 14 times a minute (26
   times in a busy market, 40 times in the first 20 seconds after loading), 1.22 27 times for every single price. It is
   not impossible with 1.23, though. If a chart stands still, close it, open a new one and add the indicator again with
-  your settings. A chart template (right-click, Templates, Save Template) brings them back with one click.
-- **Expert advisors** that load the indicator by its file name need no change, but from then on they use the new file,
-  too. One example is the robot `XAUUSD_M1_LiquidityZeroCross_Bearish_FGF` of pull request 21, which comes with version
-  1.20 under the same name. With the default inputs 1.20 and 1.23 gave the same values (all of 2026 on M5 to H4, the last
-  100,000 candles on M1 and M3, and 2,465 prices one by one). In the Strategy Tester the robot made the same decisions and
-  trades with both (2 February to 11 May and 5 to 26 October 2026: 2,363 lines in its log, 8 trades, no difference).
+  your settings. A chart template (right-click, Templates, Save Template) brings them back with one click. While a chart
+  does not answer, MetaTrader may write "indicator is too slow" in the Experts tab.
+- **Expert advisors** (robots) that load the indicator by its plain file name need no change. But MetaTrader looks for the
+  file beside the robot first, then directly in `MQL5\Indicators`, and not in subfolders. Replace the copy there, too.
+  Otherwise the robot goes on with the old version. One example is the robot `XAUUSD_M1_LiquidityZeroCross_Bearish_FGF` of
+  pull request 21, which comes with version 1.20 under the same name. With the default inputs 1.20 and 1.23 gave the same
+  values (all of 2026 on M5 to H4, the last 100,000 candles on M1 and M3, and 2,465 prices one by one). In the Strategy
+  Tester the robot made the same decisions and trades with both (2 February to 11 May and 5 to 26 October 2026: 2,363
+  lines in its log, 8 trades, no difference). They can differ in two cases:
+  - You switch on `FGF_PassInputs` in the robot and set the parent timeframe above the filter timeframe. 1.20 then goes by
+    the parent candle that is still forming, 1.22 and 1.23 only by closed ones. With H4 the level was different in 29 of
+    184 hours, with D1 in 102. The original script advises to keep both timeframes equal, as they are by default.
+  - 1.20 misses the last price before a full hour. It then keeps the zone directions from before, and its signal for that
+    hour can be wrong. 1.23 always takes the finished candle. This follows from the code; it did not occur in these tests.
+- **After a lost connection** the indicator is right again with the first new price, once MetaTrader has filled in the
+  missing minutes: the same signal, zones and level as without the interruption. It was so in all 619 tries, with 2 minutes
+  to 3 hours missing around a full hour. Until then it can only use the prices it has, and in about 3 of 10 tries the
+  answer was a different one. 1.22 does the same.
 - **If something else deletes the drawings** they come back by themselves: all of them within 10 seconds, a single one
   within about two and a half minutes.
 - **A new window size** is followed within about a second, or within 5 seconds while prices move fast (10 seconds if the
