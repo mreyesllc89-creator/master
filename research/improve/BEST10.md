@@ -207,23 +207,61 @@ All at 0.5% risk unless 1% is named:
 - **Most years were much weaker than 2026.** Ten presets picked by the same rule at the start of each year would have made +69% in 2020, -7% in 2021, +10% in 2022, +5% in 2023, +2% in 2024
   and +23% in 2025 (one-minute prices, closed trades; the ten in 2026, counted the same way: +35%).
 - **Expect deeper drops too.** Counted in closed trades the account fell 11% in 2026 (21% at 1% risk). With the presets picked before each year it fell 27% from June 2021 to February 2022
-  (48% to June 2022 at 1% risk), and about 20% in 2024 and in 2025.
+  and had made it good only in April 2024 (48% to June 2022 at 1% risk, made good in May 2024). In 2024 and in 2025 it fell about 20%.
+- **These years are no blind test either.** The rule was chosen among six by looking at them (section 2), and the chart and the exit come from tests that included them. For 2021 to 2025 together this rule gives +35%, the five others +5% to +47%.
 - **The start date decides a lot.** Started on 1 February the same account makes +6.5% by 16 December, on 1 March +5.5%, on 1 April +5.9%, on 1 November +10.3%, on 1 December -1.0%. The largest drop from 1 February on is 13.5%.
 - **With a broker that quotes no Bitcoin on weekends** $10,486 are left (+4.9%), all of it from January: started on 1 February the account loses 5.7% (15.7% at 1% risk). The largest drop is
   17.5% (33.4% at 1% risk) and was not made good by 16 December.
+- **A weekend spread above 30 USD does nearly the same.** The Bitcoin presets then take no trade (`MaxSpread_Points` is 3000 = 30 USD). $10,516 are left (+5.2%, largest drop 14.8%), at 1% risk $10,792 (+7.9%, drop 28.9%). Started
+  on 1 February the account loses 6.1% (15.8% at 1% risk). The 46 Bitcoin trades opened on a weekend made +$2,369, the 101 others +$1. With a spread above 30 USD at all hours only gold is traded: $10,654 (+6.5%).
 - On the prices and costs of the main test it ends at $13,260 (+32.6%, largest drop 11.9%).
-- **Small accounts.** With $10,000 and with $5,000 no trade is too small for the smallest lot. With $2,000 only 103 Bitcoin trades are made instead of 147, with $1,000 only 26; gold keeps its 100. Where a gold lot is 100 ounces, 41 gold trades
-  are made instead of 100, even with $10,000.
+- **Small accounts.** With $10,000 and with $5,000 no trade is too small for the smallest lot. With $2,000 only 103 Bitcoin trades are made instead of 147, with $1,000 only 26; gold keeps its 100. Where a gold lot is 100 ounces, only
+  41 gold trades are made instead of 100, even with $10,000, and none of the five buys of 19 January that made gold's profit (+$1,436). The account then ends at $12,291 (+22.9%), at 1% risk at $13,381 (+33.8%).
 - **Margin.** Up to 4.2 times the account was in the market at once (8.6 times at 1% risk). The margin is enough at a leverage of 1:100, and for Bitcoin down to 1:5 (1:10 at 1% risk).
 - **Assumed, because VT's own Bitcoin figures are not known:** the 20 USD spread, no commission, 1 BTC per lot. Assumed for both markets: a smallest lot of 0.01 and the overnight charges (20% a year on Bitcoin, 6% on gold), which cost
   $428. One gold lot is 1 ounce, as on XAUUSD-ECNc. Compare all this with *Specification* in MT5. Slippage is left out.
+
+### Monte Carlo: the same account with other luck
+
+`montecarlo_best10.py` cuts the account above (open trades valued every minute) into days and puts 50,000 new years together from them: pieces of 28 days in a row, each from a random day on, drawn with repeats. Whole pieces, because the
+presets often hold the same move together and trades stay open for days. Every year starts with $10,000 and has 349 days, like 1 January to 16 December.
+The years 2020 to 2025 come from other accounts: ten presets picked before each year, on one-minute prices with the costs of section 1, a share of the price (on Bitcoin about 3 USD a trade in 2020, 30 USD in 2025).
+
+![The range of the account over the year](../results/best10/account/montecarlo_2026.png)
+
+| Years drawn from | Risk per trade | Middle result | 9 of 10 years end between | Years with a loss | Largest drop, middle | Largest drop, 1 year in 20 is over |
+|---|---|---|---|---|---|---|
+| 2026, the ten | 0.5% | $12,877 | $9,509 and $18,624 | 9% | 12% | 20% |
+| 2026, the ten | 1% | $16,067 | $8,728 and $33,351 | 11% | 23% | 38% |
+| 2026, without its two best moves | 0.5% | $10,495 | $8,659 and $12,689 | 34% | 12% | 22% |
+| 2026, without its two best moves | 1% | $11,117 | $7,433 and $16,462 | 33% | 24% | 40% |
+| 2026, no Bitcoin trades opened on weekends (spread above 30 USD) | 0.5% | $10,448 | $8,209 and $13,844 | 39% | 14% | 24% |
+| 2026, no Bitcoin trades opened on weekends (spread above 30 USD) | 1% | $10,675 | $6,592 and $18,496 | 42% | 26% | 44% |
+| 2020 to 2025, ten picked by the same rule before each year | 0.5% | $11,293 | $8,698 and $15,282 | 23% | 14% | 24% |
+| 2020 to 2025, ten picked by the same rule before each year | 1% | $12,370 | $7,311 and $22,617 | 26% | 27% | 43% |
+| 2020 to 2025, no Bitcoin trades opened on weekends | 0.5% | $11,618 | $9,124 and $15,640 | 16% | 12% | 20% |
+| 2020 to 2025, no Bitcoin trades opened on weekends | 1% | $13,181 | $8,120 and $23,658 | 18% | 23% | 37% |
+| 2021 to 2025, the same without 2020 | 0.5% | $10,548 | $8,316 and $13,942 | 37% | 14% | 24% |
+| 2021 to 2025, the same without 2020 | 1% | $10,772 | $6,634 and $18,874 | 41% | 28% | 45% |
+
+- **The rows of 2026 take it for a normal year. It was better than most, and ten trades decide them.** Without the five gold buys of 19 January and the five Bitcoin sells of 7 and 8 November the middle result is $10,495, and 34 instead of 9 of 100 years lose money (1% risk: $11,117, 33 instead of 11).
+  Leaving out only the best trades always looks bad. It shows how little the 9 of 100 rests on.
+- **The rows of 2020 to 2025 say more about a year still to come, but they are probably still too kind.** They are no blind test (see above). 2020 alone made +69%; without it 37 of 100 years lose money (41 at 1% risk). And they hold gold's three best years of the 15 in section 2 (2020, 2023 and 2025):
+  its picks made +0.17R a trade from 2020 to 2025, but +0.04R from 2011 to 2019. Section 2 expects +0.09R.
+- **The weekend trades that carried 2026 had lost money before.** From 2020 to 2025 the 422 Bitcoin trades opened on a weekend made -35.1R, the 762 others +94.5R. Without the weekend trades that account ends at $27,313 instead of $22,554, and 16 instead of 23 of 100 years lose
+  money (1% risk: 18 instead of 26). That is not certain enough to call weekends bad, but it is no reason to expect a profit from them.
+- **The drop of 2026 was not a lucky one.** With the pieces of 2026 used once each in a random order the year always ends at $13,009, and the largest drop is 9% to 16% in 9 of 10 shuffles. The real one was 13.2%; 69% of the shuffles had a smaller one.
+- **1% risk doubles the drops.** Drawn from 2026, 19 of 100 years fall more than 30% on the way; drawn from 2020 to 2025, 35 of 100 do (at 0.5% risk 0.1 and 0.5 of 100). The account is below $8,000 at some moment in 16 and 30 of 100 years (at 0.5% risk in 1 and 4).
+- **Drawing the 247 trades one by one would look far too safe:** 1% of the years with a loss and a middle drop of 6%, because it tears apart trades that win and lose together. The length of the pieces matters little: with 1, 7, 14 or 56 days 8% to 10% of the years drawn from 2026 lose money,
+  and 23% to 25% of those drawn from 2020 to 2025.
+- **What it cannot show:** whether the average result itself was luck, moves larger than those of the years used, other costs or spreads, slippage, or markets that change.
 
 ## 6. What it means
 
 - The ten are worth a run in the Strategy Tester and on a demo account. They are not a proven edge, and nothing here is a reason to trade them live.
 - **They do not pass this repository's own rule** (`AGENTS.md`, section 5), which also asks for at least two unseen years with 50 or more trades and none of those below 1.0. With 2026 added, this way of picking made PF 1.16 on Bitcoin (2020 to
   2026, losing years 2023 and 2025) and 1.19 on gold (2011 to 2026, losing years 2018 and 2021).
-- They have never run in MetaTrader. Bitcoin's result also needs a broker that quotes Bitcoin on weekends.
+- They have never run in MetaTrader. Bitcoin's result also needs a broker that quotes Bitcoin on weekends with a spread of 30 USD or less.
 - The ten stay as they are. None is dropped, added or tuned because of 2026. The next fair test is the time after 16 December 2026.
 
 ## 7. Files
@@ -231,8 +269,9 @@ All at 0.5% risk unless 1% is named:
 | What | Where |
 |---|---|
 | The ten presets, their table, a guide and a zip of it all | `../../presets/best10_h1/` |
-| Scripts | `best10.py` (the 1,600 settings, ways to pick, the pick, 2026, what stands behind it, Bitcoin's second source), `best10_ticks.py` (finer prices, gold's second source), `make_best10.py` (presets and zip), `best10_chart.py` (the first picture), `account_best10.py` (the account) |
+| Scripts | `best10.py` (the 1,600 settings, ways to pick, the pick, 2026, what stands behind it, Bitcoin's second source), `best10_ticks.py` (finer prices, gold's second source), `make_best10.py` (presets and zip), `best10_chart.py` (the first picture), `account_best10.py` (the account), `montecarlo_best10.py` (the Monte Carlo) |
 | Every input of the ten, fixed before 2026 was opened | `../results/best10/picks.json` (commit `5e3b2cf`) |
 | Results of 2026 | `../results/best10/check_*.json`, `facts_2026.json`, `ticks_*.json`, `second_*.json` |
 | Every trade of 2026 | `../results/best10/trades_2026_*.csv` (one minute), `ticks_2026_*.csv` (finer prices; `_weekdays`: Bitcoin without weekend prices) |
 | The account simulation | `../results/best10/account/`: `results.json`, every trade with its lots (`positions_*.csv`), the picture |
+| The Monte Carlo | `../results/best10/account/`: `montecarlo.json`, `montecarlo.csv` (the end that 1 to 99 of 100 years stay below, and the largest drop that as many years exceed), `montecarlo_2026.png` |
