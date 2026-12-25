@@ -13,7 +13,8 @@
 //   0 active  1 buy allowed  2 sell allowed  3 level  4 signal (1 / -1)
 //   5 ended   6 zone (1 buy, -1 sell, 0 no trade, 2 filter off)
 //   7 signal confirmed  8 direction score, next candle
-#property version "1.21"
+// EMPTY_VALUE in buffer 0 = still loading other timeframes: no answer yet.
+#property version "1.22"
 #property description "FlashGold Direction Filter v1.2: signal levels, ATR band, TDI zones and direction score."
 #property indicator_chart_window
 #property indicator_buffers 9
@@ -253,7 +254,10 @@ double   g_high[],g_low[];
 double   g_tick=0;
 int      g_digits=0,g_filterSec=0;
 string   g_tag,g_prefix,g_shortName;
-bool     g_ready=false,g_refreshAsked=false;
+bool     g_ready=false;
+bool     g_live=true;    // the last chart candle was still forming
+datetime g_lastEnd=0;    // its close time
+ulong    g_refreshAt=0;  // when a chart refresh was asked for (ms, 0 = not)
 datetime g_now=0;        // server clock at the last calculation
 long     g_chart=-1;
 string   g_drawKey="";
@@ -344,6 +348,21 @@ bool FgfQuoting(const datetime t)
         }
      }
    return !any;   // no session table: never assume the market is closed
+  }
+
+//--- time of this symbol's last quote. (TimeCurrent() can belong to another
+//--- Market Watch symbol, such as a coin that trades at the weekend.)
+datetime FgfQuoteTime(void)
+  {
+   datetime t=(datetime)SymbolInfoInteger(_Symbol,SYMBOL_TIME);
+   return t>0 ? t : TimeCurrent();
+  }
+
+//--- the broker's own session table says the market is shut
+bool FgfShut(void)
+  {
+   datetime server=TimeTradeServer();
+   return server>FgfQuoteTime()+60 && !FgfQuoting(server);
   }
 
 void FgfEmptyPoint(FgfPoint &p)
@@ -486,7 +505,8 @@ bool FgfBuildScore(void)
       for(int far=0; far<2; far++)
         {
          int h=far==1 ? fgsH : 1;
-         int cnt[5]={0,0,0,0,0};
+         int cnt[5];
+         ArrayInitialize(cnt,0);
          for(int k=0; k<n; k++)
            {
             hit[k]=0;
@@ -541,7 +561,10 @@ void FgfJudge(const int i,const datetime time,const double open,const double clo
 
    //--- the latest filter candle closed by that moment
    bool firstC=fi>=0 && clockC>=fp.end;
-   g_pick[i]=firstC ? fp : fq;
+   if(firstC)
+      g_pick[i]=fp;
+   else
+      g_pick[i]=fq;
 
    FgfGate g;
    if(!atOpen)
@@ -954,7 +977,7 @@ int OnInit(void)
       Print("FlashGold filter inputs: ",error);
       return INIT_PARAMETERS_INCORRECT;
      }
-   g_slots=0; g_ready=false; g_refreshAsked=false; g_chart=-1; g_drawKey="";
+   g_slots=0; g_ready=false; g_live=true; g_refreshAt=0; g_chart=-1; g_drawKey="";
    ArrayInitialize(g_drawn,0);
    g_filterSlot=FgfAddTf(fgfTf);
    g_parentSlot=FgfAddTf(fgfParentTf);
@@ -986,7 +1009,9 @@ int OnInit(void)
       PlotIndexSetDouble(i,PLOT_EMPTY_VALUE,EMPTY_VALUE);
       PlotIndexSetString(i,PLOT_LABEL,labels[i]);
      }
-   string instance=IntegerToString((long)GetMicrosecondCount())+IntegerToString(MathRand());
+   //--- a name of its own: chart, moment of loading, a few more digits
+   string instance=IntegerToString(ChartID()%1000000)+IntegerToString((long)(GetTickCount64()%100000000))+
+                   IntegerToString((long)(GetMicrosecondCount()%1000));
    g_prefix="FGF12_"+instance+"_";
    g_shortName="FlashGold Direction Filter v1.2 ["+instance+"]";
    IndicatorSetString(INDICATOR_SHORTNAME,g_shortName);
@@ -1021,12 +1046,12 @@ int OnCalculate(const int rates_total,const int prev_calculated,const datetime &
       return FgfNotReady();
 
    //--- The last candle counts as forming until the next one opens, or until
-   //--- the broker's own session table says the market is shut and its close
-   //--- time is a minute past.
-   datetime server=TimeTradeServer(),quote=TimeCurrent();
-   bool shut=server>quote+60 && !FgfQuoting(server);
-   g_now=shut ? server : quote;
-   bool live=!(shut && g_now>=FgfBarEnd(time[rates_total-1],(ENUM_TIMEFRAMES)_Period)+60);
+   //--- the market is shut and its close time is a minute past.
+   bool shut=FgfShut();
+   g_now=shut ? TimeTradeServer() : FgfQuoteTime();
+   g_lastEnd=FgfBarEnd(time[rates_total-1],(ENUM_TIMEFRAMES)_Period);
+   bool live=!(shut && g_now>=g_lastEnd+60);
+   g_live=live;
 
    //--- Only closed filter candles are used, so the signal needs a new
    //--- calculation only when a candle opened (or the last ones just closed).
@@ -1075,7 +1100,7 @@ int OnCalculate(const int rates_total,const int prev_calculated,const datetime &
       bufScore[i]=fgsShow ? g_gate[i].p.score[0] : FGF_NA;
      }
    g_ready=true;
-   g_refreshAsked=false;
+   g_refreshAt=0;
    FgfRender();
    return rates_total;
   }
@@ -1087,12 +1112,15 @@ void OnTimer(void)
       //--- attached to a chart after the calculation: draw now
       if(FgfDisplayChart()!=g_chart)
          FgfRender();
-      return;
+      //--- The market shut while the last candle was forming. No tick will
+      //--- finish it, so calculate again, as a reload would.
+      if(!g_live || !FgfShut() || TimeTradeServer()<g_lastEnd+60)
+         return;
      }
-   //--- Other timeframes were still loading. With the market closed no tick
-   //--- would ever retry, so ask the chart for a new calculation once the
-   //--- data are there.
-   if(g_refreshAsked)
+   //--- Or other timeframes were still loading: with the market closed no tick
+   //--- would ever retry, so ask the chart for a new calculation once the data
+   //--- are there. Asked again after 30 seconds if nothing came of it.
+   if(g_refreshAt>0 && GetTickCount64()-g_refreshAt<30000)
       return;
    bool ok=g_tick>0 || FgfLoadTick();
    for(int i=0; i<g_slots; i++)
@@ -1104,7 +1132,7 @@ void OnTimer(void)
    long id=ok ? FgfDisplayChart() : -1;
    if(id>0)
      {
-      g_refreshAsked=true;
+      g_refreshAt=GetTickCount64();
       ChartSetSymbolPeriod(id,ChartSymbol(id),ChartPeriod(id));
      }
   }
