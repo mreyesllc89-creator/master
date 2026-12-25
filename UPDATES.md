@@ -286,22 +286,31 @@ Only the four AMVI files that have the "S3. Sizing" settings:
 "Risk %", Fixed quantity 10, Risk 1%, Max quantity 50, Quantity step 0.001, "Cap quantity to available
 margin" on, Margin % 1. With these defaults no trade changes on 15m gold.
 
-**Margin.** Properties > Margin for long and short positions is now 0.2% (was 1%), as in Danny Phantom FX.
-At 1%, the same as the "Margin %" setting, an entry sized by the margin cap needed the whole account as
-margin, so the commission or the first tick against it could trigger a margin call. This matters only
-when that cap sets the quantity: at Risk 1%, when the stop is closer than 0.01% of the price.
+**Before you trade the 1% size.** On other gold data (2017-2018) this setting lost 0.72% at 10% of equity per
+trade. Sized at Risk 1%, the same trades would have lost roughly 40% of the account at the $0.30 cost, and
+about three quarters of it with the file's own commission. Both figures are estimates from the published
+totals, not a backtest. The warning in all four files now says so. The two files without "1 trade per
+candle" had no warning at all.
 
-**Costs.** "Risk 1%" is the loss at the stop before costs. The 0.04% per side commission is charged on the
-whole position, and the position is large because the stop is close: about 3.5 times the account on the
-calibration record. That adds about 0.28% of equity to every trade, so a stop-out costs about 1.3% of
-equity, and eight in a row, the longest losing streak on that record, about 10%. When gold is calm the
-commission takes a bigger share: half of the amount risked or more on the 2017-2018 data. The script
-headers and the tooltip of "Risk %" now say so.
+**Margin.** The default margin in Properties is now 0.2% (was 1%), as in Danny Phantom FX. At 1%, the same as
+the "Margin %" setting, an entry sized by the margin cap needed the whole account as margin, so the
+commission or the first tick against it could trigger a margin call. This matters only when that cap sets
+the quantity: at Risk 1%, when the stop is closer than 0.01% of the price. The label of "Margin %" says to
+match Properties, as in Danny Phantom FX; its new tooltip says not to.
 
-**Warning.** The two risk-sized files without "1 trade per candle" now carry the warning the other AMVI 15m
-files already had: this setting lost money on other gold data.
+**Costs.** "Risk 1%" is the loss at the stop before costs and gaps. The 0.04% per side commission is charged
+on the whole position, and the position is large because the stop is close: about 3.5 times the account on
+the calibration record. That adds about 0.28% of equity to every trade, so a stop-out costs about 1.3% of
+equity, and eight in a row, the longest losing streak on that record, about 10%. That streak was short for
+a setting that wins 24% of its trades: 12 or 13 losses in a row, about 15% of equity, is normal over that
+many trades. When gold is calm the commission takes a bigger share: half of the amount risked or more on
+the 2017-2018 data. The script headers and the tooltip of "Risk %" now say that commission comes on top.
+
+**Two older notes corrected**, as in the plain 15m file. With Trade direction = Inverted (the default), the
+filter's "Allow buys" alone trades shorts only, and "Allow sells" alone longs only. And a trigger in the
+opposite zone reverses the position: there is no setting that turns this off.
 
 **After updating in TradingView:** paste the new code over the old code in the same saved script. Then open
-Settings > Properties and check that the margin for long and short positions reads 0.2% (500, if your
-TradingView shows leverage instead). If it still reads 1%, set it there. Nothing was compiled in
-TradingView: if it reports an error when you paste a file, send it over.
+Settings > Properties and check that Long leverage and Short leverage both read 500 (0.2% margin). If they
+read 100 (the old 1%), change both to 500. If your TradingView still shows margin in %, both should read
+0.2. Nothing was compiled in TradingView: if it reports an error when you paste a file, send it over.
