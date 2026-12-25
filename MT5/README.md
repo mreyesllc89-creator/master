@@ -97,13 +97,13 @@ A robot reads the filter with `iCustom` and `CopyBuffer`:
 ### The robot from pull request 21
 
 `XAUUSD_M1_LiquidityZeroCross_Bearish_FGF` loads the filter by its file name and brings its own version, 1.20. Use 1.23
-instead: put both files **directly into the `Indicators` folder**, not into a subfolder, over the robot's files. If 1.20
-stays there, the robot keeps using it without telling you.
+instead: put both files **directly into the `Indicators` folder**, over the robot's files. The robot does not find them in
+a subfolder. If 1.20 stays there, or lies in the robot's own folder, the robot keeps using it without telling you.
 
 - In MetaTrader's Strategy Tester the robot made the same decisions and trades with both versions (parts of 2026, 8
   trades). It uses the filter's default settings.
-- 1.23 is the safer choice. In a long simulation 1.20 was wrong in rare cases: if it misses the last price before a full
-  hour, it can keep a wrong level until the next signal. On 20 February 2025 that would have been four hours.
+- 1.23 is the safer choice. If MetaTrader skips the last price before a full hour, 1.20 can keep a wrong level until the
+  next signal. This was seen only in a simulation that skips prices on purpose, not in MetaTrader itself.
 - If you turn on `FGF_PassInputs` and choose a parent timeframe above the filter timeframe, the two often give different
   answers. 1.20 reads the parent candle that is still open, 1.23 only closed ones.
 
@@ -113,25 +113,28 @@ stays there, the robot keeps using it without telling you.
   same as with 1.22, and so was the Strategy Tester result for 2026, line by line. After 195 quick timeframe clicks there
   was always one status box, the right one. In a busy minute with three charts open a new signal appeared after 0.4
   seconds at most, with 1.22 after 10 to 17 seconds.
-  [All results](https://github.com/mreyesllc89-creator/master/blob/a6d42733e5bda4acaf6affcb7ac874c1065cced7/MT5/v1_23/README.md)
+  [All results](https://github.com/mreyesllc89-creator/master/blob/3407262e7bc10a7abc09cf77f861e6982b70389a/MT5/v1_23/README.md)
 - **In a separate simulator** with gold prices from 2004 to 2026: over a billion values and 185,000 pictures, 540 runs with
   many different inputs, no difference between 1.22 and 1.23.
 - **Against the TradingView script**, on the same gold candles (2023 to 2026, charts from 5 minutes to 4 hours, 22
   different settings), the script in an offline Pine engine and this filter in the simulator: the same nine values on
   27,000 closed candles with more than 6,100 signals. The beginning of each chart was left out (300 candles, for two
   settings 620 and 1,900). There the values can differ, because the calculation needs a start.
-- **Not checked:** a broker account, MetaTrader on Windows, a real lost connection, and TradingView itself.
+- **Not checked:** a broker account, MetaTrader on Windows, a real lost connection (only simulated ones), and
+  TradingView itself.
 
 ## Good to know
 
 - **A chart can freeze altogether.** This can happen when two programs question the same chart at the same moment. It was
   seen in MetaTrader on Linux and not checked on Windows. In a stress test 1.22 froze the chart in 3 of 3 tries and 1.23 in
-  none of 6, but it is not impossible. If a chart stands still, close it, open a new one and add the filter again.
+  none of 6, but it is not impossible. If a chart stands still, close it, open a new one and add the filter again. Do not
+  keep a copy of 1.22 in use: in 2 of 5 test runs with 1.22 next to 1.23 a chart froze.
 - **If something else deletes the drawings** they come back by themselves: all of them within 10 seconds, a single one
   within about two and a half minutes. It can take longer if you have drawn lines or texts of your own on the chart.
   Another timeframe draws everything anew at once.
-- **After a lost connection** switch the chart to another timeframe and back. That loads all prices again. MetaTrader
-  should do it by itself, but this was not tested.
+- **After a lost connection** the filter is right again with the first new price, once MetaTrader has filled in the
+  missing minutes. This was so in 888 of 894 simulated interruptions, and at most 21 prices later in the other 6. Until
+  then do not rely on it: in about 3 of 10 cases the answer was a different one.
 - **With "Permission lasts" = Minutes** the box can keep showing a permission after its time while the market is closed.
 - **In very rare cases a few old drawings can stay** (2 of 1,034 deliberately wild sequences, only in a simulation). A new
   chart is clean.
