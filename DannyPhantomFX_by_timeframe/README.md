@@ -4,7 +4,7 @@
 
 **Update 2 (2026-12-16).** Every file here now carries the live-safe guard: the settings group "Live-safe guard (Update 2)" (the last group, both switches on by default: orders only at the candle close; stop if a past candle is calculated more than once), a title ending in `[Update 2]` and the "Guard: ..." Data Window rows read by `lookahead_check`. The historical backtest is unchanged, so every result below still holds. These files recalculate after fills by design: keep Properties "On order fill" ticked, untick "On history bar tick". See [UPDATES.md](../UPDATES.md).
 
-**Update 2.1 (2026-12-25).** Drawing fix only: the direction filter's level line is now placed by time, because the old way could stop the script on a live chart. Titles end in `[Update 2.1]`. Orders, inputs and every result below are unchanged. Not compiled in TradingView. See [UPDATES.md](../UPDATES.md).
+**Update 2.1 (2026-12-25).** Drawing fix only: the direction filter's level line is now placed by time, because the old way could stop the script on a live chart. These files were not at risk as delivered, because the filter is off by default. Titles end in `[Update 2.1]`. Orders, inputs and every result below are unchanged. Not compiled in TradingView. See [UPDATES.md](../UPDATES.md).
 
 Same code as `DannyPhantomFX_V10_21_1_LiveSafe_FGF.pine`; only the input defaults differ. Each file's header starts with a FRAGILITY block (what the result depends on), then the full record: data, costs, the rule, the hold-out in both directions, stressed costs, monthly spread and the sets it was compared with.
 

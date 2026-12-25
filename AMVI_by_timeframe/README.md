@@ -4,7 +4,7 @@ Two versions were backtested and swept: the original (`AMVI_Full_MTF_Strategy.pi
 
 **Update 2 (2026-12-16).** The three `.pine` files in this folder carry the live-safe guard (settings group "Live-safe guard (Update 2)", last group, both switches on by default; title ending in `[Update 2]`): the 15m file has the first four "Guard: ..." Data Window rows, the risk-sized file the first two (plot limit), and the 1 trade per candle file none and no switches, because its own 1/C checks already send orders only at the close and stop on a past candle calculated twice. The historical backtest is unchanged, so every result below still holds. See [UPDATES.md](../UPDATES.md).
 
-**Update 2.1 (2026-12-25).** Drawing fix only: the direction filter's level line is now placed by time, because the old way could stop the script on a live chart. Titles end in `[Update 2.1]`. Orders, inputs and every result below are unchanged. Not compiled in TradingView. See [UPDATES.md](../UPDATES.md).
+**Update 2.1 (2026-12-25).** Drawing fix only: the direction filter's level line is now placed by time, because the old way could stop the script on a live chart, with these files on 15-minute charts too. Titles end in `[Update 2.1]`. Orders, inputs and every result below are unchanged. Not compiled in TradingView. See [UPDATES.md](../UPDATES.md).
 
 Python replica of both files (reviewed twice; no lookahead). Costs: gold $0.30 spread per round trip, BTC 0.02% per side + $0.20; the files' own properties (0.04% per side + 1 tick) are shown as 'file costs'. R = the stop distance. Seconds timeframes (1s-45s) were off in every run (no seconds data). Gold 45m uses the 45m chart from 2025-01-01, where 30m data exists. BTC is Bitfinex 2018-2019 only.
 
