@@ -1,0 +1,590 @@
+{
+ "runs": [
+  "first run",
+  "repeat 2",
+  "repeat 3",
+  "repeat 4",
+  "all four together"
+ ],
+ "draws": [
+  {
+   "seed": "loma-improve-2026-12-23",
+   "settings": 400,
+   "fingerprint": "07bfd2c765199c85"
+  },
+  {
+   "seed": "loma-improve-repeat-2",
+   "settings": 400,
+   "fingerprint": "50653c176f6263ae"
+  },
+  {
+   "seed": "loma-improve-repeat-3",
+   "settings": 400,
+   "fingerprint": "d6e55fa3704f1eb9"
+  },
+  {
+   "seed": "loma-improve-repeat-4",
+   "settings": 400,
+   "fingerprint": "fa85a776d4d470c1"
+  },
+  {
+   "seed": "all four",
+   "fingerprint": ""
+  }
+ ],
+ "rule_holds": true,
+ "statements": [
+  {
+   "1": {
+    "holds": true,
+    "comparisons": 4,
+    "not_holding": []
+   },
+   "2": {
+    "holds": true,
+    "comparisons": 4,
+    "not_holding": []
+   },
+   "3": {
+    "holds": true,
+    "comparisons": 3,
+    "not_holding": []
+   },
+   "4": {
+    "holds": true,
+    "comparisons": 2,
+    "not_holding": []
+   },
+   "5": {
+    "holds": true,
+    "comparisons": 2,
+    "not_holding": []
+   },
+   "6": {
+    "holds": true,
+    "comparisons": 3,
+    "not_holding": []
+   },
+   "7": {
+    "holds": true,
+    "comparisons": 1,
+    "not_holding": []
+   },
+   "8": {
+    "holds": true,
+    "comparisons": 1,
+    "not_holding": []
+   },
+   "9": {
+    "holds": true,
+    "comparisons": 1,
+    "not_holding": []
+   },
+   "10": {
+    "holds": true,
+    "comparisons": 1,
+    "not_holding": []
+   },
+   "11": {
+    "holds": true,
+    "comparisons": 10,
+    "not_holding": []
+   },
+   "12": {
+    "holds": true,
+    "comparisons": 32,
+    "not_holding": []
+   }
+  },
+  {
+   "1": {
+    "holds": true,
+    "comparisons": 4,
+    "not_holding": []
+   },
+   "2": {
+    "holds": true,
+    "comparisons": 4,
+    "not_holding": []
+   },
+   "3": {
+    "holds": true,
+    "comparisons": 3,
+    "not_holding": []
+   },
+   "4": {
+    "holds": true,
+    "comparisons": 2,
+    "not_holding": []
+   },
+   "5": {
+    "holds": true,
+    "comparisons": 2,
+    "not_holding": []
+   },
+   "6": {
+    "holds": true,
+    "comparisons": 3,
+    "not_holding": []
+   },
+   "7": {
+    "holds": true,
+    "comparisons": 1,
+    "not_holding": []
+   },
+   "8": {
+    "holds": true,
+    "comparisons": 1,
+    "not_holding": []
+   },
+   "9": {
+    "holds": true,
+    "comparisons": 1,
+    "not_holding": []
+   },
+   "10": {
+    "holds": false,
+    "comparisons": 1,
+    "not_holding": [
+     "gold 2022 to 2026: +0.065 [+0.002 +0.130]"
+    ]
+   },
+   "11": {
+    "holds": true,
+    "comparisons": 10,
+    "not_holding": []
+   },
+   "12": {
+    "holds": true,
+    "comparisons": 32,
+    "not_holding": []
+   }
+  },
+  {
+   "1": {
+    "holds": true,
+    "comparisons": 4,
+    "not_holding": []
+   },
+   "2": {
+    "holds": true,
+    "comparisons": 4,
+    "not_holding": []
+   },
+   "3": {
+    "holds": true,
+    "comparisons": 3,
+    "not_holding": []
+   },
+   "4": {
+    "holds": true,
+    "comparisons": 2,
+    "not_holding": []
+   },
+   "5": {
+    "holds": true,
+    "comparisons": 2,
+    "not_holding": []
+   },
+   "6": {
+    "holds": true,
+    "comparisons": 3,
+    "not_holding": []
+   },
+   "7": {
+    "holds": true,
+    "comparisons": 1,
+    "not_holding": []
+   },
+   "8": {
+    "holds": true,
+    "comparisons": 1,
+    "not_holding": []
+   },
+   "9": {
+    "holds": true,
+    "comparisons": 1,
+    "not_holding": []
+   },
+   "10": {
+    "holds": false,
+    "comparisons": 1,
+    "not_holding": [
+     "gold 2022 to 2026: +0.063 [+0.006 +0.123]"
+    ]
+   },
+   "11": {
+    "holds": true,
+    "comparisons": 10,
+    "not_holding": []
+   },
+   "12": {
+    "holds": true,
+    "comparisons": 32,
+    "not_holding": []
+   }
+  },
+  {
+   "1": {
+    "holds": true,
+    "comparisons": 4,
+    "not_holding": []
+   },
+   "2": {
+    "holds": true,
+    "comparisons": 4,
+    "not_holding": []
+   },
+   "3": {
+    "holds": true,
+    "comparisons": 3,
+    "not_holding": []
+   },
+   "4": {
+    "holds": true,
+    "comparisons": 2,
+    "not_holding": []
+   },
+   "5": {
+    "holds": true,
+    "comparisons": 2,
+    "not_holding": []
+   },
+   "6": {
+    "holds": true,
+    "comparisons": 3,
+    "not_holding": []
+   },
+   "7": {
+    "holds": true,
+    "comparisons": 1,
+    "not_holding": []
+   },
+   "8": {
+    "holds": true,
+    "comparisons": 1,
+    "not_holding": []
+   },
+   "9": {
+    "holds": true,
+    "comparisons": 1,
+    "not_holding": []
+   },
+   "10": {
+    "holds": true,
+    "comparisons": 1,
+    "not_holding": []
+   },
+   "11": {
+    "holds": true,
+    "comparisons": 10,
+    "not_holding": []
+   },
+   "12": {
+    "holds": true,
+    "comparisons": 32,
+    "not_holding": []
+   }
+  },
+  {
+   "1": {
+    "holds": true,
+    "comparisons": 4,
+    "not_holding": []
+   },
+   "2": {
+    "holds": true,
+    "comparisons": 4,
+    "not_holding": []
+   },
+   "4": {
+    "holds": true,
+    "comparisons": 2,
+    "not_holding": []
+   },
+   "5": {
+    "holds": true,
+    "comparisons": 2,
+    "not_holding": []
+   },
+   "6": {
+    "holds": true,
+    "comparisons": 2,
+    "not_holding": []
+   },
+   "7": {
+    "holds": true,
+    "comparisons": 1,
+    "not_holding": []
+   },
+   "8": {
+    "holds": true,
+    "comparisons": 1,
+    "not_holding": []
+   },
+   "9": {
+    "holds": true,
+    "comparisons": 1,
+    "not_holding": []
+   }
+  }
+ ],
+ "figures": [
+  {
+   "Bitcoin 2020 to 2026: average trade on M5": -0.08259570556406334,
+   "Bitcoin 2020 to 2026: average trade on H1": -0.001061487148482917,
+   "Bitcoin 2020 to 2026: average trade on H1 with the new exit": 0.0045970916604373665,
+   "Gold 2019 to 2026: average trade on M5": -0.1629841821752431,
+   "Gold 2019 to 2026: average trade on H1": -0.04069446672666406,
+   "Gold 2019 to 2026: average trade on H1 with the new exit": 0.026497394906166576,
+   "Bitcoin 2017 to 2019: average trade on M5": -0.04395447180460888,
+   "Bitcoin 2017 to 2019: average trade on H1": 0.07115128588085827,
+   "Bitcoin 2017 to 2019: average trade on H1 with the new exit": 0.17099771424107563,
+   "Gold 2006 to 2018: average trade on M5": -0.16543828694594528,
+   "Gold 2006 to 2018: average trade on H1": -0.020420032026949583,
+   "Gold 2006 to 2018: average trade on H1 with the new exit": 0.06175624586228091,
+   "Bitcoin 2020 to 2026: average trade on H1 with the cost rule and the higher-timeframe filter": 0.012009458955391513,
+   "Gold 2019 to 2026: average trade on H1 with the cost rule and the higher-timeframe filter": -0.03260676042508074,
+   "gain N1 H1 instead of M5, Bitcoin 2020 to 2026": 0.08153421841558042,
+   "gain N1 H1 instead of M5, Gold 2019 to 2026": 0.12228971544857904,
+   "gain N1 H1 instead of M5, Bitcoin and Ethereum 2017 to 2019": 0.15324100204672675,
+   "gain N1 H1 instead of M5, Gold 2006 to 2018": 0.1450182549189957,
+   "gain N4 trailing exit, Bitcoin 2020 to 2026": 0.02280935858069212,
+   "gain N4 trailing exit, Gold 2019 to 2026": 0.03271602443829481,
+   "gain N4 trailing exit, Bitcoin and Ethereum 2017 to 2019": 0.040212432366822745,
+   "gain N4 trailing exit, Gold 2006 to 2018": 0.02751524874681996,
+   "gain N2 cost rule, Bitcoin 2020 to 2026": 0.012882002499084728,
+   "gain N2 cost rule, Gold 2019 to 2026": 0.08123173352337837,
+   "gain N2 cost rule, Bitcoin and Ethereum 2017 to 2019": 0.008551901447259341,
+   "gain N2 cost rule, Gold 2006 to 2018": 0.044700934473469026,
+   "gain N3 higher-timeframe filter on, Bitcoin 2020 to 2026": 0.02000259789361236,
+   "gain N3 higher-timeframe filter on, Gold 2019 to 2026": 0.009725872128508867,
+   "gain N3 higher-timeframe filter on, Bitcoin and Ethereum 2017 to 2019": 0.03143109642116087,
+   "gain N3 higher-timeframe filter on, Gold 2006 to 2018": 0.007764103683058771,
+   "gain learning filter, Bitcoin 2022 to 2026": 0.06151975688078539,
+   "gain learning filter, gold 2022 to 2026": 0.05431941751908759,
+   "gain learning filter, Bitcoin and Ethereum 2017 to 2019": 0.09990861485405272,
+   "gain learning filter, Gold 2006 to 2018": 0.06349286535693326,
+   "middle setting, R a year: BTCUSDT M5 as it is": -26.32110314340095,
+   "trades a year of a setting: BTCUSDT M5 as it is": 372.55284386068473,
+   "middle setting, R a year: BTCUSDT M5 trailing exit": -21.317835774767286,
+   "trades a year of a setting: BTCUSDT M5 trailing exit": 482.21983913813455,
+   "middle setting, R a year: BTCUSDT H1 as it is": -0.08666185513345447,
+   "trades a year of a setting: BTCUSDT H1 as it is": 34.08173479929162,
+   "middle setting, R a year: BTCUSDT H1 trailing exit": 0.2789017897300645,
+   "trades a year of a setting: BTCUSDT H1 trailing exit": 43.32438533057851,
+   "middle setting, R a year: XAUUSD M5 as it is": -30.694562032948337,
+   "trades a year of a setting: XAUUSD M5 as it is": 215.2608804272915,
+   "middle setting, R a year: XAUUSD M5 trailing exit": -39.66579222078357,
+   "trades a year of a setting: XAUUSD M5 trailing exit": 308.3971131977946,
+   "middle setting, R a year: XAUUSD H1 as it is": -0.21727704394867445,
+   "trades a year of a setting: XAUUSD H1 as it is": 20.739210646119627,
+   "middle setting, R a year: XAUUSD H1 trailing exit": 1.30455591376977,
+   "trades a year of a setting: XAUUSD H1 trailing exit": 26.781748578566507
+  },
+  {
+   "Bitcoin 2020 to 2026: average trade on M5": -0.07934346224699869,
+   "Bitcoin 2020 to 2026: average trade on H1": 0.0024507529499401713,
+   "Bitcoin 2020 to 2026: average trade on H1 with the new exit": 0.004459804897067488,
+   "Gold 2019 to 2026: average trade on M5": -0.16119738860049268,
+   "Gold 2019 to 2026: average trade on H1": -0.036671757531745466,
+   "Gold 2019 to 2026: average trade on H1 with the new exit": 0.029513042095331062,
+   "Bitcoin 2017 to 2019: average trade on M5": -0.040010919418923346,
+   "Bitcoin 2017 to 2019: average trade on H1": 0.06625813253379124,
+   "Bitcoin 2017 to 2019: average trade on H1 with the new exit": 0.1540736926410696,
+   "Gold 2006 to 2018: average trade on M5": -0.16398239428905123,
+   "Gold 2006 to 2018: average trade on H1": -0.023047907599304775,
+   "Gold 2006 to 2018: average trade on H1 with the new exit": 0.05824303487646797,
+   "Bitcoin 2020 to 2026: average trade on H1 with the cost rule and the higher-timeframe filter": 0.014838088803116463,
+   "Gold 2019 to 2026: average trade on H1 with the cost rule and the higher-timeframe filter": -0.025062627531398426,
+   "gain N1 H1 instead of M5, Bitcoin 2020 to 2026": 0.08179421519693886,
+   "gain N1 H1 instead of M5, Gold 2019 to 2026": 0.12452563106874721,
+   "gain N1 H1 instead of M5, Bitcoin and Ethereum 2017 to 2019": 0.1411436682448806,
+   "gain N1 H1 instead of M5, Gold 2006 to 2018": 0.14093448668974645,
+   "gain N4 trailing exit, Bitcoin 2020 to 2026": 0.019667222305546524,
+   "gain N4 trailing exit, Gold 2019 to 2026": 0.03236603911306406,
+   "gain N4 trailing exit, Bitcoin and Ethereum 2017 to 2019": 0.03855930792969943,
+   "gain N4 trailing exit, Gold 2006 to 2018": 0.027274695852785205,
+   "gain N2 cost rule, Bitcoin 2020 to 2026": 0.013321427085104823,
+   "gain N2 cost rule, Gold 2019 to 2026": 0.08042148104611073,
+   "gain N2 cost rule, Bitcoin and Ethereum 2017 to 2019": 0.0073221806289421425,
+   "gain N2 cost rule, Gold 2006 to 2018": 0.0437925761474673,
+   "gain N3 higher-timeframe filter on, Bitcoin 2020 to 2026": 0.02189176767302873,
+   "gain N3 higher-timeframe filter on, Gold 2019 to 2026": 0.01100545284408641,
+   "gain N3 higher-timeframe filter on, Bitcoin and Ethereum 2017 to 2019": 0.031193195556260055,
+   "gain N3 higher-timeframe filter on, Gold 2006 to 2018": 0.007161434179426274,
+   "gain learning filter, Bitcoin 2022 to 2026": 0.051326939244795505,
+   "gain learning filter, gold 2022 to 2026": 0.06496464463030842,
+   "gain learning filter, Bitcoin and Ethereum 2017 to 2019": 0.11408281637267564,
+   "gain learning filter, Gold 2006 to 2018": 0.0502006759076738,
+   "middle setting, R a year: BTCUSDT M5 as it is": -23.4043507649379,
+   "trades a year of a setting: BTCUSDT M5 as it is": 378.333453364817,
+   "middle setting, R a year: BTCUSDT M5 trailing exit": -20.108148328369342,
+   "trades a year of a setting: BTCUSDT M5 trailing exit": 484.0787905844155,
+   "middle setting, R a year: BTCUSDT H1 as it is": 0.12983544301534286,
+   "trades a year of a setting: BTCUSDT H1 as it is": 34.21254058441558,
+   "middle setting, R a year: BTCUSDT H1 trailing exit": 0.3593995020042054,
+   "trades a year of a setting: BTCUSDT H1 trailing exit": 43.046602715466356,
+   "middle setting, R a year: XAUUSD M5 as it is": -28.464245373955297,
+   "trades a year of a setting: XAUUSD M5 as it is": 218.28438770675396,
+   "middle setting, R a year: XAUUSD M5 trailing exit": -38.01686672419383,
+   "trades a year of a setting: XAUUSD M5 trailing exit": 309.16140700379054,
+   "middle setting, R a year: XAUUSD H1 as it is": -0.23147006715509316,
+   "trades a year of a setting: XAUUSD H1 as it is": 20.65879867776933,
+   "middle setting, R a year: XAUUSD H1 trailing exit": 1.3837968851308988,
+   "trades a year of a setting: XAUUSD H1 trailing exit": 26.710322191592006
+  },
+  {
+   "Bitcoin 2020 to 2026: average trade on M5": -0.08317673246183367,
+   "Bitcoin 2020 to 2026: average trade on H1": -0.0018049415484960873,
+   "Bitcoin 2020 to 2026: average trade on H1 with the new exit": 0.003963914326507948,
+   "Gold 2019 to 2026: average trade on M5": -0.16304624138398122,
+   "Gold 2019 to 2026: average trade on H1": -0.041583951867775824,
+   "Gold 2019 to 2026: average trade on H1 with the new exit": 0.02627120607449975,
+   "Bitcoin 2017 to 2019: average trade on M5": -0.04013388626488085,
+   "Bitcoin 2017 to 2019: average trade on H1": 0.0645954527487623,
+   "Bitcoin 2017 to 2019: average trade on H1 with the new exit": 0.15862952854877269,
+   "Gold 2006 to 2018: average trade on M5": -0.16758108288987256,
+   "Gold 2006 to 2018: average trade on H1": -0.019536364900992278,
+   "Gold 2006 to 2018: average trade on H1 with the new exit": 0.06159054571644559,
+   "Bitcoin 2020 to 2026: average trade on H1 with the cost rule and the higher-timeframe filter": 0.011692330427085566,
+   "Gold 2019 to 2026: average trade on H1 with the cost rule and the higher-timeframe filter": -0.03362409914289869,
+   "gain N1 H1 instead of M5, Bitcoin 2020 to 2026": 0.08137179091333759,
+   "gain N1 H1 instead of M5, Gold 2019 to 2026": 0.12146228951620539,
+   "gain N1 H1 instead of M5, Bitcoin and Ethereum 2017 to 2019": 0.13976842324008507,
+   "gain N1 H1 instead of M5, Gold 2006 to 2018": 0.14804471798888028,
+   "gain N4 trailing exit, Bitcoin 2020 to 2026": 0.022572327037723737,
+   "gain N4 trailing exit, Gold 2019 to 2026": 0.03200701571755943,
+   "gain N4 trailing exit, Bitcoin and Ethereum 2017 to 2019": 0.039582228676574405,
+   "gain N4 trailing exit, Gold 2006 to 2018": 0.027142129616055402,
+   "gain N2 cost rule, Bitcoin 2020 to 2026": 0.013675102976669004,
+   "gain N2 cost rule, Gold 2019 to 2026": 0.0803675426890193,
+   "gain N2 cost rule, Bitcoin and Ethereum 2017 to 2019": 0.007808467184432073,
+   "gain N2 cost rule, Gold 2006 to 2018": 0.04687252439116342,
+   "gain N3 higher-timeframe filter on, Bitcoin 2020 to 2026": 0.019146290570995955,
+   "gain N3 higher-timeframe filter on, Gold 2019 to 2026": 0.009296954313325528,
+   "gain N3 higher-timeframe filter on, Bitcoin and Ethereum 2017 to 2019": 0.028901862552414483,
+   "gain N3 higher-timeframe filter on, Gold 2006 to 2018": 0.0069159241992213655,
+   "gain learning filter, Bitcoin 2022 to 2026": 0.06417322663222796,
+   "gain learning filter, gold 2022 to 2026": 0.06342393143927429,
+   "gain learning filter, Bitcoin and Ethereum 2017 to 2019": 0.09018862552581966,
+   "gain learning filter, Gold 2006 to 2018": 0.07296191266379284,
+   "middle setting, R a year: BTCUSDT M5 as it is": -23.977712022161043,
+   "trades a year of a setting: BTCUSDT M5 as it is": 367.071578364817,
+   "middle setting, R a year: BTCUSDT M5 trailing exit": -21.2064614653098,
+   "trades a year of a setting: BTCUSDT M5 trailing exit": 484.43563164108616,
+   "middle setting, R a year: BTCUSDT H1 as it is": -0.03654089104621817,
+   "trades a year of a setting: BTCUSDT H1 as it is": 33.80862381936245,
+   "middle setting, R a year: BTCUSDT H1 trailing exit": 0.16230910693147776,
+   "trades a year of a setting: BTCUSDT H1 trailing exit": 43.44764462809917,
+   "middle setting, R a year: XAUUSD M5 as it is": -28.611376857964068,
+   "trades a year of a setting: XAUUSD M5 as it is": 209.1717022742936,
+   "middle setting, R a year: XAUUSD M5 trailing exit": -39.22986393416316,
+   "trades a year of a setting: XAUUSD M5 trailing exit": 309.8914035578911,
+   "middle setting, R a year: XAUUSD H1 as it is": -0.41805681165760594,
+   "trades a year of a setting: XAUUSD H1 as it is": 19.939312205588752,
+   "middle setting, R a year: XAUUSD H1 trailing exit": 1.318909530635954,
+   "trades a year of a setting: XAUUSD H1 trailing exit": 26.847196545485872
+  },
+  {
+   "Bitcoin 2020 to 2026: average trade on M5": -0.08304639540585473,
+   "Bitcoin 2020 to 2026: average trade on H1": -0.002249698015187112,
+   "Bitcoin 2020 to 2026: average trade on H1 with the new exit": 0.0021940829379022754,
+   "Gold 2019 to 2026: average trade on M5": -0.1640519165649346,
+   "Gold 2019 to 2026: average trade on H1": -0.04516221397470558,
+   "Gold 2019 to 2026: average trade on H1 with the new exit": 0.01740615444028015,
+   "Bitcoin 2017 to 2019: average trade on M5": -0.04206298512828235,
+   "Bitcoin 2017 to 2019: average trade on H1": 0.06534448427978454,
+   "Bitcoin 2017 to 2019: average trade on H1 with the new exit": 0.16437769874711136,
+   "Gold 2006 to 2018: average trade on M5": -0.16654983344631966,
+   "Gold 2006 to 2018: average trade on H1": -0.025556136800609922,
+   "Gold 2006 to 2018: average trade on H1 with the new exit": 0.05767605638115601,
+   "Bitcoin 2020 to 2026: average trade on H1 with the cost rule and the higher-timeframe filter": 0.010829350712357117,
+   "Gold 2019 to 2026: average trade on H1 with the cost rule and the higher-timeframe filter": -0.036096430330627614,
+   "gain N1 H1 instead of M5, Bitcoin 2020 to 2026": 0.08079669739066762,
+   "gain N1 H1 instead of M5, Gold 2019 to 2026": 0.11888970259022902,
+   "gain N1 H1 instead of M5, Bitcoin and Ethereum 2017 to 2019": 0.14104583396458864,
+   "gain N1 H1 instead of M5, Gold 2006 to 2018": 0.14099369664570974,
+   "gain N4 trailing exit, Bitcoin 2020 to 2026": 0.023150673027478218,
+   "gain N4 trailing exit, Gold 2019 to 2026": 0.0334774214224441,
+   "gain N4 trailing exit, Bitcoin and Ethereum 2017 to 2019": 0.040840488385353445,
+   "gain N4 trailing exit, Gold 2006 to 2018": 0.02816883564087115,
+   "gain N2 cost rule, Bitcoin 2020 to 2026": 0.0136639391437954,
+   "gain N2 cost rule, Gold 2019 to 2026": 0.08039179796911954,
+   "gain N2 cost rule, Bitcoin and Ethereum 2017 to 2019": 0.007134084599422528,
+   "gain N2 cost rule, Gold 2006 to 2018": 0.04351985525462557,
+   "gain N3 higher-timeframe filter on, Bitcoin 2020 to 2026": 0.020879630816493237,
+   "gain N3 higher-timeframe filter on, Gold 2019 to 2026": 0.009106880869718614,
+   "gain N3 higher-timeframe filter on, Bitcoin and Ethereum 2017 to 2019": 0.030895718607989845,
+   "gain N3 higher-timeframe filter on, Gold 2006 to 2018": 0.006099696585474684,
+   "gain learning filter, Bitcoin 2022 to 2026": 0.0784203840643187,
+   "gain learning filter, gold 2022 to 2026": 0.04357722113168411,
+   "gain learning filter, Bitcoin and Ethereum 2017 to 2019": 0.08654935537255862,
+   "gain learning filter, Gold 2006 to 2018": 0.06529787596460895,
+   "middle setting, R a year: BTCUSDT M5 as it is": -25.08233379780258,
+   "trades a year of a setting: BTCUSDT M5 as it is": 371.1111053719008,
+   "middle setting, R a year: BTCUSDT M5 trailing exit": -21.249095543643683,
+   "trades a year of a setting: BTCUSDT M5 trailing exit": 489.97259740259733,
+   "middle setting, R a year: BTCUSDT H1 as it is": -0.052359434372947614,
+   "trades a year of a setting: BTCUSDT H1 as it is": 33.84384076151121,
+   "middle setting, R a year: BTCUSDT H1 trailing exit": 0.1621760660140581,
+   "trades a year of a setting: BTCUSDT H1 trailing exit": 43.58851239669421,
+   "middle setting, R a year: XAUUSD M5 as it is": -27.501283653149763,
+   "trades a year of a setting: XAUUSD M5 as it is": 210.6637900585803,
+   "middle setting, R a year: XAUUSD M5 trailing exit": -39.266425071279976,
+   "trades a year of a setting: XAUUSD M5 trailing exit": 311.8218039283253,
+   "middle setting, R a year: XAUUSD H1 as it is": -0.43483116381002557,
+   "trades a year of a setting: XAUUSD H1 as it is": 20.555616996402552,
+   "middle setting, R a year: XAUUSD H1 trailing exit": 0.9792481192716921,
+   "trades a year of a setting: XAUUSD H1 trailing exit": 27.09734622674018
+  },
+  {
+   "Bitcoin 2020 to 2026: average trade on M5": -0.08202494760026877,
+   "Bitcoin 2020 to 2026: average trade on H1": -0.000658286105022341,
+   "Bitcoin 2020 to 2026: average trade on H1 with the new exit": 0.003800334594936095,
+   "Gold 2019 to 2026: average trade on M5": -0.16280593215505554,
+   "Gold 2019 to 2026: average trade on H1": -0.04100516085765017,
+   "Gold 2019 to 2026: average trade on H1 with the new exit": 0.024897641220256957,
+   "Bitcoin 2017 to 2019: average trade on M5": -0.041537787165801636,
+   "Bitcoin 2017 to 2019: average trade on H1": 0.0668452494390507,
+   "Bitcoin 2017 to 2019: average trade on H1 with the new exit": 0.1620056158075371,
+   "Gold 2006 to 2018: average trade on M5": -0.16586777557959453,
+   "Gold 2006 to 2018: average trade on H1": -0.0221475076626612,
+   "Gold 2006 to 2018: average trade on H1 with the new exit": 0.05981297783094923,
+   "Bitcoin 2020 to 2026: average trade on H1 with the cost rule and the higher-timeframe filter": 0.012345835017317966,
+   "Gold 2019 to 2026: average trade on H1 with the cost rule and the higher-timeframe filter": -0.0318135867496107,
+   "gain N1 H1 instead of M5, Bitcoin 2020 to 2026": 0.08136666149524642,
+   "gain N1 H1 instead of M5, Gold 2019 to 2026": 0.12180077129740537,
+   "gain N1 H1 instead of M5, Bitcoin and Ethereum 2017 to 2019": 0.1438136218291028,
+   "gain N1 H1 instead of M5, Gold 2006 to 2018": 0.14372026791693332,
+   "gain N4 trailing exit, Bitcoin 2020 to 2026": 0.022037965062984555,
+   "gain N4 trailing exit, Gold 2019 to 2026": 0.03262477504352089,
+   "gain N4 trailing exit, Bitcoin and Ethereum 2017 to 2019": 0.039785706516273986,
+   "gain N4 trailing exit, Gold 2006 to 2018": 0.027514032275092568,
+   "gain N2 cost rule, Bitcoin 2020 to 2026": 0.01338371227463115,
+   "gain N2 cost rule, Gold 2019 to 2026": 0.08061125777801055,
+   "gain N2 cost rule, Bitcoin and Ethereum 2017 to 2019": 0.007703927770681025,
+   "gain N2 cost rule, Gold 2006 to 2018": 0.044712493367047204,
+   "gain N3 higher-timeframe filter on, Bitcoin 2020 to 2026": 0.020480184778289154,
+   "gain N3 higher-timeframe filter on, Gold 2019 to 2026": 0.00979132162745669,
+   "gain N3 higher-timeframe filter on, Bitcoin and Ethereum 2017 to 2019": 0.03061096922821056,
+   "gain N3 higher-timeframe filter on, Gold 2006 to 2018": 0.006991458730207331,
+   "middle setting, R a year: BTCUSDT M5 as it is": -25.031426813363087,
+   "trades a year of a setting: BTCUSDT M5 as it is": 372.26724524055487,
+   "middle setting, R a year: BTCUSDT M5 trailing exit": -20.952948464150747,
+   "trades a year of a setting: BTCUSDT M5 trailing exit": 485.17671469155846,
+   "middle setting, R a year: BTCUSDT H1 as it is": 0.005449037062486519,
+   "trades a year of a setting: BTCUSDT H1 as it is": 33.98668499114522,
+   "middle setting, R a year: BTCUSDT H1 trailing exit": 0.2563265763521766,
+   "trades a year of a setting: BTCUSDT H1 trailing exit": 43.35178626770956,
+   "middle setting, R a year: XAUUSD M5 as it is": -28.923414532440074,
+   "trades a year of a setting: XAUUSD M5 as it is": 213.34519011672984,
+   "middle setting, R a year: XAUUSD M5 trailing exit": -39.08579262718838,
+   "trades a year of a setting: XAUUSD M5 trailing exit": 309.8179319219504,
+   "middle setting, R a year: XAUUSD H1 as it is": -0.3176320488243072,
+   "trades a year of a setting: XAUUSD H1 as it is": 20.47205087140333,
+   "middle setting, R a year: XAUUSD H1 trailing exit": 1.2452840854816007,
+   "trades a year of a setting: XAUUSD H1 trailing exit": 26.85915338559614
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+against hump_engine: 27295 trades, 3 different entries (trades still open at the end of the prices), largest difference 0R
+Bitcoin H4: on minutes 8216 trades -0.0505R, on hours 8211 trades -0.0455R
+Bitcoin D1: on minutes 1345 trades -0.0926R, on hours 1345 trades -0.0933R
+Bitcoin hours against minutes: 60943 bars, largest difference 0.0000%
+gold hours against minutes: 46988 bars, within 0.05 USD 100.00%

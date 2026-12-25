@@ -1,0 +1,68 @@
+[
+ {
+  "market": "BTCUSDT",
+  "period": "used",
+  "no_target": 0.0039639143265079455,
+  "target_20R": 0.0039639143265079455,
+  "beyond_20R": 0.0,
+  "widest_stop": 0.15010842092202625,
+  "trades": 120904,
+  "sells_with_target_below_zero": 0.03817905114801826,
+  "average_without_them": 0.017484984449496938
+ },
+ {
+  "market": "XAUUSD",
+  "period": "used",
+  "no_target": 0.02627120607449975,
+  "target_20R": 0.02627120607449975,
+  "beyond_20R": 0.0,
+  "widest_stop": 0.05088379139491792,
+  "trades": 85323,
+  "sells_with_target_below_zero": 0.0,
+  "average_without_them": 0.02627120607449975
+ },
+ {
+  "market": "BTCUSDT",
+  "period": "new",
+  "no_target": 0.15862952854877266,
+  "target_20R": 0.15862952854877266,
+  "beyond_20R": 0.0,
+  "widest_stop": 0.19762608556563513,
+  "trades": 38393,
+  "sells_with_target_below_zero": 0.09668429140728779,
+  "average_without_them": 0.18165717728189626
+ },
+ {
+  "market": "XAUUSD",
+  "period": "new",
+  "no_target": 0.06159054571644563,
+  "target_20R": 0.06159054571644563,
+  "beyond_20R": 0.0,
+  "widest_stop": 0.06260306869058753,
+  "trades": 144107,
+  "sells_with_target_below_zero": 0.00023593579770587133,
+  "average_without_them": 0.06180440640830523
+ },
+ {
+  "market": "ETHUSDT",
+  "period": "used",
+  "no_target": 0.04878702002429665,
+  "target_20R": 0.04878702002429665,
+  "beyond_20R": 0.0,
+  "widest_stop": 0.17527324806519146,
+  "trades": 113934,
+  "sells_with_target_below_zero": 0.07615812663471834,
+  "average_without_them": 0.04986726316201035
+ },
+ {
+  "market": "ETHUSDT",
+  "period": "new",
+  "no_target": 0.31854687002974513,
+  "target_20R": 0.31854687002974513,
+  "beyond_20R": 0.0,
+  "widest_stop": 0.22768478762611652,
+  "trades": 37757,
+  "sells_with_target_below_zero": 0.13928543051619569,
+  "average_without_them": 0.31831982320240504
+ }
+]

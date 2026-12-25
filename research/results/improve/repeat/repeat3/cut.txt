@@ -1,0 +1,3 @@
+BTCUSDT: 15 signals rebuilt from the past only, 50 facts each, 0 different, largest relative difference 4.3e-08
+BTCUSDT: 15 signals rebuilt from the past only, 50 facts each, 0 different, largest relative difference 7.5e-09
+XAUUSD: 15 signals rebuilt from the past only, 53 facts each, 0 different, largest relative difference 4.7e-09

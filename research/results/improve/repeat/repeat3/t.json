@@ -1,0 +1,62 @@
+[
+ {
+  "chart": "all",
+  "signals": 5745,
+  "minutes standard exit": 0.029221671755437252,
+  "minutes no target, trailing from 1R at 1R": 0.02741782306492087,
+  "seconds standard exit": 0.029219037546731278,
+  "seconds no target, trailing from 1R at 1R": 0.02586733063135699,
+  "gain_minutes": -0.00180384869051639,
+  "gain_seconds": -0.0033517069153743005
+ },
+ {
+  "chart": "M5",
+  "signals": 2866,
+  "minutes standard exit": -0.01698171551840771,
+  "minutes no target, trailing from 1R at 1R": -0.009174005840675943,
+  "seconds standard exit": -0.016986995884428577,
+  "seconds no target, trailing from 1R at 1R": -0.011938680177788756,
+  "gain_minutes": 0.007807709677731763,
+  "gain_seconds": 0.005048315706639819
+ },
+ {
+  "chart": "M10",
+  "signals": 1358,
+  "minutes standard exit": 0.0461598751855715,
+  "minutes no target, trailing from 1R at 1R": 0.05661636617471216,
+  "seconds standard exit": 0.0461598751855715,
+  "seconds no target, trailing from 1R at 1R": 0.05602523748957648,
+  "gain_minutes": 0.010456490989140668,
+  "gain_seconds": 0.009865362304004966
+ },
+ {
+  "chart": "M15",
+  "signals": 904,
+  "minutes standard exit": 0.053081725956386765,
+  "minutes no target, trailing from 1R at 1R": 0.05645524760277334,
+  "seconds standard exit": 0.053081725956386765,
+  "seconds no target, trailing from 1R at 1R": 0.05625485046565436,
+  "gain_minutes": 0.0033735216463865445,
+  "gain_seconds": 0.003173124509267565
+ },
+ {
+  "chart": "M30",
+  "signals": 421,
+  "minutes standard exit": 0.15369281812844032,
+  "minutes no target, trailing from 1R at 1R": 0.0649778595151305,
+  "seconds standard exit": 0.15369281812844032,
+  "seconds no target, trailing from 1R at 1R": 0.06497759677335059,
+  "gain_minutes": -0.08871495861330982,
+  "gain_seconds": -0.08871522135508972
+ },
+ {
+  "chart": "H1",
+  "signals": 196,
+  "minutes standard exit": 0.21006343730658372,
+  "minutes no target, trailing from 1R at 1R": 0.14557064435362996,
+  "seconds standard exit": 0.21006343730658372,
+  "seconds no target, trailing from 1R at 1R": 0.14557064435362996,
+  "gain_minutes": -0.06449279295295379,
+  "gain_seconds": -0.06449279295295379
+ }
+]
