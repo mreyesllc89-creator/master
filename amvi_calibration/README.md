@@ -6,6 +6,15 @@ is in `REPORT.md`; the calibrated files are in `presets/`.
 
 Nothing here runs on TradingView. Every number comes from a Python copy of the script.
 
+**Level line fix, 2026-12-25.** The nine scripts (`AMVI_FGF_Inverted_XAUUSD_15m.pine`, the
+limit-order template and the seven files in `presets/` and `limit/presets/`) now place the
+direction filter's level line, band lines and signal label by time instead of by bar number,
+like the scripts on `main`. The old way could stop a script on a live chart with "The requested
+historical offset (X) is beyond the historical buffer's limit (Y)" (RE10143). Drawing only:
+signals, orders, input defaults and every number in the reports are unchanged. The titles are
+unchanged too, so a script pasted into TradingView before this date has to be pasted again.
+Not compiled in TradingView.
+
 ## Layout
 
 | Path | What it is |
