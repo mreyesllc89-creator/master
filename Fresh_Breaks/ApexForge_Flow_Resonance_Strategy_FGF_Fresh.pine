@@ -5,6 +5,17 @@
 // ============================================================================
 //  APEXFORGE FLOW RESONANCE STRATEGY  +  FLASHGOLD DIRECTION FILTER (FGF build)
 // ----------------------------------------------------------------------------
+//  UPDATE 3.1 (2026-12-25): LEVEL LINE FIX
+//    The direction filter's level line, band lines and signal label are now
+//    placed by time instead of by bar number. The old way could stop the
+//    script on a live chart with "The requested historical offset (X) is
+//    beyond the historical buffer's limit (Y)" (RE10143) once a signal was
+//    older than the candles TradingView keeps ready. Most at risk: charts
+//    much faster than the filter timeframe (1 to 3 minutes with the 1-hour
+//    filter). Drawing only: signals, zones, orders, inputs and backtests are
+//    unchanged. The title now ends with "[Update 3.1]". Not compiled in
+//    TradingView.
+//
 //  UPDATE 3 (2026-12-22): FRESH BREAKS (off by default)
 //    New settings group "Fresh breaks (Update 3)", the last group; no existing
 //    setting moves. "Fresh breaks only" off = the same entries and exits as
@@ -187,7 +198,7 @@
 //    - Its alertcondition() alerts cannot be created on a strategy (see
 //      ALERTS).
 // ============================================================================
-strategy("ApexForge Flow Resonance Strategy [Grok Team] [Update 3]", overlay=true, default_qty_type=strategy.percent_of_equity, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0.04, max_bars_back=500, max_lines_count=500, max_labels_count=500)
+strategy("ApexForge Flow Resonance Strategy [Grok Team] [Update 3.1]", overlay=true, default_qty_type=strategy.percent_of_equity, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0.04, max_bars_back=500, max_lines_count=500, max_labels_count=500)
 
 // ── USER INPUTS ─────────────────────────────────────
 htfTimeframe   = input.timeframe("15", "Higher Timeframe for Structure (Forge Levels)")
@@ -643,6 +654,8 @@ plotshape(fgfExpired, "FGF permission ended", shape.xcross, location.top, color.
 // Level line as a drawing (it does not stretch the price scale). Each signal
 // keeps its own line and label, so past levels stay readable. Redrawn every
 // bar so a host script's own drawings never garbage-collect the current one.
+// Placed by time, never by an old bar_index: on a live bar that would look back
+// into price history TradingView may no longer hold, and stop the script.
 var line  fgfLn   = na
 var label fgfLbl  = na
 var int   fgfFrom = na
@@ -650,16 +663,15 @@ if fgfNewSig or (na(fgfFrom) and fgfArmed)
     // a new signal: leave the previous signal's drawings where they ended
     fgfLn   := na
     fgfLbl  := na
-    fgfFrom := bar_index
+    fgfFrom := time
 if fgfShowLv and fgfOn and fgfOpen and not na(fgfLevel) and not na(fgfFrom)
-    int   fgfX1  = math.max(fgfFrom, bar_index - 9000)
     color fgfCol = fgfSigDir > 0 ? color.lime : color.red
     line.delete(fgfLn)
-    fgfLn := line.new(fgfX1, fgfLevel, bar_index, fgfLevel, color=fgfCol, width=2, force_overlay=FGF_FORCE_OVERLAY)
+    fgfLn := line.new(fgfFrom, fgfLevel, time, fgfLevel, xloc=xloc.bar_time, color=fgfCol, width=2, force_overlay=FGF_FORCE_OVERLAY)
     if na(fgfLbl)
         string fgfLastTxt = fgfLast == "Minutes" ? str.tostring(fgfMinutes) + " min" : fgfLast == "Candles" ? str.tostring(fgfBars) + (fgfBars == 1 ? " candle " : " candles ") + fgfTfTag : "until next signal"
         string fgfTxt     = (fgfSigDir > 0 ? "BUY" : "SELL") + " signal " + fgfTfTag + " @ " + str.tostring(fgfLevel, format.mintick) + "\n" + fgfLastTxt
-        fgfLbl := label.new(fgfX1, fgfLevel, fgfTxt, style=label.style_label_right, color=color.new(fgfCol, 20), textcolor=color.black, size=size.small, force_overlay=FGF_FORCE_OVERLAY)
+        fgfLbl := label.new(fgfFrom, fgfLevel, fgfTxt, xloc=xloc.bar_time, style=label.style_label_right, color=color.new(fgfCol, 20), textcolor=color.black, size=size.small, force_overlay=FGF_FORCE_OVERLAY)
 
 // The permission as the status box and the zone names show it: Tick + Minutes
 // also ends it by the real clock (the gates, shading and outputs keep the
@@ -686,11 +698,10 @@ if fgfNewSig
     fgfLnUp := na
     fgfLnDn := na
 if fgfShowLv and fgfOn and fgfOpen and not na(fgfLevel) and not na(fgfFrom) and fgfBand > 0
-    int fgfX2 = math.max(fgfFrom, bar_index - 9000)
     line.delete(fgfLnUp)
     line.delete(fgfLnDn)
-    fgfLnUp := line.new(fgfX2, fgfUpLv, bar_index, fgfUpLv, color=color.new(color.lime, 40), style=line.style_dashed, width=1, force_overlay=FGF_FORCE_OVERLAY)
-    fgfLnDn := line.new(fgfX2, fgfDnLv, bar_index, fgfDnLv, color=color.new(color.red, 40), style=line.style_dashed, width=1, force_overlay=FGF_FORCE_OVERLAY)
+    fgfLnUp := line.new(fgfFrom, fgfUpLv, time, fgfUpLv, xloc=xloc.bar_time, color=color.new(color.lime, 40), style=line.style_dashed, width=1, force_overlay=FGF_FORCE_OVERLAY)
+    fgfLnDn := line.new(fgfFrom, fgfDnLv, time, fgfDnLv, xloc=xloc.bar_time, color=color.new(color.red, 40), style=line.style_dashed, width=1, force_overlay=FGF_FORCE_OVERLAY)
 if barstate.islast
     label.delete(fgfZUp)
     label.delete(fgfZDn)
