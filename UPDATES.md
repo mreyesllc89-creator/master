@@ -270,3 +270,47 @@ at `[Update 2]`. The MetaTrader version of the filter does not have this error.
 - Alerts keep running the version they were created with, so delete and create again the alerts of any
   script you update. For a strategy, do that while it has no open trade: the new alert calculates its
   position again from past candles, and that can differ from the trade really open.
+
+## Update 2.2 and 3.2 (2026-12-25): risk sizing, margin and costs
+
+Only the four AMVI files that have the "S3. Sizing" settings:
+
+| File | Title now |
+|---|---|
+| [AMVI_FGF_XAUUSD_15m_risk_sized.pine](AMVI_by_timeframe/AMVI_FGF_XAUUSD_15m_risk_sized.pine) | `[Update 2.2]` |
+| [AMVI_FGF_XAUUSD_15m_risk_sized_1trade_per_candle.pine](AMVI_by_timeframe/AMVI_FGF_XAUUSD_15m_risk_sized_1trade_per_candle.pine) | `[Update 2.2]` |
+| [AMVI_FGF_XAUUSD_15m_risk_sized_Fresh.pine](Fresh_Breaks/AMVI_by_timeframe/AMVI_FGF_XAUUSD_15m_risk_sized_Fresh.pine) | `[Update 3.2]` |
+| [AMVI_FGF_XAUUSD_15m_risk_sized_1trade_per_candle_Fresh.pine](Fresh_Breaks/AMVI_by_timeframe/AMVI_FGF_XAUUSD_15m_risk_sized_1trade_per_candle_Fresh.pine) | `[Update 3.2]` |
+
+**Unchanged.** The sizing rule is Danny Phantom FX's, and so are the settings and their defaults: Quantity
+"Risk %", Fixed quantity 10, Risk 1%, Max quantity 50, Quantity step 0.001, "Cap quantity to available
+margin" on, Margin % 1. With these defaults no trade changes on 15m gold.
+
+**Before you trade the 1% size.** On other gold data (2017-2018) this setting lost money: 0.72% of the account
+at 10% of equity per trade, with costs of $0.30 per ounce per round trip. Sized at Risk 1% on a 10,000
+account, the same trades would have lost roughly 40% of the account at those costs, and about three quarters
+of it with the file's own commission. Both figures are estimates from the published totals, not a backtest.
+The warning in all four files now says so. The two files without "1 trade per candle" had no warning at all.
+
+**Margin.** The default margin in Properties is now 0.2% (was 1%), as in Danny Phantom FX. At 1%, the same as
+the "Margin %" setting, an entry sized by the margin cap needed the whole account as margin, so the
+commission or the first tick against it could trigger a margin call. This matters only when that cap sets
+the quantity: at Risk 1%, when the stop is closer than 0.01% of the price. The label of "Margin %" says to
+match Properties, as in Danny Phantom FX; its new tooltip says not to.
+
+**Costs.** "Risk 1%" is the loss at the stop before costs and gaps. The 0.04% per side commission is charged
+on the whole position, and the position is large because the stop is close: about 3.5 times the account on
+the calibration record. That adds about 0.28% of equity to every trade, so a stop-out costs about 1.3% of
+equity, and eight in a row, the longest losing streak on that record, about 10%. That streak was short for
+a setting that wins 24% of its trades: 12 or 13 losses in a row, about 15% of equity, is normal over the
+record's 106 trades. When gold is calm the commission takes a bigger share: half of the amount risked or more on
+the 2017-2018 data. The script headers and the tooltip of "Risk %" now say that commission comes on top.
+
+**Two older notes corrected**, as in the plain 15m file. With Trade direction = Inverted (the default), the
+filter's "Allow buys" alone trades shorts only, and "Allow sells" alone longs only. And a trigger in the
+opposite zone reverses the position: that has no on / off setting.
+
+**After updating in TradingView:** paste the new code over the old code in the same saved script. Then open
+Settings > Properties and check that Long leverage and Short leverage both read 500 (0.2% margin). If they
+read 100 (the old 1%), change both to 500. If your TradingView still shows margin in %, both should read
+0.2. Nothing was compiled in TradingView: if it reports an error when you paste a file, send it over.
