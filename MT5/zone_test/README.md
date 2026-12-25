@@ -42,12 +42,15 @@ another session (see "What was checked"), whose data runs on into 2025, the same
 before swap. With that ending 2024 would be about +2.65 % and the average over both years about +0.24R. Both
 default-input runs also ended with an open trade: −0.56R in 2024 and +1.06R in 2026.
 
-All figures are from version 3 of the test tool; the folder holds version 4. Version 1 entered one zone start it
+All figures are from version 4 of the test tool, the one in this folder. Version 1 entered one zone start it
 should have skipped: on 15 June 2026 a stop and a new entry fell on the same first price of the week. With that
 mistake the 2026 result was +1.73 % instead of +2.57 %, and the MetaTrader-ATR run of 2026 was +1.14 % instead of
 +5.20 % (all before commission). 2024 and the default-input runs were not affected. Version 2 fixed it. Version 3
 starts only in the Strategy Tester. Version 4 waits when a broker's trading opens after the first price of the day
-and warns when a result is not complete. All six runs came out identical in versions 2 and 3; version 4 is being run.
+and warns when a result is not complete. All six runs came out identical in versions 2, 3 and 4.
+
+The wait matters. On a copy of the gold symbol whose trading opens one minute after the first price, version 3 had
+12 orders refused, kept only 28 of the 43 trades and showed +17.1R instead of +11.3R. Version 4 keeps all 43 (+11.4R).
 
 The tool cannot see a zone that starts on the last candle before the test window. That happened once in each
 default-input run. In a checker's simulation that takes those two trades, the default inputs end at −1.18 % (2024)
@@ -134,14 +137,16 @@ and −2.24 % (2026) after commission. The switch-off runs have no such case.
 2. Open `FGF_ZoneTester_v4.mq5` in MetaEditor and press Compile (F7).
 3. In the Strategy Tester choose the expert `FGF\FGF_ZoneTester_v4`, your gold symbol, H4 and your dates. Set the
    deposit to **1,000,000** and the modelling to **1 minute OHLC**, as here, or to "Every tick based on real ticks".
-   "Open prices only" does not work with this indicator. The default inputs are the combination above.
+   With "Open prices only" MetaTrader stops the test at once, because the indicator needs 1-hour and 2-hour candles.
+   The default inputs are the combination above.
 4. After the test, read the Journal tab of the Strategy Tester. A line with **WARNING** means that the result is not
    complete, for example because the deposit is too small or the broker refused an order.
 5. The result files are in `%APPDATA%\MetaQuotes\Terminal\Common\Files` (paste that into the address bar of a Windows
    folder). Give the input `InpTag` a new name for each test, or the next test replaces the files.
 
 A deposit of 1,000,000 gives the percentages in the table. With MetaTrader's usual 10,000 the 2026 test took no trade
-at all, because even the smallest order (0.01 lot) would have risked more than 0.5 %.
+at all, because even the smallest order (0.01 lot) would have risked more than 0.5 %. The 2024 test skipped 4 zone
+starts and ended at +7.21 % instead of +3.04 %: a better-looking result, but not the result of the setup.
 
 The figures above hold for a gold symbol with a price step of 0.01. With 3 digits or a step of 0.1 the indicator's
 input "Spread pts" means another amount, so its zones and the trades differ. The tool prints a NOTE in that case.
