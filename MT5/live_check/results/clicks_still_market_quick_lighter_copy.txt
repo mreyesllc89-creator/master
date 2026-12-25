@@ -1,0 +1,33 @@
+template: added 1, saved 1
+FGF\FGF_fast on M15: indicators 1, objects 0
+round 1, PERIOD_M1: indicators on the chart 1, objects 1322, there after 1274 ms, chart period PERIOD_M1
+round 1, PERIOD_M5: indicators on the chart 1, objects 1322, there after 348 ms, chart period PERIOD_M5
+round 1, PERIOD_M30: indicators on the chart 1, objects 1322, there after 206 ms, chart period PERIOD_M30
+round 1, PERIOD_H1: indicators on the chart 1, objects 1322, there after 252 ms, chart period PERIOD_H1
+round 1, PERIOD_H2: indicators on the chart 1, objects 1322, there after 212 ms, chart period PERIOD_H2
+round 1, PERIOD_H4: indicators on the chart 1, objects 1322, there after 237 ms, chart period PERIOD_H4
+round 1, PERIOD_H8: indicators on the chart 1, objects 1286, there after 206 ms, chart period PERIOD_H8
+round 1, PERIOD_D1: indicators on the chart 1, objects 981, there after 233 ms, chart period PERIOD_D1
+round 1, PERIOD_H1: indicators on the chart 1, objects 1322, there after 212 ms, chart period PERIOD_H1
+round 1, PERIOD_M15: indicators on the chart 1, objects 1322, there after 282 ms, chart period PERIOD_M15
+round 2, PERIOD_M1: indicators on the chart 1, objects 1322, there after 217 ms, chart period PERIOD_M1
+round 2, PERIOD_M5: indicators on the chart 1, objects 1322, there after 239 ms, chart period PERIOD_M5
+round 2, PERIOD_M30: indicators on the chart 1, objects 1322, there after 314 ms, chart period PERIOD_M30
+round 2, PERIOD_H1: indicators on the chart 1, objects 1322, there after 222 ms, chart period PERIOD_H1
+round 2, PERIOD_H2: indicators on the chart 1, objects 1322, there after 217 ms, chart period PERIOD_H2
+round 2, PERIOD_H4: indicators on the chart 1, objects 1322, there after 208 ms, chart period PERIOD_H4
+round 2, PERIOD_H8: indicators on the chart 1, objects 1286, there after 227 ms, chart period PERIOD_H8
+round 2, PERIOD_D1: indicators on the chart 1, objects 981, there after 211 ms, chart period PERIOD_D1
+round 2, PERIOD_H1: indicators on the chart 1, objects 1322, there after 237 ms, chart period PERIOD_H1
+round 2, PERIOD_M15: indicators on the chart 1, objects 1322, there after 227 ms, chart period PERIOD_M15
+round 3, PERIOD_M1: indicators on the chart 1, objects 1322, there after 238 ms, chart period PERIOD_M1
+round 3, PERIOD_M5: indicators on the chart 1, objects 1322, there after 282 ms, chart period PERIOD_M5
+round 3, PERIOD_M30: indicators on the chart 1, objects 1322, there after 232 ms, chart period PERIOD_M30
+round 3, PERIOD_H1: indicators on the chart 1, objects 1322, there after 235 ms, chart period PERIOD_H1
+round 3, PERIOD_H2: indicators on the chart 1, objects 1322, there after 216 ms, chart period PERIOD_H2
+round 3, PERIOD_H4: indicators on the chart 1, objects 1322, there after 202 ms, chart period PERIOD_H4
+round 3, PERIOD_H8: indicators on the chart 1, objects 1286, there after 327 ms, chart period PERIOD_H8
+round 3, PERIOD_D1: indicators on the chart 1, objects 981, there after 263 ms, chart period PERIOD_D1
+round 3, PERIOD_H1: indicators on the chart 1, objects 1322, there after 388 ms, chart period PERIOD_H1
+round 3, PERIOD_M15: indicators on the chart 1, objects 1322, there after 258 ms, chart period PERIOD_M15
+SUMMARY FGF\FGF_fast, by template 1, 1500 ms between clicks: 30 clicks, indicator lost 0 times, there but nothing drawn 0 times

@@ -1,0 +1,15 @@
+FGF\FGF_fast on M15 by template 1: drawn 3020 ms after loading; indicators 1, objects 1322
+10 seconds of prices: indicators 1, objects 1322, prices sent 83
+click 1, PERIOD_M1: indicators 1, objects 1322, box there after 390 ms, step took 4003 ms, prices sent 106
+click 2, PERIOD_M5: indicators 1, objects 1322, box there after 308 ms, step took 4006 ms, prices sent 129
+click 3, PERIOD_M30: indicators 1, objects 1322, box there after 314 ms, step took 4010 ms, prices sent 142
+click 4, PERIOD_H1: indicators 1, objects 1322, box there after 373 ms, step took 4004 ms, prices sent 189
+click 5, PERIOD_H2: indicators 1, objects 1322, box there after 312 ms, step took 4023 ms, prices sent 211
+click 6, PERIOD_H4: indicators 1, objects 1322, box there after 218 ms, step took 4008 ms, prices sent 236
+click 7, PERIOD_H8: indicators 1, objects 1280, box there after 314 ms, step took 4010 ms, prices sent 254
+click 8, PERIOD_D1: indicators 1, objects 979, box there after 233 ms, step took 4004 ms, prices sent 277
+click 9, PERIOD_H1: indicators 1, objects 1322, box there after 203 ms, step took 4004 ms, prices sent 311
+click 10, PERIOD_M15: indicators 1, objects 1322, box there after 317 ms, step took 4029 ms, prices sent 345
+click 11, PERIOD_M1: indicators 1, objects 1322, box there after 203 ms, step took 4005 ms, prices sent 371
+click 12, PERIOD_M5: indicators 1, objects 1322, box there after 223 ms, step took 4009 ms, prices sent 403
+SUMMARY FGF\FGF_fast, prices coming in, 4000 ms between clicks: 12 clicks, indicator lost 0 times, there but without its box within the time 0 times, else box after 284 ms on average, worst 390 ms; longest wait for one question to the chart 187 ms

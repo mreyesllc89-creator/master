@@ -1,0 +1,14 @@
+signals: MetaTrader 1130 own calculation 1130 | same time and side 1130 | largest level difference 0.005
+closed 15-minute candles compared 20987 zone different 0
+real prices 3482615 days 8 | zone changes 10527 = 1316 a day
+same days with four prices a minute: 1938 = 242 a day
+zones that appeared inside a 15-minute candle 186, gone at its close 101 = 54 %
+
+minutes since the signal | share of the open time | share of the zone changes | changes per minute
+   0-5         1.8 %    9.4 %    4.96
+   5-15        3.6 %    6.8 %    1.80
+  15-60       16.3 %   20.4 %    1.19
+  60-240      42.4 %   38.0 %    0.86
+ 240-1000000000   35.9 %   25.3 %    0.67
+signals 41 | first price minus the nearer edge: median absolute 0.12 USD; band is 7.48 USD wide
+all 2026 signals: edge is beyond the signal candle close by 0.12 to 0.12 USD (half the assumed 0.25 spread = 0.125)

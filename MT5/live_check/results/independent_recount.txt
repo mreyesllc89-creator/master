@@ -1,0 +1,131 @@
+Independent recount from the raw recordings and prices, with code written separately (2026-12-25).
+
+CONFIRMED: 1. About 5 new signals a day: 1,154 (2024) and 1,130 (2026), 4.9 per trading day in both, always at
+the full hour
+   own value: 1,154 signals on 235 server days = 4.91 a day; 1,130 on 230 days = 4.91 a day (4.93 without the
+   one-hour last day, 24 Dec 2026).
+   I rebuilt the signals from the 1-minute prices with my own code. All 2,284 match the recordings in hour,
+   side and level (level within 0.005). The range is 0 to 10 a day. The hour is nominal: a signal only shows
+   with the first price of the next hour, so 18 (2024) and 26 (2026) signals appeared after the daily break, a
+   weekend or a holiday, up to 73 hours later. One 2024 signal (nominal 22:00 on 19 June, early close) is
+   marked on the 01:00 candle of 20 June.
+
+CONFIRMED: 2. On the forming candle the zone changed about 199 times a day in 2024 and 216 in 2026 (four
+prices a minute)
+   own value: 46,736 changes = 198.9 a day (2024); 49,676 = 216.0 a day (2026). Median day 192 and 218.5;
+   range 14 to 363 and 21 to 411.
+   My own simulation of the four prices a minute gives exactly the same two totals. The number depends on the
+   sampling: the same rule on every real price gives about 6 times as many (claim 3).
+
+CONFIRMED: 3. On every real price of 14 to 23 December 2026 about 1,300 changes a day (10,527 in 8 days); half
+of the BUY/SELL spells last about 1 second or less, 94 % less than a minute
+   own value: 10,527 changes in 8 days = 1,316 a day (991 to 2,154). 5,280 BUY/SELL spells: median 0.67 s, 57
+   % last 1 s or less, 93.7 % less than 60 s.
+   The minute bars built from the ticks equal the 1-minute file exactly, and the tick zone equals the recorded
+   zone at the end of all 11,100 minutes. The claim is misleading on its own: the spells under a minute hold
+   only 2.6 % of the BUY/SELL time. About 11 spells a day of 15 minutes or more hold 88 % of it. The flicker
+   happens at the zone edges.
+
+CONFIRMED: 4. Of the BUY/SELL zones that appear inside a 15-minute candle, about half are gone at the close:
+50 % in 2024, 51 % in 2026
+   own value: 50.3 % (2,097 of 4,170) in 2024; 51.3 % (2,265 of 4,415) in 2026.
+   Counted once per candle and side, against the last live price of the candle. Against the answer the closed
+   candle keeps it is 52.7 % and 53.9 %. Counting every separate appearance, 82 % do not hold to the close. On
+   real ticks (8 days) it is 54 % (101 of 186).
+
+CONFIRMED: 5. With 'Candle close' the zone changes 21 times a day on the 15-minute chart, only at the start of
+a candle, and every closed candle has the same zone and level as with the default
+   own value: 4,823 changes = 21.0 a day; all 4,968 logged rows fall on the first price of a 15-minute candle;
+   the two closed-candle files are byte-identical (20,990 candles).
+   In this mode the live answer in a candle is always the closed answer of the candle BEFORE it. The answer
+   the candle later keeps in the chart history differs from what it showed live in 23 % of candles (4,823 of
+   20,990).
+
+CONFIRMED: 6. With default inputs the zone on the candle that completes a signal is ALWAYS the opposite side
+(2,284 of 2,284); with the switch off always NO TRADE (1,130 of 1,130)
+   own value: 2,284 of 2,284 opposite; 1,130 of 1,130 NO TRADE with the switch off.
+   True on the 15-minute chart. On the 4-hour chart the marked candle is opposite in only 655 of 851 cases
+   (172 NO TRADE, 24 signal side). It is built into the defaults: entry distance and no-trade band are both
+   0.25 ATR, so the signal close always lies exactly 0.12 USD beyond the opposite edge. By my calculation a
+   band of 0.26 instead of 0.25 turns 99 % of the 2026 signal candles into NO TRADE. The first live price
+   after a signal is in the opposite zone in 98 % (2024) and 85 % (2026) of cases.
+
+CONFIRMED: 7. About 70 % of signals are confirmed on the forming candle before the next signal, about 50 % on
+closed 15-minute candles, median wait about 43 open-market minutes
+   own value: Forming candle 70.5 % (813 of 1,154) and 69.9 % (790 of 1,130); closed candles 49.7 % and 50.1
+   %; median wait 41.7 min (2024) and 42.7 min (2026).
+   The median covers only signals that do get confirmed. Of ALL signals 42 % / 41 % are confirmed within an
+   hour. The candle of the first confirmation closes unconfirmed again in 58 % / 61 % of cases. The 70 % is no
+   sign of quality: price travels the same distance the WRONG way before the next signal in 67 % of cases in
+   both years, and the signal side is reached first in 49.0 % / 50.3 %.
+
+CONFIRMED: 8. 4 open-market hours after a signal the price was further in the signal's direction in 49.5 %
+(2024) and 47.7 % (2026): a coin flip
+   own value: 49.5 % (571 of 1,154) and 47.7 % (538 of 1,129) from the first price after the signal; 49.6 %
+   and 47.9 % from the signal close.
+   The 95 % ranges (46.6 to 52.4 and 44.8 to 50.6) include 50 %. From 1 to 24 hours after the signal the share
+   stays between 47 % and 51 %. The only clear deviation is against the signal: 15 minutes after a 2026 signal
+   the price was further in its direction in only 42 to 43 % of cases, but the average move (0.21 USD) is
+   smaller than the spread.
+
+CONFIRMED: 9. The 15-minute and 4-hour recordings show the same live zone and level at every minute
+   own value: 0 differences in zone, level, buy/sell allowed or confirmed at 1,259,315 price moments; the
+   sequence of 49,776 zone/level states is identical.
+   This holds for the default 'Tick' setting and for the forming candle only. The signal mark differs, and so
+   does what closed 4-hour candles keep. By the rule in the source, 'Candle close' on a 4-hour chart would
+   differ from the 15-minute chart at about 37 % of minutes and show the opposite zone at about 11 % (my
+   calculation, not recorded).
+
+CONFIRMED: 10. BUY / SELL / NO TRADE shares of market time: 2026 about 37 / 41 / 23 %, 2024 about 39 / 39 / 22
+%
+   own value: 2026: 36.5 / 40.6 / 22.9 %. 2024: 39.2 / 39.0 / 21.8 %.
+   Time-weighted over open minutes; reading only the end of every minute gives the same. The 2026 figures add
+   to 101 only through rounding. The real ticks of 14 to 23 December give 36.6 / 36.9 / 26.5 %.
+
+Other findings
+
+- The recordings are sound. My own rebuild from the 1-minute prices matches all 21,534 closed 15-minute
+  candles of 2024 and all 20,990 of 2026 in zone, level, confirmed and signal, and gives the same number of
+  live zone changes in both years.
+- Most important for a trader: the displayed zone is mostly AGAINST the last signal. With default inputs the
+  zone is on the signal's side only 12 % (2024) and 14 % (2026) of market time and against it 66 % and 63 %.
+  So about 81 to 85 % of all BUY/SELL ZONE time is against the last signal: a SELL ZONE usually follows a BUY
+  signal, and the other way round.
+- The zone flips against the trader at the moment of the signal. Just before a signal the live zone is on the
+  signal's side in about 81 % of cases. With the first price after it, the zone goes straight to the opposite
+  side in 80 % (2024) and 68 % (2026) of all signals. Example: BUY ZONE, then a BUY signal, then SELL ZONE.
+- Entering when a zone starts and leaving when it ends cannot win while the level stays the same, because
+  entry and exit use the same edge. On real ticks 0 of 5,243 such zones had a gain even before costs. Only the
+  37 zones in which a new signal moved the level did. Following every zone for 8 days gives about -2,425 USD
+  per ounce after the spread (no slippage or commission counted), with 0.7 % winners.
+- The zones say nothing measurable about direction. After a closed 15-minute candle in a BUY or SELL zone, the
+  price moved the zone's way within 1 hour in 50.8 % (2024) and 50.4 % (2026) of cases. The advantage after
+  removing the general trend is not distinguishable from zero at 15 minutes, 1, 4 or 24 hours.
+- Waiting for CONFIRMED does not help either. Entering one minute after the first confirmation was in profit
+  before costs 4 open hours later in 50.1 % (2024) and 49.2 % (2026) of cases.
+- The chart history does not show what was visible live on signal candles. The last 15-minute candle before a
+  signal is re-judged with the NEW level when it closes. Its kept zone differs from the last live zone in
+  1,059 of 1,154 (2024) and 1,034 of 1,130 (2026) cases. In 954 of the 1,130 the kept zone was never shown
+  while that candle was forming. Judging the indicator by scrolling back is therefore misleading.
+- This is much worse on the 4-hour chart: 284 of 1,372 closed candles (21 %) keep a zone different from the
+  last live one, and the kept shading matches what was live at only 55 % of minutes (84 % on the 15-minute
+  chart).
+- The 4-hour chart hides signals. It marks 851 of the 1,130 signals, because only the last one inside a 4-hour
+  candle is kept. The mark on the forming 4-hour candle switched between BUY and SELL 27 times in the 2026
+  recording.
+- For anyone reading the indicator from another program: on the 15-minute chart the signal buffer (4) was
+  never set on the forming candle in 2026 (0 of 49,776 rows) and only once in 2024. The signal must be read
+  from the last closed candle. The arrow also sits on the candle BEFORE the signal could be known.
+- Flicker is strongest right after a signal: about 5 zone changes a minute in the first 5 minutes, against
+  about 0.6 a minute later than 4 hours after it (real ticks). The busiest minute had 74 changes. Looking only
+  at the last price of each second gives 567 changes a day, of each minute 92, of each 15 minutes 23.
+- Results depend on the broker's server clock, because the 2-hour and 4-hour candles start at other times. By
+  my calculation, a clock one hour different changes the hour or side of about 15 to 18 % of the signals and
+  shows the opposite zone at about 8 to 10 % of minutes. Using ask instead of bid prices changes about 2.5 %
+  of the signals.
+- The indicator assumes a spread of 25 points (0.25 USD). The median spread in this price data was 0.38 USD in
+  2024 and 0.63 USD in 2026. Zones are judged on the bid, while a buy is filled at the ask.
+- Limits: one price source (the custom symbol is described as Dukascopy bid on a New York+7 clock), real ticks
+  for only 8 days, and times inside a minute in the yearly recordings are artificial (seconds 0, 20, 40, 59),
+  so spell lengths under a minute can only be taken from the tick file. The band-width, server-clock, ask-
+  price, 'Candle close on 4 hours' and profit figures are my own calculations, not recordings.

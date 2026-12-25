@@ -1,0 +1,30 @@
+FGF\FlashGold_Direction_Filter_v1_2 on M15 by template 1: drawn 9033 ms after loading; indicators 1, objects 1322
+10 seconds of prices: indicators 1, objects 1322, prices sent 82
+click 1, PERIOD_M1: indicators 1, objects 247, box there after -1 ms, step took 1507 ms, prices sent 93
+click 2, PERIOD_M5: indicators 1, objects 1358, box there after 1300 ms, step took 1504 ms, prices sent 97
+click 3, PERIOD_M30: indicators 1, objects 2644, box there after 1403 ms, step took 1506 ms, prices sent 110
+click 4, PERIOD_H1: indicators 1, objects 15, box there after -1 ms, step took 1514 ms, prices sent 118
+click 5, PERIOD_H2: indicators 1, objects 1329, box there after 1241 ms, step took 1616 ms, prices sent 125
+click 6, PERIOD_H4: indicators 1, objects 2656, box there after 1523 ms, step took 1533 ms, prices sent 131
+click 7, PERIOD_H8: indicators 1, objects 3966, box there after 1471 ms, step took 1504 ms, prices sent 139
+click 8, PERIOD_D1: indicators 1, objects 5246, box there after 1405 ms, step took 1501 ms, prices sent 143
+click 9, PERIOD_H1: indicators 1, objects 6225, box there after 1401 ms, step took 1503 ms, prices sent 167
+click 10, PERIOD_M15: indicators 1, objects 7547, box there after 1616 ms, step took 1627 ms, prices sent 180
+click 11, PERIOD_M1: indicators 1, objects 8869, box there after 1801 ms, step took 1812 ms, prices sent 192
+click 12, PERIOD_M5: indicators 1, objects 10191, box there after 1873 ms, step took 1887 ms, prices sent 196
+click 13, PERIOD_M30: indicators 1, objects 11513, box there after 2064 ms, step took 2078 ms, prices sent 211
+click 14, PERIOD_H1: indicators 1, objects 12835, box there after 1023 ms, step took 2190 ms, prices sent 234
+click 15, PERIOD_H2: indicators 1, objects 14268, box there after 2395 ms, step took 2405 ms, prices sent 236
+click 16, PERIOD_H4: indicators 1, objects 15479, box there after 2287 ms, step took 2297 ms, prices sent 244
+click 17, PERIOD_H8: indicators 1, objects 16801, box there after 2523 ms, step took 2533 ms, prices sent 257
+click 18, PERIOD_D1: indicators 1, objects 18081, box there after 2524 ms, step took 2534 ms, prices sent 276
+click 19, PERIOD_H1: indicators 1, objects 19060, box there after -1 ms, step took 2067 ms, prices sent 298
+click 20, PERIOD_M15: indicators 1, objects 20382, box there after 2918 ms, step took 2928 ms, prices sent 311
+click 21, PERIOD_M1: indicators 1, objects 21704, box there after 2770 ms, step took 2780 ms, prices sent 327
+click 22, PERIOD_M5: indicators 1, objects 23026, box there after 3056 ms, step took 3066 ms, prices sent 356
+click 23, PERIOD_M30: indicators 1, objects 24348, box there after 3051 ms, step took 3062 ms, prices sent 376
+click 24, PERIOD_H1: indicators 1, objects 25682, box there after 3348 ms, step took 3368 ms, prices sent 403
+click 25, PERIOD_H2: indicators 1, objects 26992, box there after 3189 ms, step took 3204 ms, prices sent 447
+click 26, PERIOD_H4: indicators 1, objects 28314, box there after 3200 ms, step took 3210 ms, prices sent 499
+click 27, PERIOD_H8: indicators 1, objects 29650, box there after 3498 ms, step took 3509 ms, prices sent 550
+SUMMARY FGF\FlashGold_Direction_Filter_v1_2, prices coming in, 1500 ms between clicks: 27 clicks, indicator lost 0 times, there but without its box within the time 3 times, else box after 2203 ms on average, worst 3498 ms; longest wait for one question to the chart 2493 ms

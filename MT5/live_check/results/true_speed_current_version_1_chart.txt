@@ -1,0 +1,4 @@
+FGF\FlashGold_Direction_Filter_v1_2 on 1 chart(s) M15, ready after 61510 ms; sending 1284 real prices from 2026.12.21 02:59:00 to 2026.12.21 03:00:59 at true speed
+all prices sent in 119.8 s; the candles had the last one 75450 ms later
+candles: 567 looks, half of them at most 341 ms behind, 95 of 100 at most 25740 ms, worst 34658 ms; more than 1 s behind in 46 %, more than 5 s in 28 %
+status box PERIOD_M15: no samples

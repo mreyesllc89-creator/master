@@ -1,0 +1,14 @@
+template: added 1, saved 1
+FGF\FGF_fast on M15: indicators 0, objects 0
+round 1, PERIOD_M1: indicators on the chart 1, objects 1322, there after 1438 ms, chart period PERIOD_M1
+round 1, PERIOD_M5: indicators on the chart 1, objects 1322, there after 310 ms, chart period PERIOD_M5
+round 1, PERIOD_M30: indicators on the chart 1, objects 1322, there after 343 ms, chart period PERIOD_M30
+round 1, PERIOD_H1: indicators on the chart 1, objects 1322, there after 378 ms, chart period PERIOD_H1
+round 1, PERIOD_H2: indicators on the chart 1, objects 1322, there after 313 ms, chart period PERIOD_H2
+round 1, PERIOD_H4: indicators on the chart 1, objects 1322, there after 207 ms, chart period PERIOD_H4
+round 1, PERIOD_H8: indicators on the chart 1, objects 1286, there after 220 ms, chart period PERIOD_H8
+round 1, PERIOD_D1: indicators on the chart 1, objects 981, there after 220 ms, chart period PERIOD_D1
+round 1, PERIOD_H1: indicators on the chart 1, objects 1322, there after 207 ms, chart period PERIOD_H1
+round 1, PERIOD_M15: indicators on the chart 1, objects 1322, there after 232 ms, chart period PERIOD_M15
+round 2, PERIOD_M1: indicators on the chart 1, objects 1322, there after 312 ms, chart period PERIOD_M1
+SUMMARY FGF\FGF_fast, by template 1, 8000 ms between clicks: 11 clicks, indicator lost 0 times, there but nothing drawn 0 times

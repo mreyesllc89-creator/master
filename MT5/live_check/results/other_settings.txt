@@ -1,0 +1,18 @@
+2a_check_price_on_candle_close: added 1, status box after -1 ms, 0 objects, calculated 0 of 23189, zone none | 
+2b_check_price_on_candle_open: added 1, status box after 6309 ms, 1307 objects, calculated 23189 of 23189, zone 0 | FG filter 1H: NO TRADE - price at the level (band)
+2c_permission_lasts_120_minutes: added 1, status box after 6716 ms, 1414 objects, calculated 23189 of 23189, zone 0 | FG filter 1H: NO TRADE - permission ended
+2d_permission_lasts_3_candles: added 1, status box after 6669 ms, 1424 objects, calculated 23189 of 23189, zone -1 | FG filter 1H: SELL ZONE - sells allowed, no buys || Signal (server time): BUY 2026.12.23 23:00 @ 3623.37
+2e_filter_timeframe_H4: added 1, status box after 6162 ms, 1322 objects, calculated 1517 of 1517, zone -1 | FG filter 4H:  || Signal (server time):  || Signal direction: NOT CONFIRMED - do not buy
+2f_filter_switched_off: added 1, status box after -1 ms, 0 objects, calculated 23189 of 23189, zone 2 | 
+2g_no_sells: added 1, status box after 6096 ms, 1307 objects, calculated 23189 of 23189, zone 0 | FG filter 1H: NO TRADE - that side is switched off
+2h_box_bottom_left: added 1, status box after 6417 ms, 1322 objects, calculated 23189 of 23189, zone -1 | FG filter 1H: SELL ZONE - sells allowed, no buys || Signal (server time): BUY 2026.12.23 23:00 @ 3623.37 || Signal direction: NOT CONFIRMED - do not buy || BUY ZONE  > 3626.81: allowed there || SELL ZONE < 3619.92: ALLOWED (now)
+2i_direction_score: added 1, status box after 6208 ms, 1322 objects, calculated 23189 of 23189, zone -1 | FG filter 1H: SELL ZONE - sells allowed, no buys || Signal (server time): BUY 2026.12.23 23:00 @ 3623.37
+2j_marks_and_shade_off: added 1, status box after 2994 ms, 662 objects, calculated 1517 of 1517, zone -1 | FG filter 1H: SELL ZONE - sells allowed, no buys || : 
+3a_band_below_zero: added 1, status box after -1 ms, 0 objects, calculated 0 of 23189, zone none | 
+3b_zero_minutes: added 1, status box after -1 ms, 0 objects, calculated 0 of 23189, zone none | 
+3c_zero_candles: added 1, status box after -1 ms, 0 objects, calculated 0 of 23189, zone none | 
+4. two copies on one chart: objects 276 with one, 769 with two, 1014 after removing the second, 1322 after removing both
+5. H1 chart left open for the restart: box after 6396 ms, 1322 objects | SELL ZONE - sells allowed, no buys
+FlashGold filter inputs: No-trade band must be 0 or more
+FlashGold filter inputs: Minutes must be 1 or more
+FlashGold filter inputs: Candles must be 1 or more

@@ -1,0 +1,23 @@
+template: added 1, saved 1
+MA on M15: indicators 1, objects 0
+round 1, PERIOD_M1: indicators on the chart 1, objects 0, there after 202 ms, chart period PERIOD_M1
+round 1, PERIOD_M5: indicators on the chart 1, objects 0, there after 221 ms, chart period PERIOD_M5
+round 1, PERIOD_M30: indicators on the chart 1, objects 0, there after 201 ms, chart period PERIOD_M30
+round 1, PERIOD_H1: indicators on the chart 1, objects 0, there after 202 ms, chart period PERIOD_H1
+round 1, PERIOD_H2: indicators on the chart 1, objects 0, there after 201 ms, chart period PERIOD_H2
+round 1, PERIOD_H4: indicators on the chart 1, objects 0, there after 222 ms, chart period PERIOD_H4
+round 1, PERIOD_H8: indicators on the chart 1, objects 0, there after 202 ms, chart period PERIOD_H8
+round 1, PERIOD_D1: indicators on the chart 1, objects 0, there after 222 ms, chart period PERIOD_D1
+round 1, PERIOD_H1: indicators on the chart 1, objects 0, there after 222 ms, chart period PERIOD_H1
+round 1, PERIOD_M15: indicators on the chart 1, objects 0, there after 222 ms, chart period PERIOD_M15
+round 2, PERIOD_M1: indicators on the chart 1, objects 0, there after 223 ms, chart period PERIOD_M1
+round 2, PERIOD_M5: indicators on the chart 1, objects 0, there after 222 ms, chart period PERIOD_M5
+round 2, PERIOD_M30: indicators on the chart 1, objects 0, there after 222 ms, chart period PERIOD_M30
+round 2, PERIOD_H1: indicators on the chart 1, objects 0, there after 202 ms, chart period PERIOD_H1
+round 2, PERIOD_H2: indicators on the chart 1, objects 0, there after 222 ms, chart period PERIOD_H2
+round 2, PERIOD_H4: indicators on the chart 1, objects 0, there after 202 ms, chart period PERIOD_H4
+round 2, PERIOD_H8: indicators on the chart 1, objects 0, there after 202 ms, chart period PERIOD_H8
+round 2, PERIOD_D1: indicators on the chart 1, objects 0, there after 202 ms, chart period PERIOD_D1
+round 2, PERIOD_H1: indicators on the chart 1, objects 0, there after 202 ms, chart period PERIOD_H1
+round 2, PERIOD_M15: indicators on the chart 1, objects 0, there after 222 ms, chart period PERIOD_M15
+SUMMARY MA, by template 1, 1500 ms between clicks: 20 clicks, indicator lost 0 times, there but nothing drawn 0 times

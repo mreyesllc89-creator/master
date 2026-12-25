@@ -1,0 +1,87 @@
+What is on the chart in every photo. a = 1.2 seconds after the click, b = just before the next click.
+Leftover lines, texts and colours do not show up here, see the photos.
+
+current version, 6 seconds between clicks (run 1)
+  00_before    no status box
+  01_M1_a      no status box
+  01_M1_b      no status box
+  02_M5_a      chart black
+  02_M5_b      chart black
+  03_M30_a     chart black
+  03_M30_b     chart black
+  04_H1_a      one status box, at the left edge
+  04_H1_b      one status box, at the left edge
+  05_H4_a      two status boxes
+  05_H4_b      two status boxes
+  06_D1_a      chart black
+  06_D1_b      two status boxes
+  07_M15_a     two status boxes
+  07_M15_b     two status boxes
+  08_M1_a      two status boxes
+  08_M1_b      two status boxes
+  09_M5_a      two status boxes
+  09_M5_b      two status boxes
+  10_M30_a     two status boxes
+  10_M30_b     two status boxes
+current version, 6 seconds between clicks (run 2)
+  00_before    no status box
+  01_M1_a      chart black
+  01_M1_b      chart black
+  02_M5_a      chart black
+  02_M5_b      chart black
+  03_M30_a     no status box
+  03_M30_b     no status box
+  04_H1_a      one status box, at the left edge
+  04_H1_b      one status box, at the left edge
+  05_H4_a      two status boxes
+  05_H4_b      two status boxes
+  06_D1_a      chart black
+  06_D1_b      one status box
+  07_M15_a     one status box
+  07_M15_b     one status box
+  08_M1_a      one status box
+  08_M1_b      one status box
+  09_M5_a      one status box
+  09_M5_b      one status box
+  10_M30_a     one status box
+  10_M30_b     one status box
+  99_calm      one status box
+current version, 10 seconds between clicks
+  00_before    no status box
+  01_M1_a      chart black
+  01_M1_b      one status box
+  02_M5_a      chart black
+  02_M5_b      one status box
+  03_M30_a     chart black
+  03_M30_b     one status box
+  04_H1_a      no status box
+  04_H1_b      one status box
+  05_H4_a      no status box
+  05_H4_b      one status box
+  06_D1_a      no status box
+  06_D1_b      one status box
+  07_M15_a     no status box
+  07_M15_b     one status box
+  99_calm      one status box
+lighter copy, 6 seconds between clicks
+  00_before    one status box
+  01_M1_a      one status box
+  01_M1_b      one status box
+  02_M5_a      one status box
+  02_M5_b      one status box
+  03_M30_a     one status box
+  03_M30_b     one status box
+  04_H1_a      one status box
+  04_H1_b      one status box
+  05_H4_a      one status box
+  05_H4_b      one status box
+  06_D1_a      one status box
+  06_D1_b      one status box
+  07_M15_a     one status box
+  07_M15_b     one status box
+  08_M1_a      one status box
+  08_M1_b      one status box
+  09_M5_a      one status box
+  09_M5_b      one status box
+  10_M30_a     one status box
+  10_M30_b     one status box

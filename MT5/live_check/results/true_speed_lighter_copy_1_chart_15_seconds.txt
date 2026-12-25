@@ -1,0 +1,6 @@
+FGF\FGF_fast on 1 chart(s) M15, ready after 61508 ms; sending 110 real prices from 2026.12.21 02:59:00 to 2026.12.21 02:59:14 at true speed
+PERIOD_M15: status box first seen 204 ms after the first price
+PERIOD_M15: new signal on the chart 401 ms after the first price of the new hour: BUY 2026.12.21 02:00 @ 3677.54  (before: )
+all prices sent in 14.5 s; the candles had the last one 0 ms later
+candles: 71 looks, half of them at most 0 ms behind, 95 of 100 at most 0 ms, worst 0 ms; more than 1 s behind in 0 %, more than 5 s in 0 %
+status box PERIOD_M15: 71 looks, half of them at most 0 ms behind, 95 of 100 at most 0 ms, worst 0 ms; more than 1 s behind in 0 %, more than 5 s in 0 %

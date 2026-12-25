@@ -1,0 +1,127 @@
+=== w24m15
+first answer 2024-02-05 01:00:00 | market minutes 322925
+share of time: BUY ZONE 39.2 %, SELL ZONE 39.1 %, NO TRADE 21.8 %
+new levels (signals): 1154 on 235 days = 4.9 a day; minute of the hour: {0: 1154, 1: 1}
+open hours between signals: median 3.0, 10% shorter than 1.0, 10% longer than 10.0
+zone changes seen live: 46737 = 198.9 a day
+  BUY ZONE: 11437 stretches, median 1 min, shorter than 5 min 82 %, longer than 60 min 4 %
+  SELL ZONE: 12438 stretches, median 1 min, shorter than 5 min 83 %, longer than 60 min 3 %
+  NO TRADE: 22862 stretches, median 1 min, shorter than 5 min 85 %, longer than 60 min 0 %
+M5: 64599 candles, zone changed while the candle was open in 22 %; zones that appeared inside a candle 7227, gone again at its close 3562 = 49 %
+M15: 21535 candles, zone changed while the candle was open in 36 %; zones that appeared inside a candle 4170, gone again at its close 2098 = 50 %
+H1: 5388 candles, zone changed while the candle was open in 57 %; zones that appeared inside a candle 1978, gone again at its close 1000 = 51 %
+H4: 1410 candles, zone changed while the candle was open in 83 %; zones that appeared inside a candle 1125, gone again at its close 665 = 59 %
+zone         -1    0    1
+day                      
+2024-12-16  111  117   10
+2024-12-17   52   61   14
+2024-12-18   76  120   50
+2024-12-19   26   51   26
+2024-12-20   75  113   41
+2024-12-23   56  106   55
+2024-12-24   35  114   82
+2024-12-26  122  143   25
+2024-12-27   41  138  100
+2024-12-30   38  105   74
+2024-12-31   57   66   13
+
+=== w26m15
+first answer 2026-02-05 01:00:00 | market minutes 314835
+share of time: BUY ZONE 36.6 %, SELL ZONE 40.6 %, NO TRADE 22.9 %
+new levels (signals): 1130 on 230 days = 4.9 a day; minute of the hour: {0: 1131}
+open hours between signals: median 4.0, 10% shorter than 1.0, 10% longer than 10.0
+zone changes seen live: 49677 = 216.0 a day
+  BUY ZONE: 12689 stretches, median 1 min, shorter than 5 min 82 %, longer than 60 min 3 %
+  SELL ZONE: 12571 stretches, median 1 min, shorter than 5 min 83 %, longer than 60 min 3 %
+  NO TRADE: 24417 stretches, median 1 min, shorter than 5 min 85 %, longer than 60 min 0 %
+M5: 62973 candles, zone changed while the candle was open in 23 %; zones that appeared inside a candle 7582, gone again at its close 3788 = 50 %
+M15: 20991 candles, zone changed while the candle was open in 38 %; zones that appeared inside a candle 4416, gone again at its close 2265 = 51 %
+H1: 5250 candles, zone changed while the candle was open in 61 %; zones that appeared inside a candle 2194, gone again at its close 1119 = 51 %
+H4: 1373 candles, zone changed while the candle was open in 88 %; zones that appeared inside a candle 1211, gone again at its close 724 = 60 %
+zone        -1    0    1
+day                     
+2026-12-14  39   94   58
+2026-12-15  41   99   61
+2026-12-16  62  140   84
+2026-12-17  73  200  133
+2026-12-18  66  123   60
+2026-12-21  53   85   35
+2026-12-22  40   96   61
+2026-12-23  46  116   74
+2026-12-24   2   10    9
+
+=== w26h4
+first answer 2026-02-05 01:00:00 | market minutes 314835
+share of time: BUY ZONE 36.6 %, SELL ZONE 40.6 %, NO TRADE 22.9 %
+new levels (signals): 1130 on 230 days = 4.9 a day; minute of the hour: {0: 1131}
+open hours between signals: median 4.0, 10% shorter than 1.0, 10% longer than 10.0
+zone changes seen live: 49677 = 216.0 a day
+  BUY ZONE: 12689 stretches, median 1 min, shorter than 5 min 82 %, longer than 60 min 3 %
+  SELL ZONE: 12571 stretches, median 1 min, shorter than 5 min 83 %, longer than 60 min 3 %
+  NO TRADE: 24417 stretches, median 1 min, shorter than 5 min 85 %, longer than 60 min 0 %
+M5: 62973 candles, zone changed while the candle was open in 23 %; zones that appeared inside a candle 7582, gone again at its close 3788 = 50 %
+M15: 20991 candles, zone changed while the candle was open in 38 %; zones that appeared inside a candle 4416, gone again at its close 2265 = 51 %
+H1: 5250 candles, zone changed while the candle was open in 61 %; zones that appeared inside a candle 2194, gone again at its close 1119 = 51 %
+H4: 1373 candles, zone changed while the candle was open in 88 %; zones that appeared inside a candle 1211, gone again at its close 724 = 60 %
+zone        -1    0    1
+day                     
+2026-12-14  39   94   58
+2026-12-15  41   99   61
+2026-12-16  62  140   84
+2026-12-17  73  200  133
+2026-12-18  66  123   60
+2026-12-21  53   85   35
+2026-12-22  40   96   61
+2026-12-23  46  116   74
+2026-12-24   2   10    9
+
+=== w26m15off
+first answer 2026-02-05 01:00:00 | market minutes 314835
+share of time: BUY ZONE 6.5 %, SELL ZONE 7.7 %, NO TRADE 85.8 %
+new levels (signals): 1130 on 230 days = 4.9 a day; minute of the hour: {0: 1131}
+open hours between signals: median 4.0, 10% shorter than 1.0, 10% longer than 10.0
+zone changes seen live: 17159 = 74.6 a day
+  BUY ZONE: 3886 stretches, median 1 min, shorter than 5 min 83 %, longer than 60 min 1 %
+  SELL ZONE: 4693 stretches, median 1 min, shorter than 5 min 84 %, longer than 60 min 1 %
+  NO TRADE: 8580 stretches, median 1 min, shorter than 5 min 77 %, longer than 60 min 9 %
+M5: 62973 candles, zone changed while the candle was open in 8 %; zones that appeared inside a candle 3254, gone again at its close 1707 = 52 %
+M15: 20991 candles, zone changed while the candle was open in 15 %; zones that appeared inside a candle 2147, gone again at its close 1128 = 53 %
+H1: 5250 candles, zone changed while the candle was open in 30 %; zones that appeared inside a candle 1357, gone again at its close 716 = 53 %
+H4: 1373 candles, zone changed while the candle was open in 62 %; zones that appeared inside a candle 768, gone again at its close 557 = 73 %
+zone        -1    0    1
+day                     
+2026-12-14  32   48   17
+2026-12-15   1   52   50
+2026-12-16  53   53    0
+2026-12-17  12  130  118
+2026-12-18  59   65    6
+2026-12-21  40   43    4
+2026-12-22  29   31    1
+2026-12-23   3   49   46
+2026-12-24   0    9    9
+
+=== w26m15c
+first answer 2026-02-05 01:00:00 | market minutes 314835
+share of time: BUY ZONE 37.0 %, SELL ZONE 41.3 %, NO TRADE 21.7 %
+new levels (signals): 1130 on 230 days = 4.9 a day; minute of the hour: {0: 1131}
+open hours between signals: median 4.0, 10% shorter than 1.0, 10% longer than 10.0
+zone changes seen live: 4824 = 21.0 a day
+  BUY ZONE: 1462 stretches, median 30 min, shorter than 5 min 0 %, longer than 60 min 28 %
+  SELL ZONE: 1456 stretches, median 30 min, shorter than 5 min 0 %, longer than 60 min 30 %
+  NO TRADE: 1906 stretches, median 30 min, shorter than 5 min 0 %, longer than 60 min 11 %
+M5: 62973 candles, zone changed while the candle was open in 0 %; zones that appeared inside a candle 0, gone again at its close 0 = 0 %
+M15: 20991 candles, zone changed while the candle was open in 0 %; zones that appeared inside a candle 0, gone again at its close 0 = 0 %
+H1: 5250 candles, zone changed while the candle was open in 41 %; zones that appeared inside a candle 1155, gone again at its close 270 = 23 %
+H4: 1373 candles, zone changed while the candle was open in 80 %; zones that appeared inside a candle 1002, gone again at its close 554 = 55 %
+zone        -1   0   1
+day                   
+2026-12-14   6   7   4
+2026-12-15   6   7   6
+2026-12-16   9  13  13
+2026-12-17  11  16  13
+2026-12-18   5   8   7
+2026-12-21   8   7   5
+2026-12-22   4  10   9
+2026-12-23   5   9   8
+2026-12-24   0   1   1
+

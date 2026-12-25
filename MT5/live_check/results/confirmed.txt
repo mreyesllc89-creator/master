@@ -1,0 +1,9 @@
+w24m15: 1154 signals; zone on the signal candle at its close: opposite side 1154, no trade 0, signal side 0
+   confirmed at some moment before the next signal: 813 = 70 %; open-market wait: median 42 min, quarter within 17 min, quarter longer than 108 min
+   confirmed on a closed 15-minute candle before the next signal: 574 = 50 %
+w26m15: 1130 signals; zone on the signal candle at its close: opposite side 1130, no trade 0, signal side 0
+   confirmed at some moment before the next signal: 790 = 70 %; open-market wait: median 43 min, quarter within 16 min, quarter longer than 100 min
+   confirmed on a closed 15-minute candle before the next signal: 566 = 50 %
+w26m15off: 1130 signals; zone on the signal candle at its close: opposite side 0, no trade 1130, signal side 0
+   confirmed at some moment before the next signal: 790 = 70 %; open-market wait: median 43 min, quarter within 16 min, quarter longer than 100 min
+   confirmed on a closed 15-minute candle before the next signal: 566 = 50 %

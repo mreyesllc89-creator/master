@@ -1,0 +1,11 @@
+FGF\FGF_fast on 3 chart(s) M15,M5,H4, ready after 61646 ms; sending 1284 real prices from 2026.12.21 02:59:00 to 2026.12.21 03:00:59 at true speed
+PERIOD_M5: status box first seen 204 ms after the first price
+PERIOD_H4: status box first seen 204 ms after the first price
+PERIOD_M15: new signal on the chart 40 ms after the first price of the new hour: BUY 2026.12.21 03:00 @ 3689.04  (before: BUY 2026.12.21 02:00 @ 3677.54)
+PERIOD_M5: new signal on the chart 41 ms after the first price of the new hour: BUY 2026.12.21 03:00 @ 3689.04  (before: BUY 2026.12.21 02:00 @ 3677.54)
+PERIOD_H4: new signal on the chart 42 ms after the first price of the new hour: BUY 2026.12.21 03:00 @ 3689.04  (before: BUY 2026.12.21 02:00 @ 3677.54)
+all prices sent in 119.8 s; the candles had the last one 0 ms later
+candles: 587 looks, half of them at most 0 ms behind, 95 of 100 at most 0 ms, worst 14 ms; more than 1 s behind in 0 %, more than 5 s in 0 %
+status box PERIOD_M15: 197 looks, half of them at most 0 ms behind, 95 of 100 at most 39 ms, worst 109 ms; more than 1 s behind in 0 %, more than 5 s in 0 %
+status box PERIOD_M5: 197 looks, half of them at most 0 ms behind, 95 of 100 at most 0 ms, worst 91 ms; more than 1 s behind in 0 %, more than 5 s in 0 %
+status box PERIOD_H4: 193 looks, half of them at most 0 ms behind, 95 of 100 at most 38 ms, worst 82 ms; more than 1 s behind in 0 %, more than 5 s in 0 %

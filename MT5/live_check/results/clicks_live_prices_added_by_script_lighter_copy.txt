@@ -1,0 +1,27 @@
+FGF\FGF_fast on M15 (added 1, template 1): there with its box 317 ms after the first price; indicators 1, objects 1322
+click 1, PERIOD_M1: indicators 1, objects 1322, box there after 384 ms, step took 4011 ms, prices sent 131
+click 2, PERIOD_M5: indicators 1, objects 1322, box there after 390 ms, step took 4009 ms, prices sent 156
+click 3, PERIOD_M30: indicators 1, objects 1322, box there after 315 ms, step took 4009 ms, prices sent 193
+click 4, PERIOD_H1: indicators 1, objects 1322, box there after 389 ms, step took 4010 ms, prices sent 217
+click 5, PERIOD_H2: indicators 1, objects 1322, box there after 310 ms, step took 4011 ms, prices sent 236
+click 6, PERIOD_H4: indicators 1, objects 1322, box there after 349 ms, step took 4078 ms, prices sent 258
+click 7, PERIOD_H8: indicators 1, objects 1280, box there after 390 ms, step took 4056 ms, prices sent 292
+click 8, PERIOD_D1: indicators 1, objects 979, box there after 256 ms, step took 4010 ms, prices sent 314
+click 9, PERIOD_H1: indicators 1, objects 1322, box there after 224 ms, step took 4010 ms, prices sent 352
+click 10, PERIOD_M15: indicators 1, objects 1322, box there after 311 ms, step took 4004 ms, prices sent 380
+click 11, PERIOD_M1: indicators 1, objects 1322, box there after 350 ms, step took 4012 ms, prices sent 412
+click 12, PERIOD_M5: indicators 1, objects 1322, box there after 234 ms, step took 4031 ms, prices sent 475
+click 13, PERIOD_M30: indicators 1, objects 1322, box there after 224 ms, step took 4030 ms, prices sent 543
+click 14, PERIOD_H1: indicators 1, objects 1322, box there after 286 ms, step took 4015 ms, prices sent 604
+click 15, PERIOD_H2: indicators 1, objects 1322, box there after 204 ms, step took 4071 ms, prices sent 667
+click 16, PERIOD_H4: indicators 1, objects 1322, box there after 224 ms, step took 4041 ms, prices sent 732
+click 17, PERIOD_H8: indicators 1, objects 1280, box there after 224 ms, step took 4006 ms, prices sent 790
+click 18, PERIOD_D1: indicators 1, objects 979, box there after 234 ms, step took 4026 ms, prices sent 853
+click 19, PERIOD_H1: indicators 1, objects 1322, box there after 203 ms, step took 4018 ms, prices sent 913
+click 20, PERIOD_M15: indicators 1, objects 1322, box there after 279 ms, step took 4046 ms, prices sent 978
+click 21, PERIOD_M1: indicators 1, objects 1322, box there after 214 ms, step took 4003 ms, prices sent 1041
+click 22, PERIOD_M5: indicators 1, objects 1322, box there after 256 ms, step took 4008 ms, prices sent 1094
+click 23, PERIOD_M30: indicators 1, objects 1322, box there after 219 ms, step took 4035 ms, prices sent 1138
+click 24, PERIOD_H1: indicators 1, objects 1322, box there after 314 ms, step took 4026 ms, prices sent 1186
+click 25, PERIOD_H2: indicators 1, objects 1322, box there after 225 ms, step took 4008 ms, prices sent 1242
+SUMMARY FGF\FGF_fast, prices coming in, 4000 ms between clicks: 25 clicks, indicator lost 0 times, there but without its box within the time 0 times, else box after 280 ms on average, worst 390 ms; longest wait for one question to the chart 187 ms

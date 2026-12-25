@@ -1,0 +1,30 @@
+template: added 1, saved 1
+FGF\FlashGold_Direction_Filter_v1_2 on M15: indicators 1, objects 0
+round 1, PERIOD_M1: indicators on the chart 1, objects 0, there after -1 ms, chart period PERIOD_M1
+round 1, PERIOD_M5: indicators on the chart 1, objects 319, there after 206 ms, chart period PERIOD_M5
+round 1, PERIOD_M30: indicators on the chart 1, objects 48, there after 1309 ms, chart period PERIOD_M30
+round 1, PERIOD_H1: indicators on the chart 1, objects 1356, there after 1195 ms, chart period PERIOD_H1
+round 1, PERIOD_H2: indicators on the chart 1, objects 2653, there after 1349 ms, chart period PERIOD_H2
+round 1, PERIOD_H4: indicators on the chart 1, objects 3985, there after 1412 ms, chart period PERIOD_H4
+round 1, PERIOD_H8: indicators on the chart 1, objects 5288, there after 1416 ms, chart period PERIOD_H8
+round 1, PERIOD_D1: indicators on the chart 1, objects 6642, there after 1470 ms, chart period PERIOD_D1
+round 1, PERIOD_H1: indicators on the chart 1, objects 7555, there after 1486 ms, chart period PERIOD_H1
+round 1, PERIOD_M15: indicators on the chart 1, objects 8910, there after 1877 ms, chart period PERIOD_M15
+round 2, PERIOD_M1: indicators on the chart 1, objects 10199, there after 1418 ms, chart period PERIOD_M1
+round 2, PERIOD_M5: indicators on the chart 1, objects 11521, there after 2068 ms, chart period PERIOD_M5
+round 2, PERIOD_M30: indicators on the chart 1, objects 12843, there after 2176 ms, chart period PERIOD_M30
+round 2, PERIOD_H1: indicators on the chart 1, objects 14165, there after 2282 ms, chart period PERIOD_H1
+round 2, PERIOD_H2: indicators on the chart 1, objects 15488, there after 1016 ms, chart period PERIOD_H2
+round 2, PERIOD_H4: indicators on the chart 1, objects 16809, there after 2521 ms, chart period PERIOD_H4
+round 2, PERIOD_H8: indicators on the chart 1, objects 18131, there after 1015 ms, chart period PERIOD_H8
+round 2, PERIOD_D1: indicators on the chart 1, objects 19417, there after 1023 ms, chart period PERIOD_D1
+round 2, PERIOD_H1: indicators on the chart 1, objects 19076, there after 2313 ms, chart period PERIOD_H1
+round 2, PERIOD_M15: indicators on the chart 1, objects 20398, there after 1777 ms, chart period PERIOD_M15
+round 3, PERIOD_M1: indicators on the chart 1, objects 21720, there after 1016 ms, chart period PERIOD_M1
+round 3, PERIOD_M5: indicators on the chart 1, objects 23042, there after 2904 ms, chart period PERIOD_M5
+round 3, PERIOD_M30: indicators on the chart 1, objects 24365, there after 3051 ms, chart period PERIOD_M30
+round 3, PERIOD_H1: indicators on the chart 1, objects 25686, there after 3052 ms, chart period PERIOD_H1
+round 3, PERIOD_H2: indicators on the chart 1, objects 27008, there after 3198 ms, chart period PERIOD_H2
+round 3, PERIOD_H4: indicators on the chart 1, objects 28330, there after 3348 ms, chart period PERIOD_H4
+round 3, PERIOD_H8: indicators on the chart 1, objects 29652, there after 3346 ms, chart period PERIOD_H8
+SUMMARY FGF\FlashGold_Direction_Filter_v1_2, by template 1, 1500 ms between clicks: 27 clicks, indicator lost 0 times, there but nothing drawn 1 times

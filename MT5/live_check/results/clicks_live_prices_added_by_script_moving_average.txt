@@ -1,0 +1,14 @@
+MA on M15 (added 1, template 1): there with its box 203 ms after the first price; indicators 1, objects 0
+click 1, PERIOD_M1: indicators 1, objects 0, box there after 204 ms, step took 4002 ms, prices sent 131
+click 2, PERIOD_M5: indicators 1, objects 0, box there after 213 ms, step took 4004 ms, prices sent 156
+click 3, PERIOD_M30: indicators 1, objects 0, box there after 204 ms, step took 4004 ms, prices sent 193
+click 4, PERIOD_H1: indicators 1, objects 0, box there after 213 ms, step took 4010 ms, prices sent 217
+click 5, PERIOD_H2: indicators 1, objects 0, box there after 203 ms, step took 4006 ms, prices sent 236
+click 6, PERIOD_H4: indicators 1, objects 0, box there after 214 ms, step took 4010 ms, prices sent 257
+click 7, PERIOD_H8: indicators 1, objects 0, box there after 205 ms, step took 4010 ms, prices sent 291
+click 8, PERIOD_D1: indicators 1, objects 0, box there after 203 ms, step took 4012 ms, prices sent 314
+click 9, PERIOD_H1: indicators 1, objects 0, box there after 213 ms, step took 4004 ms, prices sent 352
+click 10, PERIOD_M15: indicators 1, objects 0, box there after 204 ms, step took 4012 ms, prices sent 377
+click 11, PERIOD_M1: indicators 1, objects 0, box there after 204 ms, step took 4012 ms, prices sent 411
+click 12, PERIOD_M5: indicators 1, objects 0, box there after 203 ms, step took 4005 ms, prices sent 472
+SUMMARY MA, prices coming in, 4000 ms between clicks: 12 clicks, indicator lost 0 times, there but without its box within the time 0 times, else box after 206 ms on average, worst 214 ms; longest wait for one question to the chart 5 ms

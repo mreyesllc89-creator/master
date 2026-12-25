@@ -1,0 +1,8 @@
+w24m15, 15 minutes (open market) later: price further in the direction of the zone in 50.2 % of 16940 candles in a BUY or SELL ZONE; price higher in 51.4 %
+w24m15, 1 hour (open market) later: price further in the direction of the zone in 50.9 % of 16937 candles in a BUY or SELL ZONE; price higher in 52.3 %
+w24m15, 4 hours (open market) later: price further in the direction of the zone in 53.3 % of 16927 candles in a BUY or SELL ZONE; price higher in 54.6 %
+w24m15, 23 hours (open market) later: price further in the direction of the zone in 51.7 % of 16859 candles in a BUY or SELL ZONE; price higher in 57.6 %
+w26m15, 15 minutes (open market) later: price further in the direction of the zone in 49.2 % of 16313 candles in a BUY or SELL ZONE; price higher in 49.3 %
+w26m15, 1 hour (open market) later: price further in the direction of the zone in 50.2 % of 16312 candles in a BUY or SELL ZONE; price higher in 48.0 %
+w26m15, 4 hours (open market) later: price further in the direction of the zone in 51.0 % of 16304 candles in a BUY or SELL ZONE; price higher in 47.1 %
+w26m15, 23 hours (open market) later: price further in the direction of the zone in 50.8 % of 16245 candles in a BUY or SELL ZONE; price higher in 45.9 %

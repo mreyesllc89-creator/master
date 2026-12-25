@@ -1,0 +1,9 @@
+FGF\FlashGold_Direction_Filter_v1_2 on M15 by template 1: drawn 8061 ms after loading; indicators 1, objects 1322
+10 seconds of prices: indicators 1, objects 1322, prices sent 83
+click 1, PERIOD_M1: indicators 0, objects 0, box there after -1 ms, step took 11188 ms, prices sent 93
+   LOST; added again: indicators 0, objects 0, box after -1 ms
+click 2, PERIOD_M5: indicators 0, objects 0, box there after -1 ms, step took 16005 ms, prices sent 294
+   LOST; added again: indicators 0, objects 0, box after -1 ms
+click 3, PERIOD_M30: indicators 0, objects 0, box there after -1 ms, step took 16006 ms, prices sent 674
+   LOST; added again: indicators 0, objects 0, box after -1 ms
+SUMMARY FGF\FlashGold_Direction_Filter_v1_2, prices coming in, 4000 ms between clicks: 3 clicks, indicator lost 3 times, there but without its box within the time 0 times, else box after -1 ms on average, worst 0 ms; longest wait for one question to the chart 3166 ms

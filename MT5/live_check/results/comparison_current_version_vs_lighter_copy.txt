@@ -1,0 +1,12 @@
+M15, default inputs
+   after loading: values read ok 0, 0 compared, 0 different | objects 0 and 0, only in the original 0, only in the copy 0
+   after prices until 2026.12.21 01:24:40 (27 s, 1 late): values read ok 1, 206199 compared, 0 different | objects 1322 and 1322, only in the original 0, only in the copy 0
+H4, trading against the signal off
+   after loading: values read ok 1, 13491 compared, 0 different | objects 987 and 987, only in the original 0, only in the copy 0
+   after prices until 2026.12.21 01:49:40 (12 s, 0 late): values read ok 1, 13491 compared, 0 different | objects 987 and 987, only in the original 0, only in the copy 0
+M15, permission lasts 120 minutes
+   after loading: values read ok 1, 206217 compared, 0 different | objects 1420 and 1420, only in the original 0, only in the copy 0
+   after prices until 2026.12.21 02:14:40 (33 s, 0 late): values read ok 1, 206226 compared, 0 different | objects 1423 and 1423, only in the original 0, only in the copy 0
+M5, permission lasts 2 candles, price at candle close
+   after loading: values read ok 1, 618669 compared, 0 different | objects 1455 and 1455, only in the original 0, only in the copy 0
+   after prices until 2026.12.21 02:39:40 (27 s, 0 late): values read ok 1, 618714 compared, 0 different | objects 1455 and 1455, only in the original 0, only in the copy 0

@@ -1,0 +1,9 @@
+2024: market time with the zone on the side of the last signal 12 %, against it 66 %, NO TRADE 22 %
+   candle just before a signal: last live zone differs from the zone kept in the chart in 1059 of 1154; live it was on the side of the coming signal in 81 %
+   with the first price after the signal the zone is on the opposite side in 97 %
+   all other closed candles: kept zone differs from the last live zone in 0 of 20380
+2026: market time with the zone on the side of the last signal 14 %, against it 63 %, NO TRADE 23 %
+   candle just before a signal: last live zone differs from the zone kept in the chart in 1034 of 1130; live it was on the side of the coming signal in 81 %
+   with the first price after the signal the zone is on the opposite side in 84 %
+   all other closed candles: kept zone differs from the last live zone in 0 of 19860
+4-hour chart 2026: signals marked 851 of 1130

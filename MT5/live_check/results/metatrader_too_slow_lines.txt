@@ -1,0 +1,12 @@
+05:12:12.531 FlashGold_Direction_Filter_v1_2 (XAUUSD_LIVE,H4) indicator is too slow, 2308 ms. rewrite the indicator, please
+05:14:47.115 FlashGold_Direction_Filter_v1_2 (XAUUSD_LIVE,H4) indicator is too slow, 2315 ms. rewrite the indicator, please
+05:19:55.884 FlashGold_Direction_Filter_v1_2 (XAUUSD_LIVE,H4) indicator is too slow, 2335 ms. rewrite the indicator, please
+05:25:05.078 FlashGold_Direction_Filter_v1_2 (XAUUSD_LIVE,H4) indicator is too slow, 2801 ms. rewrite the indicator, please
+05:54:11.052 FlashGold_Direction_Filter_v1_2 (XAUUSD_LIVE,M15) indicator is too slow, 3542 ms. rewrite the indicator, please
+05:54:13.445 FlashGold_Direction_Filter_v1_2 (XAUUSD_LIVE,H4) indicator is too slow, 2358 ms. rewrite the indicator, please
+14:54:32.987 FlashGold_Direction_Filter_v1_2 (XAUUSD_T1,M15) indicator is too slow, 3481 ms. rewrite the indicator, please
+14:59:43.802 FlashGold_Direction_Filter_v1_2 (XAUUSD_T2,H4) indicator is too slow, 4478 ms. rewrite the indicator, please
+15:01:03.705 FlashGold_Direction_Filter_v1_2 (XAUUSD_T2,M5) indicator is too slow, 3696 ms. rewrite the indicator, please
+15:01:07.561 FlashGold_Direction_Filter_v1_2 (XAUUSD_T2,M15) indicator is too slow, 3856 ms. rewrite the indicator, please
+15:51:37.397 FlashGold_Direction_Filter_v1_2 (XAUUSD_K3,M30) indicator is too slow, 4235 ms. rewrite the indicator, please
+15:57:56.266 FlashGold_Direction_Filter_v1_2 (XAUUSD_K4,M15) indicator is too slow, 4535 ms. rewrite the indicator, please

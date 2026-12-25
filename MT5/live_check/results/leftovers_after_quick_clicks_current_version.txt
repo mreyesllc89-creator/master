@@ -1,0 +1,18 @@
+FlashGold Direction Filter v1.2 [259855247852165]: drawn 8537 ms after loading; indicators 1, objects 1322
+10 seconds of prices: indicators 1, objects 1322
+click 1, PERIOD_M1: indicators 1, objects 324
+click 2, PERIOD_M5: indicators 1, objects 1323
+click 3, PERIOD_M30: indicators 1, objects 2644
+click 4, PERIOD_H1: indicators 1, objects 1322
+click 5, PERIOD_H2: indicators 1, objects 2665
+click 6, PERIOD_H4: indicators 1, objects 3992
+click 7, PERIOD_H8: indicators 1, objects 5288
+click 8, PERIOD_D1: indicators 1, objects 6583
+click 9, PERIOD_H1: indicators 1, objects 7547
+click 10, PERIOD_M15: indicators 1, objects 8869
+calm for 10 s: indicators 1, objects 8869, status box parts 126, prices sent 238
+calm for 20 s: indicators 1, objects 8869, status box parts 126, prices sent 308
+calm for 30 s: indicators 1, objects 8869, status box parts 126, prices sent 385
+calm for 40 s: indicators 1, objects 8869, status box parts 126, prices sent 520
+removed FlashGold Direction Filter v1.2 [259855284691869]: 1
+15 s after removing the indicator: indicators 0, objects 7547, status box parts 108

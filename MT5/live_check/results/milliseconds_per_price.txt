@@ -1,0 +1,16 @@
+no gold chart open                             201 ticks sent, all in the candle after 60003 ms = 298.5 ms per price  (NOT within 60 s)
+one M15 chart, no indicator                    204 ticks sent, all in the candle after 7 ms = 0.0 ms per price
+one M15 chart, no indicator (again)            204 ticks sent, all in the candle after 6 ms = 0.0 ms per price
+one M15 chart, indicator with default inputs   202 ticks sent, all in the candle after 62 ms = 0.3 ms per price
+one M15 chart, indicator (again)               200 ticks sent, all in the candle after 18057 ms = 90.3 ms per price
+one M15 chart, indicator without status box    202 ticks sent, all in the candle after 7006 ms = 34.7 ms per price
+   (again)                                     200 ticks sent, all in the candle after 2441 ms = 12.2 ms per price
+one M15 chart, status box only                 200 ticks sent, all in the candle after 8000 ms = 40.0 ms per price
+   (again)                                     200 ticks sent, all in the candle after 8137 ms = 40.7 ms per price
+calculated only, not on a chart                203 ticks sent, all in the candle after 35 ms = 0.2 ms per price
+three charts with the indicator                200 ticks sent, all in the candle after 29972 ms = 149.9 ms per price
+   (again)                                     200 ticks sent, all in the candle after 24013 ms = 120.1 ms per price
+one M15 chart, lighter copy                    200 ticks sent, all in the candle after 16 ms = 0.1 ms per price
+   (again)                                     200 ticks sent, all in the candle after 18 ms = 0.1 ms per price
+three charts with the lighter copy             200 ticks sent, all in the candle after 63 ms = 0.3 ms per price
+   (again)                                     200 ticks sent, all in the candle after 121 ms = 0.6 ms per price
