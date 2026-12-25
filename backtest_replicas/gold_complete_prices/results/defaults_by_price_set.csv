@@ -1,0 +1,1681 @@
+strategy,unit,tf_minutes,direction,filter,view,price_set,trades,net,first_half,second_half
+XPW trailing TP,%,1,normal,off,"1-minute fills, our costs",first,29828,-49.07,-27.95,-29.31
+XPW trailing TP,%,1,normal,off,"1-minute fills, our costs",bid,29836,-47.56,-27.72,-27.45
+XPW trailing TP,%,1,normal,off,"1-minute fills, our costs",complete,31289,-48.78,-28.21,-28.65
+XPW trailing TP,%,1,normal,off,as TradingView shows,first,29828,2.62,2.98,-0.35
+XPW trailing TP,%,1,normal,off,as TradingView shows,bid,29836,5.7,3.52,2.11
+XPW trailing TP,%,1,normal,off,as TradingView shows,complete,31289,6.83,4.62,2.11
+XPW trailing TP,%,1,normal,on,"1-minute fills, our costs",first,10795,-22.09,-11.44,-12.02
+XPW trailing TP,%,1,normal,on,"1-minute fills, our costs",bid,10727,-21.18,-10.86,-11.57
+XPW trailing TP,%,1,normal,on,"1-minute fills, our costs",complete,11300,-22.6,-11.25,-12.79
+XPW trailing TP,%,1,normal,on,as TradingView shows,first,10795,0.41,0.77,-0.36
+XPW trailing TP,%,1,normal,on,as TradingView shows,bid,10727,1.42,1.34,0.07
+XPW trailing TP,%,1,normal,on,as TradingView shows,complete,11300,0.93,1.61,-0.67
+XPW trailing TP,%,1,inverted,off,"1-minute fills, our costs",first,29828,-49.27,-29.98,-27.55
+XPW trailing TP,%,1,inverted,off,"1-minute fills, our costs",bid,29838,-50.46,-30.28,-28.95
+XPW trailing TP,%,1,inverted,off,"1-minute fills, our costs",complete,31291,-52.16,-31.94,-29.71
+XPW trailing TP,%,1,inverted,off,as TradingView shows,first,29828,2.22,0.07,2.14
+XPW trailing TP,%,1,inverted,off,as TradingView shows,bid,29838,-0.15,-0.15,-0.0
+XPW trailing TP,%,1,inverted,off,as TradingView shows,complete,31291,-0.22,-0.81,0.6
+XPW trailing TP,%,1,inverted,on,"1-minute fills, our costs",first,10795,-21.69,-12.12,-10.89
+XPW trailing TP,%,1,inverted,on,"1-minute fills, our costs",bid,10727,-22.42,-12.28,-11.56
+XPW trailing TP,%,1,inverted,on,"1-minute fills, our costs",complete,11300,-22.9,-13.05,-11.33
+XPW trailing TP,%,1,inverted,on,as TradingView shows,first,10795,0.92,-0.0,0.92
+XPW trailing TP,%,1,inverted,on,as TradingView shows,bid,10727,-0.18,-0.27,0.09
+XPW trailing TP,%,1,inverted,on,as TradingView shows,complete,11300,0.54,-0.45,1.0
+XPW trailing TP,%,5,normal,off,"1-minute fills, our costs",first,11022,-23.39,-11.21,-13.72
+XPW trailing TP,%,5,normal,off,"1-minute fills, our costs",bid,11059,-23.69,-12.59,-12.69
+XPW trailing TP,%,5,normal,off,"1-minute fills, our costs",complete,11605,-26.02,-14.43,-13.54
+XPW trailing TP,%,5,normal,off,as TradingView shows,first,11022,0.86,2.38,-1.48
+XPW trailing TP,%,5,normal,off,as TradingView shows,bid,11059,0.14,0.3,-0.16
+XPW trailing TP,%,5,normal,off,as TradingView shows,complete,11605,-1.71,-1.12,-0.59
+XPW trailing TP,%,5,normal,on,"1-minute fills, our costs",first,4268,-9.19,-5.3,-4.11
+XPW trailing TP,%,5,normal,on,"1-minute fills, our costs",bid,4205,-9.2,-5.27,-4.15
+XPW trailing TP,%,5,normal,on,"1-minute fills, our costs",complete,4402,-10.52,-6.01,-4.8
+XPW trailing TP,%,5,normal,on,as TradingView shows,first,4268,1.02,-0.02,1.04
+XPW trailing TP,%,5,normal,on,as TradingView shows,bid,4205,0.56,-0.26,0.82
+XPW trailing TP,%,5,normal,on,as TradingView shows,complete,4402,-0.44,-0.8,0.36
+XPW trailing TP,%,5,inverted,off,"1-minute fills, our costs",first,11022,-19.82,-10.84,-10.07
+XPW trailing TP,%,5,inverted,off,"1-minute fills, our costs",bid,11059,-20.11,-10.73,-10.51
+XPW trailing TP,%,5,inverted,off,"1-minute fills, our costs",complete,11605,-19.36,-10.49,-9.91
+XPW trailing TP,%,5,inverted,off,as TradingView shows,first,11022,5.15,2.44,2.65
+XPW trailing TP,%,5,inverted,off,as TradingView shows,bid,11059,5.1,2.82,2.21
+XPW trailing TP,%,5,inverted,off,as TradingView shows,complete,11605,7.68,4.0,3.54
+XPW trailing TP,%,5,inverted,on,"1-minute fills, our costs",first,4268,-9.44,-4.02,-5.64
+XPW trailing TP,%,5,inverted,on,"1-minute fills, our costs",bid,4205,-8.57,-3.68,-5.09
+XPW trailing TP,%,5,inverted,on,"1-minute fills, our costs",complete,4402,-7.43,-3.3,-4.26
+XPW trailing TP,%,5,inverted,on,as TradingView shows,first,4268,0.64,1.24,-0.59
+XPW trailing TP,%,5,inverted,on,as TradingView shows,bid,4205,1.43,1.51,-0.08
+XPW trailing TP,%,5,inverted,on,as TradingView shows,complete,4402,3.31,2.28,1.0
+XPW trailing TP,%,15,normal,off,"1-minute fills, our costs",first,5395,-12.93,-7.68,-5.68
+XPW trailing TP,%,15,normal,off,"1-minute fills, our costs",bid,5311,-16.22,-9.25,-7.69
+XPW trailing TP,%,15,normal,off,"1-minute fills, our costs",complete,5592,-15.57,-9.57,-6.63
+XPW trailing TP,%,15,normal,off,as TradingView shows,first,5395,2.04,0.04,2.01
+XPW trailing TP,%,15,normal,off,as TradingView shows,bid,5311,-2.01,-1.62,-0.4
+XPW trailing TP,%,15,normal,off,as TradingView shows,complete,5592,-0.61,-1.72,1.14
+XPW trailing TP,%,15,normal,on,"1-minute fills, our costs",first,2213,-4.39,-3.25,-1.18
+XPW trailing TP,%,15,normal,on,"1-minute fills, our costs",bid,2122,-6.79,-4.81,-2.08
+XPW trailing TP,%,15,normal,on,"1-minute fills, our costs",complete,2265,-6.89,-4.59,-2.41
+XPW trailing TP,%,15,normal,on,as TradingView shows,first,2213,2.4,0.07,2.32
+XPW trailing TP,%,15,normal,on,as TradingView shows,bid,2122,-0.36,-1.41,1.06
+XPW trailing TP,%,15,normal,on,as TradingView shows,complete,2265,-0.21,-1.15,0.95
+XPW trailing TP,%,15,inverted,off,"1-minute fills, our costs",first,5399,-13.01,-7.5,-5.95
+XPW trailing TP,%,15,inverted,off,"1-minute fills, our costs",bid,5315,-9.2,-5.63,-3.78
+XPW trailing TP,%,15,inverted,off,"1-minute fills, our costs",complete,5592,-10.58,-6.44,-4.42
+XPW trailing TP,%,15,inverted,off,as TradingView shows,first,5399,1.46,0.45,1.0
+XPW trailing TP,%,15,inverted,off,as TradingView shows,bid,5315,5.66,2.09,3.5
+XPW trailing TP,%,15,inverted,off,as TradingView shows,complete,5592,5.1,1.84,3.2
+XPW trailing TP,%,15,inverted,on,"1-minute fills, our costs",first,2213,-7.58,-4.17,-3.56
+XPW trailing TP,%,15,inverted,on,"1-minute fills, our costs",bid,2122,-4.29,-1.61,-2.73
+XPW trailing TP,%,15,inverted,on,"1-minute fills, our costs",complete,2265,-4.65,-2.22,-2.48
+XPW trailing TP,%,15,inverted,on,as TradingView shows,first,2213,-1.75,-1.0,-0.75
+XPW trailing TP,%,15,inverted,on,as TradingView shows,bid,2122,1.6,1.39,0.21
+XPW trailing TP,%,15,inverted,on,as TradingView shows,complete,2265,1.76,1.16,0.59
+XPW trailing TP,%,30,normal,off,"1-minute fills, our costs",first,3117,-6.91,-5.81,-1.16
+XPW trailing TP,%,30,normal,off,"1-minute fills, our costs",bid,3131,-7.23,-5.64,-1.69
+XPW trailing TP,%,30,normal,off,"1-minute fills, our costs",complete,3268,-6.04,-4.87,-1.23
+XPW trailing TP,%,30,normal,off,as TradingView shows,first,3117,4.27,-0.34,4.63
+XPW trailing TP,%,30,normal,off,as TradingView shows,bid,3131,3.81,-0.15,3.97
+XPW trailing TP,%,30,normal,off,as TradingView shows,complete,3268,5.5,0.98,4.48
+XPW trailing TP,%,30,normal,on,"1-minute fills, our costs",first,1312,-2.93,-2.78,-0.15
+XPW trailing TP,%,30,normal,on,"1-minute fills, our costs",bid,1295,-3.99,-3.64,-0.36
+XPW trailing TP,%,30,normal,on,"1-minute fills, our costs",complete,1394,-3.41,-3.25,-0.16
+XPW trailing TP,%,30,normal,on,as TradingView shows,first,1312,1.73,-0.49,2.24
+XPW trailing TP,%,30,normal,on,as TradingView shows,bid,1295,0.55,-1.35,1.93
+XPW trailing TP,%,30,normal,on,as TradingView shows,complete,1394,1.48,-0.86,2.36
+XPW trailing TP,%,30,inverted,off,"1-minute fills, our costs",first,3117,-8.45,-3.06,-5.56
+XPW trailing TP,%,30,inverted,off,"1-minute fills, our costs",bid,3131,-6.2,-1.34,-4.93
+XPW trailing TP,%,30,inverted,off,"1-minute fills, our costs",complete,3268,-8.72,-3.15,-5.75
+XPW trailing TP,%,30,inverted,off,as TradingView shows,first,3117,2.48,3.04,-0.54
+XPW trailing TP,%,30,inverted,off,as TradingView shows,bid,3131,5.29,4.97,0.31
+XPW trailing TP,%,30,inverted,off,as TradingView shows,complete,3268,2.91,3.32,-0.39
+XPW trailing TP,%,30,inverted,on,"1-minute fills, our costs",first,1312,-4.72,-1.33,-3.43
+XPW trailing TP,%,30,inverted,on,"1-minute fills, our costs",bid,1295,-1.8,1.07,-2.85
+XPW trailing TP,%,30,inverted,on,"1-minute fills, our costs",complete,1394,-2.66,0.4,-3.05
+XPW trailing TP,%,30,inverted,on,as TradingView shows,first,1312,-0.27,1.31,-1.56
+XPW trailing TP,%,30,inverted,on,as TradingView shows,bid,1295,2.97,3.76,-0.76
+XPW trailing TP,%,30,inverted,on,as TradingView shows,complete,1394,2.17,3.12,-0.91
+XPW trailing TP,%,60,normal,off,"1-minute fills, our costs",first,1772,-8.77,-5.67,-3.29
+XPW trailing TP,%,60,normal,off,"1-minute fills, our costs",bid,1781,-9.8,-8.42,-1.5
+XPW trailing TP,%,60,normal,off,"1-minute fills, our costs",complete,1873,-8.53,-5.85,-2.85
+XPW trailing TP,%,60,normal,off,as TradingView shows,first,1772,-0.15,-1.15,1.01
+XPW trailing TP,%,60,normal,off,as TradingView shows,bid,1781,-1.79,-4.73,3.09
+XPW trailing TP,%,60,normal,off,as TradingView shows,complete,1873,0.07,-1.53,1.62
+XPW trailing TP,%,60,normal,on,"1-minute fills, our costs",first,811,-5.52,-3.45,-2.14
+XPW trailing TP,%,60,normal,on,"1-minute fills, our costs",bid,829,-5.98,-5.09,-0.94
+XPW trailing TP,%,60,normal,on,"1-minute fills, our costs",complete,866,-6.03,-3.87,-2.25
+XPW trailing TP,%,60,normal,on,as TradingView shows,first,811,-1.5,-1.43,-0.07
+XPW trailing TP,%,60,normal,on,as TradingView shows,bid,829,-2.07,-3.26,1.24
+XPW trailing TP,%,60,normal,on,as TradingView shows,complete,866,-2.06,-1.87,-0.19
+XPW trailing TP,%,60,inverted,off,"1-minute fills, our costs",first,1782,-2.38,0.91,-3.27
+XPW trailing TP,%,60,inverted,off,"1-minute fills, our costs",bid,1781,-2.85,1.23,-4.03
+XPW trailing TP,%,60,inverted,off,"1-minute fills, our costs",complete,1877,-3.74,-0.27,-3.47
+XPW trailing TP,%,60,inverted,off,as TradingView shows,first,1782,7.25,6.36,0.83
+XPW trailing TP,%,60,inverted,off,as TradingView shows,bid,1781,6.94,6.84,0.09
+XPW trailing TP,%,60,inverted,off,as TradingView shows,complete,1877,5.97,5.24,0.69
+XPW trailing TP,%,60,inverted,on,"1-minute fills, our costs",first,811,-2.55,-0.01,-2.54
+XPW trailing TP,%,60,inverted,on,"1-minute fills, our costs",bid,829,-1.27,1.33,-2.57
+XPW trailing TP,%,60,inverted,on,"1-minute fills, our costs",complete,866,-1.51,0.25,-1.75
+XPW trailing TP,%,60,inverted,on,as TradingView shows,first,811,1.83,2.62,-0.77
+XPW trailing TP,%,60,inverted,on,as TradingView shows,bid,829,3.34,4.07,-0.7
+XPW trailing TP,%,60,inverted,on,as TradingView shows,complete,866,3.0,2.87,0.13
+XPW trailing TP,%,120,normal,off,"1-minute fills, our costs",first,855,0.16,-0.58,0.75
+XPW trailing TP,%,120,normal,off,"1-minute fills, our costs",bid,859,-0.66,-1.77,1.13
+XPW trailing TP,%,120,normal,off,"1-minute fills, our costs",complete,876,-0.79,-1.65,0.87
+XPW trailing TP,%,120,normal,off,as TradingView shows,first,855,7.09,3.14,3.83
+XPW trailing TP,%,120,normal,off,as TradingView shows,bid,859,5.77,1.38,4.34
+XPW trailing TP,%,120,normal,off,as TradingView shows,complete,876,5.78,1.57,4.15
+XPW trailing TP,%,120,normal,on,"1-minute fills, our costs",first,398,-0.29,0.23,-0.52
+XPW trailing TP,%,120,normal,on,"1-minute fills, our costs",bid,409,-1.78,-1.34,-0.45
+XPW trailing TP,%,120,normal,on,"1-minute fills, our costs",complete,422,-1.08,-0.74,-0.34
+XPW trailing TP,%,120,normal,on,as TradingView shows,first,398,2.55,1.78,0.76
+XPW trailing TP,%,120,normal,on,as TradingView shows,bid,409,1.08,0.27,0.81
+XPW trailing TP,%,120,normal,on,as TradingView shows,complete,422,1.83,0.74,1.09
+XPW trailing TP,%,120,inverted,off,"1-minute fills, our costs",first,855,-1.95,-0.14,-1.81
+XPW trailing TP,%,120,inverted,off,"1-minute fills, our costs",bid,859,-2.46,0.25,-2.7
+XPW trailing TP,%,120,inverted,off,"1-minute fills, our costs",complete,876,-2.35,0.73,-3.06
+XPW trailing TP,%,120,inverted,off,as TradingView shows,first,855,5.22,3.82,1.35
+XPW trailing TP,%,120,inverted,off,as TradingView shows,bid,859,4.67,4.34,0.32
+XPW trailing TP,%,120,inverted,off,as TradingView shows,complete,876,4.84,4.76,0.07
+XPW trailing TP,%,120,inverted,on,"1-minute fills, our costs",first,398,-1.46,-0.54,-0.92
+XPW trailing TP,%,120,inverted,on,"1-minute fills, our costs",bid,409,-0.17,0.95,-1.11
+XPW trailing TP,%,120,inverted,on,"1-minute fills, our costs",complete,422,-0.56,1.04,-1.58
+XPW trailing TP,%,120,inverted,on,as TradingView shows,first,398,1.6,1.25,0.35
+XPW trailing TP,%,120,inverted,on,as TradingView shows,bid,409,3.13,2.81,0.31
+XPW trailing TP,%,120,inverted,on,as TradingView shows,complete,422,2.83,2.94,-0.11
+XPW trailing TP,%,240,normal,off,"1-minute fills, our costs",first,544,-1.89,-1.99,0.1
+XPW trailing TP,%,240,normal,off,"1-minute fills, our costs",bid,545,-1.22,-1.69,0.48
+XPW trailing TP,%,240,normal,off,"1-minute fills, our costs",complete,548,-1.51,-1.59,0.08
+XPW trailing TP,%,240,normal,off,as TradingView shows,first,544,3.97,1.33,2.6
+XPW trailing TP,%,240,normal,off,as TradingView shows,bid,545,4.62,1.46,3.12
+XPW trailing TP,%,240,normal,off,as TradingView shows,complete,548,4.36,1.44,2.88
+XPW trailing TP,%,240,normal,on,"1-minute fills, our costs",first,247,-1.06,-0.68,-0.38
+XPW trailing TP,%,240,normal,on,"1-minute fills, our costs",bid,242,-1.11,-0.65,-0.47
+XPW trailing TP,%,240,normal,on,"1-minute fills, our costs",complete,248,-1.17,-0.9,-0.28
+XPW trailing TP,%,240,normal,on,as TradingView shows,first,247,1.55,0.79,0.76
+XPW trailing TP,%,240,normal,on,as TradingView shows,bid,242,1.27,0.66,0.61
+XPW trailing TP,%,240,normal,on,as TradingView shows,complete,248,1.39,0.5,0.89
+XPW trailing TP,%,240,inverted,off,"1-minute fills, our costs",first,544,-1.57,-0.67,-0.9
+XPW trailing TP,%,240,inverted,off,"1-minute fills, our costs",bid,545,-1.46,0.08,-1.54
+XPW trailing TP,%,240,inverted,off,"1-minute fills, our costs",complete,548,-1.76,-0.38,-1.39
+XPW trailing TP,%,240,inverted,off,as TradingView shows,first,544,4.39,2.62,1.72
+XPW trailing TP,%,240,inverted,off,as TradingView shows,bid,545,4.19,3.3,0.87
+XPW trailing TP,%,240,inverted,off,as TradingView shows,complete,548,4.41,3.16,1.22
+XPW trailing TP,%,240,inverted,on,"1-minute fills, our costs",first,247,-0.49,-0.13,-0.36
+XPW trailing TP,%,240,inverted,on,"1-minute fills, our costs",bid,242,0.09,0.6,-0.51
+XPW trailing TP,%,240,inverted,on,"1-minute fills, our costs",complete,248,-0.2,0.37,-0.57
+XPW trailing TP,%,240,inverted,on,as TradingView shows,first,247,1.86,1.21,0.64
+XPW trailing TP,%,240,inverted,on,as TradingView shows,bid,242,2.54,1.95,0.58
+XPW trailing TP,%,240,inverted,on,as TradingView shows,complete,248,2.35,1.82,0.52
+XPW S2 S3,%,1,normal,off,"1-minute fills, our costs",first,29828,-8.4041,-4.1564,-4.2477
+XPW S2 S3,%,1,normal,off,"1-minute fills, our costs",bid,29838,-8.3127,-4.1811,-4.1315
+XPW S2 S3,%,1,normal,off,"1-minute fills, our costs",complete,31291,-8.6764,-4.337,-4.3394
+XPW S2 S3,%,1,normal,off,as TradingView shows,first,29828,0.5443,0.3082,0.2361
+XPW S2 S3,%,1,normal,off,as TradingView shows,bid,29838,0.6387,0.3081,0.3307
+XPW S2 S3,%,1,normal,off,as TradingView shows,complete,31291,0.7109,0.3706,0.3403
+XPW S2 S3,%,1,normal,on,"1-minute fills, our costs",first,10795,-3.127,-1.5072,-1.6198
+XPW S2 S3,%,1,normal,on,"1-minute fills, our costs",bid,10727,-3.0903,-1.4516,-1.6386
+XPW S2 S3,%,1,normal,on,"1-minute fills, our costs",complete,11300,-3.2026,-1.5049,-1.6976
+XPW S2 S3,%,1,normal,on,as TradingView shows,first,10795,0.1115,0.1068,0.0047
+XPW S2 S3,%,1,normal,on,as TradingView shows,bid,10727,0.1278,0.1522,-0.0243
+XPW S2 S3,%,1,normal,on,as TradingView shows,complete,11300,0.1874,0.1871,0.0004
+XPW S2 S3,%,1,inverted,off,"1-minute fills, our costs",first,29828,-8.2851,-4.2023,-4.0828
+XPW S2 S3,%,1,inverted,off,"1-minute fills, our costs",bid,29838,-8.4765,-4.2851,-4.1914
+XPW S2 S3,%,1,inverted,off,"1-minute fills, our costs",complete,31291,-8.8922,-4.5243,-4.3679
+XPW S2 S3,%,1,inverted,off,as TradingView shows,first,29828,0.6633,0.2623,0.401
+XPW S2 S3,%,1,inverted,off,as TradingView shows,bid,29838,0.4749,0.2041,0.2708
+XPW S2 S3,%,1,inverted,off,as TradingView shows,complete,31291,0.4951,0.1833,0.3118
+XPW S2 S3,%,1,inverted,on,"1-minute fills, our costs",first,10795,-2.8601,-1.4861,-1.374
+XPW S2 S3,%,1,inverted,on,"1-minute fills, our costs",bid,10727,-2.9084,-1.5448,-1.3636
+XPW S2 S3,%,1,inverted,on,"1-minute fills, our costs",complete,11300,-3.0995,-1.6478,-1.4517
+XPW S2 S3,%,1,inverted,on,as TradingView shows,first,10795,0.3784,0.1279,0.2505
+XPW S2 S3,%,1,inverted,on,as TradingView shows,bid,10727,0.3097,0.059,0.2507
+XPW S2 S3,%,1,inverted,on,as TradingView shows,complete,11300,0.2905,0.0442,0.2463
+XPW S2 S3,%,5,normal,off,"1-minute fills, our costs",first,11022,-3.1635,-1.6357,-1.5278
+XPW S2 S3,%,5,normal,off,"1-minute fills, our costs",bid,11059,-3.3132,-1.699,-1.6143
+XPW S2 S3,%,5,normal,off,"1-minute fills, our costs",complete,11605,-3.478,-1.7873,-1.6907
+XPW S2 S3,%,5,normal,off,as TradingView shows,first,11022,0.3659,0.1327,0.2331
+XPW S2 S3,%,5,normal,off,as TradingView shows,bid,11059,0.2268,0.0571,0.1697
+XPW S2 S3,%,5,normal,off,as TradingView shows,complete,11605,0.2325,0.0554,0.1771
+XPW S2 S3,%,5,normal,on,"1-minute fills, our costs",first,4268,-1.2279,-0.6464,-0.5815
+XPW S2 S3,%,5,normal,on,"1-minute fills, our costs",bid,4205,-1.3393,-0.7359,-0.6034
+XPW S2 S3,%,5,normal,on,"1-minute fills, our costs",complete,4402,-1.4461,-0.7492,-0.6969
+XPW S2 S3,%,5,normal,on,as TradingView shows,first,4268,0.176,0.0468,0.1292
+XPW S2 S3,%,5,normal,on,as TradingView shows,bid,4205,0.0561,-0.0483,0.1044
+XPW S2 S3,%,5,normal,on,as TradingView shows,complete,4402,0.0104,-0.0311,0.0415
+XPW S2 S3,%,5,inverted,off,"1-minute fills, our costs",first,11022,-3.0088,-1.5593,-1.4494
+XPW S2 S3,%,5,inverted,off,"1-minute fills, our costs",bid,11059,-2.8945,-1.4124,-1.4821
+XPW S2 S3,%,5,inverted,off,"1-minute fills, our costs",complete,11605,-2.9779,-1.4461,-1.5318
+XPW S2 S3,%,5,inverted,off,as TradingView shows,first,11022,0.5411,0.236,0.305
+XPW S2 S3,%,5,inverted,off,as TradingView shows,bid,11059,0.6704,0.3694,0.301
+XPW S2 S3,%,5,inverted,off,as TradingView shows,complete,11605,0.7633,0.4281,0.3352
+XPW S2 S3,%,5,inverted,on,"1-minute fills, our costs",first,4268,-1.0619,-0.4587,-0.6032
+XPW S2 S3,%,5,inverted,on,"1-minute fills, our costs",bid,4205,-0.9624,-0.4024,-0.5599
+XPW S2 S3,%,5,inverted,on,"1-minute fills, our costs",complete,4402,-0.8818,-0.3825,-0.4993
+XPW S2 S3,%,5,inverted,on,as TradingView shows,first,4268,0.337,0.238,0.0989
+XPW S2 S3,%,5,inverted,on,as TradingView shows,bid,4205,0.4256,0.2883,0.1372
+XPW S2 S3,%,5,inverted,on,as TradingView shows,complete,4402,0.5759,0.3455,0.2304
+XPW S2 S3,%,15,normal,off,"1-minute fills, our costs",first,5399,-1.6274,-0.7734,-0.854
+XPW S2 S3,%,15,normal,off,"1-minute fills, our costs",bid,5315,-1.8399,-0.8456,-0.9942
+XPW S2 S3,%,15,normal,off,"1-minute fills, our costs",complete,5592,-1.9571,-0.908,-1.0491
+XPW S2 S3,%,15,normal,off,as TradingView shows,first,5399,0.2713,0.2006,0.0707
+XPW S2 S3,%,15,normal,off,as TradingView shows,bid,5315,0.0351,0.1217,-0.0867
+XPW S2 S3,%,15,normal,off,as TradingView shows,complete,5592,-0.0011,0.0978,-0.0989
+XPW S2 S3,%,15,normal,on,"1-minute fills, our costs",first,2213,-0.6733,-0.3698,-0.3035
+XPW S2 S3,%,15,normal,on,"1-minute fills, our costs",bid,2122,-0.7182,-0.3812,-0.337
+XPW S2 S3,%,15,normal,on,"1-minute fills, our costs",complete,2265,-0.866,-0.4772,-0.3888
+XPW S2 S3,%,15,normal,on,as TradingView shows,first,2213,0.1332,0.0326,0.1006
+XPW S2 S3,%,15,normal,on,as TradingView shows,bid,2122,0.0682,0.0076,0.0607
+XPW S2 S3,%,15,normal,on,as TradingView shows,complete,2265,-0.016,-0.0538,0.0378
+XPW S2 S3,%,15,inverted,off,"1-minute fills, our costs",first,5399,-1.703,-0.9259,-0.7771
+XPW S2 S3,%,15,inverted,off,"1-minute fills, our costs",bid,5315,-1.4263,-0.7511,-0.6752
+XPW S2 S3,%,15,inverted,off,"1-minute fills, our costs",complete,5592,-1.5035,-0.8445,-0.659
+XPW S2 S3,%,15,inverted,off,as TradingView shows,first,5399,0.215,0.066,0.149
+XPW S2 S3,%,15,inverted,off,as TradingView shows,bid,5315,0.5059,0.2449,0.2609
+XPW S2 S3,%,15,inverted,off,as TradingView shows,complete,5592,0.5266,0.213,0.3137
+XPW S2 S3,%,15,inverted,on,"1-minute fills, our costs",first,2213,-0.7677,-0.3369,-0.4308
+XPW S2 S3,%,15,inverted,on,"1-minute fills, our costs",bid,2122,-0.4813,-0.1179,-0.3634
+XPW S2 S3,%,15,inverted,on,"1-minute fills, our costs",complete,2265,-0.4104,-0.1364,-0.2739
+XPW S2 S3,%,15,inverted,on,as TradingView shows,first,2213,0.0617,0.0848,-0.0231
+XPW S2 S3,%,15,inverted,on,as TradingView shows,bid,2122,0.3342,0.2945,0.0397
+XPW S2 S3,%,15,inverted,on,as TradingView shows,complete,2265,0.451,0.3024,0.1487
+XPW S2 S3,%,30,normal,off,"1-minute fills, our costs",first,3117,-0.9032,-0.7356,-0.1676
+XPW S2 S3,%,30,normal,off,"1-minute fills, our costs",bid,3131,-0.8641,-0.7365,-0.1276
+XPW S2 S3,%,30,normal,off,"1-minute fills, our costs",complete,3268,-0.8745,-0.7813,-0.0932
+XPW S2 S3,%,30,normal,off,as TradingView shows,first,3117,0.2525,-0.1436,0.3961
+XPW S2 S3,%,30,normal,off,as TradingView shows,bid,3131,0.298,-0.1351,0.4331
+XPW S2 S3,%,30,normal,off,as TradingView shows,complete,3268,0.3516,-0.1515,0.503
+XPW S2 S3,%,30,normal,on,"1-minute fills, our costs",first,1312,-0.3515,-0.348,-0.0035
+XPW S2 S3,%,30,normal,on,"1-minute fills, our costs",bid,1295,-0.53,-0.4728,-0.0573
+XPW S2 S3,%,30,normal,on,"1-minute fills, our costs",complete,1394,-0.6224,-0.5323,-0.0902
+XPW S2 S3,%,30,normal,on,as TradingView shows,first,1312,0.1327,-0.1096,0.2423
+XPW S2 S3,%,30,normal,on,as TradingView shows,bid,1295,-0.03,-0.233,0.203
+XPW S2 S3,%,30,normal,on,as TradingView shows,complete,1394,-0.0734,-0.2695,0.1961
+XPW S2 S3,%,30,inverted,off,"1-minute fills, our costs",first,3117,-1.0074,-0.2712,-0.7361
+XPW S2 S3,%,30,inverted,off,"1-minute fills, our costs",bid,3131,-0.8628,-0.1647,-0.6981
+XPW S2 S3,%,30,inverted,off,"1-minute fills, our costs",complete,3268,-1.0683,-0.2689,-0.7993
+XPW S2 S3,%,30,inverted,off,as TradingView shows,first,3117,0.1179,0.3027,-0.1848
+XPW S2 S3,%,30,inverted,off,as TradingView shows,bid,3131,0.2932,0.4201,-0.1269
+XPW S2 S3,%,30,inverted,off,as TradingView shows,complete,3268,0.1468,0.3504,-0.2035
+XPW S2 S3,%,30,inverted,on,"1-minute fills, our costs",first,1312,-0.4527,-0.1092,-0.3435
+XPW S2 S3,%,30,inverted,on,"1-minute fills, our costs",bid,1295,-0.1798,0.1358,-0.3157
+XPW S2 S3,%,30,inverted,on,"1-minute fills, our costs",complete,1394,-0.2437,0.0901,-0.3338
+XPW S2 S3,%,30,inverted,on,as TradingView shows,first,1312,0.055,0.1584,-0.1034
+XPW S2 S3,%,30,inverted,on,as TradingView shows,bid,1295,0.3311,0.3838,-0.0527
+XPW S2 S3,%,30,inverted,on,as TradingView shows,complete,1394,0.307,0.3571,-0.0502
+XPW S2 S3,%,60,normal,off,"1-minute fills, our costs",first,1782,-0.7748,-0.6698,-0.105
+XPW S2 S3,%,60,normal,off,"1-minute fills, our costs",bid,1781,-0.9339,-0.8094,-0.1245
+XPW S2 S3,%,60,normal,off,"1-minute fills, our costs",complete,1877,-0.947,-0.7068,-0.2402
+XPW S2 S3,%,60,normal,off,as TradingView shows,first,1782,0.0136,-0.2832,0.2969
+XPW S2 S3,%,60,normal,off,as TradingView shows,bid,1781,-0.1785,-0.4477,0.2692
+XPW S2 S3,%,60,normal,off,as TradingView shows,complete,1877,-0.1432,-0.317,0.1738
+XPW S2 S3,%,60,normal,on,"1-minute fills, our costs",first,811,-0.2526,-0.1817,-0.0708
+XPW S2 S3,%,60,normal,on,"1-minute fills, our costs",bid,829,-0.5273,-0.3409,-0.1863
+XPW S2 S3,%,60,normal,on,"1-minute fills, our costs",complete,866,-0.5208,-0.3009,-0.22
+XPW S2 S3,%,60,normal,on,as TradingView shows,first,811,0.0971,-0.0055,0.1026
+XPW S2 S3,%,60,normal,on,as TradingView shows,bid,829,-0.174,-0.1725,-0.0015
+XPW S2 S3,%,60,normal,on,as TradingView shows,complete,866,-0.1292,-0.0989,-0.0303
+XPW S2 S3,%,60,inverted,off,"1-minute fills, our costs",first,1782,-0.4584,-0.0619,-0.3965
+XPW S2 S3,%,60,inverted,off,"1-minute fills, our costs",bid,1781,-0.2045,0.2078,-0.4123
+XPW S2 S3,%,60,inverted,off,"1-minute fills, our costs",complete,1877,-0.3153,0.015,-0.3303
+XPW S2 S3,%,60,inverted,off,as TradingView shows,first,1782,0.3862,0.4128,-0.0266
+XPW S2 S3,%,60,inverted,off,as TradingView shows,bid,1781,0.596,0.6377,-0.0416
+XPW S2 S3,%,60,inverted,off,as TradingView shows,complete,1877,0.5301,0.4797,0.0504
+XPW S2 S3,%,60,inverted,on,"1-minute fills, our costs",first,811,-0.2878,-0.0782,-0.2096
+XPW S2 S3,%,60,inverted,on,"1-minute fills, our costs",bid,829,0.0331,0.1845,-0.1513
+XPW S2 S3,%,60,inverted,on,"1-minute fills, our costs",complete,866,0.0055,0.122,-0.1165
+XPW S2 S3,%,60,inverted,on,as TradingView shows,first,811,0.1293,0.1894,-0.0601
+XPW S2 S3,%,60,inverted,on,as TradingView shows,bid,829,0.4098,0.4014,0.0085
+XPW S2 S3,%,60,inverted,on,as TradingView shows,complete,866,0.4244,0.363,0.0613
+XPW S2 S3,%,120,normal,off,"1-minute fills, our costs",first,855,-0.2196,-0.1334,-0.0861
+XPW S2 S3,%,120,normal,off,"1-minute fills, our costs",bid,859,-0.1865,-0.103,-0.0835
+XPW S2 S3,%,120,normal,off,"1-minute fills, our costs",complete,876,-0.3414,-0.1952,-0.1462
+XPW S2 S3,%,120,normal,off,as TradingView shows,first,855,0.2177,0.0834,0.1343
+XPW S2 S3,%,120,normal,off,as TradingView shows,bid,859,0.2484,0.1187,0.1297
+XPW S2 S3,%,120,normal,off,as TradingView shows,complete,876,0.1115,0.0307,0.0807
+XPW S2 S3,%,120,normal,on,"1-minute fills, our costs",first,398,-0.0054,0.0611,-0.0664
+XPW S2 S3,%,120,normal,on,"1-minute fills, our costs",bid,409,-0.1867,-0.0681,-0.1186
+XPW S2 S3,%,120,normal,on,"1-minute fills, our costs",complete,422,-0.1812,-0.0932,-0.088
+XPW S2 S3,%,120,normal,on,as TradingView shows,first,398,0.1992,0.1709,0.0282
+XPW S2 S3,%,120,normal,on,as TradingView shows,bid,409,0.0061,0.0365,-0.0304
+XPW S2 S3,%,120,normal,on,as TradingView shows,complete,422,0.0381,0.021,0.017
+XPW S2 S3,%,120,inverted,off,"1-minute fills, our costs",first,855,-0.3165,-0.1211,-0.1954
+XPW S2 S3,%,120,inverted,off,"1-minute fills, our costs",bid,859,-0.169,0.105,-0.274
+XPW S2 S3,%,120,inverted,off,"1-minute fills, our costs",complete,876,-0.0393,0.2143,-0.2536
+XPW S2 S3,%,120,inverted,off,as TradingView shows,first,855,0.1589,0.1284,0.0304
+XPW S2 S3,%,120,inverted,off,as TradingView shows,bid,859,0.2944,0.3477,-0.0533
+XPW S2 S3,%,120,inverted,off,as TradingView shows,complete,876,0.4385,0.4595,-0.021
+XPW S2 S3,%,120,inverted,on,"1-minute fills, our costs",first,398,-0.2771,-0.1433,-0.1337
+XPW S2 S3,%,120,inverted,on,"1-minute fills, our costs",bid,409,-0.0411,0.0892,-0.1303
+XPW S2 S3,%,120,inverted,on,"1-minute fills, our costs",complete,422,0.0049,0.1466,-0.1417
+XPW S2 S3,%,120,inverted,on,as TradingView shows,first,398,-0.0712,-0.0443,-0.0269
+XPW S2 S3,%,120,inverted,on,as TradingView shows,bid,409,0.2021,0.2252,-0.0232
+XPW S2 S3,%,120,inverted,on,as TradingView shows,complete,422,0.2493,0.274,-0.0247
+XPW S2 S3,%,240,normal,off,"1-minute fills, our costs",first,544,0.0791,-0.0787,0.1578
+XPW S2 S3,%,240,normal,off,"1-minute fills, our costs",bid,545,0.0156,-0.1023,0.1179
+XPW S2 S3,%,240,normal,off,"1-minute fills, our costs",complete,548,-0.1199,-0.2065,0.0866
+XPW S2 S3,%,240,normal,off,as TradingView shows,first,544,0.3989,0.0733,0.3255
+XPW S2 S3,%,240,normal,off,as TradingView shows,bid,545,0.3353,0.0705,0.2648
+XPW S2 S3,%,240,normal,off,as TradingView shows,complete,548,0.212,-0.0346,0.2465
+XPW S2 S3,%,240,normal,on,"1-minute fills, our costs",first,247,0.0725,0.0445,0.028
+XPW S2 S3,%,240,normal,on,"1-minute fills, our costs",bid,242,-0.1133,-0.0678,-0.0455
+XPW S2 S3,%,240,normal,on,"1-minute fills, our costs",complete,248,-0.1546,-0.1094,-0.0452
+XPW S2 S3,%,240,normal,on,as TradingView shows,first,247,0.2248,0.137,0.0877
+XPW S2 S3,%,240,normal,on,as TradingView shows,bid,242,0.0255,0.0182,0.0073
+XPW S2 S3,%,240,normal,on,as TradingView shows,complete,248,-0.0135,-0.0199,0.0064
+XPW S2 S3,%,240,inverted,off,"1-minute fills, our costs",first,544,-0.4969,-0.1361,-0.3608
+XPW S2 S3,%,240,inverted,off,"1-minute fills, our costs",bid,545,-0.2338,0.0677,-0.3014
+XPW S2 S3,%,240,inverted,off,"1-minute fills, our costs",complete,548,-0.2461,0.0371,-0.2832
+XPW S2 S3,%,240,inverted,off,as TradingView shows,first,544,-0.1823,0.0753,-0.2576
+XPW S2 S3,%,240,inverted,off,as TradingView shows,bid,545,0.0495,0.2213,-0.1718
+XPW S2 S3,%,240,inverted,off,as TradingView shows,complete,548,0.0629,0.2154,-0.1524
+XPW S2 S3,%,240,inverted,on,"1-minute fills, our costs",first,247,-0.3611,-0.1259,-0.2352
+XPW S2 S3,%,240,inverted,on,"1-minute fills, our costs",bid,242,-0.006,0.0914,-0.0975
+XPW S2 S3,%,240,inverted,on,"1-minute fills, our costs",complete,248,-0.0084,0.0967,-0.1051
+XPW S2 S3,%,240,inverted,on,as TradingView shows,first,247,-0.2261,-0.0297,-0.1964
+XPW S2 S3,%,240,inverted,on,as TradingView shows,bid,242,0.1148,0.1691,-0.0543
+XPW S2 S3,%,240,inverted,on,as TradingView shows,complete,248,0.114,0.1764,-0.0624
+ApexForge,%,1,normal,off,"1-minute fills, our costs",first,3651,-1.1787,-0.5206,-0.6615
+ApexForge,%,1,normal,off,"1-minute fills, our costs",bid,3737,-1.2497,-0.5773,-0.6763
+ApexForge,%,1,normal,off,"1-minute fills, our costs",complete,3991,-1.2336,-0.5639,-0.6735
+ApexForge,%,1,normal,off,as TradingView shows,first,3651,-3.1979,-1.4837,-1.74
+ApexForge,%,1,normal,off,as TradingView shows,bid,3737,-3.314,-1.5676,-1.7742
+ApexForge,%,1,normal,off,as TradingView shows,complete,3991,-3.4372,-1.6217,-1.8454
+ApexForge,%,1,normal,on,"1-minute fills, our costs",first,2164,-0.7872,-0.364,-0.4248
+ApexForge,%,1,normal,on,"1-minute fills, our costs",bid,2187,-0.8301,-0.4141,-0.4177
+ApexForge,%,1,normal,on,"1-minute fills, our costs",complete,2328,-0.8004,-0.3652,-0.4368
+ApexForge,%,1,normal,on,as TradingView shows,first,2164,-1.994,-0.9274,-1.0766
+ApexForge,%,1,normal,on,as TradingView shows,bid,2187,-2.0488,-0.9927,-1.0667
+ApexForge,%,1,normal,on,as TradingView shows,complete,2328,-2.0977,-0.9795,-1.1292
+ApexForge,%,1,inverted,off,"1-minute fills, our costs",first,3651,-0.5252,-0.3129,-0.213
+ApexForge,%,1,inverted,off,"1-minute fills, our costs",bid,3738,-0.501,-0.2873,-0.2143
+ApexForge,%,1,inverted,off,"1-minute fills, our costs",complete,3992,-0.6353,-0.3588,-0.2775
+ApexForge,%,1,inverted,off,as TradingView shows,first,3651,-2.5577,-1.278,-1.2963
+ApexForge,%,1,inverted,off,as TradingView shows,bid,3738,-2.5814,-1.281,-1.3173
+ApexForge,%,1,inverted,off,as TradingView shows,complete,3992,-2.8527,-1.4193,-1.4541
+ApexForge,%,1,inverted,on,"1-minute fills, our costs",first,2164,-0.2235,-0.1221,-0.1016
+ApexForge,%,1,inverted,on,"1-minute fills, our costs",bid,2187,-0.1918,-0.0854,-0.1065
+ApexForge,%,1,inverted,on,"1-minute fills, our costs",complete,2328,-0.2875,-0.1652,-0.1226
+ApexForge,%,1,inverted,on,as TradingView shows,first,2164,-1.4372,-0.6868,-0.7555
+ApexForge,%,1,inverted,on,as TradingView shows,bid,2187,-1.4184,-0.6659,-0.7575
+ApexForge,%,1,inverted,on,as TradingView shows,complete,2328,-1.5915,-0.7807,-0.8171
+ApexForge,%,5,normal,off,"1-minute fills, our costs",first,875,-0.2666,-0.1308,-0.136
+ApexForge,%,5,normal,off,"1-minute fills, our costs",bid,873,-0.2669,-0.1659,-0.1012
+ApexForge,%,5,normal,off,"1-minute fills, our costs",complete,869,-0.1538,-0.1236,-0.0302
+ApexForge,%,5,normal,off,as TradingView shows,first,875,-0.7583,-0.366,-0.3938
+ApexForge,%,5,normal,off,as TradingView shows,bid,873,-0.7575,-0.3998,-0.3591
+ApexForge,%,5,normal,off,as TradingView shows,complete,869,-0.6422,-0.371,-0.2722
+ApexForge,%,5,normal,on,"1-minute fills, our costs",first,606,-0.068,-0.0208,-0.0472
+ApexForge,%,5,normal,on,"1-minute fills, our costs",bid,619,-0.1325,-0.0768,-0.0557
+ApexForge,%,5,normal,on,"1-minute fills, our costs",complete,620,-0.132,-0.0991,-0.0329
+ApexForge,%,5,normal,on,as TradingView shows,first,606,-0.4097,-0.176,-0.2341
+ApexForge,%,5,normal,on,as TradingView shows,bid,619,-0.4812,-0.2387,-0.2431
+ApexForge,%,5,normal,on,as TradingView shows,complete,620,-0.481,-0.2721,-0.2095
+ApexForge,%,5,inverted,off,"1-minute fills, our costs",first,873,-0.1229,-0.0555,-0.0675
+ApexForge,%,5,inverted,off,"1-minute fills, our costs",bid,871,-0.125,-0.0228,-0.1022
+ApexForge,%,5,inverted,off,"1-minute fills, our costs",complete,867,-0.2433,-0.0829,-0.1606
+ApexForge,%,5,inverted,off,as TradingView shows,first,873,-0.6143,-0.2909,-0.3243
+ApexForge,%,5,inverted,off,as TradingView shows,bid,871,-0.6152,-0.2572,-0.3589
+ApexForge,%,5,inverted,off,as TradingView shows,complete,867,-0.7302,-0.3303,-0.4012
+ApexForge,%,5,inverted,on,"1-minute fills, our costs",first,604,-0.2198,-0.113,-0.1069
+ApexForge,%,5,inverted,on,"1-minute fills, our costs",bid,617,-0.1578,-0.0589,-0.099
+ApexForge,%,5,inverted,on,"1-minute fills, our costs",complete,618,-0.1673,-0.0518,-0.1156
+ApexForge,%,5,inverted,on,as TradingView shows,first,604,-0.5599,-0.2675,-0.2931
+ApexForge,%,5,inverted,on,as TradingView shows,bid,617,-0.5052,-0.2202,-0.2857
+ApexForge,%,5,inverted,on,as TradingView shows,complete,618,-0.515,-0.2242,-0.2914
+ApexForge,%,15,normal,off,"1-minute fills, our costs",first,290,-0.1684,-0.1449,-0.0235
+ApexForge,%,15,normal,off,"1-minute fills, our costs",bid,290,-0.1237,-0.1513,0.0276
+ApexForge,%,15,normal,off,"1-minute fills, our costs",complete,334,-0.0953,-0.0827,-0.0126
+ApexForge,%,15,normal,off,as TradingView shows,first,290,-0.3318,-0.2236,-0.1084
+ApexForge,%,15,normal,off,as TradingView shows,bid,290,-0.2871,-0.2311,-0.0561
+ApexForge,%,15,normal,off,as TradingView shows,complete,334,-0.2836,-0.1749,-0.1089
+ApexForge,%,15,normal,on,"1-minute fills, our costs",first,229,-0.1738,-0.1267,-0.0472
+ApexForge,%,15,normal,on,"1-minute fills, our costs",bid,225,-0.1846,-0.1661,-0.0185
+ApexForge,%,15,normal,on,"1-minute fills, our costs",complete,256,-0.1652,-0.1081,-0.0572
+ApexForge,%,15,normal,on,as TradingView shows,first,229,-0.3029,-0.187,-0.1162
+ApexForge,%,15,normal,on,as TradingView shows,bid,225,-0.3115,-0.2253,-0.0864
+ApexForge,%,15,normal,on,as TradingView shows,complete,256,-0.3095,-0.1791,-0.1307
+ApexForge,%,15,inverted,off,"1-minute fills, our costs",first,281,0.028,0.0767,-0.0486
+ApexForge,%,15,inverted,off,"1-minute fills, our costs",bid,282,-0.0166,0.0745,-0.0911
+ApexForge,%,15,inverted,off,"1-minute fills, our costs",complete,326,-0.0651,0.0024,-0.0675
+ApexForge,%,15,inverted,off,as TradingView shows,first,281,-0.1306,0.0012,-0.1318
+ApexForge,%,15,inverted,off,as TradingView shows,bid,282,-0.1757,-0.0032,-0.1725
+ApexForge,%,15,inverted,off,as TradingView shows,complete,326,-0.249,-0.0876,-0.1615
+ApexForge,%,15,inverted,on,"1-minute fills, our costs",first,223,0.0542,0.0638,-0.0096
+ApexForge,%,15,inverted,on,"1-minute fills, our costs",bid,220,0.0632,0.0929,-0.0297
+ApexForge,%,15,inverted,on,"1-minute fills, our costs",complete,250,0.0358,0.0385,-0.0027
+ApexForge,%,15,inverted,on,as TradingView shows,first,223,-0.0718,0.0056,-0.0774
+ApexForge,%,15,inverted,on,as TradingView shows,bid,220,-0.0611,0.0347,-0.0958
+ApexForge,%,15,inverted,on,as TradingView shows,complete,250,-0.1053,-0.0309,-0.0745
+ApexForge,%,30,normal,off,"1-minute fills, our costs",first,194,-0.1631,-0.0871,-0.0761
+ApexForge,%,30,normal,off,"1-minute fills, our costs",bid,191,-0.1293,-0.0824,-0.0469
+ApexForge,%,30,normal,off,"1-minute fills, our costs",complete,183,-0.1133,-0.1235,0.0102
+ApexForge,%,30,normal,off,as TradingView shows,first,194,-0.2726,-0.1426,-0.1302
+ApexForge,%,30,normal,off,as TradingView shows,bid,191,-0.237,-0.1373,-0.0999
+ApexForge,%,30,normal,off,as TradingView shows,complete,183,-0.2165,-0.1783,-0.0383
+ApexForge,%,30,normal,on,"1-minute fills, our costs",first,138,-0.0837,0.0015,-0.0853
+ApexForge,%,30,normal,on,"1-minute fills, our costs",bid,140,-0.1032,-0.0485,-0.0548
+ApexForge,%,30,normal,on,"1-minute fills, our costs",complete,136,-0.104,-0.099,-0.005
+ApexForge,%,30,normal,on,as TradingView shows,first,138,-0.1616,-0.0388,-0.1228
+ApexForge,%,30,normal,on,as TradingView shows,bid,140,-0.1821,-0.091,-0.0912
+ApexForge,%,30,normal,on,as TradingView shows,complete,136,-0.1807,-0.1421,-0.0386
+ApexForge,%,30,inverted,off,"1-minute fills, our costs",first,188,0.0471,0.0764,-0.0293
+ApexForge,%,30,inverted,off,"1-minute fills, our costs",bid,185,0.0003,0.0628,-0.0625
+ApexForge,%,30,inverted,off,"1-minute fills, our costs",complete,181,-0.0088,0.1026,-0.1112
+ApexForge,%,30,inverted,off,as TradingView shows,first,188,-0.0593,0.023,-0.0823
+ApexForge,%,30,inverted,off,as TradingView shows,bid,185,-0.1043,0.0101,-0.1144
+ApexForge,%,30,inverted,off,as TradingView shows,complete,181,-0.111,0.0493,-0.1602
+ApexForge,%,30,inverted,on,"1-minute fills, our costs",first,137,0.0087,0.0082,0.0006
+ApexForge,%,30,inverted,on,"1-minute fills, our costs",bid,139,0.0109,0.045,-0.0341
+ApexForge,%,30,inverted,on,"1-minute fills, our costs",complete,136,0.0222,0.0994,-0.0771
+ApexForge,%,30,inverted,on,as TradingView shows,first,137,-0.0687,-0.0311,-0.0376
+ApexForge,%,30,inverted,on,as TradingView shows,bid,139,-0.0676,0.0029,-0.0706
+ApexForge,%,30,inverted,on,as TradingView shows,complete,136,-0.0546,0.0562,-0.1107
+ApexForge,%,60,normal,off,"1-minute fills, our costs",first,74,0.0028,0.0114,-0.0086
+ApexForge,%,60,normal,off,"1-minute fills, our costs",bid,76,-0.0014,0.0018,-0.0032
+ApexForge,%,60,normal,off,"1-minute fills, our costs",complete,81,-0.0072,-0.0144,0.0072
+ApexForge,%,60,normal,off,as TradingView shows,first,74,-0.039,-0.0077,-0.0313
+ApexForge,%,60,normal,off,as TradingView shows,bid,76,-0.0443,-0.0172,-0.0271
+ApexForge,%,60,normal,off,as TradingView shows,complete,81,-0.053,-0.0351,-0.0179
+ApexForge,%,60,normal,on,"1-minute fills, our costs",first,40,-0.0808,-0.0265,-0.0543
+ApexForge,%,60,normal,on,"1-minute fills, our costs",bid,42,-0.128,-0.0663,-0.0617
+ApexForge,%,60,normal,on,"1-minute fills, our costs",complete,42,-0.1077,-0.0516,-0.0562
+ApexForge,%,60,normal,on,as TradingView shows,first,40,-0.1034,-0.0371,-0.0663
+ApexForge,%,60,normal,on,as TradingView shows,bid,42,-0.1517,-0.0786,-0.0731
+ApexForge,%,60,normal,on,as TradingView shows,complete,42,-0.1315,-0.0639,-0.0676
+ApexForge,%,60,inverted,off,"1-minute fills, our costs",first,70,-0.1321,-0.0428,-0.0893
+ApexForge,%,60,inverted,off,"1-minute fills, our costs",bid,71,-0.1404,-0.0434,-0.097
+ApexForge,%,60,inverted,off,"1-minute fills, our costs",complete,76,-0.1269,-0.0129,-0.1141
+ApexForge,%,60,inverted,off,as TradingView shows,first,70,-0.1716,-0.0602,-0.1115
+ApexForge,%,60,inverted,off,as TradingView shows,bid,71,-0.1805,-0.0603,-0.1203
+ApexForge,%,60,inverted,off,as TradingView shows,complete,76,-0.17,-0.032,-0.138
+ApexForge,%,60,inverted,on,"1-minute fills, our costs",first,39,-0.0424,0.0043,-0.0467
+ApexForge,%,60,inverted,on,"1-minute fills, our costs",bid,41,-0.0294,0.0131,-0.0424
+ApexForge,%,60,inverted,on,"1-minute fills, our costs",complete,43,-0.0492,0.0006,-0.0497
+ApexForge,%,60,inverted,on,as TradingView shows,first,39,-0.0645,-0.0053,-0.0593
+ApexForge,%,60,inverted,on,as TradingView shows,bid,41,-0.0526,0.0019,-0.0545
+ApexForge,%,60,inverted,on,as TradingView shows,complete,43,-0.0735,-0.0112,-0.0623
+ApexForge,%,120,normal,off,"1-minute fills, our costs",first,37,-0.1322,-0.0815,-0.0508
+ApexForge,%,120,normal,off,"1-minute fills, our costs",bid,37,-0.1311,-0.0908,-0.0404
+ApexForge,%,120,normal,off,"1-minute fills, our costs",complete,32,-0.1674,-0.1123,-0.0553
+ApexForge,%,120,normal,off,as TradingView shows,first,37,-0.1531,-0.0904,-0.0628
+ApexForge,%,120,normal,off,as TradingView shows,bid,37,-0.152,-0.1003,-0.0518
+ApexForge,%,120,normal,off,as TradingView shows,complete,32,-0.1855,-0.1212,-0.0644
+ApexForge,%,120,normal,on,"1-minute fills, our costs",first,17,-0.0254,0.0138,-0.0392
+ApexForge,%,120,normal,on,"1-minute fills, our costs",bid,17,-0.0266,0.0047,-0.0313
+ApexForge,%,120,normal,on,"1-minute fills, our costs",complete,17,-0.0553,-0.0241,-0.0313
+ApexForge,%,120,normal,on,as TradingView shows,first,17,-0.035,0.0099,-0.0449
+ApexForge,%,120,normal,on,as TradingView shows,bid,17,-0.0362,0.0002,-0.0364
+ApexForge,%,120,normal,on,as TradingView shows,complete,17,-0.0649,-0.0285,-0.0364
+ApexForge,%,120,inverted,off,"1-minute fills, our costs",first,34,0.0679,0.0247,0.0431
+ApexForge,%,120,inverted,off,"1-minute fills, our costs",bid,33,0.0587,0.0257,0.033
+ApexForge,%,120,inverted,off,"1-minute fills, our costs",complete,27,-0.0138,-0.0247,0.0109
+ApexForge,%,120,inverted,off,as TradingView shows,first,34,0.0486,0.0175,0.0312
+ApexForge,%,120,inverted,off,as TradingView shows,bid,33,0.0401,0.0184,0.0217
+ApexForge,%,120,inverted,off,as TradingView shows,complete,27,-0.029,-0.0315,0.0024
+ApexForge,%,120,inverted,on,"1-minute fills, our costs",first,17,0.0425,0.0118,0.0307
+ApexForge,%,120,inverted,on,"1-minute fills, our costs",bid,16,0.0358,0.0127,0.0232
+ApexForge,%,120,inverted,on,"1-minute fills, our costs",complete,14,-0.0118,-0.0289,0.0171
+ApexForge,%,120,inverted,on,as TradingView shows,first,17,0.0329,0.0079,0.025
+ApexForge,%,120,inverted,on,as TradingView shows,bid,16,0.0268,0.0087,0.0181
+ApexForge,%,120,inverted,on,as TradingView shows,complete,14,-0.0197,-0.0322,0.0125
+ApexForge,%,240,normal,off,"1-minute fills, our costs",first,10,-0.1,-0.0463,-0.0537
+ApexForge,%,240,normal,off,"1-minute fills, our costs",bid,10,-0.0986,-0.0463,-0.0523
+ApexForge,%,240,normal,off,"1-minute fills, our costs",complete,6,-0.0542,-0.0192,-0.035
+ApexForge,%,240,normal,off,as TradingView shows,first,10,-0.1057,-0.048,-0.0577
+ApexForge,%,240,normal,off,as TradingView shows,bid,10,-0.1043,-0.048,-0.0563
+ApexForge,%,240,normal,off,as TradingView shows,complete,6,-0.0576,-0.0198,-0.0378
+ApexForge,%,240,normal,on,"1-minute fills, our costs",first,2,-0.0404,-0.0404,0.0
+ApexForge,%,240,normal,on,"1-minute fills, our costs",bid,2,-0.0405,-0.0405,0.0
+ApexForge,%,240,normal,on,"1-minute fills, our costs",complete,1,-0.0192,-0.0192,0.0
+ApexForge,%,240,normal,on,as TradingView shows,first,2,-0.0415,-0.0415,0.0
+ApexForge,%,240,normal,on,as TradingView shows,bid,2,-0.0416,-0.0416,0.0
+ApexForge,%,240,normal,on,as TradingView shows,complete,1,-0.0198,-0.0198,0.0
+ApexForge,%,240,inverted,off,"1-minute fills, our costs",first,10,-0.0571,-0.0461,-0.011
+ApexForge,%,240,inverted,off,"1-minute fills, our costs",bid,10,-0.0585,-0.0464,-0.012
+ApexForge,%,240,inverted,off,"1-minute fills, our costs",complete,5,-0.0101,-0.0193,0.0092
+ApexForge,%,240,inverted,off,as TradingView shows,first,10,-0.0628,-0.0478,-0.015
+ApexForge,%,240,inverted,off,as TradingView shows,bid,10,-0.0641,-0.0481,-0.016
+ApexForge,%,240,inverted,off,as TradingView shows,complete,5,-0.0129,-0.0199,0.007
+ApexForge,%,240,inverted,on,"1-minute fills, our costs",first,2,-0.0404,-0.0404,0.0
+ApexForge,%,240,inverted,on,"1-minute fills, our costs",bid,2,-0.0406,-0.0406,0.0
+ApexForge,%,240,inverted,on,"1-minute fills, our costs",complete,1,-0.0193,-0.0193,0.0
+ApexForge,%,240,inverted,on,as TradingView shows,first,2,-0.0415,-0.0415,0.0
+ApexForge,%,240,inverted,on,as TradingView shows,bid,2,-0.0417,-0.0417,0.0
+ApexForge,%,240,inverted,on,as TradingView shows,complete,1,-0.0199,-0.0199,0.0
+HRD,%,1,normal,off,"1-minute fills, our costs",first,17905,-87.903,-65.8248,-64.6031
+HRD,%,1,normal,off,"1-minute fills, our costs",bid,18118,-88.3132,-67.0038,-64.5816
+HRD,%,1,normal,off,"1-minute fills, our costs",complete,18972,-89.4964,-68.8213,-66.3116
+HRD,%,1,normal,off,as TradingView shows,first,17905,-0.9941,0.2521,-1.243
+HRD,%,1,normal,off,as TradingView shows,bid,18118,-1.9347,-3.3193,1.4322
+HRD,%,1,normal,off,as TradingView shows,complete,18972,-2.5403,-3.3105,0.7966
+HRD,%,1,normal,on,"1-minute fills, our costs",first,7237,-58.7825,-36.0792,-35.5178
+HRD,%,1,normal,on,"1-minute fills, our costs",bid,7310,-59.0966,-37.2087,-34.8582
+HRD,%,1,normal,on,"1-minute fills, our costs",complete,7673,-60.5193,-38.332,-35.9786
+HRD,%,1,normal,on,as TradingView shows,first,7237,-3.595,-1.3316,-2.2939
+HRD,%,1,normal,on,as TradingView shows,bid,7310,-3.4898,-2.6758,-0.8364
+HRD,%,1,normal,on,as TradingView shows,complete,7673,-2.7678,-1.9515,-0.8326
+HRD,%,1,inverted,off,"1-minute fills, our costs",first,17979,-88.0383,-66.0311,-64.7865
+HRD,%,1,inverted,off,"1-minute fills, our costs",bid,18236,-87.9752,-64.6229,-66.0095
+HRD,%,1,inverted,off,"1-minute fills, our costs",complete,19085,-89.0825,-66.6242,-67.2891
+HRD,%,1,inverted,off,as TradingView shows,first,17979,-1.2805,-0.5666,-0.7179
+HRD,%,1,inverted,off,as TradingView shows,bid,18236,2.302,4.4178,-2.0262
+HRD,%,1,inverted,off,as TradingView shows,complete,19085,2.6431,4.1527,-1.4493
+HRD,%,1,inverted,on,"1-minute fills, our costs",first,7237,-55.719,-34.4292,-32.4684
+HRD,%,1,inverted,on,"1-minute fills, our costs",bid,7309,-56.0813,-33.6933,-33.7644
+HRD,%,1,inverted,on,"1-minute fills, our costs",complete,7673,-58.2346,-35.8698,-34.874
+HRD,%,1,inverted,on,as TradingView shows,first,7237,3.5695,1.2151,2.3262
+HRD,%,1,inverted,on,as TradingView shows,bid,7309,3.6106,2.7592,0.8285
+HRD,%,1,inverted,on,as TradingView shows,complete,7673,2.8566,1.9497,0.8895
+HRD,%,5,normal,off,"1-minute fills, our costs",first,4091,-39.5691,-20.717,-23.7783
+HRD,%,5,normal,off,"1-minute fills, our costs",bid,4132,-39.4758,-21.6237,-22.7775
+HRD,%,5,normal,off,"1-minute fills, our costs",complete,4323,-41.1719,-22.5857,-24.0087
+HRD,%,5,normal,off,as TradingView shows,first,4091,-2.3211,1.4263,-3.6947
+HRD,%,5,normal,off,as TradingView shows,bid,4132,-1.6997,0.472,-2.1615
+HRD,%,5,normal,off,as TradingView shows,complete,4323,-2.2734,0.4699,-2.7305
+HRD,%,5,normal,on,"1-minute fills, our costs",first,1731,-20.3693,-8.8913,-12.5982
+HRD,%,5,normal,on,"1-minute fills, our costs",bid,1730,-19.4287,-8.5225,-11.9223
+HRD,%,5,normal,on,"1-minute fills, our costs",complete,1811,-20.6763,-8.9708,-12.8591
+HRD,%,5,normal,on,as TradingView shows,first,1731,-2.4201,0.9996,-3.3858
+HRD,%,5,normal,on,as TradingView shows,bid,1730,-1.2815,1.4275,-2.6709
+HRD,%,5,normal,on,as TradingView shows,complete,1811,-1.8734,1.6624,-3.478
+HRD,%,5,inverted,off,"1-minute fills, our costs",first,4118,-36.8075,-22.8629,-18.0777
+HRD,%,5,inverted,off,"1-minute fills, our costs",bid,4152,-37.315,-21.8904,-19.7474
+HRD,%,5,inverted,off,"1-minute fills, our costs",complete,4351,-38.4915,-23.1416,-19.9717
+HRD,%,5,inverted,off,as TradingView shows,first,4118,2.4688,-1.0714,3.5786
+HRD,%,5,inverted,off,as TradingView shows,bid,4152,2.0497,0.2843,1.7604
+HRD,%,5,inverted,off,as TradingView shows,complete,4351,2.5129,-0.0633,2.5778
+HRD,%,5,inverted,on,"1-minute fills, our costs",first,1731,-16.4077,-10.6979,-6.3938
+HRD,%,5,inverted,on,"1-minute fills, our costs",bid,1730,-17.3042,-11.0197,-7.0627
+HRD,%,5,inverted,on,"1-minute fills, our costs",complete,1811,-17.6266,-11.8642,-6.5381
+HRD,%,5,inverted,on,as TradingView shows,first,1731,2.4341,-1.0029,3.4718
+HRD,%,5,inverted,on,as TradingView shows,bid,1730,1.3212,-1.341,2.6984
+HRD,%,5,inverted,on,as TradingView shows,complete,1811,1.8989,-1.5686,3.5227
+HRD,%,15,normal,off,"1-minute fills, our costs",first,1484,-21.4043,-12.1516,-10.5326
+HRD,%,15,normal,off,"1-minute fills, our costs",bid,1468,-18.8358,-10.2531,-9.5632
+HRD,%,15,normal,off,"1-minute fills, our costs",complete,1481,-17.3047,-9.3901,-8.7348
+HRD,%,15,normal,off,as TradingView shows,first,1484,-6.4401,-3.6679,-2.8777
+HRD,%,15,normal,off,as TradingView shows,bid,1468,-3.5709,-1.7885,-1.8149
+HRD,%,15,normal,off,as TradingView shows,complete,1481,-1.5904,-0.6032,-0.9932
+HRD,%,15,normal,on,"1-minute fills, our costs",first,646,-9.3577,-4.2508,-5.3336
+HRD,%,15,normal,on,"1-minute fills, our costs",bid,645,-9.9688,-5.253,-4.9773
+HRD,%,15,normal,on,"1-minute fills, our costs",complete,644,-9.1818,-5.0254,-4.3763
+HRD,%,15,normal,on,as TradingView shows,first,646,-2.2219,-0.4123,-1.8171
+HRD,%,15,normal,on,as TradingView shows,bid,645,-2.883,-1.3401,-1.5639
+HRD,%,15,normal,on,as TradingView shows,complete,644,-2.0422,-1.0208,-1.032
+HRD,%,15,inverted,off,"1-minute fills, our costs",first,1494,-10.7993,-6.3197,-4.7818
+HRD,%,15,inverted,off,"1-minute fills, our costs",bid,1471,-12.9438,-7.2806,-6.1079
+HRD,%,15,inverted,off,"1-minute fills, our costs",complete,1486,-14.6703,-8.5444,-6.6982
+HRD,%,15,inverted,off,as TradingView shows,first,1494,6.3094,2.8254,3.3882
+HRD,%,15,inverted,off,as TradingView shows,bid,1471,3.4653,1.5006,1.9356
+HRD,%,15,inverted,off,as TradingView shows,complete,1486,1.6055,0.3736,1.2274
+HRD,%,15,inverted,on,"1-minute fills, our costs",first,646,-5.1937,-3.4384,-1.8178
+HRD,%,15,inverted,on,"1-minute fills, our costs",bid,645,-4.3819,-2.4752,-1.955
+HRD,%,15,inverted,on,"1-minute fills, our costs",complete,644,-5.378,-3.0587,-2.3925
+HRD,%,15,inverted,on,as TradingView shows,first,646,2.2694,0.4326,1.8289
+HRD,%,15,inverted,on,as TradingView shows,bid,645,3.1429,1.552,1.5666
+HRD,%,15,inverted,on,as TradingView shows,complete,644,2.0601,1.0285,1.021
+HRD,%,30,normal,off,"1-minute fills, our costs",first,770,-6.0899,-2.9805,-3.2049
+HRD,%,30,normal,off,"1-minute fills, our costs",bid,761,-6.9532,-2.8701,-4.2038
+HRD,%,30,normal,off,"1-minute fills, our costs",complete,794,-8.3642,-3.4789,-5.0614
+HRD,%,30,normal,off,as TradingView shows,first,770,2.8053,1.8665,0.9216
+HRD,%,30,normal,off,as TradingView shows,bid,761,1.7455,1.845,-0.0977
+HRD,%,30,normal,off,as TradingView shows,complete,794,0.5936,1.3767,-0.7724
+HRD,%,30,normal,on,"1-minute fills, our costs",first,357,-3.4916,-0.7784,-2.7345
+HRD,%,30,normal,on,"1-minute fills, our costs",bid,366,-4.4918,-1.1639,-3.3671
+HRD,%,30,normal,on,"1-minute fills, our costs",complete,380,-5.1632,-0.7768,-4.4207
+HRD,%,30,normal,on,as TradingView shows,first,357,0.6486,1.6256,-0.9614
+HRD,%,30,normal,on,as TradingView shows,bid,366,-0.2919,1.2189,-1.4926
+HRD,%,30,normal,on,as TradingView shows,complete,380,-0.8298,1.6889,-2.4768
+HRD,%,30,inverted,off,"1-minute fills, our costs",first,771,-10.1963,-5.4819,-4.9878
+HRD,%,30,inverted,off,"1-minute fills, our costs",bid,760,-8.965,-5.5664,-3.5988
+HRD,%,30,inverted,off,"1-minute fills, our costs",complete,794,-8.2958,-5.5905,-2.8655
+HRD,%,30,inverted,off,as TradingView shows,first,771,-1.6769,-0.7356,-0.9483
+HRD,%,30,inverted,off,as TradingView shows,bid,760,-0.4653,-0.9819,0.5218
+HRD,%,30,inverted,off,as TradingView shows,complete,794,0.6697,-0.8288,1.511
+HRD,%,30,inverted,on,"1-minute fills, our costs",first,357,-4.6788,-3.852,-0.86
+HRD,%,30,inverted,on,"1-minute fills, our costs",bid,366,-3.887,-3.4629,-0.4394
+HRD,%,30,inverted,on,"1-minute fills, our costs",complete,380,-2.9919,-3.4492,0.4737
+HRD,%,30,inverted,on,as TradingView shows,first,357,-0.5894,-1.5221,0.9471
+HRD,%,30,inverted,on,as TradingView shows,bid,366,0.3394,-1.1352,1.4915
+HRD,%,30,inverted,on,as TradingView shows,complete,380,1.4405,-1.0496,2.5165
+HRD,%,60,normal,off,"1-minute fills, our costs",first,394,-1.6936,-1.5807,-0.1147
+HRD,%,60,normal,off,"1-minute fills, our costs",bid,386,-2.3499,-2.1335,-0.2212
+HRD,%,60,normal,off,"1-minute fills, our costs",complete,387,-1.9881,-1.6483,-0.3454
+HRD,%,60,normal,off,as TradingView shows,first,394,2.9738,0.977,1.9774
+HRD,%,60,normal,off,as TradingView shows,bid,386,2.1882,0.3149,1.8674
+HRD,%,60,normal,off,as TradingView shows,complete,387,2.5747,0.7626,1.7984
+HRD,%,60,normal,on,"1-minute fills, our costs",first,165,-1.266,-0.687,-0.583
+HRD,%,60,normal,on,"1-minute fills, our costs",bid,163,-2.6287,-2.4368,-0.1967
+HRD,%,60,normal,on,"1-minute fills, our costs",complete,162,-0.7319,-1.216,0.49
+HRD,%,60,normal,on,as TradingView shows,first,165,0.6702,0.343,0.3261
+HRD,%,60,normal,on,as TradingView shows,bid,163,-0.738,-1.3636,0.6343
+HRD,%,60,normal,on,as TradingView shows,complete,162,1.1771,-0.1799,1.3595
+HRD,%,60,inverted,off,"1-minute fills, our costs",first,395,-7.2344,-3.5855,-3.7847
+HRD,%,60,inverted,off,"1-minute fills, our costs",bid,390,-6.5812,-2.8047,-3.8855
+HRD,%,60,inverted,off,"1-minute fills, our costs",complete,395,-6.723,-3.36,-3.4799
+HRD,%,60,inverted,off,as TradingView shows,first,395,-2.8182,-1.0797,-1.7574
+HRD,%,60,inverted,off,as TradingView shows,bid,390,-2.1907,-0.3235,-1.8732
+HRD,%,60,inverted,off,as TradingView shows,complete,395,-2.286,-0.9186,-1.3801
+HRD,%,60,inverted,on,"1-minute fills, our costs",first,165,-2.5597,-1.4533,-1.1226
+HRD,%,60,inverted,on,"1-minute fills, our costs",bid,163,-1.2768,0.191,-1.4649
+HRD,%,60,inverted,on,"1-minute fills, our costs",complete,162,-3.1179,-0.9366,-2.202
+HRD,%,60,inverted,on,as TradingView shows,first,165,-0.6488,-0.4313,-0.2185
+HRD,%,60,inverted,on,as TradingView shows,bid,163,0.64,1.2927,-0.6444
+HRD,%,60,inverted,on,as TradingView shows,complete,162,-1.2546,0.1023,-1.3555
+HRD,%,120,normal,off,"1-minute fills, our costs",first,249,-7.5989,-2.677,-5.0573
+HRD,%,120,normal,off,"1-minute fills, our costs",bid,248,-3.9852,-1.5708,-2.453
+HRD,%,120,normal,off,"1-minute fills, our costs",complete,246,-3.2984,-1.2792,-2.0453
+HRD,%,120,normal,off,as TradingView shows,first,249,-4.8586,-1.2198,-3.6838
+HRD,%,120,normal,off,as TradingView shows,bid,248,-1.1475,-0.0618,-1.0864
+HRD,%,120,normal,off,as TradingView shows,complete,246,-0.4643,0.2333,-0.6959
+HRD,%,120,normal,on,"1-minute fills, our costs",first,74,-2.9431,-0.0826,-2.8628
+HRD,%,120,normal,on,"1-minute fills, our costs",bid,59,-1.4105,0.2656,-1.6717
+HRD,%,120,normal,on,"1-minute fills, our costs",complete,62,-0.5187,-0.1654,-0.354
+HRD,%,120,normal,on,as TradingView shows,first,74,-2.0931,0.4593,-2.5407
+HRD,%,120,normal,on,as TradingView shows,bid,59,-0.7236,0.6982,-1.412
+HRD,%,120,normal,on,as TradingView shows,complete,62,0.2114,0.3013,-0.0896
+HRD,%,120,inverted,off,"1-minute fills, our costs",first,250,1.2385,-0.3009,1.544
+HRD,%,120,inverted,off,"1-minute fills, our costs",bid,250,-0.9368,-0.7497,-0.1885
+HRD,%,120,inverted,off,"1-minute fills, our costs",complete,249,-2.0565,-1.0717,-0.9955
+HRD,%,120,inverted,off,as TradingView shows,first,250,4.2525,1.2041,3.0122
+HRD,%,120,inverted,off,as TradingView shows,bid,250,2.0151,0.796,1.2095
+HRD,%,120,inverted,off,as TradingView shows,complete,249,0.8498,0.4681,0.3799
+HRD,%,120,inverted,on,"1-minute fills, our costs",first,74,1.2133,-1.0139,2.25
+HRD,%,120,inverted,on,"1-minute fills, our costs",bid,59,0.0042,-1.1367,1.154
+HRD,%,120,inverted,on,"1-minute fills, our costs",complete,62,-0.965,-0.7813,-0.1852
+HRD,%,120,inverted,on,as TradingView shows,first,74,2.0992,-0.477,2.5885
+HRD,%,120,inverted,on,as TradingView shows,bid,59,0.7007,-0.71,1.4208
+HRD,%,120,inverted,on,as TradingView shows,complete,62,-0.2381,-0.3174,0.0796
+HRD,%,240,normal,off,"1-minute fills, our costs",first,141,-4.745,-2.2238,-2.5786
+HRD,%,240,normal,off,"1-minute fills, our costs",bid,136,-3.5265,-0.6645,-2.8811
+HRD,%,240,normal,off,"1-minute fills, our costs",complete,136,-2.9718,-0.0934,-2.8811
+HRD,%,240,normal,off,as TradingView shows,first,141,-3.1504,-1.2838,-1.8908
+HRD,%,240,normal,off,as TradingView shows,bid,136,-1.9693,0.2193,-2.1839
+HRD,%,240,normal,off,as TradingView shows,complete,136,-1.4057,0.7956,-2.1839
+HRD,%,240,normal,on,"1-minute fills, our costs",first,38,-0.4822,0.2307,-0.7113
+HRD,%,240,normal,on,"1-minute fills, our costs",bid,42,-0.2453,-0.31,0.0649
+HRD,%,240,normal,on,"1-minute fills, our costs",complete,44,1.3092,1.2434,0.0649
+HRD,%,240,normal,on,as TradingView shows,first,38,-0.0398,0.4693,-0.5067
+HRD,%,240,normal,on,as TradingView shows,bid,42,0.2463,-0.014,0.2604
+HRD,%,240,normal,on,as TradingView shows,complete,44,1.8332,1.5687,0.2604
+HRD,%,240,inverted,off,"1-minute fills, our costs",first,141,2.7155,1.4693,1.2282
+HRD,%,240,inverted,off,"1-minute fills, our costs",bid,136,1.0674,-0.4109,1.4844
+HRD,%,240,inverted,off,"1-minute fills, our costs",complete,136,0.49,-0.9799,1.4844
+HRD,%,240,inverted,off,as TradingView shows,first,141,4.4335,2.4434,1.9426
+HRD,%,240,inverted,off,as TradingView shows,bid,136,2.6975,0.4744,2.2126
+HRD,%,240,inverted,off,as TradingView shows,complete,136,2.1109,-0.0995,2.2126
+HRD,%,240,inverted,on,"1-minute fills, our costs",first,38,-1.075,-0.5654,-0.5124
+HRD,%,240,inverted,on,"1-minute fills, our costs",bid,42,-1.2657,-0.0076,-1.2581
+HRD,%,240,inverted,on,"1-minute fills, our costs",complete,45,-2.7181,-1.4786,-1.2581
+HRD,%,240,inverted,on,as TradingView shows,first,38,-0.6349,-0.3285,-0.3074
+HRD,%,240,inverted,on,as TradingView shows,bid,42,-0.7788,0.2893,-1.065
+HRD,%,240,inverted,on,as TradingView shows,complete,45,-2.2032,-1.1504,-1.065
+Danny Phantom,%,1,normal,off,"1-minute fills, our costs",first,1517,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,normal,off,"1-minute fills, our costs",bid,1530,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,normal,off,"1-minute fills, our costs",complete,1550,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,normal,off,as TradingView shows,first,297,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,normal,off,as TradingView shows,bid,279,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,normal,off,as TradingView shows,complete,277,-99.9995,-99.9995,0.0
+Danny Phantom,%,1,normal,on,"1-minute fills, our costs",first,1299,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,normal,on,"1-minute fills, our costs",bid,1326,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,normal,on,"1-minute fills, our costs",complete,1295,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,normal,on,as TradingView shows,first,305,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,normal,on,as TradingView shows,bid,293,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,normal,on,as TradingView shows,complete,312,-99.9995,-99.9995,0.0
+Danny Phantom,%,1,inverted,off,"1-minute fills, our costs",first,1605,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,inverted,off,"1-minute fills, our costs",bid,1469,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,inverted,off,"1-minute fills, our costs",complete,1436,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,inverted,off,as TradingView shows,first,298,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,inverted,off,as TradingView shows,bid,278,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,inverted,off,as TradingView shows,complete,275,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,inverted,on,"1-minute fills, our costs",first,1347,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,inverted,on,"1-minute fills, our costs",bid,1315,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,inverted,on,"1-minute fills, our costs",complete,1328,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,inverted,on,as TradingView shows,first,305,-99.9994,-99.9994,0.0
+Danny Phantom,%,1,inverted,on,as TradingView shows,bid,290,-99.9995,-99.9995,0.0
+Danny Phantom,%,1,inverted,on,as TradingView shows,complete,309,-99.9994,-99.9994,0.0
+Danny Phantom,%,5,normal,off,"1-minute fills, our costs",first,0,,,
+Danny Phantom,%,5,normal,off,"1-minute fills, our costs",bid,0,,,
+Danny Phantom,%,5,normal,off,"1-minute fills, our costs",complete,0,,,
+Danny Phantom,%,5,normal,off,as TradingView shows,first,0,,,
+Danny Phantom,%,5,normal,off,as TradingView shows,bid,0,,,
+Danny Phantom,%,5,normal,off,as TradingView shows,complete,0,,,
+Danny Phantom,%,5,normal,on,"1-minute fills, our costs",first,0,,,
+Danny Phantom,%,5,normal,on,"1-minute fills, our costs",bid,0,,,
+Danny Phantom,%,5,normal,on,"1-minute fills, our costs",complete,0,,,
+Danny Phantom,%,5,normal,on,as TradingView shows,first,0,,,
+Danny Phantom,%,5,normal,on,as TradingView shows,bid,0,,,
+Danny Phantom,%,5,normal,on,as TradingView shows,complete,0,,,
+Danny Phantom,%,5,inverted,off,"1-minute fills, our costs",first,0,,,
+Danny Phantom,%,5,inverted,off,"1-minute fills, our costs",bid,0,,,
+Danny Phantom,%,5,inverted,off,"1-minute fills, our costs",complete,0,,,
+Danny Phantom,%,5,inverted,off,as TradingView shows,first,0,,,
+Danny Phantom,%,5,inverted,off,as TradingView shows,bid,0,,,
+Danny Phantom,%,5,inverted,off,as TradingView shows,complete,0,,,
+Danny Phantom,%,5,inverted,on,"1-minute fills, our costs",first,0,,,
+Danny Phantom,%,5,inverted,on,"1-minute fills, our costs",bid,0,,,
+Danny Phantom,%,5,inverted,on,"1-minute fills, our costs",complete,0,,,
+Danny Phantom,%,5,inverted,on,as TradingView shows,first,0,,,
+Danny Phantom,%,5,inverted,on,as TradingView shows,bid,0,,,
+Danny Phantom,%,5,inverted,on,as TradingView shows,complete,0,,,
+Danny Phantom,%,15,normal,off,"1-minute fills, our costs",first,2492,-99.6462,-94.1882,-93.9123
+Danny Phantom,%,15,normal,off,"1-minute fills, our costs",bid,2485,-99.6322,-93.6027,-94.2513
+Danny Phantom,%,15,normal,off,"1-minute fills, our costs",complete,2571,-99.7724,-95.1223,-95.3338
+Danny Phantom,%,15,normal,off,as TradingView shows,first,949,-99.9969,-99.9964,-14.8169
+Danny Phantom,%,15,normal,off,as TradingView shows,bid,940,-99.9969,-99.9964,-14.9748
+Danny Phantom,%,15,normal,off,as TradingView shows,complete,925,-99.9971,-99.9965,-17.5041
+Danny Phantom,%,15,normal,on,"1-minute fills, our costs",first,1013,-87.9118,-73.7216,-53.9994
+Danny Phantom,%,15,normal,on,"1-minute fills, our costs",bid,1005,-92.5941,-78.3794,-65.746
+Danny Phantom,%,15,normal,on,"1-minute fills, our costs",complete,1044,-92.2324,-79.7964,-61.5534
+Danny Phantom,%,15,normal,on,as TradingView shows,first,889,-99.9957,-99.9199,-94.6301
+Danny Phantom,%,15,normal,on,as TradingView shows,bid,879,-99.9957,-99.9184,-94.6909
+Danny Phantom,%,15,normal,on,as TradingView shows,complete,871,-99.9961,-99.9637,-89.3191
+Danny Phantom,%,15,inverted,off,"1-minute fills, our costs",first,1900,-97.9265,-90.1769,-78.8913
+Danny Phantom,%,15,inverted,off,"1-minute fills, our costs",bid,1902,-98.5251,-92.8446,-79.3879
+Danny Phantom,%,15,inverted,off,"1-minute fills, our costs",complete,1958,-98.9958,-92.6343,-86.3665
+Danny Phantom,%,15,inverted,off,as TradingView shows,first,956,-99.9969,-99.9964,-14.8103
+Danny Phantom,%,15,inverted,off,as TradingView shows,bid,922,-99.997,-99.9964,-16.6871
+Danny Phantom,%,15,inverted,off,as TradingView shows,complete,908,-99.9971,-99.9964,-20.8365
+Danny Phantom,%,15,inverted,on,"1-minute fills, our costs",first,987,-85.0238,-69.7663,-50.4652
+Danny Phantom,%,15,inverted,on,"1-minute fills, our costs",bid,974,-87.2224,-67.0099,-61.2684
+Danny Phantom,%,15,inverted,on,"1-minute fills, our costs",complete,1032,-89.4548,-68.5984,-66.4182
+Danny Phantom,%,15,inverted,on,as TradingView shows,first,915,-99.9959,-99.9291,-94.2262
+Danny Phantom,%,15,inverted,on,as TradingView shows,bid,879,-99.9958,-99.9261,-94.3698
+Danny Phantom,%,15,inverted,on,as TradingView shows,complete,886,-99.9959,-99.9604,-89.6068
+Danny Phantom,%,30,normal,off,"1-minute fills, our costs",first,1208,-88.821,-68.8118,-64.1564
+Danny Phantom,%,30,normal,off,"1-minute fills, our costs",bid,1199,-85.889,-64.7413,-59.9786
+Danny Phantom,%,30,normal,off,"1-minute fills, our costs",complete,1246,-87.7543,-69.2035,-60.2368
+Danny Phantom,%,30,normal,off,as TradingView shows,first,1330,-99.9926,-99.3016,-98.9419
+Danny Phantom,%,30,normal,off,as TradingView shows,bid,1369,-99.9917,-99.3496,-98.7223
+Danny Phantom,%,30,normal,off,as TradingView shows,complete,1300,-99.9931,-99.504,-98.6053
+Danny Phantom,%,30,normal,on,"1-minute fills, our costs",first,633,-40.7723,-26.6477,-19.2558
+Danny Phantom,%,30,normal,on,"1-minute fills, our costs",bid,647,-59.6592,-51.2103,-17.3169
+Danny Phantom,%,30,normal,on,"1-minute fills, our costs",complete,684,-72.0646,-64.3796,-21.5747
+Danny Phantom,%,30,normal,on,as TradingView shows,first,711,-99.5363,-91.9175,-94.263
+Danny Phantom,%,30,normal,on,as TradingView shows,bid,706,-99.3834,-92.7429,-91.5036
+Danny Phantom,%,30,normal,on,as TradingView shows,complete,755,-99.6357,-95.6919,-91.5444
+Danny Phantom,%,30,inverted,off,"1-minute fills, our costs",first,872,-63.4281,-29.4347,-48.1731
+Danny Phantom,%,30,inverted,off,"1-minute fills, our costs",bid,863,-72.3979,-42.3147,-52.1506
+Danny Phantom,%,30,inverted,off,"1-minute fills, our costs",complete,899,-73.3085,-35.9282,-58.3412
+Danny Phantom,%,30,inverted,off,as TradingView shows,first,1066,-99.9494,-95.979,-98.7413
+Danny Phantom,%,30,inverted,off,as TradingView shows,bid,1072,-99.9408,-95.8287,-98.5816
+Danny Phantom,%,30,inverted,off,as TradingView shows,complete,1131,-99.9685,-97.5133,-98.7316
+Danny Phantom,%,30,inverted,on,"1-minute fills, our costs",first,551,-67.1881,-49.1669,-35.4517
+Danny Phantom,%,30,inverted,on,"1-minute fills, our costs",bid,549,-42.8552,-22.6597,-26.1125
+Danny Phantom,%,30,inverted,on,"1-minute fills, our costs",complete,569,-35.46,-18.2942,-21.0093
+Danny Phantom,%,30,inverted,on,as TradingView shows,first,649,-99.2786,-92.346,-90.5753
+Danny Phantom,%,30,inverted,on,as TradingView shows,bid,644,-99.1122,-89.6057,-91.459
+Danny Phantom,%,30,inverted,on,as TradingView shows,complete,671,-99.1494,-90.3013,-91.2299
+Danny Phantom,%,60,normal,off,"1-minute fills, our costs",first,615,-24.7689,-28.8373,5.717
+Danny Phantom,%,60,normal,off,"1-minute fills, our costs",bid,611,-61.6534,-47.179,-27.4027
+Danny Phantom,%,60,normal,off,"1-minute fills, our costs",complete,643,-58.9666,-46.1601,-23.7863
+Danny Phantom,%,60,normal,off,as TradingView shows,first,677,-95.1522,-82.7816,-71.8453
+Danny Phantom,%,60,normal,off,as TradingView shows,bid,667,-96.6378,-84.1415,-78.7984
+Danny Phantom,%,60,normal,off,as TradingView shows,complete,725,-97.4923,-86.3778,-81.5908
+Danny Phantom,%,60,normal,on,"1-minute fills, our costs",first,416,-17.1974,-22.6712,7.0786
+Danny Phantom,%,60,normal,on,"1-minute fills, our costs",bid,410,-33.3898,-28.8436,-6.389
+Danny Phantom,%,60,normal,on,"1-minute fills, our costs",complete,426,-36.9754,-42.4074,9.4317
+Danny Phantom,%,60,normal,on,as TradingView shows,first,441,-84.5116,-63.6727,-57.3643
+Danny Phantom,%,60,normal,on,as TradingView shows,bid,431,-87.4669,-69.4459,-58.9805
+Danny Phantom,%,60,normal,on,as TradingView shows,complete,468,-88.9067,-75.9323,-53.9081
+Danny Phantom,%,60,inverted,off,"1-minute fills, our costs",first,453,-31.3404,-5.8612,-27.0656
+Danny Phantom,%,60,inverted,off,"1-minute fills, our costs",bid,458,-33.4775,-3.651,-30.9568
+Danny Phantom,%,60,inverted,off,"1-minute fills, our costs",complete,468,-40.9417,-14.3547,-31.0431
+Danny Phantom,%,60,inverted,off,as TradingView shows,first,508,-88.6237,-58.2666,-72.7406
+Danny Phantom,%,60,inverted,off,as TradingView shows,bid,512,-89.5816,-58.2816,-75.0269
+Danny Phantom,%,60,inverted,off,as TradingView shows,complete,511,-89.98,-63.0346,-72.8936
+Danny Phantom,%,60,inverted,on,"1-minute fills, our costs",first,317,-6.4928,15.0446,-18.7209
+Danny Phantom,%,60,inverted,on,"1-minute fills, our costs",bid,322,-10.289,8.8231,-17.5625
+Danny Phantom,%,60,inverted,on,"1-minute fills, our costs",complete,331,-2.9173,17.9935,-17.722
+Danny Phantom,%,60,inverted,on,as TradingView shows,first,358,-77.4697,-34.9768,-65.3504
+Danny Phantom,%,60,inverted,on,as TradingView shows,bid,350,-77.3926,-34.0349,-65.7283
+Danny Phantom,%,60,inverted,on,as TradingView shows,complete,378,-82.7684,-39.5615,-71.489
+Danny Phantom,%,120,normal,off,"1-minute fills, our costs",first,357,-36.6587,-34.7786,-2.8827
+Danny Phantom,%,120,normal,off,"1-minute fills, our costs",bid,346,-35.8058,-33.6123,-3.3042
+Danny Phantom,%,120,normal,off,"1-minute fills, our costs",complete,355,-33.9432,-32.5976,-1.9963
+Danny Phantom,%,120,normal,off,as TradingView shows,first,380,-81.031,-63.7611,-47.6556
+Danny Phantom,%,120,normal,off,as TradingView shows,bid,361,-77.6519,-62.4633,-40.4633
+Danny Phantom,%,120,normal,off,as TradingView shows,complete,371,-81.3793,-64.1182,-48.1054
+Danny Phantom,%,120,normal,on,"1-minute fills, our costs",first,235,-45.217,-35.9433,-14.4773
+Danny Phantom,%,120,normal,on,"1-minute fills, our costs",bid,242,-42.701,-37.3693,-8.5129
+Danny Phantom,%,120,normal,on,"1-minute fills, our costs",complete,230,-49.2882,-39.3934,-16.3263
+Danny Phantom,%,120,normal,on,as TradingView shows,first,253,-74.6884,-51.5574,-47.7492
+Danny Phantom,%,120,normal,on,as TradingView shows,bid,254,-72.6365,-50.1956,-45.058
+Danny Phantom,%,120,normal,on,as TradingView shows,complete,242,-71.3631,-54.2328,-37.4293
+Danny Phantom,%,120,inverted,off,"1-minute fills, our costs",first,273,-13.7063,24.7704,-30.838
+Danny Phantom,%,120,inverted,off,"1-minute fills, our costs",bid,262,-14.988,22.7233,-30.7288
+Danny Phantom,%,120,inverted,off,"1-minute fills, our costs",complete,276,-22.5663,15.8721,-33.1732
+Danny Phantom,%,120,inverted,off,as TradingView shows,first,282,-56.7815,-11.5057,-51.1623
+Danny Phantom,%,120,inverted,off,as TradingView shows,bid,277,-51.0745,-8.8523,-46.3228
+Danny Phantom,%,120,inverted,off,as TradingView shows,complete,288,-59.7593,-15.7866,-52.2158
+Danny Phantom,%,120,inverted,on,"1-minute fills, our costs",first,191,13.1702,44.0769,-21.4515
+Danny Phantom,%,120,inverted,on,"1-minute fills, our costs",bid,190,22.723,44.0261,-14.7911
+Danny Phantom,%,120,inverted,on,"1-minute fills, our costs",complete,194,27.8216,45.4123,-12.0972
+Danny Phantom,%,120,inverted,on,as TradingView shows,first,208,-39.4682,8.0804,-43.9937
+Danny Phantom,%,120,inverted,on,as TradingView shows,bid,200,-30.0851,10.3523,-36.6439
+Danny Phantom,%,120,inverted,on,as TradingView shows,complete,208,-37.6491,6.4493,-41.4267
+Danny Phantom,%,240,normal,off,"1-minute fills, our costs",first,178,-30.8749,-31.736,1.2615
+Danny Phantom,%,240,normal,off,"1-minute fills, our costs",bid,184,-35.2657,-38.594,5.4201
+Danny Phantom,%,240,normal,off,"1-minute fills, our costs",complete,178,-29.8061,-31.4342,2.3746
+Danny Phantom,%,240,normal,off,as TradingView shows,first,185,-55.2097,-43.7732,-20.34
+Danny Phantom,%,240,normal,off,as TradingView shows,bid,191,-53.7275,-40.7276,-21.9324
+Danny Phantom,%,240,normal,off,as TradingView shows,complete,186,-54.8513,-40.3545,-24.305
+Danny Phantom,%,240,normal,on,"1-minute fills, our costs",first,125,-14.5867,-20.8009,7.8463
+Danny Phantom,%,240,normal,on,"1-minute fills, our costs",bid,122,-20.2326,-25.8245,7.5387
+Danny Phantom,%,240,normal,on,"1-minute fills, our costs",complete,121,-18.3374,-24.7324,8.4963
+Danny Phantom,%,240,normal,on,as TradingView shows,first,130,-34.9,-30.3122,-6.5834
+Danny Phantom,%,240,normal,on,as TradingView shows,bid,134,-45.0595,-42.083,-5.1392
+Danny Phantom,%,240,normal,on,as TradingView shows,complete,131,-42.4257,-41.049,-2.3353
+Danny Phantom,%,240,inverted,off,"1-minute fills, our costs",first,132,0.7078,15.1745,-12.5607
+Danny Phantom,%,240,inverted,off,"1-minute fills, our costs",bid,127,11.1969,28.9329,-13.756
+Danny Phantom,%,240,inverted,off,"1-minute fills, our costs",complete,127,6.6217,21.2825,-12.0881
+Danny Phantom,%,240,inverted,off,as TradingView shows,first,134,-25.536,2.8638,-27.6091
+Danny Phantom,%,240,inverted,off,as TradingView shows,bid,134,-25.2092,9.6689,-31.8031
+Danny Phantom,%,240,inverted,off,as TradingView shows,complete,136,-30.3923,0.0438,-30.4228
+Danny Phantom,%,240,inverted,on,"1-minute fills, our costs",first,99,-4.0477,8.9528,-11.9322
+Danny Phantom,%,240,inverted,on,"1-minute fills, our costs",bid,96,1.2021,22.5186,-17.3986
+Danny Phantom,%,240,inverted,on,"1-minute fills, our costs",complete,98,-3.1865,16.1993,-16.6833
+Danny Phantom,%,240,inverted,on,as TradingView shows,first,103,-17.5951,4.0361,-20.792
+Danny Phantom,%,240,inverted,on,as TradingView shows,bid,101,-21.1889,0.7841,-21.802
+Danny Phantom,%,240,inverted,on,as TradingView shows,complete,110,-32.2788,-14.5938,-20.7069
+GVLiveV2,%,1,normal,off,"1-minute fills, our costs",first,1649,-23.1501,-11.0983,-13.5563
+GVLiveV2,%,1,normal,off,"1-minute fills, our costs",bid,1655,-22.9363,-11.0528,-13.3602
+GVLiveV2,%,1,normal,off,"1-minute fills, our costs",complete,1659,-23.7546,-11.5065,-13.8408
+GVLiveV2,%,1,normal,off,as TradingView shows,first,1649,1.5849,1.3367,0.245
+GVLiveV2,%,1,normal,off,as TradingView shows,bid,1655,1.8887,1.5472,0.3363
+GVLiveV2,%,1,normal,off,as TradingView shows,complete,1659,1.1304,1.1235,0.0067
+GVLiveV2,%,1,normal,on,"1-minute fills, our costs",first,1579,-23.8821,-12.0286,-13.4742
+GVLiveV2,%,1,normal,on,"1-minute fills, our costs",bid,1565,-24.0128,-12.4045,-13.2521
+GVLiveV2,%,1,normal,on,"1-minute fills, our costs",complete,1602,-24.5907,-12.5295,-13.7889
+GVLiveV2,%,1,normal,on,as TradingView shows,first,1579,-0.1971,-0.3586,0.1621
+GVLiveV2,%,1,normal,on,as TradingView shows,bid,1565,-0.5378,-0.6895,0.1528
+GVLiveV2,%,1,normal,on,as TradingView shows,complete,1602,-0.5607,-0.3795,-0.1819
+GVLiveV2,%,1,inverted,off,"1-minute fills, our costs",first,1642,-23.6023,-11.8423,-13.3397
+GVLiveV2,%,1,inverted,off,"1-minute fills, our costs",bid,1653,-22.9227,-12.1544,-12.2582
+GVLiveV2,%,1,inverted,off,"1-minute fills, our costs",complete,1666,-22.6898,-11.9322,-12.2152
+GVLiveV2,%,1,inverted,off,as TradingView shows,first,1642,1.0277,0.6077,0.4175
+GVLiveV2,%,1,inverted,off,as TradingView shows,bid,1653,1.8723,0.2956,1.572
+GVLiveV2,%,1,inverted,off,as TradingView shows,complete,1666,2.3002,0.6228,1.667
+GVLiveV2,%,1,inverted,on,"1-minute fills, our costs",first,1566,-22.7114,-10.6915,-13.4588
+GVLiveV2,%,1,inverted,on,"1-minute fills, our costs",bid,1583,-21.8112,-11.5136,-11.6375
+GVLiveV2,%,1,inverted,on,"1-minute fills, our costs",complete,1609,-22.2902,-11.6707,-12.0226
+GVLiveV2,%,1,inverted,on,as TradingView shows,first,1566,0.7786,1.2335,-0.4493
+GVLiveV2,%,1,inverted,on,as TradingView shows,bid,1583,1.9338,0.4114,1.5162
+GVLiveV2,%,1,inverted,on,as TradingView shows,complete,1609,1.8448,0.4493,1.3893
+GVLiveV2,%,5,normal,off,"1-minute fills, our costs",first,1482,-21.9629,-10.7548,-12.5588
+GVLiveV2,%,5,normal,off,"1-minute fills, our costs",bid,1485,-20.0972,-10.6606,-10.5626
+GVLiveV2,%,5,normal,off,"1-minute fills, our costs",complete,1512,-22.1889,-11.8309,-11.7479
+GVLiveV2,%,5,normal,off,as TradingView shows,first,1482,0.2512,0.3472,-0.0957
+GVLiveV2,%,5,normal,off,as TradingView shows,bid,1485,2.1668,0.387,1.773
+GVLiveV2,%,5,normal,off,as TradingView shows,complete,1512,0.4806,-0.573,1.0596
+GVLiveV2,%,5,normal,on,"1-minute fills, our costs",first,1343,-19.9257,-11.5173,-9.5028
+GVLiveV2,%,5,normal,on,"1-minute fills, our costs",bid,1361,-18.0406,-11.1565,-7.7486
+GVLiveV2,%,5,normal,on,"1-minute fills, our costs",complete,1378,-19.8688,-12.383,-8.5437
+GVLiveV2,%,5,normal,on,as TradingView shows,first,1343,0.2179,-1.667,1.9168
+GVLiveV2,%,5,normal,on,as TradingView shows,bid,1361,2.3601,-1.0389,3.4346
+GVLiveV2,%,5,normal,on,as TradingView shows,complete,1378,0.7906,-2.1748,3.0314
+GVLiveV2,%,5,inverted,off,"1-minute fills, our costs",first,1471,-20.9281,-9.1485,-12.9658
+GVLiveV2,%,5,inverted,off,"1-minute fills, our costs",bid,1466,-21.3155,-10.5295,-12.0553
+GVLiveV2,%,5,inverted,off,"1-minute fills, our costs",complete,1477,-21.2343,-10.818,-11.6798
+GVLiveV2,%,5,inverted,off,as TradingView shows,first,1469,0.7071,1.6104,-0.8889
+GVLiveV2,%,5,inverted,off,as TradingView shows,bid,1465,0.5611,0.4366,0.1239
+GVLiveV2,%,5,inverted,off,as TradingView shows,complete,1476,0.8072,0.1481,0.6581
+GVLiveV2,%,5,inverted,on,"1-minute fills, our costs",first,1364,-21.5646,-11.0449,-11.8259
+GVLiveV2,%,5,inverted,on,"1-minute fills, our costs",bid,1352,-17.9996,-10.7811,-8.0908
+GVLiveV2,%,5,inverted,on,"1-minute fills, our costs",complete,1369,-17.8564,-9.4621,-9.2716
+GVLiveV2,%,5,inverted,on,as TradingView shows,first,1364,-1.0809,-0.7288,-0.3547
+GVLiveV2,%,5,inverted,on,as TradingView shows,bid,1351,1.6895,-0.5011,2.2016
+GVLiveV2,%,5,inverted,on,as TradingView shows,complete,1368,2.0878,0.8929,1.1843
+GVLiveV2,%,15,normal,off,"1-minute fills, our costs",first,993,-9.4826,-6.0906,-3.6119
+GVLiveV2,%,15,normal,off,"1-minute fills, our costs",bid,1008,-7.6054,-3.8435,-3.9122
+GVLiveV2,%,15,normal,off,"1-minute fills, our costs",complete,1021,-10.8784,-5.9222,-5.2682
+GVLiveV2,%,15,normal,off,as TradingView shows,first,990,4.3609,0.2529,4.0977
+GVLiveV2,%,15,normal,off,as TradingView shows,bid,1007,6.7387,2.7775,3.8541
+GVLiveV2,%,15,normal,off,as TradingView shows,complete,1021,3.9934,1.166,2.7948
+GVLiveV2,%,15,normal,on,"1-minute fills, our costs",first,756,-9.3365,-3.0778,-6.4574
+GVLiveV2,%,15,normal,on,"1-minute fills, our costs",bid,762,-9.1942,-2.3072,-7.0497
+GVLiveV2,%,15,normal,on,"1-minute fills, our costs",complete,773,-10.4,-3.1245,-7.5102
+GVLiveV2,%,15,normal,on,as TradingView shows,first,753,0.9581,1.4221,-0.4575
+GVLiveV2,%,15,normal,on,as TradingView shows,bid,760,1.7312,2.8577,-1.0952
+GVLiveV2,%,15,normal,on,as TradingView shows,complete,772,0.911,2.321,-1.3781
+GVLiveV2,%,15,inverted,off,"1-minute fills, our costs",first,1000,-9.8644,-7.8879,-2.1457
+GVLiveV2,%,15,inverted,off,"1-minute fills, our costs",bid,1003,-9.1693,-6.3288,-3.0324
+GVLiveV2,%,15,inverted,off,"1-minute fills, our costs",complete,1028,-16.6213,-8.6098,-8.7662
+GVLiveV2,%,15,inverted,off,as TradingView shows,first,1000,5.1764,-0.544,5.7517
+GVLiveV2,%,15,inverted,off,as TradingView shows,bid,1003,5.8837,1.0812,4.7512
+GVLiveV2,%,15,inverted,off,as TradingView shows,complete,1028,-1.1989,-0.9899,-0.2111
+GVLiveV2,%,15,inverted,on,"1-minute fills, our costs",first,773,-8.3417,-7.2323,-1.1959
+GVLiveV2,%,15,inverted,on,"1-minute fills, our costs",bid,779,-8.2969,-8.1135,-0.1997
+GVLiveV2,%,15,inverted,on,"1-minute fills, our costs",complete,808,-10.9121,-8.7851,-2.3318
+GVLiveV2,%,15,inverted,on,as TradingView shows,first,773,3.2927,-1.5247,4.892
+GVLiveV2,%,15,inverted,on,as TradingView shows,bid,779,3.4103,-2.3093,5.8548
+GVLiveV2,%,15,inverted,on,as TradingView shows,complete,808,1.2319,-2.7693,4.1152
+GVLiveV2,%,30,normal,off,"1-minute fills, our costs",first,603,-6.5588,-2.7848,-3.8822
+GVLiveV2,%,30,normal,off,"1-minute fills, our costs",bid,614,-5.9132,-2.2048,-3.792
+GVLiveV2,%,30,normal,off,"1-minute fills, our costs",complete,625,-7.2228,-3.5634,-3.7946
+GVLiveV2,%,30,normal,off,as TradingView shows,first,603,2.4953,1.4752,1.0052
+GVLiveV2,%,30,normal,off,as TradingView shows,bid,614,3.3229,2.2017,1.097
+GVLiveV2,%,30,normal,off,as TradingView shows,complete,625,2.1642,0.8436,1.3096
+GVLiveV2,%,30,normal,on,"1-minute fills, our costs",first,404,1.9263,5.4503,-3.3419
+GVLiveV2,%,30,normal,on,"1-minute fills, our costs",bid,425,1.7073,5.3138,-3.4245
+GVLiveV2,%,30,normal,on,"1-minute fills, our costs",complete,420,1.3687,4.0759,-2.6012
+GVLiveV2,%,30,normal,on,as TradingView shows,first,404,7.9936,8.2403,-0.2279
+GVLiveV2,%,30,normal,on,as TradingView shows,bid,425,8.0969,8.3888,-0.2693
+GVLiveV2,%,30,normal,on,as TradingView shows,complete,420,7.6687,7.0459,0.5818
+GVLiveV2,%,30,inverted,off,"1-minute fills, our costs",first,584,1.2753,-1.9031,3.24
+GVLiveV2,%,30,inverted,off,"1-minute fills, our costs",bid,592,2.3163,-1.6946,4.08
+GVLiveV2,%,30,inverted,off,"1-minute fills, our costs",complete,596,2.078,0.5087,1.5614
+GVLiveV2,%,30,inverted,off,as TradingView shows,first,584,10.0312,2.3125,7.5441
+GVLiveV2,%,30,inverted,off,as TradingView shows,bid,592,11.1826,2.6104,8.3541
+GVLiveV2,%,30,inverted,off,as TradingView shows,complete,596,10.9989,4.7237,5.9921
+GVLiveV2,%,30,inverted,on,"1-minute fills, our costs",first,416,-0.8098,-5.6376,5.1163
+GVLiveV2,%,30,inverted,on,"1-minute fills, our costs",bid,419,2.079,-2.9156,5.1446
+GVLiveV2,%,30,inverted,on,"1-minute fills, our costs",complete,419,-0.9084,-3.7778,2.9821
+GVLiveV2,%,30,inverted,on,as TradingView shows,first,416,5.4261,-2.517,8.1482
+GVLiveV2,%,30,inverted,on,as TradingView shows,bid,419,8.3511,0.2194,8.1139
+GVLiveV2,%,30,inverted,on,as TradingView shows,complete,419,5.361,-0.7178,6.1228
+GVLiveV2,%,60,normal,off,"1-minute fills, our costs",first,329,-5.0542,-0.6821,-4.4021
+GVLiveV2,%,60,normal,off,"1-minute fills, our costs",bid,329,-3.2871,0.0297,-3.3159
+GVLiveV2,%,60,normal,off,"1-minute fills, our costs",complete,327,-0.0044,2.0263,-1.9904
+GVLiveV2,%,60,normal,off,as TradingView shows,first,329,-0.0632,1.835,-1.864
+GVLiveV2,%,60,normal,off,as TradingView shows,bid,329,1.6621,2.5954,-0.9097
+GVLiveV2,%,60,normal,off,as TradingView shows,complete,327,4.9417,4.5026,0.4202
+GVLiveV2,%,60,normal,on,"1-minute fills, our costs",first,122,6.2072,5.1755,0.981
+GVLiveV2,%,60,normal,on,"1-minute fills, our costs",bid,125,3.1026,3.2556,-0.1482
+GVLiveV2,%,60,normal,on,"1-minute fills, our costs",complete,123,4.8573,4.0034,0.8211
+GVLiveV2,%,60,normal,on,as TradingView shows,first,122,8.0372,6.1355,1.7918
+GVLiveV2,%,60,normal,on,as TradingView shows,bid,125,4.9776,4.2456,0.7022
+GVLiveV2,%,60,normal,on,as TradingView shows,complete,123,6.7023,5.0234,1.5986
+GVLiveV2,%,60,inverted,off,"1-minute fills, our costs",first,325,-5.884,-0.1791,-5.7151
+GVLiveV2,%,60,inverted,off,"1-minute fills, our costs",bid,326,-5.5453,0.1996,-5.7335
+GVLiveV2,%,60,inverted,off,"1-minute fills, our costs",complete,341,-11.0453,-3.7248,-7.6038
+GVLiveV2,%,60,inverted,off,as TradingView shows,first,325,-1.0962,2.1009,-3.1314
+GVLiveV2,%,60,inverted,off,as TradingView shows,bid,326,-0.7319,2.5396,-3.1905
+GVLiveV2,%,60,inverted,off,as TradingView shows,complete,341,-5.9186,-1.2048,-4.7713
+GVLiveV2,%,60,inverted,on,"1-minute fills, our costs",first,126,-0.764,-0.6851,-0.0795
+GVLiveV2,%,60,inverted,on,"1-minute fills, our costs",bid,129,-1.0165,-1.0716,0.0556
+GVLiveV2,%,60,inverted,on,"1-minute fills, our costs",complete,133,-2.7341,-1.7283,-1.0235
+GVLiveV2,%,60,inverted,on,as TradingView shows,first,126,1.126,0.2749,0.8487
+GVLiveV2,%,60,inverted,on,as TradingView shows,bid,129,0.9185,-0.0666,0.9857
+GVLiveV2,%,60,inverted,on,as TradingView shows,complete,133,-0.7391,-0.6483,-0.0914
+GVLiveV2,%,120,normal,off,"1-minute fills, our costs",first,193,0.7891,8.084,-6.7493
+GVLiveV2,%,120,normal,off,"1-minute fills, our costs",bid,195,-1.0044,7.0025,-7.4829
+GVLiveV2,%,120,normal,off,"1-minute fills, our costs",complete,199,-1.723,6.3753,-7.6129
+GVLiveV2,%,120,normal,off,as TradingView shows,first,193,3.6866,9.3615,-5.1891
+GVLiveV2,%,120,normal,off,as TradingView shows,bid,195,1.9206,8.2625,-5.8579
+GVLiveV2,%,120,normal,off,as TradingView shows,complete,199,1.262,7.6953,-5.9736
+GVLiveV2,%,120,normal,on,"1-minute fills, our costs",first,72,-0.4119,2.786,-3.1113
+GVLiveV2,%,120,normal,on,"1-minute fills, our costs",bid,77,-2.0127,2.6609,-4.5524
+GVLiveV2,%,120,normal,on,"1-minute fills, our costs",complete,78,0.1636,3.6607,-3.3736
+GVLiveV2,%,120,normal,on,as TradingView shows,first,72,0.6681,3.311,-2.5582
+GVLiveV2,%,120,normal,on,as TradingView shows,bid,77,-0.8577,3.2309,-3.9606
+GVLiveV2,%,120,normal,on,as TradingView shows,complete,78,1.3336,4.2607,-2.8075
+GVLiveV2,%,120,inverted,off,"1-minute fills, our costs",first,188,-12.4567,-7.7317,-5.1209
+GVLiveV2,%,120,inverted,off,"1-minute fills, our costs",bid,185,-7.5823,-4.5774,-3.1491
+GVLiveV2,%,120,inverted,off,"1-minute fills, our costs",complete,184,-10.622,-4.4967,-6.4137
+GVLiveV2,%,120,inverted,off,as TradingView shows,first,188,-9.6092,-6.1742,-3.661
+GVLiveV2,%,120,inverted,off,as TradingView shows,bid,185,-4.7877,-3.1028,-1.7389
+GVLiveV2,%,120,inverted,off,as TradingView shows,complete,184,-7.8435,-3.0414,-4.9528
+GVLiveV2,%,120,inverted,on,"1-minute fills, our costs",first,73,1.2748,1.5099,-0.2317
+GVLiveV2,%,120,inverted,on,"1-minute fills, our costs",bid,72,2.2405,2.4361,-0.1909
+GVLiveV2,%,120,inverted,on,"1-minute fills, our costs",complete,73,1.0927,2.6329,-1.5007
+GVLiveV2,%,120,inverted,on,as TradingView shows,first,73,2.3698,2.0949,0.2692
+GVLiveV2,%,120,inverted,on,as TradingView shows,bid,72,3.3275,3.0431,0.276
+GVLiveV2,%,120,inverted,on,as TradingView shows,complete,73,2.1943,3.2246,-0.998
+GVLiveV2,%,240,normal,off,"1-minute fills, our costs",first,84,5.2807,8.2066,-2.704
+GVLiveV2,%,240,normal,off,"1-minute fills, our costs",bid,93,-0.4186,3.3522,-3.6486
+GVLiveV2,%,240,normal,off,"1-minute fills, our costs",complete,85,-1.1532,3.3553,-4.362
+GVLiveV2,%,240,normal,off,as TradingView shows,first,84,6.5407,8.8066,-2.0825
+GVLiveV2,%,240,normal,off,as TradingView shows,bid,93,0.9764,3.9522,-2.8627
+GVLiveV2,%,240,normal,off,as TradingView shows,complete,85,0.1218,3.9553,-3.6876
+GVLiveV2,%,240,normal,on,"1-minute fills, our costs",first,35,0.4972,3.2305,-2.6478
+GVLiveV2,%,240,normal,on,"1-minute fills, our costs",bid,36,-3.1307,0.4467,-3.5615
+GVLiveV2,%,240,normal,on,"1-minute fills, our costs",complete,36,-3.1007,0.7467,-3.8189
+GVLiveV2,%,240,normal,on,as TradingView shows,first,35,1.0222,3.5005,-2.3945
+GVLiveV2,%,240,normal,on,as TradingView shows,bid,36,-2.5907,0.6867,-3.2551
+GVLiveV2,%,240,normal,on,as TradingView shows,complete,36,-2.5607,0.9717,-3.4984
+GVLiveV2,%,240,inverted,off,"1-minute fills, our costs",first,88,-9.7895,-5.9407,-4.0918
+GVLiveV2,%,240,inverted,off,"1-minute fills, our costs",bid,92,-9.3148,-5.6284,-3.9063
+GVLiveV2,%,240,inverted,off,"1-minute fills, our costs",complete,90,-8.7627,-5.6483,-3.3009
+GVLiveV2,%,240,inverted,off,as TradingView shows,first,88,-8.429,-5.2057,-3.4002
+GVLiveV2,%,240,inverted,off,as TradingView shows,bid,92,-7.8826,-4.8934,-3.143
+GVLiveV2,%,240,inverted,off,as TradingView shows,complete,90,-7.4127,-4.9133,-2.6286
+GVLiveV2,%,240,inverted,on,"1-minute fills, our costs",first,32,3.6919,0.7662,2.9034
+GVLiveV2,%,240,inverted,on,"1-minute fills, our costs",bid,34,4.4214,1.1291,3.2556
+GVLiveV2,%,240,inverted,on,"1-minute fills, our costs",complete,36,3.9177,0.8687,3.0228
+GVLiveV2,%,240,inverted,on,as TradingView shows,first,32,4.1947,1.074,3.0875
+GVLiveV2,%,240,inverted,on,as TradingView shows,bid,34,4.9884,1.4561,3.4816
+GVLiveV2,%,240,inverted,on,as TradingView shows,complete,36,4.4577,1.1537,3.2664
+FlashGold Direction,%,1,normal,off,"1-minute fills, our costs",first,0,,,
+FlashGold Direction,%,1,normal,off,"1-minute fills, our costs",bid,0,,,
+FlashGold Direction,%,1,normal,off,"1-minute fills, our costs",complete,0,,,
+FlashGold Direction,%,1,normal,off,as TradingView shows,first,0,,,
+FlashGold Direction,%,1,normal,off,as TradingView shows,bid,0,,,
+FlashGold Direction,%,1,normal,off,as TradingView shows,complete,0,,,
+FlashGold Direction,%,1,normal,on,"1-minute fills, our costs",first,2586,-99.9999,-99.9998,-17.3784
+FlashGold Direction,%,1,normal,on,"1-minute fills, our costs",bid,2616,-99.9999,-99.9998,-15.2034
+FlashGold Direction,%,1,normal,on,"1-minute fills, our costs",complete,2611,-99.9999,-99.9998,-19.5001
+FlashGold Direction,%,1,normal,on,as TradingView shows,first,13545,-82.0364,-46.6065,-66.3562
+FlashGold Direction,%,1,normal,on,as TradingView shows,bid,13565,-60.6791,-34.2775,-40.1713
+FlashGold Direction,%,1,normal,on,as TradingView shows,complete,14364,-76.5467,-35.1808,-63.8174
+FlashGold Direction,%,1,inverted,off,"1-minute fills, our costs",first,0,,,
+FlashGold Direction,%,1,inverted,off,"1-minute fills, our costs",bid,0,,,
+FlashGold Direction,%,1,inverted,off,"1-minute fills, our costs",complete,0,,,
+FlashGold Direction,%,1,inverted,off,as TradingView shows,first,0,,,
+FlashGold Direction,%,1,inverted,off,as TradingView shows,bid,0,,,
+FlashGold Direction,%,1,inverted,off,as TradingView shows,complete,0,,,
+FlashGold Direction,%,1,inverted,on,"1-minute fills, our costs",first,2776,-99.9999,-99.9998,-16.9853
+FlashGold Direction,%,1,inverted,on,"1-minute fills, our costs",bid,2702,-99.9999,-99.9998,-22.3585
+FlashGold Direction,%,1,inverted,on,"1-minute fills, our costs",complete,2753,-99.9999,-99.9998,-20.9533
+FlashGold Direction,%,1,inverted,on,as TradingView shows,first,13545,148.5917,69.8773,46.336
+FlashGold Direction,%,1,inverted,on,as TradingView shows,bid,13565,144.2982,71.6139,42.3534
+FlashGold Direction,%,1,inverted,on,as TradingView shows,complete,14364,144.463,69.7428,44.0197
+FlashGold Direction,%,5,normal,off,"1-minute fills, our costs",first,0,,,
+FlashGold Direction,%,5,normal,off,"1-minute fills, our costs",bid,0,,,
+FlashGold Direction,%,5,normal,off,"1-minute fills, our costs",complete,0,,,
+FlashGold Direction,%,5,normal,off,as TradingView shows,first,0,,,
+FlashGold Direction,%,5,normal,off,as TradingView shows,bid,0,,,
+FlashGold Direction,%,5,normal,off,as TradingView shows,complete,0,,,
+FlashGold Direction,%,5,normal,on,"1-minute fills, our costs",first,4650,-99.9993,-99.9792,-96.5021
+FlashGold Direction,%,5,normal,on,"1-minute fills, our costs",bid,4629,-99.9993,-99.9828,-96.1304
+FlashGold Direction,%,5,normal,on,"1-minute fills, our costs",complete,4701,-99.9994,-99.9835,-96.1111
+FlashGold Direction,%,5,normal,on,as TradingView shows,first,6805,-73.6408,-38.5902,-57.0765
+FlashGold Direction,%,5,normal,on,as TradingView shows,bid,6824,-74.6896,-37.1291,-59.7422
+FlashGold Direction,%,5,normal,on,as TradingView shows,complete,7177,-74.4477,-32.7814,-61.9863
+FlashGold Direction,%,5,inverted,off,"1-minute fills, our costs",first,0,,,
+FlashGold Direction,%,5,inverted,off,"1-minute fills, our costs",bid,0,,,
+FlashGold Direction,%,5,inverted,off,"1-minute fills, our costs",complete,0,,,
+FlashGold Direction,%,5,inverted,off,as TradingView shows,first,0,,,
+FlashGold Direction,%,5,inverted,off,as TradingView shows,bid,0,,,
+FlashGold Direction,%,5,inverted,off,as TradingView shows,complete,0,,,
+FlashGold Direction,%,5,inverted,on,"1-minute fills, our costs",first,5442,-99.9993,-99.9413,-98.7954
+FlashGold Direction,%,5,inverted,on,"1-minute fills, our costs",bid,5519,-99.9993,-99.9451,-98.6382
+FlashGold Direction,%,5,inverted,on,"1-minute fills, our costs",complete,5274,-99.9993,-99.9672,-97.9958
+FlashGold Direction,%,5,inverted,on,as TradingView shows,first,6805,108.1983,31.1953,58.6935
+FlashGold Direction,%,5,inverted,on,as TradingView shows,bid,6824,119.0379,29.9364,68.5731
+FlashGold Direction,%,5,inverted,on,as TradingView shows,complete,7177,116.3225,22.2778,76.9107
+FlashGold Direction,%,15,normal,off,"1-minute fills, our costs",first,0,,,
+FlashGold Direction,%,15,normal,off,"1-minute fills, our costs",bid,0,,,
+FlashGold Direction,%,15,normal,off,"1-minute fills, our costs",complete,0,,,
+FlashGold Direction,%,15,normal,off,as TradingView shows,first,0,,,
+FlashGold Direction,%,15,normal,off,as TradingView shows,bid,0,,,
+FlashGold Direction,%,15,normal,off,as TradingView shows,complete,0,,,
+FlashGold Direction,%,15,normal,on,"1-minute fills, our costs",first,4257,-99.8055,-95.9825,-95.1574
+FlashGold Direction,%,15,normal,on,"1-minute fills, our costs",bid,4277,-99.7507,-94.1302,-95.7531
+FlashGold Direction,%,15,normal,on,"1-minute fills, our costs",complete,4488,-99.8526,-95.0307,-97.0337
+FlashGold Direction,%,15,normal,on,as TradingView shows,first,4257,-47.0106,-36.2357,-16.8979
+FlashGold Direction,%,15,normal,on,as TradingView shows,bid,4277,-28.4363,-3.9771,-25.4723
+FlashGold Direction,%,15,normal,on,as TradingView shows,complete,4488,-39.9599,-7.6502,-34.9863
+FlashGold Direction,%,15,inverted,off,"1-minute fills, our costs",first,0,,,
+FlashGold Direction,%,15,inverted,off,"1-minute fills, our costs",bid,0,,,
+FlashGold Direction,%,15,inverted,off,"1-minute fills, our costs",complete,0,,,
+FlashGold Direction,%,15,inverted,off,as TradingView shows,first,0,,,
+FlashGold Direction,%,15,inverted,off,as TradingView shows,bid,0,,,
+FlashGold Direction,%,15,inverted,off,as TradingView shows,complete,0,,,
+FlashGold Direction,%,15,inverted,on,"1-minute fills, our costs",first,4257,-99.3529,-91.6113,-92.2864
+FlashGold Direction,%,15,inverted,on,"1-minute fills, our costs",bid,4277,-99.4714,-93.1791,-92.2506
+FlashGold Direction,%,15,inverted,on,"1-minute fills, our costs",complete,4488,-99.6616,-94.2795,-94.0853
+FlashGold Direction,%,15,inverted,on,as TradingView shows,first,4257,55.8492,28.0618,21.6984
+FlashGold Direction,%,15,inverted,on,as TradingView shows,bid,4277,38.6853,9.3664,26.808
+FlashGold Direction,%,15,inverted,on,as TradingView shows,complete,4488,28.625,2.5848,25.3841
+FlashGold Direction,%,30,normal,off,"1-minute fills, our costs",first,0,,,
+FlashGold Direction,%,30,normal,off,"1-minute fills, our costs",bid,0,,,
+FlashGold Direction,%,30,normal,off,"1-minute fills, our costs",complete,0,,,
+FlashGold Direction,%,30,normal,off,as TradingView shows,first,0,,,
+FlashGold Direction,%,30,normal,off,as TradingView shows,bid,0,,,
+FlashGold Direction,%,30,normal,off,as TradingView shows,complete,0,,,
+FlashGold Direction,%,30,normal,on,"1-minute fills, our costs",first,2995,-96.3215,-86.0163,-73.6943
+FlashGold Direction,%,30,normal,on,"1-minute fills, our costs",bid,3010,-95.0675,-83.1118,-70.7932
+FlashGold Direction,%,30,normal,on,"1-minute fills, our costs",complete,3135,-96.3305,-83.8769,-77.2409
+FlashGold Direction,%,30,normal,on,as TradingView shows,first,2995,-46.3662,-47.3271,1.8243
+FlashGold Direction,%,30,normal,on,as TradingView shows,bid,3010,-26.7853,-35.1835,12.9568
+FlashGold Direction,%,30,normal,on,as TradingView shows,complete,3135,-36.2801,-35.0025,-1.9656
+FlashGold Direction,%,30,inverted,off,"1-minute fills, our costs",first,0,,,
+FlashGold Direction,%,30,inverted,off,"1-minute fills, our costs",bid,0,,,
+FlashGold Direction,%,30,inverted,off,"1-minute fills, our costs",complete,0,,,
+FlashGold Direction,%,30,inverted,off,as TradingView shows,first,0,,,
+FlashGold Direction,%,30,inverted,off,as TradingView shows,bid,0,,,
+FlashGold Direction,%,30,inverted,off,as TradingView shows,complete,0,,,
+FlashGold Direction,%,30,inverted,on,"1-minute fills, our costs",first,2995,-92.1437,-72.42,-71.5147
+FlashGold Direction,%,30,inverted,on,"1-minute fills, our costs",bid,3010,-92.8031,-73.8702,-72.4572
+FlashGold Direction,%,30,inverted,on,"1-minute fills, our costs",complete,3135,-93.8255,-76.1196,-74.1442
+FlashGold Direction,%,30,inverted,on,as TradingView shows,first,2995,15.3941,3.9014,11.0612
+FlashGold Direction,%,30,inverted,on,as TradingView shows,bid,3010,7.7084,0.4165,7.2617
+FlashGold Direction,%,30,inverted,on,as TradingView shows,complete,3135,8.0528,-3.5769,12.0611
+FlashGold Direction,%,60,normal,off,"1-minute fills, our costs",first,0,,,
+FlashGold Direction,%,60,normal,off,"1-minute fills, our costs",bid,0,,,
+FlashGold Direction,%,60,normal,off,"1-minute fills, our costs",complete,0,,,
+FlashGold Direction,%,60,normal,off,as TradingView shows,first,0,,,
+FlashGold Direction,%,60,normal,off,as TradingView shows,bid,0,,,
+FlashGold Direction,%,60,normal,off,as TradingView shows,complete,0,,,
+FlashGold Direction,%,60,normal,on,"1-minute fills, our costs",first,1473,-60.0271,-44.7959,-27.5907
+FlashGold Direction,%,60,normal,on,"1-minute fills, our costs",bid,1459,-45.6682,-32.9338,-18.9878
+FlashGold Direction,%,60,normal,on,"1-minute fills, our costs",complete,1539,-50.3872,-33.2625,-25.6599
+FlashGold Direction,%,60,normal,on,as TradingView shows,first,1473,2.0315,-13.1383,17.4643
+FlashGold Direction,%,60,normal,on,as TradingView shows,bid,1459,34.2021,5.3191,27.4242
+FlashGold Direction,%,60,normal,on,as TradingView shows,complete,1539,30.6105,8.2261,20.683
+FlashGold Direction,%,60,inverted,off,"1-minute fills, our costs",first,0,,,
+FlashGold Direction,%,60,inverted,off,"1-minute fills, our costs",bid,0,,,
+FlashGold Direction,%,60,inverted,off,"1-minute fills, our costs",complete,0,,,
+FlashGold Direction,%,60,inverted,off,as TradingView shows,first,0,,,
+FlashGold Direction,%,60,inverted,off,as TradingView shows,bid,0,,,
+FlashGold Direction,%,60,inverted,off,as TradingView shows,complete,0,,,
+FlashGold Direction,%,60,inverted,on,"1-minute fills, our costs",first,1473,-59.7253,-37.0127,-36.059
+FlashGold Direction,%,60,inverted,on,"1-minute fills, our costs",bid,1459,-66.3466,-43.9253,-39.9847
+FlashGold Direction,%,60,inverted,on,"1-minute fills, our costs",complete,1539,-67.6742,-47.2146,-38.7601
+FlashGold Direction,%,60,inverted,on,as TradingView shows,first,1473,2.8487,-0.8764,3.7581
+FlashGold Direction,%,60,inverted,on,as TradingView shows,bid,1459,-15.003,-11.8838,-3.5399
+FlashGold Direction,%,60,inverted,on,as TradingView shows,complete,1539,-12.9425,-14.3121,1.5984
+FlashGold Direction,%,120,normal,off,"1-minute fills, our costs",first,0,,,
+FlashGold Direction,%,120,normal,off,"1-minute fills, our costs",bid,0,,,
+FlashGold Direction,%,120,normal,off,"1-minute fills, our costs",complete,0,,,
+FlashGold Direction,%,120,normal,off,as TradingView shows,first,0,,,
+FlashGold Direction,%,120,normal,off,as TradingView shows,bid,0,,,
+FlashGold Direction,%,120,normal,off,as TradingView shows,complete,0,,,
+FlashGold Direction,%,120,normal,on,"1-minute fills, our costs",first,1041,-50.607,-30.5912,-28.8375
+FlashGold Direction,%,120,normal,on,"1-minute fills, our costs",bid,1037,-42.1053,-20.9551,-26.7572
+FlashGold Direction,%,120,normal,on,"1-minute fills, our costs",complete,1075,-46.6594,-23.4146,-30.3515
+FlashGold Direction,%,120,normal,on,as TradingView shows,first,1041,-19.6202,-11.4738,-9.2023
+FlashGold Direction,%,120,normal,on,as TradingView shows,bid,1037,-6.1235,0.4646,-6.5576
+FlashGold Direction,%,120,normal,on,as TradingView shows,complete,1075,-12.3784,-2.2393,-10.3713
+FlashGold Direction,%,120,inverted,off,"1-minute fills, our costs",first,0,,,
+FlashGold Direction,%,120,inverted,off,"1-minute fills, our costs",bid,0,,,
+FlashGold Direction,%,120,inverted,off,"1-minute fills, our costs",complete,0,,,
+FlashGold Direction,%,120,inverted,off,as TradingView shows,first,0,,,
+FlashGold Direction,%,120,inverted,off,as TradingView shows,bid,0,,,
+FlashGold Direction,%,120,inverted,off,as TradingView shows,complete,0,,,
+FlashGold Direction,%,120,inverted,on,"1-minute fills, our costs",first,1041,-24.5189,-14.074,-12.1557
+FlashGold Direction,%,120,inverted,on,"1-minute fills, our costs",bid,1037,-28.2855,-20.7411,-9.5187
+FlashGold Direction,%,120,inverted,on,"1-minute fills, our costs",complete,1075,-25.8016,-18.7278,-8.7038
+FlashGold Direction,%,120,inverted,on,as TradingView shows,first,1041,20.3078,9.4577,9.9126
+FlashGold Direction,%,120,inverted,on,as TradingView shows,bid,1037,13.9658,0.6918,13.1828
+FlashGold Direction,%,120,inverted,on,as TradingView shows,complete,1075,19.4443,3.7016,15.1808
+FlashGold Direction,%,240,normal,off,"1-minute fills, our costs",first,0,,,
+FlashGold Direction,%,240,normal,off,"1-minute fills, our costs",bid,0,,,
+FlashGold Direction,%,240,normal,off,"1-minute fills, our costs",complete,0,,,
+FlashGold Direction,%,240,normal,off,as TradingView shows,first,0,,,
+FlashGold Direction,%,240,normal,off,as TradingView shows,bid,0,,,
+FlashGold Direction,%,240,normal,off,as TradingView shows,complete,0,,,
+FlashGold Direction,%,240,normal,on,"1-minute fills, our costs",first,703,-28.3156,-21.3513,-8.855
+FlashGold Direction,%,240,normal,on,"1-minute fills, our costs",bid,713,-30.8543,-21.6555,-11.7415
+FlashGold Direction,%,240,normal,on,"1-minute fills, our costs",complete,723,-33.4329,-22.0974,-14.5509
+FlashGold Direction,%,240,normal,on,as TradingView shows,first,703,-10.358,-12.3518,2.2748
+FlashGold Direction,%,240,normal,on,as TradingView shows,bid,713,-13.4053,-12.3638,-1.1884
+FlashGold Direction,%,240,normal,on,as TradingView shows,complete,723,-16.4261,-12.8285,-4.1271
+FlashGold Direction,%,240,inverted,off,"1-minute fills, our costs",first,0,,,
+FlashGold Direction,%,240,inverted,off,"1-minute fills, our costs",bid,0,,,
+FlashGold Direction,%,240,inverted,off,"1-minute fills, our costs",complete,0,,,
+FlashGold Direction,%,240,inverted,off,as TradingView shows,first,0,,,
+FlashGold Direction,%,240,inverted,off,as TradingView shows,bid,0,,,
+FlashGold Direction,%,240,inverted,off,as TradingView shows,complete,0,,,
+FlashGold Direction,%,240,inverted,on,"1-minute fills, our costs",first,703,-2.7063,8.6793,-10.4763
+FlashGold Direction,%,240,inverted,on,"1-minute fills, our costs",bid,713,-0.4522,5.9535,-6.0458
+FlashGold Direction,%,240,inverted,on,"1-minute fills, our costs",complete,723,-0.0682,6.3131,-6.0023
+FlashGold Direction,%,240,inverted,on,as TradingView shows,first,703,22.0574,21.0904,0.7986
+FlashGold Direction,%,240,inverted,on,as TradingView shows,bid,713,24.7678,18.6143,5.1878
+FlashGold Direction,%,240,inverted,on,as TradingView shows,complete,723,25.3679,18.9451,5.3999
+AMVI,%,1,normal,off,"1-minute fills, our costs",first,377,-0.9206,-0.3541,-0.5685
+AMVI,%,1,normal,off,"1-minute fills, our costs",bid,372,-0.8516,-0.3969,-0.4565
+AMVI,%,1,normal,off,"1-minute fills, our costs",complete,372,-0.8992,-0.4121,-0.4891
+AMVI,%,1,normal,off,as TradingView shows,first,377,-3.0355,-1.3766,-1.682
+AMVI,%,1,normal,off,as TradingView shows,bid,373,-2.9542,-1.4112,-1.565
+AMVI,%,1,normal,off,as TradingView shows,complete,373,-3.0295,-1.4006,-1.652
+AMVI,%,1,normal,on,"1-minute fills, our costs",first,323,-0.6927,-0.1937,-0.5
+AMVI,%,1,normal,on,"1-minute fills, our costs",bid,321,-0.6398,-0.2829,-0.358
+AMVI,%,1,normal,on,"1-minute fills, our costs",complete,316,-0.5493,-0.2339,-0.3162
+AMVI,%,1,normal,on,as TradingView shows,first,323,-2.5111,-1.0435,-1.4831
+AMVI,%,1,normal,on,as TradingView shows,bid,322,-2.4629,-1.13,-1.3481
+AMVI,%,1,normal,on,as TradingView shows,complete,317,-2.3742,-1.0501,-1.3382
+AMVI,%,1,inverted,off,"1-minute fills, our costs",first,377,-0.3933,-0.2637,-0.13
+AMVI,%,1,inverted,off,"1-minute fills, our costs",bid,378,-0.4199,-0.2169,-0.2034
+AMVI,%,1,inverted,off,"1-minute fills, our costs",complete,374,-0.3851,-0.249,-0.1364
+AMVI,%,1,inverted,off,as TradingView shows,first,376,-2.5211,-1.2958,-1.2414
+AMVI,%,1,inverted,off,as TradingView shows,bid,378,-2.5699,-1.2354,-1.3512
+AMVI,%,1,inverted,off,as TradingView shows,complete,374,-2.514,-1.211,-1.319
+AMVI,%,1,inverted,on,"1-minute fills, our costs",first,327,-0.4409,-0.322,-0.1193
+AMVI,%,1,inverted,on,"1-minute fills, our costs",bid,333,-0.3842,-0.1671,-0.2174
+AMVI,%,1,inverted,on,"1-minute fills, our costs",complete,327,-0.3877,-0.2029,-0.1852
+AMVI,%,1,inverted,on,as TradingView shows,first,327,-2.3007,-1.2256,-1.0884
+AMVI,%,1,inverted,on,as TradingView shows,bid,333,-2.2825,-1.0673,-1.2282
+AMVI,%,1,inverted,on,as TradingView shows,complete,327,-2.2537,-1.0413,-1.2251
+AMVI,%,5,normal,off,"1-minute fills, our costs",first,279,-0.4307,-0.0346,-0.3963
+AMVI,%,5,normal,off,"1-minute fills, our costs",bid,280,-0.2412,0.0867,-0.3276
+AMVI,%,5,normal,off,"1-minute fills, our costs",complete,279,-0.3832,0.0516,-0.4346
+AMVI,%,5,normal,off,as TradingView shows,first,280,-2.0314,-0.8197,-1.2218
+AMVI,%,5,normal,off,as TradingView shows,bid,280,-1.8271,-0.6874,-1.1476
+AMVI,%,5,normal,off,as TradingView shows,complete,279,-1.9686,-0.694,-1.2835
+AMVI,%,5,normal,on,"1-minute fills, our costs",first,265,-0.3544,-0.0382,-0.3163
+AMVI,%,5,normal,on,"1-minute fills, our costs",bid,272,-0.5021,-0.1225,-0.3801
+AMVI,%,5,normal,on,"1-minute fills, our costs",complete,269,-0.6345,-0.1952,-0.4402
+AMVI,%,5,normal,on,as TradingView shows,first,265,-1.8555,-0.7501,-1.1138
+AMVI,%,5,normal,on,as TradingView shows,bid,273,-2.0254,-0.8294,-1.206
+AMVI,%,5,normal,on,as TradingView shows,complete,270,-2.1401,-0.8683,-1.283
+AMVI,%,5,inverted,off,"1-minute fills, our costs",first,284,-0.7807,-0.5714,-0.2106
+AMVI,%,5,inverted,off,"1-minute fills, our costs",bid,290,-0.8495,-0.691,-0.1595
+AMVI,%,5,inverted,off,"1-minute fills, our costs",complete,287,-0.8307,-0.7291,-0.1023
+AMVI,%,5,inverted,off,as TradingView shows,first,284,-2.3839,-1.3429,-1.0552
+AMVI,%,5,inverted,off,as TradingView shows,bid,291,-2.4697,-1.4631,-1.0215
+AMVI,%,5,inverted,off,as TradingView shows,complete,288,-2.4336,-1.4776,-0.9703
+AMVI,%,5,inverted,on,"1-minute fills, our costs",first,266,-0.5027,-0.4228,-0.0803
+AMVI,%,5,inverted,on,"1-minute fills, our costs",bid,266,-0.2471,-0.3083,0.0614
+AMVI,%,5,inverted,on,"1-minute fills, our costs",complete,264,-0.3299,-0.4033,0.0736
+AMVI,%,5,inverted,on,as TradingView shows,first,267,-2.0327,-1.1685,-0.8745
+AMVI,%,5,inverted,on,as TradingView shows,bid,266,-1.7574,-1.0144,-0.7506
+AMVI,%,5,inverted,on,as TradingView shows,complete,264,-1.8272,-1.091,-0.7443
+AMVI,%,15,normal,off,"1-minute fills, our costs",first,210,-0.2545,0.189,-0.4427
+AMVI,%,15,normal,off,"1-minute fills, our costs",bid,206,0.2204,0.5119,-0.29
+AMVI,%,15,normal,off,"1-minute fills, our costs",complete,207,0.1399,0.3854,-0.2445
+AMVI,%,15,normal,off,as TradingView shows,first,209,-1.4463,-0.363,-1.0873
+AMVI,%,15,normal,off,as TradingView shows,bid,206,-0.9582,-0.0348,-0.9237
+AMVI,%,15,normal,off,as TradingView shows,complete,207,-1.0613,-0.1672,-0.8956
+AMVI,%,15,normal,on,"1-minute fills, our costs",first,214,-0.2084,-0.1368,-0.0717
+AMVI,%,15,normal,on,"1-minute fills, our costs",bid,215,0.1089,0.0626,0.0462
+AMVI,%,15,normal,on,"1-minute fills, our costs",complete,210,-0.2789,-0.1483,-0.1308
+AMVI,%,15,normal,on,as TradingView shows,first,214,-1.4307,-0.6708,-0.765
+AMVI,%,15,normal,on,as TradingView shows,bid,215,-1.1224,-0.4718,-0.6536
+AMVI,%,15,normal,on,as TradingView shows,complete,210,-1.4772,-0.665,-0.8177
+AMVI,%,15,inverted,off,"1-minute fills, our costs",first,212,-0.2063,-0.5667,0.3625
+AMVI,%,15,inverted,off,"1-minute fills, our costs",bid,210,-0.4979,-0.6713,0.1745
+AMVI,%,15,inverted,off,"1-minute fills, our costs",complete,213,-0.6891,-0.7927,0.1045
+AMVI,%,15,inverted,off,as TradingView shows,first,213,-1.3751,-1.0801,-0.2983
+AMVI,%,15,inverted,off,as TradingView shows,bid,210,-1.6295,-1.1557,-0.4794
+AMVI,%,15,inverted,off,as TradingView shows,complete,213,-1.8358,-1.2708,-0.5723
+AMVI,%,15,inverted,on,"1-minute fills, our costs",first,216,-0.2963,-0.4298,0.1341
+AMVI,%,15,inverted,on,"1-minute fills, our costs",bid,213,-0.4884,-0.3668,-0.1221
+AMVI,%,15,inverted,on,"1-minute fills, our costs",complete,209,-0.3228,-0.3985,0.076
+AMVI,%,15,inverted,on,as TradingView shows,first,216,-1.5434,-0.9942,-0.5547
+AMVI,%,15,inverted,on,as TradingView shows,bid,213,-1.6366,-0.8398,-0.8036
+AMVI,%,15,inverted,on,as TradingView shows,complete,209,-1.4672,-0.8717,-0.6007
+AMVI,%,30,normal,off,"1-minute fills, our costs",first,144,-0.4227,0.2919,-0.7125
+AMVI,%,30,normal,off,"1-minute fills, our costs",bid,145,-0.0074,0.4729,-0.4781
+AMVI,%,30,normal,off,"1-minute fills, our costs",complete,147,-0.363,0.1769,-0.5389
+AMVI,%,30,normal,off,as TradingView shows,first,144,-1.2457,-0.1026,-1.1443
+AMVI,%,30,normal,off,as TradingView shows,bid,145,-0.838,0.0612,-0.8986
+AMVI,%,30,normal,off,as TradingView shows,complete,147,-1.2943,-0.309,-0.9883
+AMVI,%,30,normal,on,"1-minute fills, our costs",first,127,-0.3539,-0.2795,-0.0747
+AMVI,%,30,normal,on,"1-minute fills, our costs",bid,136,-0.2858,-0.1733,-0.1127
+AMVI,%,30,normal,on,"1-minute fills, our costs",complete,137,-0.2681,-0.3239,0.0559
+AMVI,%,30,normal,on,as TradingView shows,first,127,-1.0806,-0.6156,-0.4679
+AMVI,%,30,normal,on,as TradingView shows,bid,136,-1.0814,-0.5618,-0.5225
+AMVI,%,30,normal,on,as TradingView shows,complete,137,-1.0521,-0.6825,-0.3721
+AMVI,%,30,inverted,off,"1-minute fills, our costs",first,144,-0.425,-0.5181,0.0936
+AMVI,%,30,inverted,off,"1-minute fills, our costs",bid,147,-0.8418,-0.5358,-0.3077
+AMVI,%,30,inverted,off,"1-minute fills, our costs",complete,151,-0.6146,-0.4732,-0.1421
+AMVI,%,30,inverted,off,as TradingView shows,first,144,-1.3329,-0.8932,-0.4436
+AMVI,%,30,inverted,off,as TradingView shows,bid,147,-1.6185,-0.8615,-0.7636
+AMVI,%,30,inverted,off,as TradingView shows,complete,151,-1.4379,-0.8154,-0.6276
+AMVI,%,30,inverted,on,"1-minute fills, our costs",first,128,-0.3517,-0.0094,-0.3424
+AMVI,%,30,inverted,on,"1-minute fills, our costs",bid,135,-0.6383,-0.1867,-0.4524
+AMVI,%,30,inverted,on,"1-minute fills, our costs",complete,136,-0.6734,-0.1036,-0.5703
+AMVI,%,30,inverted,on,as TradingView shows,first,128,-1.1687,-0.3628,-0.8089
+AMVI,%,30,inverted,on,as TradingView shows,bid,135,-1.3299,-0.4833,-0.8507
+AMVI,%,30,inverted,on,as TradingView shows,complete,136,-1.4624,-0.4816,-0.9855
+AMVI,%,60,normal,off,"1-minute fills, our costs",first,105,-0.9715,-0.0256,-0.9461
+AMVI,%,60,normal,off,"1-minute fills, our costs",bid,107,-0.589,0.2383,-0.8254
+AMVI,%,60,normal,off,"1-minute fills, our costs",complete,110,-0.6965,0.1313,-0.8267
+AMVI,%,60,normal,off,as TradingView shows,first,105,-1.5694,-0.3222,-1.2512
+AMVI,%,60,normal,off,as TradingView shows,bid,107,-1.2009,-0.071,-1.1307
+AMVI,%,60,normal,off,as TradingView shows,complete,110,-1.3254,-0.1779,-1.1495
+AMVI,%,60,normal,on,"1-minute fills, our costs",first,91,-0.4728,-0.0423,-0.4307
+AMVI,%,60,normal,on,"1-minute fills, our costs",bid,95,-0.5164,0.029,-0.5452
+AMVI,%,60,normal,on,"1-minute fills, our costs",complete,102,-0.444,0.1173,-0.5607
+AMVI,%,60,normal,on,as TradingView shows,first,91,-0.9925,-0.2871,-0.7074
+AMVI,%,60,normal,on,as TradingView shows,bid,95,-1.0597,-0.239,-0.8226
+AMVI,%,60,normal,on,as TradingView shows,complete,102,-1.0282,-0.1626,-0.8671
+AMVI,%,60,inverted,off,"1-minute fills, our costs",first,109,-0.155,-0.3496,0.1953
+AMVI,%,60,inverted,off,"1-minute fills, our costs",bid,110,-0.3439,-0.5814,0.2389
+AMVI,%,60,inverted,off,"1-minute fills, our costs",complete,113,-0.2762,-0.3995,0.1238
+AMVI,%,60,inverted,off,as TradingView shows,first,109,-0.7803,-0.6629,-0.1182
+AMVI,%,60,inverted,off,as TradingView shows,bid,110,-0.9735,-0.9106,-0.0635
+AMVI,%,60,inverted,off,as TradingView shows,complete,113,-0.9241,-0.7237,-0.2019
+AMVI,%,60,inverted,on,"1-minute fills, our costs",first,90,-0.5203,-0.2678,-0.2531
+AMVI,%,60,inverted,on,"1-minute fills, our costs",bid,93,-0.301,-0.1633,-0.138
+AMVI,%,60,inverted,on,"1-minute fills, our costs",complete,99,-0.3425,-0.2394,-0.1033
+AMVI,%,60,inverted,on,as TradingView shows,first,90,-1.0354,-0.5186,-0.5195
+AMVI,%,60,inverted,on,as TradingView shows,bid,93,-0.8339,-0.4369,-0.3988
+AMVI,%,60,inverted,on,as TradingView shows,complete,99,-0.91,-0.5187,-0.3933
+AMVI,%,120,normal,off,"1-minute fills, our costs",first,73,-0.3687,0.161,-0.5288
+AMVI,%,120,normal,off,"1-minute fills, our costs",bid,72,-0.4096,0.1359,-0.5448
+AMVI,%,120,normal,off,"1-minute fills, our costs",complete,77,-0.59,-0.0713,-0.5191
+AMVI,%,120,normal,off,as TradingView shows,first,73,-0.7877,-0.0621,-0.726
+AMVI,%,120,normal,off,as TradingView shows,bid,72,-0.8228,-0.0816,-0.7419
+AMVI,%,120,normal,off,as TradingView shows,complete,77,-1.0316,-0.2946,-0.7392
+AMVI,%,120,normal,on,"1-minute fills, our costs",first,61,-0.0411,-0.0743,0.0333
+AMVI,%,120,normal,on,"1-minute fills, our costs",bid,63,-0.2252,-0.1028,-0.1226
+AMVI,%,120,normal,on,"1-minute fills, our costs",complete,66,-0.1948,-0.0056,-0.1892
+AMVI,%,120,normal,on,as TradingView shows,first,61,-0.3923,-0.2456,-0.147
+AMVI,%,120,normal,on,as TradingView shows,bid,63,-0.587,-0.291,-0.2968
+AMVI,%,120,normal,on,as TradingView shows,complete,66,-0.5741,-0.1999,-0.375
+AMVI,%,120,inverted,off,"1-minute fills, our costs",first,74,-0.1924,-0.3808,0.1891
+AMVI,%,120,inverted,off,"1-minute fills, our costs",bid,73,-0.2768,-0.4572,0.1812
+AMVI,%,120,inverted,off,"1-minute fills, our costs",complete,77,-0.178,-0.309,0.1314
+AMVI,%,120,inverted,off,as TradingView shows,first,74,-0.6178,-0.6031,-0.0148
+AMVI,%,120,inverted,off,as TradingView shows,bid,73,-0.696,-0.6734,-0.0227
+AMVI,%,120,inverted,off,as TradingView shows,complete,77,-0.6208,-0.5255,-0.0958
+AMVI,%,120,inverted,on,"1-minute fills, our costs",first,61,-0.4346,-0.076,-0.3589
+AMVI,%,120,inverted,on,"1-minute fills, our costs",bid,63,-0.2293,0.0285,-0.2578
+AMVI,%,120,inverted,on,"1-minute fills, our costs",complete,67,-0.4426,-0.207,-0.2362
+AMVI,%,120,inverted,on,as TradingView shows,first,61,-0.7851,-0.2419,-0.5445
+AMVI,%,120,inverted,on,as TradingView shows,bid,63,-0.5914,-0.16,-0.4321
+AMVI,%,120,inverted,on,as TradingView shows,complete,67,-0.8272,-0.3953,-0.4336
+AMVI,%,240,normal,off,"1-minute fills, our costs",first,55,-0.7812,-0.4265,-0.3562
+AMVI,%,240,normal,off,"1-minute fills, our costs",bid,54,-0.4735,-0.2417,-0.2324
+AMVI,%,240,normal,off,"1-minute fills, our costs",complete,55,-0.3574,-0.1547,-0.203
+AMVI,%,240,normal,off,as TradingView shows,first,55,-1.0961,-0.615,-0.484
+AMVI,%,240,normal,off,as TradingView shows,bid,54,-0.7837,-0.425,-0.3603
+AMVI,%,240,normal,off,as TradingView shows,complete,55,-0.6735,-0.332,-0.3427
+AMVI,%,240,normal,on,"1-minute fills, our costs",first,49,-0.0294,-0.0039,-0.0255
+AMVI,%,240,normal,on,"1-minute fills, our costs",bid,49,-0.3909,0.0266,-0.4174
+AMVI,%,240,normal,on,"1-minute fills, our costs",complete,50,0.0643,0.1476,-0.0832
+AMVI,%,240,normal,on,as TradingView shows,first,49,-0.3112,-0.1697,-0.1418
+AMVI,%,240,normal,on,as TradingView shows,bid,49,-0.6722,-0.1395,-0.5334
+AMVI,%,240,normal,on,as TradingView shows,complete,50,-0.2242,-0.0129,-0.2113
+AMVI,%,240,inverted,off,"1-minute fills, our costs",first,51,0.3256,0.1169,0.2085
+AMVI,%,240,inverted,off,"1-minute fills, our costs",bid,51,-0.0036,0.0159,-0.0194
+AMVI,%,240,inverted,off,"1-minute fills, our costs",complete,53,-0.0993,-0.0404,-0.0589
+AMVI,%,240,inverted,off,as TradingView shows,first,51,0.031,-0.0549,0.086
+AMVI,%,240,inverted,off,as TradingView shows,bid,51,-0.2974,-0.15,-0.1476
+AMVI,%,240,inverted,off,as TradingView shows,complete,53,-0.4043,-0.206,-0.1987
+AMVI,%,240,inverted,on,"1-minute fills, our costs",first,51,-0.4421,-0.3241,-0.1183
+AMVI,%,240,inverted,on,"1-minute fills, our costs",bid,50,-0.0748,-0.2517,0.1774
+AMVI,%,240,inverted,on,"1-minute fills, our costs",complete,51,-0.5082,-0.3392,-0.1696
+AMVI,%,240,inverted,on,as TradingView shows,first,51,-0.7351,-0.4956,-0.2407
+AMVI,%,240,inverted,on,as TradingView shows,bid,50,-0.3627,-0.4232,0.0607
+AMVI,%,240,inverted,on,as TradingView shows,complete,51,-0.8005,-0.5045,-0.2975
+FlashGold v5,R,1,normal,off,"1-minute fills, our costs",first,16658,-161.5746,-83.993,-77.5816
+FlashGold v5,R,1,normal,off,"1-minute fills, our costs",bid,16624,-162.1273,-84.0745,-78.0527
+FlashGold v5,R,1,normal,off,"1-minute fills, our costs",complete,17460,-172.4803,-89.5359,-82.9444
+FlashGold v5,R,1,normal,off,as TradingView shows,first,16658,-334.7383,-168.0638,-166.6745
+FlashGold v5,R,1,normal,off,as TradingView shows,bid,16624,-334.8526,-168.0648,-166.7878
+FlashGold v5,R,1,normal,off,as TradingView shows,complete,17460,-353.8617,-177.8695,-175.9922
+FlashGold v5,R,1,normal,on,"1-minute fills, our costs",first,2109,-24.2732,-15.0152,-9.258
+FlashGold v5,R,1,normal,on,"1-minute fills, our costs",bid,2111,-24.491,-14.4734,-10.0177
+FlashGold v5,R,1,normal,on,"1-minute fills, our costs",complete,2215,-27.0455,-14.1698,-12.8757
+FlashGold v5,R,1,normal,on,as TradingView shows,first,2109,-46.2147,-25.8044,-20.4103
+FlashGold v5,R,1,normal,on,as TradingView shows,bid,2111,-46.4432,-25.1538,-21.2894
+FlashGold v5,R,1,normal,on,as TradingView shows,complete,2215,-50.0699,-25.2629,-24.807
+FlashGold v5,R,1,inverted,off,"1-minute fills, our costs",first,16658,-171.5854,-83.847,-87.7384
+FlashGold v5,R,1,inverted,off,"1-minute fills, our costs",bid,16624,-170.3527,-83.7255,-86.6273
+FlashGold v5,R,1,inverted,off,"1-minute fills, our costs",complete,17460,-176.7197,-86.9841,-89.7356
+FlashGold v5,R,1,inverted,off,as TradingView shows,first,16658,-289.224,-139.9444,-149.2797
+FlashGold v5,R,1,inverted,off,as TradingView shows,bid,16624,-287.6664,-139.7491,-147.9173
+FlashGold v5,R,1,inverted,off,as TradingView shows,complete,17460,-299.9027,-145.8977,-154.0051
+FlashGold v5,R,1,inverted,on,"1-minute fills, our costs",first,2109,-17.9068,-6.4848,-11.422
+FlashGold v5,R,1,inverted,on,"1-minute fills, our costs",bid,2111,-17.729,-6.8266,-10.9023
+FlashGold v5,R,1,inverted,on,"1-minute fills, our costs",complete,2215,-17.2545,-7.9702,-9.2843
+FlashGold v5,R,1,inverted,on,as TradingView shows,first,2109,-32.8198,-13.6906,-19.1292
+FlashGold v5,R,1,inverted,on,as TradingView shows,bid,2111,-32.6461,-13.957,-18.6891
+FlashGold v5,R,1,inverted,on,as TradingView shows,complete,2215,-32.8971,-15.3733,-17.5239
+FlashGold v5,R,5,normal,off,"1-minute fills, our costs",first,4374,-46.38,-28.0784,-18.3016
+FlashGold v5,R,5,normal,off,"1-minute fills, our costs",bid,4420,-46.745,-28.6144,-18.1306
+FlashGold v5,R,5,normal,off,"1-minute fills, our costs",complete,4676,-51.1647,-30.5447,-20.62
+FlashGold v5,R,5,normal,off,as TradingView shows,first,4374,-91.5575,-50.4658,-41.0917
+FlashGold v5,R,5,normal,off,as TradingView shows,bid,4420,-92.3515,-51.3382,-41.0133
+FlashGold v5,R,5,normal,off,as TradingView shows,complete,4676,-99.4005,-54.6581,-44.7424
+FlashGold v5,R,5,normal,on,"1-minute fills, our costs",first,1479,-22.0294,-14.2782,-7.7512
+FlashGold v5,R,5,normal,on,"1-minute fills, our costs",bid,1463,-20.8984,-13.1741,-7.7242
+FlashGold v5,R,5,normal,on,"1-minute fills, our costs",complete,1543,-22.9084,-11.3939,-11.5145
+FlashGold v5,R,5,normal,on,as TradingView shows,first,1479,-37.3791,-21.8644,-15.5147
+FlashGold v5,R,5,normal,on,as TradingView shows,bid,1463,-36.0455,-20.6689,-15.3766
+FlashGold v5,R,5,normal,on,as TradingView shows,complete,1543,-38.8776,-19.1162,-19.7614
+FlashGold v5,R,5,inverted,off,"1-minute fills, our costs",first,4374,-41.1,-16.9416,-24.1584
+FlashGold v5,R,5,inverted,off,"1-minute fills, our costs",bid,4420,-41.655,-17.1256,-24.5294
+FlashGold v5,R,5,inverted,off,"1-minute fills, our costs",complete,4676,-42.3553,-17.9953,-24.36
+FlashGold v5,R,5,inverted,off,as TradingView shows,first,4374,-72.1339,-32.1499,-39.984
+FlashGold v5,R,5,inverted,off,as TradingView shows,bid,4420,-72.9903,-32.5621,-40.4282
+FlashGold v5,R,5,inverted,off,as TradingView shows,complete,4676,-75.4868,-34.3616,-41.1252
+FlashGold v5,R,5,inverted,on,"1-minute fills, our costs",first,1479,-7.5506,-0.8618,-6.6888
+FlashGold v5,R,5,inverted,on,"1-minute fills, our costs",bid,1463,-8.3616,-1.8059,-6.5558
+FlashGold v5,R,5,inverted,on,"1-minute fills, our costs",complete,1543,-7.9516,-4.0661,-3.8855
+FlashGold v5,R,5,inverted,on,as TradingView shows,first,1479,-18.0003,-5.9434,-12.057
+FlashGold v5,R,5,inverted,on,as TradingView shows,bid,1463,-18.7139,-6.8201,-11.8937
+FlashGold v5,R,5,inverted,on,as TradingView shows,complete,1543,-18.8759,-9.2338,-9.6422
+FlashGold v5,R,15,normal,off,"1-minute fills, our costs",first,1521,-16.1466,-9.787,-6.3596
+FlashGold v5,R,15,normal,off,"1-minute fills, our costs",bid,1525,-16.0748,-8.6514,-7.4234
+FlashGold v5,R,15,normal,off,"1-minute fills, our costs",complete,1603,-17.3243,-10.0245,-7.2998
+FlashGold v5,R,15,normal,off,as TradingView shows,first,1521,-31.8705,-17.4386,-14.4319
+FlashGold v5,R,15,normal,off,as TradingView shows,bid,1525,-31.8611,-16.181,-15.68
+FlashGold v5,R,15,normal,off,as TradingView shows,complete,1603,-33.9274,-17.9395,-15.9879
+FlashGold v5,R,15,normal,on,"1-minute fills, our costs",first,883,-14.9465,-10.2001,-4.7464
+FlashGold v5,R,15,normal,on,"1-minute fills, our costs",bid,881,-16.8971,-11.8286,-5.0685
+FlashGold v5,R,15,normal,on,"1-minute fills, our costs",complete,927,-17.4679,-10.9693,-6.4986
+FlashGold v5,R,15,normal,on,as TradingView shows,first,883,-24.068,-14.6276,-9.4405
+FlashGold v5,R,15,normal,on,as TradingView shows,bid,881,-25.9958,-16.3421,-9.6537
+FlashGold v5,R,15,normal,on,as TradingView shows,complete,927,-27.0465,-15.6862,-11.3603
+FlashGold v5,R,15,inverted,off,"1-minute fills, our costs",first,1521,-14.2734,-5.613,-8.6604
+FlashGold v5,R,15,inverted,off,"1-minute fills, our costs",bid,1525,-14.4252,-6.4686,-7.9566
+FlashGold v5,R,15,inverted,off,"1-minute fills, our costs",complete,1603,-14.7357,-5.8555,-8.8802
+FlashGold v5,R,15,inverted,off,as TradingView shows,first,1521,-25.0425,-10.796,-14.2465
+FlashGold v5,R,15,inverted,off,as TradingView shows,bid,1525,-25.1944,-11.5264,-13.668
+FlashGold v5,R,15,inverted,off,as TradingView shows,complete,1603,-26.064,-11.174,-14.8901
+FlashGold v5,R,15,inverted,on,"1-minute fills, our costs",first,883,-2.7135,1.2601,-3.9736
+FlashGold v5,R,15,inverted,on,"1-minute fills, our costs",bid,881,-0.7229,2.7286,-3.4515
+FlashGold v5,R,15,inverted,on,"1-minute fills, our costs",complete,927,-1.0721,1.4693,-2.5414
+FlashGold v5,R,15,inverted,on,as TradingView shows,first,883,-8.9814,-1.7639,-7.2175
+FlashGold v5,R,15,inverted,on,as TradingView shows,bid,881,-6.9474,-0.3227,-6.6247
+FlashGold v5,R,15,inverted,on,as TradingView shows,complete,927,-7.6204,-1.7145,-5.9059
+FlashGold v5,R,30,normal,off,"1-minute fills, our costs",first,727,4.8637,3.8028,1.0609
+FlashGold v5,R,30,normal,off,"1-minute fills, our costs",bid,737,1.9908,2.3823,-0.3916
+FlashGold v5,R,30,normal,off,"1-minute fills, our costs",complete,775,3.7902,3.0905,0.6997
+FlashGold v5,R,30,normal,off,as TradingView shows,first,727,-2.675,0.219,-2.894
+FlashGold v5,R,30,normal,off,as TradingView shows,bid,737,-5.6275,-1.247,-4.3804
+FlashGold v5,R,30,normal,off,as TradingView shows,complete,775,-4.2292,-0.726,-3.5032
+FlashGold v5,R,30,normal,on,"1-minute fills, our costs",first,475,1.2535,2.0462,-0.7927
+FlashGold v5,R,30,normal,on,"1-minute fills, our costs",bid,493,0.5119,1.2958,-0.784
+FlashGold v5,R,30,normal,on,"1-minute fills, our costs",complete,525,-0.2864,-0.1831,-0.1033
+FlashGold v5,R,30,normal,on,as TradingView shows,first,475,-3.6647,-0.334,-3.3308
+FlashGold v5,R,30,normal,on,as TradingView shows,bid,493,-4.5767,-1.2201,-3.3567
+FlashGold v5,R,30,normal,on,as TradingView shows,complete,525,-5.7048,-2.8341,-2.8706
+FlashGold v5,R,30,inverted,off,"1-minute fills, our costs",first,729,-19.5908,-11.1696,-8.4213
+FlashGold v5,R,30,inverted,off,"1-minute fills, our costs",bid,739,-16.92,-9.8727,-7.0473
+FlashGold v5,R,30,inverted,off,"1-minute fills, our costs",complete,776,-19.2672,-10.7275,-8.5397
+FlashGold v5,R,30,inverted,off,as TradingView shows,first,729,-24.7258,-13.5659,-11.1599
+FlashGold v5,R,30,inverted,off,as TradingView shows,bid,739,-22.1308,-12.3111,-9.8196
+FlashGold v5,R,30,inverted,off,as TradingView shows,complete,776,-24.7476,-13.2963,-11.4512
+FlashGold v5,R,30,inverted,on,"1-minute fills, our costs",first,480,-10.2986,-6.3842,-3.9144
+FlashGold v5,R,30,inverted,on,"1-minute fills, our costs",bid,497,-10.1405,-6.1374,-4.0031
+FlashGold v5,R,30,inverted,on,"1-minute fills, our costs",complete,527,-10.256,-5.1993,-5.0567
+FlashGold v5,R,30,inverted,on,as TradingView shows,first,480,-13.6797,-8.0024,-5.6773
+FlashGold v5,R,30,inverted,on,as TradingView shows,bid,497,-13.635,-7.8477,-5.7873
+FlashGold v5,R,30,inverted,on,as TradingView shows,complete,527,-13.9629,-6.9973,-6.9656
+FlashGold v5,R,60,normal,off,"1-minute fills, our costs",first,434,-7.3826,-2.9432,-4.4394
+FlashGold v5,R,60,normal,off,"1-minute fills, our costs",bid,416,-4.6985,-0.7606,-3.9379
+FlashGold v5,R,60,normal,off,"1-minute fills, our costs",complete,436,-4.6075,-0.7435,-3.8639
+FlashGold v5,R,60,normal,off,as TradingView shows,first,434,-11.8383,-5.0335,-6.8048
+FlashGold v5,R,60,normal,off,as TradingView shows,bid,416,-8.9785,-2.7343,-6.2442
+FlashGold v5,R,60,normal,off,as TradingView shows,complete,436,-9.0954,-2.8164,-6.2789
+FlashGold v5,R,60,normal,on,"1-minute fills, our costs",first,0,,,
+FlashGold v5,R,60,normal,on,"1-minute fills, our costs",bid,0,,,
+FlashGold v5,R,60,normal,on,"1-minute fills, our costs",complete,0,,,
+FlashGold v5,R,60,normal,on,as TradingView shows,first,0,,,
+FlashGold v5,R,60,normal,on,as TradingView shows,bid,0,,,
+FlashGold v5,R,60,normal,on,as TradingView shows,complete,0,,,
+FlashGold v5,R,60,inverted,off,"1-minute fills, our costs",first,438,-1.576,-1.3752,-0.2008
+FlashGold v5,R,60,inverted,off,"1-minute fills, our costs",bid,421,-4.1381,-3.4281,-0.71
+FlashGold v5,R,60,inverted,off,"1-minute fills, our costs",complete,440,-4.7008,-3.7187,-0.9821
+FlashGold v5,R,60,inverted,off,as TradingView shows,first,438,-4.7205,-2.837,-1.8836
+FlashGold v5,R,60,inverted,off,as TradingView shows,bid,421,-7.1595,-4.8147,-2.3448
+FlashGold v5,R,60,inverted,off,as TradingView shows,complete,440,-7.8589,-5.1649,-2.694
+FlashGold v5,R,60,inverted,on,"1-minute fills, our costs",first,0,,,
+FlashGold v5,R,60,inverted,on,"1-minute fills, our costs",bid,0,,,
+FlashGold v5,R,60,inverted,on,"1-minute fills, our costs",complete,0,,,
+FlashGold v5,R,60,inverted,on,as TradingView shows,first,0,,,
+FlashGold v5,R,60,inverted,on,as TradingView shows,bid,0,,,
+FlashGold v5,R,60,inverted,on,as TradingView shows,complete,0,,,
+FlashGold v5,R,120,normal,off,"1-minute fills, our costs",first,245,-4.5738,-2.1666,-2.4072
+FlashGold v5,R,120,normal,off,"1-minute fills, our costs",bid,239,1.9613,3.9683,-2.007
+FlashGold v5,R,120,normal,off,"1-minute fills, our costs",complete,239,3.1694,4.7725,-1.6031
+FlashGold v5,R,120,normal,off,as TradingView shows,first,245,-7.1258,-3.3117,-3.8141
+FlashGold v5,R,120,normal,off,as TradingView shows,bid,239,-0.5215,2.8911,-3.4126
+FlashGold v5,R,120,normal,off,as TradingView shows,complete,239,0.6867,3.714,-3.0273
+FlashGold v5,R,120,normal,on,"1-minute fills, our costs",first,63,-1.0698,-1.0317,-0.0381
+FlashGold v5,R,120,normal,on,"1-minute fills, our costs",bid,68,-2.8197,-0.9803,-1.8394
+FlashGold v5,R,120,normal,on,"1-minute fills, our costs",complete,71,-2.0059,0.0405,-2.0464
+FlashGold v5,R,120,normal,on,as TradingView shows,first,63,-1.7103,-1.3544,-0.356
+FlashGold v5,R,120,normal,on,as TradingView shows,bid,68,-3.515,-1.3139,-2.2011
+FlashGold v5,R,120,normal,on,as TradingView shows,complete,71,-2.7323,-0.295,-2.4373
+FlashGold v5,R,120,inverted,off,"1-minute fills, our costs",first,251,-1.4257,-0.7684,-0.6573
+FlashGold v5,R,120,inverted,off,"1-minute fills, our costs",bid,246,-8.3694,-7.24,-1.1294
+FlashGold v5,R,120,inverted,off,"1-minute fills, our costs",complete,246,-9.5334,-7.9599,-1.5735
+FlashGold v5,R,120,inverted,off,as TradingView shows,first,251,-3.2284,-1.5662,-1.6622
+FlashGold v5,R,120,inverted,off,as TradingView shows,bid,246,-10.1466,-8.0171,-2.1294
+FlashGold v5,R,120,inverted,off,as TradingView shows,complete,246,-11.3152,-8.7236,-2.5916
+FlashGold v5,R,120,inverted,on,"1-minute fills, our costs",first,65,0.0736,1.9706,-1.897
+FlashGold v5,R,120,inverted,on,"1-minute fills, our costs",bid,73,0.1153,0.5463,-0.431
+FlashGold v5,R,120,inverted,on,"1-minute fills, our costs",complete,76,0.3396,-0.0507,0.3903
+FlashGold v5,R,120,inverted,on,as TradingView shows,first,65,-0.4139,1.7434,-2.1574
+FlashGold v5,R,120,inverted,on,as TradingView shows,bid,73,-0.4288,0.2899,-0.7187
+FlashGold v5,R,120,inverted,on,as TradingView shows,complete,76,-0.225,-0.3224,0.0974
+FlashGold v5,R,240,normal,off,"1-minute fills, our costs",first,120,-2.4075,-2.0032,-0.4043
+FlashGold v5,R,240,normal,off,"1-minute fills, our costs",bid,114,-0.7608,-0.3208,-0.44
+FlashGold v5,R,240,normal,off,"1-minute fills, our costs",complete,114,-1.9824,-0.3394,-1.643
+FlashGold v5,R,240,normal,off,as TradingView shows,first,120,-3.658,-2.6269,-1.0311
+FlashGold v5,R,240,normal,off,as TradingView shows,bid,114,-1.9465,-0.9026,-1.0438
+FlashGold v5,R,240,normal,off,as TradingView shows,complete,114,-3.1679,-0.9212,-2.2467
+FlashGold v5,R,240,normal,on,"1-minute fills, our costs",first,28,1.6721,1.7394,-0.0672
+FlashGold v5,R,240,normal,on,"1-minute fills, our costs",bid,27,-0.5161,-0.3336,-0.1825
+FlashGold v5,R,240,normal,on,"1-minute fills, our costs",complete,25,-0.5469,-0.3601,-0.1868
+FlashGold v5,R,240,normal,on,as TradingView shows,first,28,1.3932,1.5769,-0.1837
+FlashGold v5,R,240,normal,on,as TradingView shows,bid,27,-0.7889,-0.4695,-0.3194
+FlashGold v5,R,240,normal,on,as TradingView shows,complete,25,-0.7977,-0.474,-0.3237
+FlashGold v5,R,240,inverted,off,"1-minute fills, our costs",first,127,-0.8588,0.8713,-1.7302
+FlashGold v5,R,240,inverted,off,"1-minute fills, our costs",bid,121,-2.2119,-0.465,-1.747
+FlashGold v5,R,240,inverted,off,"1-minute fills, our costs",complete,121,-0.9902,-0.4457,-0.5444
+FlashGold v5,R,240,inverted,off,as TradingView shows,first,127,-1.7794,0.4255,-2.2048
+FlashGold v5,R,240,inverted,off,as TradingView shows,bid,121,-3.0836,-0.8867,-2.1969
+FlashGold v5,R,240,inverted,off,as TradingView shows,complete,121,-1.8617,-0.8675,-0.9942
+FlashGold v5,R,240,inverted,on,"1-minute fills, our costs",first,37,-3.7069,-2.1606,-1.5463
+FlashGold v5,R,240,inverted,on,"1-minute fills, our costs",bid,32,-5.4016,-3.6368,-1.7648
+FlashGold v5,R,240,inverted,on,"1-minute fills, our costs",complete,31,-4.0417,-3.0617,-0.98
+FlashGold v5,R,240,inverted,on,as TradingView shows,first,37,-3.9977,-2.3121,-1.6857
+FlashGold v5,R,240,inverted,on,as TradingView shows,bid,32,-5.6518,-3.7572,-1.8947
+FlashGold v5,R,240,inverted,on,as TradingView shows,complete,31,-4.2861,-3.1684,-1.1177
+Triple RSI,%,1,normal,off,"1-minute fills, our costs",first,4286,-54.7812,-32.493,-33.0161
+Triple RSI,%,1,normal,off,"1-minute fills, our costs",bid,4359,-55.4304,-35.0259,-31.4041
+Triple RSI,%,1,normal,off,"1-minute fills, our costs",complete,4578,-56.5662,-35.9799,-32.1561
+Triple RSI,%,1,normal,off,as TradingView shows,first,4286,-48.9675,-26.6692,-30.4078
+Triple RSI,%,1,normal,off,as TradingView shows,bid,4359,-49.6311,-28.9827,-29.0752
+Triple RSI,%,1,normal,off,as TradingView shows,complete,4578,-50.7758,-30.5107,-29.1628
+Triple RSI,%,1,normal,on,"1-minute fills, our costs",first,1751,-27.7384,-15.6107,-14.3711
+Triple RSI,%,1,normal,on,"1-minute fills, our costs",bid,1810,-30.6549,-18.0614,-15.3694
+Triple RSI,%,1,normal,on,"1-minute fills, our costs",complete,1884,-31.907,-18.72,-16.2242
+Triple RSI,%,1,normal,on,as TradingView shows,first,1751,-23.4512,-12.5986,-12.417
+Triple RSI,%,1,normal,on,as TradingView shows,bid,1810,-25.9448,-14.9524,-12.9251
+Triple RSI,%,1,normal,on,as TradingView shows,complete,1884,-27.0205,-15.5698,-13.5624
+Triple RSI,%,1,inverted,off,"1-minute fills, our costs",first,4286,-63.2233,-42.4846,-36.0577
+Triple RSI,%,1,inverted,off,"1-minute fills, our costs",bid,4359,-63.3951,-42.95,-35.8372
+Triple RSI,%,1,inverted,off,"1-minute fills, our costs",complete,4578,-65.0574,-44.0773,-37.5161
+Triple RSI,%,1,inverted,off,as TradingView shows,first,4286,-58.2947,-37.948,-32.7898
+Triple RSI,%,1,inverted,off,as TradingView shows,bid,4359,-58.873,-38.1824,-33.4705
+Triple RSI,%,1,inverted,off,as TradingView shows,complete,4578,-61.2474,-39.4374,-36.0122
+Triple RSI,%,1,inverted,on,"1-minute fills, our costs",first,1751,-35.4315,-20.8205,-18.453
+Triple RSI,%,1,inverted,on,"1-minute fills, our costs",bid,1810,-34.8707,-19.993,-18.5955
+Triple RSI,%,1,inverted,on,"1-minute fills, our costs",complete,1884,-35.8001,-20.5787,-19.1654
+Triple RSI,%,1,inverted,on,as TradingView shows,first,1751,-31.8556,-18.2864,-16.6058
+Triple RSI,%,1,inverted,on,as TradingView shows,bid,1810,-30.7448,-17.2253,-16.3328
+Triple RSI,%,1,inverted,on,as TradingView shows,complete,1884,-31.7878,-17.6982,-17.1194
+Triple RSI,%,5,normal,off,"1-minute fills, our costs",first,879,-14.7905,-6.4452,-8.9202
+Triple RSI,%,5,normal,off,"1-minute fills, our costs",bid,892,-14.1256,-5.8959,-8.7453
+Triple RSI,%,5,normal,off,"1-minute fills, our costs",complete,940,-14.6275,-6.8578,-8.3417
+Triple RSI,%,5,normal,off,as TradingView shows,first,879,-12.1867,-4.9249,-7.638
+Triple RSI,%,5,normal,off,as TradingView shows,bid,892,-11.5255,-4.3481,-7.5038
+Triple RSI,%,5,normal,off,as TradingView shows,complete,940,-11.888,-5.263,-6.993
+Triple RSI,%,5,normal,on,"1-minute fills, our costs",first,117,-2.0713,-0.9541,-1.1279
+Triple RSI,%,5,normal,on,"1-minute fills, our costs",bid,138,-2.9777,-1.5552,-1.445
+Triple RSI,%,5,normal,on,"1-minute fills, our costs",complete,157,-2.7387,-1.7782,-0.9779
+Triple RSI,%,5,normal,on,as TradingView shows,first,117,-1.6904,-0.704,-0.9934
+Triple RSI,%,5,normal,on,as TradingView shows,bid,138,-2.5327,-1.2775,-1.2715
+Triple RSI,%,5,normal,on,as TradingView shows,complete,157,-2.2382,-1.4771,-0.7725
+Triple RSI,%,5,inverted,off,"1-minute fills, our costs",first,879,-20.0629,-11.7988,-9.3696
+Triple RSI,%,5,inverted,off,"1-minute fills, our costs",bid,892,-21.0548,-12.7212,-9.5482
+Triple RSI,%,5,inverted,off,"1-minute fills, our costs",complete,940,-22.1744,-12.5988,-10.956
+Triple RSI,%,5,inverted,off,as TradingView shows,first,879,-17.802,-10.4302,-8.2303
+Triple RSI,%,5,inverted,off,as TradingView shows,bid,892,-18.6979,-11.3329,-8.3064
+Triple RSI,%,5,inverted,off,as TradingView shows,complete,940,-19.871,-11.1249,-9.8409
+Triple RSI,%,5,inverted,on,"1-minute fills, our costs",first,117,-3.0029,-1.9781,-1.0456
+Triple RSI,%,5,inverted,on,"1-minute fills, our costs",bid,138,-3.0364,-1.8129,-1.2461
+Triple RSI,%,5,inverted,on,"1-minute fills, our costs",complete,157,-4.0885,-1.8991,-2.2318
+Triple RSI,%,5,inverted,on,as TradingView shows,first,117,-2.6131,-1.7189,-0.9098
+Triple RSI,%,5,inverted,on,as TradingView shows,bid,138,-2.5557,-1.4996,-1.0723
+Triple RSI,%,5,inverted,on,as TradingView shows,complete,157,-3.5879,-1.5979,-2.0223
+Triple RSI,%,15,normal,off,"1-minute fills, our costs",first,303,-2.128,0.1433,-2.268
+Triple RSI,%,15,normal,off,"1-minute fills, our costs",bid,304,-3.2011,-0.4991,-2.7156
+Triple RSI,%,15,normal,off,"1-minute fills, our costs",complete,314,-3.7287,-1.0956,-2.6623
+Triple RSI,%,15,normal,off,as TradingView shows,first,303,-1.0985,0.7387,-1.8238
+Triple RSI,%,15,normal,off,as TradingView shows,bid,304,-2.2575,0.0139,-2.2711
+Triple RSI,%,15,normal,off,as TradingView shows,complete,314,-2.7014,-0.5106,-2.202
+Triple RSI,%,15,normal,on,"1-minute fills, our costs",first,81,-0.2549,-1.0514,0.805
+Triple RSI,%,15,normal,on,"1-minute fills, our costs",bid,95,-0.7067,-1.577,0.8843
+Triple RSI,%,15,normal,on,"1-minute fills, our costs",complete,103,-0.2714,-1.3718,1.1156
+Triple RSI,%,15,normal,on,as TradingView shows,first,81,-0.0008,-0.9184,0.9262
+Triple RSI,%,15,normal,on,as TradingView shows,bid,95,-0.4027,-1.4093,1.021
+Triple RSI,%,15,normal,on,as TradingView shows,complete,103,0.0553,-1.1898,1.2602
+Triple RSI,%,15,inverted,off,"1-minute fills, our costs",first,303,-10.4569,-6.2652,-4.4718
+Triple RSI,%,15,inverted,off,"1-minute fills, our costs",bid,304,-9.3271,-5.5525,-3.9965
+Triple RSI,%,15,inverted,off,"1-minute fills, our costs",complete,314,-9.3285,-5.1909,-4.3642
+Triple RSI,%,15,inverted,off,as TradingView shows,first,303,-9.6332,-5.7435,-4.1266
+Triple RSI,%,15,inverted,off,as TradingView shows,bid,304,-8.4093,-4.9969,-3.5919
+Triple RSI,%,15,inverted,off,as TradingView shows,complete,314,-8.3974,-4.6245,-3.9558
+Triple RSI,%,15,inverted,on,"1-minute fills, our costs",first,81,-3.2603,-0.5318,-2.7431
+Triple RSI,%,15,inverted,on,"1-minute fills, our costs",bid,95,-3.4532,-0.4409,-3.0257
+Triple RSI,%,15,inverted,on,"1-minute fills, our costs",complete,103,-4.1947,-0.7843,-3.4373
+Triple RSI,%,15,inverted,on,as TradingView shows,first,81,-3.0057,-0.3983,-2.6178
+Triple RSI,%,15,inverted,on,as TradingView shows,bid,95,-3.1476,-0.2716,-2.8838
+Triple RSI,%,15,inverted,on,as TradingView shows,complete,103,-3.8674,-0.6019,-3.2853
+Triple RSI,%,30,normal,off,"1-minute fills, our costs",first,152,-2.0551,-1.1841,-0.8814
+Triple RSI,%,30,normal,off,"1-minute fills, our costs",bid,153,-1.8411,-0.9616,-0.888
+Triple RSI,%,30,normal,off,"1-minute fills, our costs",complete,161,-0.5974,0.1915,-0.7874
+Triple RSI,%,30,normal,off,as TradingView shows,first,152,-1.6429,-0.9666,-0.6829
+Triple RSI,%,30,normal,off,as TradingView shows,bid,153,-1.3637,-0.6937,-0.6748
+Triple RSI,%,30,normal,off,as TradingView shows,complete,161,-0.0779,0.491,-0.5661
+Triple RSI,%,30,normal,on,"1-minute fills, our costs",first,74,-0.8724,-0.8349,-0.0378
+Triple RSI,%,30,normal,on,"1-minute fills, our costs",bid,79,-0.6319,-0.6679,0.0363
+Triple RSI,%,30,normal,on,"1-minute fills, our costs",complete,81,0.4411,0.3399,0.1008
+Triple RSI,%,30,normal,on,as TradingView shows,first,74,-0.6381,-0.7005,0.0628
+Triple RSI,%,30,normal,on,as TradingView shows,bid,79,-0.3841,-0.5261,0.1427
+Triple RSI,%,30,normal,on,as TradingView shows,complete,81,0.6922,0.4772,0.214
+Triple RSI,%,30,inverted,off,"1-minute fills, our costs",first,152,-4.5225,-2.2855,-2.2893
+Triple RSI,%,30,inverted,off,"1-minute fills, our costs",bid,153,-4.7998,-2.3612,-2.4975
+Triple RSI,%,30,inverted,off,"1-minute fills, our costs",complete,161,-6.2248,-3.5846,-2.7383
+Triple RSI,%,30,inverted,off,as TradingView shows,first,152,-4.0909,-2.0486,-2.085
+Triple RSI,%,30,inverted,off,as TradingView shows,bid,153,-4.3143,-2.0852,-2.2766
+Triple RSI,%,30,inverted,off,as TradingView shows,complete,161,-5.8127,-3.3356,-2.5626
+Triple RSI,%,30,inverted,on,"1-minute fills, our costs",first,74,-2.3754,-0.8589,-1.5296
+Triple RSI,%,30,inverted,on,"1-minute fills, our costs",bid,79,-2.8503,-1.1342,-1.7357
+Triple RSI,%,30,inverted,on,"1-minute fills, our costs",complete,81,-3.9595,-2.0524,-1.9471
+Triple RSI,%,30,inverted,on,as TradingView shows,first,74,-2.1381,-0.7215,-1.4269
+Triple RSI,%,30,inverted,on,as TradingView shows,bid,79,-2.5985,-0.9883,-1.6262
+Triple RSI,%,30,inverted,on,as TradingView shows,complete,81,-3.7273,-1.934,-1.8287
+Triple RSI,%,60,normal,off,"1-minute fills, our costs",first,69,-2.5649,1.5454,-4.0478
+Triple RSI,%,60,normal,off,"1-minute fills, our costs",bid,65,-3.2627,0.9527,-4.1757
+Triple RSI,%,60,normal,off,"1-minute fills, our costs",complete,72,-3.2069,0.1441,-3.3461
+Triple RSI,%,60,normal,off,as TradingView shows,first,69,-2.3935,1.6453,-3.9735
+Triple RSI,%,60,normal,off,as TradingView shows,bid,65,-3.0144,1.1306,-4.0986
+Triple RSI,%,60,normal,off,as TradingView shows,complete,72,-2.9674,0.3108,-3.2681
+Triple RSI,%,60,normal,on,"1-minute fills, our costs",first,43,-2.0485,0.7506,-2.7782
+Triple RSI,%,60,normal,on,"1-minute fills, our costs",bid,45,-0.9205,0.6142,-1.5254
+Triple RSI,%,60,normal,on,"1-minute fills, our costs",complete,48,-0.933,0.1292,-1.0608
+Triple RSI,%,60,normal,on,as TradingView shows,first,43,-1.8987,0.8643,-2.7393
+Triple RSI,%,60,normal,on,as TradingView shows,bid,45,-0.7716,0.7149,-1.4759
+Triple RSI,%,60,normal,on,as TradingView shows,complete,48,-0.7742,0.2402,-1.0119
+Triple RSI,%,60,inverted,off,"1-minute fills, our costs",first,69,-0.2871,-3.2634,3.0767
+Triple RSI,%,60,inverted,off,"1-minute fills, our costs",bid,65,0.4403,-2.6412,3.1651
+Triple RSI,%,60,inverted,off,"1-minute fills, our costs",complete,72,0.0188,-2.1562,2.2229
+Triple RSI,%,60,inverted,off,as TradingView shows,first,69,-0.0651,-3.1129,3.1457
+Triple RSI,%,60,inverted,off,as TradingView shows,bid,65,0.6465,-2.5055,3.233
+Triple RSI,%,60,inverted,off,as TradingView shows,complete,72,0.2479,-1.9998,2.2936
+Triple RSI,%,60,inverted,on,"1-minute fills, our costs",first,43,0.3035,-1.9076,2.2541
+Triple RSI,%,60,inverted,on,"1-minute fills, our costs",bid,45,-1.0005,-1.7373,0.7498
+Triple RSI,%,60,inverted,on,"1-minute fills, our costs",complete,48,-1.2027,-1.4669,0.2681
+Triple RSI,%,60,inverted,on,as TradingView shows,first,43,0.444,-1.8032,2.2884
+Triple RSI,%,60,inverted,on,as TradingView shows,bid,45,-0.8571,-1.6421,0.7981
+Triple RSI,%,60,inverted,on,as TradingView shows,complete,48,-1.0504,-1.3624,0.3163
+Triple RSI,%,120,normal,off,"1-minute fills, our costs",first,38,-2.7836,1.4395,-4.1632
+Triple RSI,%,120,normal,off,"1-minute fills, our costs",bid,39,-2.5198,1.7643,-4.2099
+Triple RSI,%,120,normal,off,"1-minute fills, our costs",complete,40,-1.1573,3.3173,-4.3309
+Triple RSI,%,120,normal,off,as TradingView shows,first,38,-2.6523,1.537,-4.1259
+Triple RSI,%,120,normal,off,as TradingView shows,bid,39,-2.3923,1.8601,-4.1748
+Triple RSI,%,120,normal,off,as TradingView shows,complete,40,-1.0218,3.421,-4.2958
+Triple RSI,%,120,normal,on,"1-minute fills, our costs",first,28,-1.7045,0.335,-2.0328
+Triple RSI,%,120,normal,on,"1-minute fills, our costs",bid,27,-2.3926,0.2163,-2.6033
+Triple RSI,%,120,normal,on,"1-minute fills, our costs",complete,28,-0.6382,1.4514,-2.0597
+Triple RSI,%,120,normal,on,as TradingView shows,first,28,-1.6183,0.3955,-2.0058
+Triple RSI,%,120,normal,on,as TradingView shows,bid,27,-2.2848,0.3026,-2.5795
+Triple RSI,%,120,normal,on,as TradingView shows,complete,28,-0.547,1.5187,-2.0348
+Triple RSI,%,120,inverted,off,"1-minute fills, our costs",first,38,1.1231,-2.512,3.7288
+Triple RSI,%,120,inverted,off,"1-minute fills, our costs",bid,39,0.8968,-2.8414,3.8475
+Triple RSI,%,120,inverted,off,"1-minute fills, our costs",complete,40,-0.2916,-4.2202,4.1017
+Triple RSI,%,120,inverted,off,as TradingView shows,first,38,1.2423,-2.4266,3.7602
+Triple RSI,%,120,inverted,off,as TradingView shows,bid,39,1.0209,-2.7489,3.8764
+Triple RSI,%,120,inverted,off,as TradingView shows,complete,40,-0.1631,-4.1235,4.1308
+Triple RSI,%,120,inverted,on,"1-minute fills, our costs",first,28,0.4744,-1.1031,1.5952
+Triple RSI,%,120,inverted,on,"1-minute fills, our costs",bid,27,1.167,-1.0639,2.2549
+Triple RSI,%,120,inverted,on,"1-minute fills, our costs",complete,28,-0.4051,-2.0747,1.7049
+Triple RSI,%,120,inverted,on,as TradingView shows,first,28,0.5612,-1.0422,1.6203
+Triple RSI,%,120,inverted,on,as TradingView shows,bid,27,1.2541,-0.9984,2.2752
+Triple RSI,%,120,inverted,on,as TradingView shows,complete,28,-0.3174,-2.0108,1.7282
+Triple RSI,%,240,normal,off,"1-minute fills, our costs",first,23,-0.6711,-0.045,-0.6264
+Triple RSI,%,240,normal,off,"1-minute fills, our costs",bid,23,-1.1517,-0.5426,-0.6125
+Triple RSI,%,240,normal,off,"1-minute fills, our costs",complete,23,-1.1517,-0.5426,-0.6125
+Triple RSI,%,240,normal,off,as TradingView shows,first,23,-0.5965,0.0157,-0.6121
+Triple RSI,%,240,normal,off,as TradingView shows,bid,23,-1.0798,-0.4901,-0.5926
+Triple RSI,%,240,normal,off,as TradingView shows,complete,23,-1.0798,-0.4901,-0.5926
+Triple RSI,%,240,normal,on,"1-minute fills, our costs",first,18,-0.949,-0.7404,-0.2102
+Triple RSI,%,240,normal,on,"1-minute fills, our costs",bid,19,-1.5328,-1.3073,-0.2285
+Triple RSI,%,240,normal,on,"1-minute fills, our costs",complete,18,-1.7525,-1.527,-0.229
+Triple RSI,%,240,normal,on,as TradingView shows,first,18,-0.8904,-0.6912,-0.2006
+Triple RSI,%,240,normal,on,as TradingView shows,bid,19,-1.4744,-1.2637,-0.2134
+Triple RSI,%,240,normal,on,as TradingView shows,complete,18,-1.6975,-1.4868,-0.2139
+Triple RSI,%,240,inverted,off,"1-minute fills, our costs",first,23,-0.4315,-0.8057,0.3772
+Triple RSI,%,240,inverted,off,"1-minute fills, our costs",bid,23,-0.0713,-0.3445,0.2741
+Triple RSI,%,240,inverted,off,"1-minute fills, our costs",complete,23,-0.0713,-0.3445,0.2741
+Triple RSI,%,240,inverted,off,as TradingView shows,first,23,-0.3554,-0.7435,0.391
+Triple RSI,%,240,inverted,off,as TradingView shows,bid,23,0.003,-0.2896,0.2934
+Triple RSI,%,240,inverted,off,as TradingView shows,complete,23,0.003,-0.2896,0.2934
+Triple RSI,%,240,inverted,on,"1-minute fills, our costs",first,18,0.0366,-0.0041,0.0407
+Triple RSI,%,240,inverted,on,"1-minute fills, our costs",bid,19,0.4685,0.4949,-0.0263
+Triple RSI,%,240,inverted,on,"1-minute fills, our costs",complete,18,0.7676,0.7941,-0.0263
+Triple RSI,%,240,inverted,on,as TradingView shows,first,18,0.0972,0.0471,0.0501
+Triple RSI,%,240,inverted,on,as TradingView shows,bid,19,0.5303,0.5419,-0.0115
+Triple RSI,%,240,inverted,on,as TradingView shows,complete,18,0.8256,0.8372,-0.0115

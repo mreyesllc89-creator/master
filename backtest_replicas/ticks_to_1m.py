@@ -1,4 +1,8 @@
 # Aggregate Dukascopy tick CSVs (time UTC, ask, bid, askvol, bidvol; prices scaled by 1/100) to 1m OHLC on bid and ask.
+# December 2026: the two price columns are the other way round. In all 211.7 million ticks of 2011 to 2018 the second column
+# is lower than the third, so column 2 is the bid and column 3 the ask, and the "bid" candles written here are ask candles.
+# The script stays as it was, because it made the first version of the gold results. The gold results on the pages now come
+# from gold_complete_prices/, which uses the bid and also fills the hour from 00:00 to 01:00 UTC that these files lack.
 import sys, glob, os
 import pandas as pd, numpy as np
 src, dst = sys.argv[1], sys.argv[2]

@@ -23,10 +23,13 @@ TradingView cannot be run from here, so every result in the `*_by_timeframe` fol
 | `*_tests.py`, `inv_tests_*.py`, `verify_*.py`, `mag_ref.py` | Tests and independent references each replica was checked against |
 | `SPEC*.md`, `*_SPEC.md` | The briefs the replicas were built from |
 | `reconcile_*.md`, `inv_*_notes.md` | How two independent builds were compared, and every interpretation of the Pine |
+| `gold_complete_prices/` | The gold prices behind the present gold results: ticks plus a second source for the hour that the ticks lack, and the runs on slightly moved prices |
 
 **How each replica was checked.** Two builds written independently from the Pine, compared trade by trade until they agree, then an audit against the Pine line by line. Fills are modelled two ways: TradingView's own bar path, and 1-minute fills (Bar Magnifier).
 
-**Data (not included).** BTCUSD: Bitstamp 1-minute candles with volume. XAUUSD: Dukascopy ticks aggregated to 1-minute candles (`fetch_gold.sh`, `ticks_to_1m.py`). `build_bars.py` and `build_vol.py` build every timeframe from the 1-minute files into `data/`.
+**Data (not included).** BTCUSD: Bitstamp 1-minute candles with volume. XAUUSD: Dukascopy ticks aggregated to 1-minute candles, and 1-minute candles from a second source for every hour without ticks ([`gold_complete_prices/`](gold_complete_prices/README.md)). `build_bars.py` and `build_vol.py` build every timeframe from the 1-minute files into `data/`.
+
+**Gold results were repeated in December 2026.** The first version (`fetch_gold.sh`, `ticks_to_1m.py`) had no prices from 00:00 to 01:00 UTC on any day, and its candles were made from the ask although they were labelled bid. What changed: [GOLD_COMPLETE_PRICES.md](../GOLD_COMPLETE_PRICES.md). The SPEC, notes and reconcile files in this folder are working notes of the first version: the gold candle counts and gold results in them are the old ones.
 
 **To run it elsewhere.** A few files (`xpw.py`, `run_tf.py`, `build_bars.py`, `build_vol.py`, `fetch_gold.sh`) carry the folder path of the session they were written in; point it at your own folder. Python 3 with numpy, pandas, numba, pyarrow.
 

@@ -1,0 +1,37 @@
+strategy,unit,tf_minutes,chosen_on,setting,runs,trades,first_half,second_half,first_half_lowest,first_half_highest,second_half_lowest,second_half_highest,runs_both_halves_positive
+XPW trailing TP,%,15,complete prices: best,fgfOn=True; fgfTf=D; zoneMode=default; fgfLast=Candles; lastLen=3.0; fgfCheck=Tick; inv=False; blkClose=False,24,515,1.42,2.44,-1.46,1.83,0.38,2.33,15
+XPW trailing TP,%,60,complete prices: best,fgfOn=True; fgfTf=D; zoneMode=default; fgfLast=Candles; lastLen=3.0; fgfCheck=Tick; inv=False; blkClose=False,24,197,1.4,0.89,0.6,1.32,-0.32,0.93,20
+XPW trailing TP,%,240,complete prices: best,fgfOn=True; fgfTf=D; zoneMode=follow; fgfLast=Candles; lastLen=10.0; fgfCheck=Tick; inv=False; blkClose=False,24,175,0.5,0.58,0.08,0.9,-0.5,0.97,20
+XPW S2 S3,%,15,complete prices: best,fgfOn=True; fgfTf=D; zoneMode=off; fgfLast=Minutes; lastLen=240.0; fgfCheck=Tick; inv=True,24,128,0.027,0.0262,-0.0111,0.0406,-0.0054,0.0372,20
+XPW S2 S3,%,60,complete prices: best + first prices: best,fgfOn=True; fgfTf=D; zoneMode=default; fgfLast=Minutes; lastLen=1440.0; fgfCheck=Tick; inv=False,24,109,0.0218,0.0357,-0.0396,0.0528,0.0029,0.0575,13
+XPW S2 S3,%,240,complete prices: best,fgfOn=True; fgfTf=240; zoneMode=follow; fgfLast=Until next signal; fgfCheck=Tick; inv=True,24,262,0.0978,0.0503,-0.0143,0.1915,-0.1355,0.0495,7
+ApexForge,%,15,complete prices: best,fgfOn=True; fgfTf=240; zoneMode=follow; fgfLast=Minutes; lastLen=1440.0; fgfCheck=Tick; inv=False; blkClose=False,24,101,0.1333,0.0566,0.0165,0.1973,-0.0209,0.1207,23
+ApexForge,%,15,complete prices: pick,fgfOn=True; fgfTf=15; zoneMode=follow; fgfLast=Until next signal; fgfCheck=Tick; inv=True; blkClose=False,24,90,0.1545,0.0319,-0.057,0.2198,-0.0731,0.1418,15
+HRD,%,15,complete prices: best,fgfOn=True; fgfTf=30; zoneMode=off; fgfLast=Candles; lastLen=1.0; fgfCheck=Tick; inv=True; blkClose=True,24,98,0.3566,0.1069,-0.0181,0.9304,-0.5013,0.9674,10
+HRD,%,60,complete prices: best + complete prices: pick,fgfOn=True; fgfTf=30; zoneMode=off; fgfLast=Until next signal; fgfCheck=Tick; inv=False; blkClose=True,24,120,2.3908,1.7478,-0.5756,2.6383,-0.6351,2.6432,19
+Danny Phantom,%,60,complete prices: best,fgfOn=True; fgfTf=120; zoneMode=follow; fgfLast=Candles; lastLen=10.0; fgfCheck=Tick; inv=True,24,270,13.669,12.5695,-9.4575,27.89,-20.803,23.7009,7
+GVLiveV2,%,15,complete prices: best,fgfOn=True; fgfTf=120; zoneMode=off; fgfLast=Minutes; lastLen=60.0; fgfCheck=Tick; inv=True,24,180,1.5031,7.5466,-28.0544,9.0504,-19.2515,36.5374,0
+GVLiveV2,%,60,complete prices: best + first prices: best,fgfOn=True; fgfTf=60; zoneMode=follow; fgfLast=Until next signal; fgfCheck=Tick; inv=False,24,123,20.1081,9.0898,-0.8969,34.9549,-11.3804,19.0453,12
+FlashGold Direction,%,60,complete prices: best + first prices: best,fgfOn=True; fgfTf=D; zoneMode=default; fgfLast=Minutes; lastLen=1440.0; fgfCheck=Tick; inv=False,24,136,1.5235,1.1178,-4.1782,2.6577,-1.8883,2.9446,4
+FlashGold Direction,%,240,complete prices: best,fgfOn=True; fgfTf=120; zoneMode=off; fgfLast=Minutes; lastLen=1440.0; fgfCheck=Tick; inv=True,24,786,4.6928,6.7092,-1.1939,11.9542,-2.3621,13.0903,20
+AMVI,%,15,complete prices: best + complete prices: pick,fgfOn=True; fgfTf=30; zoneMode=off; fgfLast=Candles; lastLen=3.0; fgfCheck=Tick; inv=True,24,200,0.208,0.1933,-0.1557,0.2695,-0.0278,0.5549,14
+AMVI,%,60,complete prices: best,fgfOn=True; fgfTf=240; zoneMode=follow; fgfLast=Minutes; lastLen=1440.0; fgfCheck=Tick; inv=False,24,80,0.618,0.0631,0.4951,0.7918,-0.2395,0.0924,13
+FlashGold v5,R,15,complete prices: best,fgfOn=True; fgfTf=120; zoneMode=off; fgfLast=Candles; lastLen=3.0; fgfCheck=Tick; inv=True,24,571,2.3899,1.5578,-5.6397,2.4789,-5.7406,2.8987,7
+FlashGold v5,R,60,complete prices: best,fgfOn=True; fgfTf=5; zoneMode=default; fgfLast=Candles; lastLen=10.0; fgfCheck=Tick; inv=False,24,106,2.5928,2.5477,-5.8274,5.1062,-4.0453,5.2889,9
+Triple RSI,%,15,complete prices: best,fgfOn=True; fgfTf=60; zoneMode=off; fgfLast=Minutes; lastLen=60.0; fgfCheck=Tick; inv=False,24,106,0.4697,0.6917,-1.3737,1.3845,-0.5762,2.1423,16
+XPW trailing TP,%,15,first prices: best,fgfOn=True; fgfTf=D; zoneMode=off; fgfLast=Until next signal; fgfCheck=Tick; inv=False; blkClose=False,24,1505,-0.39,-0.17,-4.68,4.66,-2.12,2.23,5
+XPW trailing TP,%,60,first prices: best,fgfOn=True; fgfTf=D; zoneMode=default; fgfLast=Candles; lastLen=10.0; fgfCheck=Tick; inv=False; blkClose=False,24,416,0.29,0.38,-2.03,0.59,-1.19,0.82,3
+XPW trailing TP,%,240,first prices: best,fgfOn=True; fgfTf=D; zoneMode=follow; fgfLast=Until next signal; fgfCheck=Tick; inv=False; blkClose=False,24,203,0.55,0.19,0.16,0.97,-0.63,0.96,16
+XPW S2 S3,%,240,first prices: best,fgfOn=True; fgfTf=30; zoneMode=off; fgfLast=Until next signal; fgfCheck=Tick; inv=False,24,246,-0.0939,0.0402,-0.2366,0.0763,-0.0433,0.2417,5
+XPW S2 S3,%,240,first prices: pick,fgfOn=True; fgfTf=60; zoneMode=off; fgfLast=Until next signal; fgfCheck=Tick; inv=False,24,232,-0.1418,0.0067,-0.1577,0.0399,-0.1014,0.1584,1
+ApexForge,%,15,first prices: best + first prices: pick,fgfOn=True; fgfTf=15; zoneMode=default; fgfLast=Minutes; lastLen=1440.0; fgfCheck=Tick; inv=True; blkClose=False,24,147,0.1479,-0.0056,0.0126,0.2102,-0.1133,0.0921,15
+HRD,%,15,first prices: best,fgfOn=True; fgfTf=240; zoneMode=off; fgfLast=Minutes; lastLen=240.0; fgfCheck=Tick; inv=True; blkClose=True,24,191,-0.5845,1.4056,-1.2433,0.3374,0.0914,1.6844,9
+HRD,%,60,first prices: best + first prices: pick,fgfOn=True; fgfTf=30; zoneMode=off; fgfLast=Candles; lastLen=3.0; fgfCheck=Tick; inv=False; blkClose=True,24,86,1.6718,1.2095,0.2529,2.1487,-0.4263,1.8212,21
+HRD,%,240,first prices: best + first prices: pick,fgfOn=True; fgfTf=5; zoneMode=off; fgfLast=Until next signal; fgfCheck=Tick; inv=True; blkClose=False,24,71,0.4865,0.5452,-0.9414,2.7318,-1.2529,3.4466,17
+Danny Phantom,%,60,first prices: best,fgfOn=True; fgfTf=5; zoneMode=default; fgfLast=Candles; lastLen=10.0; fgfCheck=Tick; inv=True,24,293,-1.4012,23.3499,-14.7934,27.9521,-19.5629,26.7284,9
+GVLiveV2,%,15,first prices: best,fgfOn=True; fgfTf=15; zoneMode=follow; fgfLast=Minutes; lastLen=60.0; fgfCheck=Tick; inv=True,24,267,-8.5724,3.9483,-36.2687,15.4875,-26.9903,56.2171,2
+FlashGold Direction,%,240,first prices: best,fgfOn=True; fgfTf=D; zoneMode=follow; fgfLast=Candles; lastLen=3.0; fgfCheck=Tick; inv=False,24,175,-3.4191,5.0684,-5.3714,-0.5985,3.7685,7.0488,0
+AMVI,%,15,first prices: best,fgfOn=True; fgfTf=15; zoneMode=off; fgfLast=Candles; lastLen=1.0; fgfCheck=Tick; inv=True,24,120,0.0914,0.2089,-0.1276,0.2986,-0.0243,0.4383,19
+FlashGold v5,R,15,first prices: best,fgfOn=True; fgfTf=D; zoneMode=follow; fgfLast=Until next signal; fgfCheck=Tick; inv=False,24,135,-0.1221,0.0476,-2.4509,3.7789,-2.8876,1.5973,1
+FlashGold v5,R,60,first prices: best,fgfOn=True; fgfTf=15; zoneMode=default; fgfLast=Candles; lastLen=10.0; fgfCheck=Tick; inv=True,24,132,7.2697,0.9425,-4.1956,6.7041,-4.5193,6.159,6
+Triple RSI,%,15,first prices: best,fgfOn=True; fgfTf=5; zoneMode=off; fgfLast=Candles; lastLen=1.0; fgfCheck=Tick; inv=False,24,165,0.3777,0.8328,-0.9989,1.1613,-0.2227,2.3034,17
