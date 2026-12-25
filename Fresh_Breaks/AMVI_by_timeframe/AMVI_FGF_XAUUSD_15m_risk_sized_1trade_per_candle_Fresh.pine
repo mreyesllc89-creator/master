@@ -16,7 +16,7 @@
 //      that loss at this file's size: roughly 40% of the account, about three
 //      quarters with the file's commission.
 //    - Two older notes corrected, as in the 15m file: with Inverted, "Allow buys"
-//      alone trades shorts only; and there is no setting that turns reversals off.
+//      alone trades shorts only; and reversals have no on / off setting.
 //   Changed lines: this block, the WARNING block, the title and short title, the
 //   margin in the strategy() line, the Risk % and Margin % tooltips and comments. The
 //   title now ends with "[Update 3.2]". Not compiled in TradingView.
@@ -294,8 +294,10 @@
 //    candle it fills. At Pine v6's default of 100%, TradingView does not open
 //    entries that cost more than the equity, so almost no S3-sized entry would
 //    fill. Order size is not used (S3 sizes every entry).
-//  - R results above do not depend on size. The % figures above were measured
-//    at the former size, 10% of equity per trade.
+//  - R results above do not depend on size. The backtest results in % above (-0.72%,
+//    -1.89%, +6.48%, +5.66%) were measured at the former size, 10% of equity per
+//    trade. The loss estimates in the WARNING and the Risk 1% figures under Costs are
+//    at this file's size.
 // =====================================================================================
 strategy("AMVI FGF Inverted | XAUUSD 15m (calibrated, risk-sized, 1 trade per candle v3) [Update 3.2]", shorttitle="AMVI XAU15 INV 1/C v3 U3.2", overlay=false, precision=2,
      initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=1,
