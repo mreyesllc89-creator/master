@@ -1,0 +1,37 @@
+twelve markets, the new ways need 6 trades a year (the old way 20): averages over the markets; ratio, average trade, trades a year of one setting; lead in the ratio with the range that holds 9 of 10 draws
+    as the ten                                five     ratio -0.01, -0.001R a trade, 34 trades a year
+    as the ten                                best 50  ratio -0.03, -0.007R a trade, 34 trades a year
+    one-hour chart, all inputs                five     ratio -0.14, -0.022R a trade, 18 trades a year, lead -0.14 (-0.32 to +0.02)
+    one-hour chart, all inputs                best 50  ratio -0.17, -0.022R a trade, 21 trades a year, lead -0.14 (-0.28 to -0.00)
+    all charts, all inputs                    five     ratio -0.21, -0.030R a trade, 15 trades a year, lead -0.20 (-0.42 to -0.02)
+    all charts, all inputs                    best 50  ratio -0.28, -0.031R a trade, 17 trades a year, lead -0.25 (-0.41 to -0.09)
+    all charts, all inputs, related markets   five     ratio -0.09, -0.014R a trade, 15 trades a year, lead -0.08 (-0.26 to +0.09)
+    all charts, all inputs, related markets   best 50  ratio -0.13, -0.018R a trade, 17 trades a year, lead -0.10 (-0.28 to +0.06)
+twelve markets, the new ways need 20 trades a year (the old way 20): averages over the markets; ratio, average trade, trades a year of one setting; lead in the ratio with the range that holds 9 of 10 draws
+    as the ten                                five     ratio -0.01, -0.001R a trade, 34 trades a year
+    as the ten                                best 50  ratio -0.03, -0.007R a trade, 34 trades a year
+    one-hour chart, all inputs                five     ratio -0.02, +0.001R a trade, 30 trades a year, lead -0.01 (-0.16 to +0.14)
+    one-hour chart, all inputs                best 50  ratio -0.16, -0.017R a trade, 33 trades a year, lead -0.13 (-0.25 to +0.00)
+    all charts, all inputs                    five     ratio -0.13, -0.014R a trade, 29 trades a year, lead -0.13 (-0.33 to +0.05)
+    all charts, all inputs                    best 50  ratio -0.31, -0.032R a trade, 31 trades a year, lead -0.28 (-0.45 to -0.13)
+    all charts, all inputs, related markets   five     ratio +0.00, +0.006R a trade, 28 trades a year, lead +0.01 (-0.17 to +0.17)
+    all charts, all inputs, related markets   best 50  ratio -0.09, -0.009R a trade, 30 trades a year, lead -0.06 (-0.22 to +0.07)
+Bitcoin and gold, the new ways need 6 trades a year (the old way 20): averages over the markets; ratio, average trade, trades a year of one setting; lead in the ratio with the range that holds 9 of 10 draws
+    as the ten                                five     ratio +0.42, +0.070R a trade, 33 trades a year
+    as the ten                                best 50  ratio +0.36, +0.060R a trade, 38 trades a year
+    one-hour chart, all inputs                five     ratio +0.11, +0.016R a trade, 31 trades a year, lead -0.31 (-0.67 to +0.04)
+    one-hour chart, all inputs                best 50  ratio +0.30, +0.038R a trade, 28 trades a year, lead -0.06 (-0.34 to +0.21)
+    all charts, all inputs                    five     ratio +0.24, +0.044R a trade, 18 trades a year, lead -0.18 (-0.56 to +0.19)
+    all charts, all inputs                    best 50  ratio +0.35, +0.056R a trade, 19 trades a year, lead -0.00 (-0.31 to +0.30)
+    all charts, all inputs, related markets   five     ratio +0.35, +0.061R a trade, 21 trades a year, lead -0.07 (-0.46 to +0.29)
+    all charts, all inputs, related markets   best 50  ratio +0.48, +0.077R a trade, 22 trades a year, lead +0.12 (-0.18 to +0.44)
+Bitcoin and gold, the new ways need 20 trades a year (the old way 20): averages over the markets; ratio, average trade, trades a year of one setting; lead in the ratio with the range that holds 9 of 10 draws
+    as the ten                                five     ratio +0.42, +0.070R a trade, 33 trades a year
+    as the ten                                best 50  ratio +0.36, +0.060R a trade, 38 trades a year
+    one-hour chart, all inputs                five     ratio +0.22, +0.033R a trade, 33 trades a year, lead -0.20 (-0.57 to +0.16)
+    one-hour chart, all inputs                best 50  ratio +0.31, +0.040R a trade, 35 trades a year, lead -0.04 (-0.31 to +0.23)
+    all charts, all inputs                    five     ratio +0.18, +0.028R a trade, 33 trades a year, lead -0.24 (-0.61 to +0.13)
+    all charts, all inputs                    best 50  ratio +0.38, +0.049R a trade, 32 trades a year, lead +0.02 (-0.25 to +0.30)
+    all charts, all inputs, related markets   five     ratio +0.49, +0.075R a trade, 30 trades a year, lead +0.07 (-0.30 to +0.42)
+    all charts, all inputs, related markets   best 50  ratio +0.47, +0.063R a trade, 33 trades a year, lead +0.11 (-0.17 to +0.41)
+Used after all: none of the new ways

@@ -20,6 +20,9 @@ filter on gold in the later years). Section 9 has the outcome. The figures in th
 *The ten best settings:* `BEST10.md` picks five for Bitcoin and five for gold, on H1 with the new exit, from the years before 2026, and tests them in 2026. Bitcoin's five came to PF 1.69 and gold's to 1.32 (1.28 on real ticks), but a few
 large moves made all of it. The preset files are in `../../presets/best10_h1/`.
 
+*A wider search:* `WIDE.md` opens nearly every input on charts from M30 to H6 and looks at 14 markets. No new way of picking passed the rules
+fixed beforehand, neither on Bitcoin and gold nor on twelve other markets, so no presets came out of it. It also shows which input values did better or worse on average; that is no reason to change single inputs of a preset.
+
 | Change | What it takes | Gain per trade, Bitcoin 2020 to 2026 | Gain, gold 2019 to 2026 | Gain, Bitcoin and Ethereum 2017 to 2019 | Gain, gold 2006 to 2018 | Confirmed? |
 |---|---|---|---|---|---|---|
 | Slower chart: H1 instead of M5 | Inputs | +0.082R [+0.025 +0.140] | +0.122R [+0.056 +0.190] | +0.153R [+0.060 +0.247] | +0.145R [+0.090 +0.200] | Yes |

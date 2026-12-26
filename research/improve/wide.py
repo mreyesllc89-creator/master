@@ -18,7 +18,7 @@ B.TF_MIN.update(H3=180, H6=360, W1=10080)
 CHARTS = ("M30", "H1", "H2", "H3", "H4", "H6")
 #: the two steps of the higher-timeframe filter on each chart (weekly EMAs only with 20 or 50 weeks: see trend())
 HTF = dict(M30=("H4", "D1"), H1=("H4", "D1"), H2=("H4", "D1"), H3=("H6", "D1"), H4=("D1", "W1"), H6=("D1", "W1"))
-#: widest stop in % of the price and the target that stands for "no target" (their product stays under 100: a sell's target must lie above zero)
+#: widest stop in % of the price and the target that stands for "no target". On Bitcoin and gold their product stays under 100, so a sell's target lies above zero; on the related markets numbers() scales the stop, and it can lie below
 WIDEST = dict(M30=(4.9, 20.0), H1=(4.9, 20.0), H2=(4.9, 20.0), H3=(9.8, 10.0), H4=(9.8, 10.0), H6=(9.8, 10.0))
 #: main markets and the related ones whose record is used as extra evidence: price tables, cost row of core.COST
 MARKETS = dict(BTCUSD=("BTCUSDT", ("BTCUSDT_2017_m1", "btc_m1")), XAUUSD=("XAUUSD", ("xau_2006_m1", "xau_m1")),
@@ -393,7 +393,7 @@ def main_more():
     import multiprocessing as mp
     jobs = [(m, least) for least in LEAST for g in GROUPS for m in g]
     with mp.get_context("spawn").Pool(3, initializer=setup) as q: R = dict(zip(jobs, q.map(elsewhere, jobs, chunksize=1)))
-    T, out, used = more(R); json.dump(dict(used=used, table=out, years={f"{m}|{n}": R[m, n] for m, n in jobs}), open(f"{OUT}/more.json", "w"), indent=0); open(f"{OUT}/more.txt", "w").write("\n".join(T) + "\n"); print("\n".join(T))
+    T, out, used = more(R); short = lambda x: json.loads(json.dumps(x), parse_float=lambda v: round(float(v), 4)); json.dump(short(dict(used=used, table=out, years={f"{m}|{n}": R[m, n] for m, n in jobs})), open(f"{OUT}/more.json", "w"), separators=(",", ":")); open(f"{OUT}/more.txt", "w").write("\n".join(T) + "\n"); print("\n".join(T))
 
 
 def main_inputs(deals=24):
