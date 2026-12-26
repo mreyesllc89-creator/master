@@ -1,0 +1,35 @@
+LOMA EA FOR METATRADER 5: STATUS AND NEXT JOB FOR CODEX (26 December 2026)
+
+This text is from me, the owner of the repository. It is newer than AGENTS.md (19 December) and replaces the assignment in section 1 of that file. The rules of AGENTS.md stay in force. Only for the test folder, the code block named in 1c wins where they differ.
+
+1. YOUR JOB
+Test my ten 1-hour presets of the Loma EA v1.35 in the MetaTrader 5 Strategy Tester on my Windows PC and compare the trades with the expected ones. This is my go-ahead for a tester run under section 4 of AGENTS.md.
+a. If you are not running on my Windows PC, stop and say so.
+b. Read the rules to their last line, "END OF AGENTS.md":
+   https://raw.githubusercontent.com/mreyesllc89-creator/master/claude/xauusd-m1-liquidity-ea-va5g23/AGENTS.md
+c. Open the guide to the ten presets:
+   https://raw.githubusercontent.com/mreyesllc89-creator/master/claude/xauusd-m1-liquidity-ea-va5g23/presets/best10_h1/START_HERE.md
+   Its section "Or let Codex do it" holds a code block that begins with "Test ten 1-hour presets of my Loma EA v1.35". That block is my prompt to you. Follow its steps 1 to 8 in order. It says where the files are, how to set up a separate test MT5, what to run, what to compare and what to report.
+d. Before its step 2, look in C:\MT5_LomaTest for the folders loma (an earlier test: 32 presets of nine combinations) and loma10 (this same test, if I started it before). If one is there, tell me whether that test is finished and what came out, then wait until I tell you to go on. Change nothing in loma.
+
+2. SAFETY
+- Strategy Tester only, in the separate test MT5 that holds only a demo account. Never start, stop, change or log in to my regular MT5: it may be trading live. Place no order, attach nothing to a chart, leave Algo Trading off.
+- I type my login into MT5 myself. Never ask for my password or account number.
+- Do not edit the EA, the include or the presets. If something is blocked, tell me what to allow. Do not work around it.
+
+3. FILES
+- Repository (public): https://github.com/mreyesllc89-creator/master, branch claude/xauusd-m1-liquidity-ea-va5g23 (not main, which has no EA)
+- EA, include, the ten presets and the expected trades in one zip:
+  https://raw.githubusercontent.com/mreyesllc89-creator/master/claude/xauusd-m1-liquidity-ea-va5g23/presets/best10_h1/Loma_Best10_H1_v1_35.zip
+- The time frame ranking with every check:
+  https://raw.githubusercontent.com/mreyesllc89-creator/master/claude/xauusd-m1-liquidity-ea-va5g23/research/improve/CHARTS.md
+
+4. WHAT IS KNOWN (information only, nothing to do)
+- The EA compiled with 0 errors and 0 warnings on 19 December (MetaEditor build 6411). As far as the repository records, v1.35 has never run in MetaTrader. All results below come from Python backtests, after costs.
+- The ten presets: five for Bitcoin (BTCUSD) and five for gold (XAUUSD), all on H1 with 0.5% risk, picked on the years before 2026. In 2026 Bitcoin made 147 trades, +47.4 R, PF 1.69, and gold 100 trades, +17.1 R, PF 1.32. (R = the amount risked on one trade. PF = money won per 1.00 lost.) For the ten together, January and November made all of the profit. The strongest were Loma_BTC_H1_Best1_Both_AllDay_D1 (24 trades, +16.5 R) and Loma_Gold_H1_Best1_Both_AllDay_D1 (18 trades, +10.0 R). Test all ten and do not drop or re-tune any.
+- The ten best time frames of each market among those with at least 6 trades a year, best first. The numbers are the PF of 1,600 random settings together, before 2026 / in 2026:
+  Gold: H4 1.31 / 2.23, H2 1.27 / 1.45, H3 1.26 / 2.22, H1 1.10 / 0.96, M30 0.95 / 0.98, M20 0.91 / 0.97, M15 0.88 / 0.98, M12 0.84 / 1.03, M10 0.82 / 1.00, M6 0.77 / 1.01
+  Bitcoin: H6 1.31 / 1.07, H3 1.25 / 1.43, H4 1.19 / 1.32, H2 1.19 / 1.28, H1 1.09 / 1.25, M30 1.03 / 0.92, M12 0.96 / 1.29, M20 0.96 / 1.01, M15 0.96 / 1.12, M10 0.94 / 1.31
+  H2, H3 and H4 are in the first four places of both lists, too close to separate. This ranks time frames, not presets. There are no tested presets for H2, H3, H4 or H6, so leave the ten on H1 and test no other time frame unless I ask.
+- The search for better inputs is closed: 30,000 random settings gave no better way to pick than that of the ten. Do not start a new one.
+- A good match between the tester and the expected trades shows that the EA trades like its backtest, not that it will make money. Do not recommend live trading.
