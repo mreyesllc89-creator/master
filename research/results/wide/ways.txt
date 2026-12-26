@@ -1,0 +1,30 @@
+Ways to pick, tried on the years before 2026: at the start of each year (Bitcoin 2020 to 2025, gold 2011 to 2025) five settings were picked with what was known then and looked at in that year.
+ratio: average month divided by the usual swing of a month, per year. PF: won per 1.00 lost. best 50: the 50 settings with the best scores instead of the five picks.
+as the ten: ratio on the average of both markets +0.42 (five picks), +0.36 (best 50)
+    BTCUSD five     ratio +0.37, PF 1.10, +0.050R a trade, 1184 trades, +2.0R a year and setting, years above zero 4 of 6
+    BTCUSD best 50  ratio +0.29, PF 1.08, +0.039R a trade, 13807 trades, +1.8R a year and setting, years above zero 5 of 6
+    XAUUSD five     ratio +0.47, PF 1.18, +0.090R a trade, 1956 trades, +2.3R a year and setting, years above zero 13 of 15
+    XAUUSD best 50  ratio +0.42, PF 1.16, +0.080R a trade, 22247 trades, +2.4R a year and setting, years above zero 11 of 15
+one-hour chart, all inputs: ratio on the average of both markets +0.11 (five picks), +0.30 (best 50)
+    BTCUSD five     ratio +0.21, PF 1.05, +0.030R a trade, 1159 trades, +1.2R a year and setting, years above zero 4 of 6
+    BTCUSD best 50  ratio +0.40, PF 1.10, +0.050R a trade, 11107 trades, +1.9R a year and setting, years above zero 5 of 6
+    XAUUSD five     ratio +0.01, PF 1.00, +0.002R a trade, 1733 trades, +0.1R a year and setting, years above zero 10 of 15
+    XAUUSD best 50  ratio +0.19, PF 1.06, +0.026R a trade, 14909 trades, +0.5R a year and setting, years above zero 9 of 15
+all charts, all inputs: ratio on the average of both markets +0.24 (five picks), +0.35 (best 50)
+    BTCUSD five     ratio +0.32, PF 1.10, +0.047R a trade, 830 trades, +1.3R a year and setting, years above zero 3 of 6
+    BTCUSD best 50  ratio +0.33, PF 1.07, +0.037R a trade, 8552 trades, +1.0R a year and setting, years above zero 4 of 6
+    XAUUSD five     ratio +0.17, PF 1.10, +0.042R a trade, 687 trades, +0.4R a year and setting, years above zero 8 of 15
+    XAUUSD best 50  ratio +0.37, PF 1.17, +0.076R a trade, 7196 trades, +0.7R a year and setting, years above zero 10 of 15
+all charts, all inputs, related markets: ratio on the average of both markets +0.35 (five picks), +0.48 (best 50)
+    BTCUSD five     ratio +0.56, PF 1.16, +0.086R a trade, 1014 trades, +2.9R a year and setting, years above zero 3 of 6
+    BTCUSD best 50  ratio +0.55, PF 1.13, +0.071R a trade, 10245 trades, +2.4R a year and setting, years above zero 4 of 6
+    XAUUSD five     ratio +0.13, PF 1.08, +0.036R a trade, 617 trades, +0.3R a year and setting, years above zero 7 of 15
+    XAUUSD best 50  ratio +0.41, PF 1.19, +0.083R a trade, 6957 trades, +0.8R a year and setting, years above zero 9 of 15
+Used: none of the new ways beats the old one on both
+Lead of each new way over the old one in the ratio; in brackets the range that holds 9 of 10 draws when the months are drawn again:
+    one-hour chart, all inputs, five: both -0.31 (-0.66 to +0.04), BTCUSD -0.15 (-0.74 to +0.41), XAUUSD -0.46 (-0.87 to -0.07)
+    one-hour chart, all inputs, best 50: both -0.06 (-0.32 to +0.20), BTCUSD +0.11 (-0.31 to +0.52), XAUUSD -0.23 (-0.55 to +0.08)
+    all charts, all inputs, five: both -0.18 (-0.58 to +0.20), BTCUSD -0.05 (-0.65 to +0.52), XAUUSD -0.31 (-0.81 to +0.18)
+    all charts, all inputs, best 50: both -0.00 (-0.30 to +0.30), BTCUSD +0.04 (-0.35 to +0.45), XAUUSD -0.05 (-0.50 to +0.39)
+    all charts, all inputs, related markets, five: both -0.07 (-0.45 to +0.29), BTCUSD +0.20 (-0.37 to +0.77), XAUUSD -0.34 (-0.82 to +0.11)
+    all charts, all inputs, related markets, best 50: both +0.12 (-0.17 to +0.42), BTCUSD +0.26 (-0.14 to +0.70), XAUUSD -0.02 (-0.44 to +0.40)

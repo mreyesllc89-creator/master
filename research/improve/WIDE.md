@@ -64,3 +64,97 @@ ticks for gold). Shown next to them: the average of all settings in 2026 and the
 
 Preset files are made for a market only if its five picks together end 2026 above zero after costs, also on the finer prices. 2026 is not used to choose between these picks and the ten, or to drop single picks: that would be tuning
 on 2026. One year is not proof, and nothing here has run in MetaTrader.
+
+---
+
+*Everything below was written after the first run.*
+
+## 5. First trial: no new way passed the rule
+
+None of the three new ways beat the old one in both tests of section 3 (the five picks and the 50 best-placed settings, on the average of Bitcoin and gold). So no new way is used and the ten stay as they are. 2026 was not opened.
+
+| Way | Ratio, five picks: Bitcoin, gold, **average** | Ratio, best 50: Bitcoin, gold, **average** | PF, five picks: Bitcoin, gold | One preset per year, five picks: Bitcoin, gold |
+|---|---|---|---|---|
+| As the ten | 0.37, 0.47, **0.42** | 0.29, 0.42, **0.36** | 1.10, 1.18 | +2.0R, +2.3R |
+| One-hour chart, all inputs | 0.21, 0.01, **0.11** | 0.40, 0.19, **0.30** | 1.05, 1.00 | +1.2R, +0.1R |
+| All charts, all inputs | 0.32, 0.17, **0.24** | 0.33, 0.37, **0.35** | 1.10, 1.10 | +1.3R, +0.4R |
+| All charts, all inputs, related markets | 0.56, 0.13, **0.35** | 0.55, 0.41, **0.48** | 1.16, 1.08 | +2.9R, +0.3R |
+
+Every year's picks were made without seeing that year; a trade counts with its whole result in the month it was opened. All figures: `../results/wide/ways.txt`; the picks of every year: `ways.json`.
+
+- **It was a close call, and it hangs on a detail.** The new ways needed 6 trades a year, the old way kept the 20 of `BEST10.md`. With 20 for all, the way with related markets would have passed: 0.49 against 0.42 with the five and 0.47 against
+  0.36 with the best 50. The rule was not changed after that was known.
+- **These two markets cannot settle it.** With the months drawn again 20,000 times, the lead of the way with related markets runs from -0.45 to +0.29 with the five picks and from -0.17 to +0.42 with the best 50 (9 of 10 draws). Only the
+  one-hour way with all inputs looks worse than the old one: -0.66 to +0.04 with the five, and -0.87 to -0.07 on gold alone.
+- **The old way is flattered.** Its exit, its chart and the way of picking itself were chosen in tests that included these years (`BEST10.md`, sections 2 and 5).
+- **No way reached a PF of 1.3** on either market, the one of the ten included.
+- **Other settings do not avoid the bad years.** The five picks of all four ways lost on Bitcoin in 2023 and, by less, in 2025, and on gold in 2018 and 2021.
+
+Two details of the trial that section 2 does not say. The old way also kept its own test for shared trades (the same one-hour bar); by the rule of section 2 it would get about 0.40 and 0.36, and the verdict stays the same. The
+related markets have shorter histories (gold's from 2010; BNB, XRP and Solana from 2020), so for Bitcoin's 2020 only Ethereum counted, and a setting also needed 30 trades on them.
+
+## 6. Second trial, on twelve other markets
+
+**The rule, written and committed before this trial was run.** Two markets cannot tell the four ways apart, so the same trial is run on the twelve related markets of section 2. Nobody has looked at how the ways do there. What is
+known: the exit of the ten was chosen on Bitcoin, gold and Ethereum's years before 2020 and did better than others when it was tried on these markets afterwards (`README.md`, section 2), and section 7 shows what single inputs did there.
+
+- **The same trial.** At the start of each year each way picks with what was known then, and its picks are looked at in that year. The 30,000 settings are the same ones. The old way runs its 1,600 settings with the fixed exit on each
+  market. For the way with related markets, these are the other markets of the group: the five coins, or gold and its eight.
+- **Years**: the first year with two years of prices before it. Silver, oil, the currencies and the indices 2012 to 2025, Ethereum 2020 to 2025, BNB and XRP 2022 to 2025, Solana 2023 to 2025.
+- **Twice**: once with at least 6 trades a year for the new ways and once with 20. The old way keeps its 20.
+- **A new way is used after all if**, on the average of the twelve markets and with both minimums, (1) its ratio is better with the five picks, (2) its ratio is better with the best 50, also at the lower end of the range that holds
+  9 of 10 draws (the calendar months drawn again, the same ones for all markets), and (3) its average trade is better with the best 50. If several pass, the one with the best ratio of the best 50 at 6 trades a year.
+- **Then** section 4 applies: with the rule of section 2 it picks five settings for Bitcoin and five for gold, they are committed, and only after that 2026 is opened for them, once. The ten stay as they are.
+- **If none passes, the search ends here**: no new presets and no third trial on these prices.
+
+On made-up trades the rule stayed silent in three of three draws of pure chance and found a planted advantage. The old way's simulation on the other markets is the one of the ten: on Bitcoin and gold it gives the same 1,414,576 trades.
+
+## 7. What each input did
+
+The change in the average trade on 14 markets before 2026, against the average of all settings that traded often enough (section 2: 7,900 to 11,500 of the 30,000 on each market, two thirds of them on M30 and H1). That average
+setting lost 0.021R a trade after costs (Bitcoin +0.064R, gold +0.007R). `../results/wide/inputs.csv` has all 220 input values, counted three ways: every setting once, every trade once (all 30,000 settings), and all inputs side by side
+in one regression. A value *holds* if all three ways agree: the same side on at least 10 of the 14 markets, and 0.005R or more. This test was made after a first look at the table; it plays no part in the two trials.
+
+Apart from the charts, 15 of 214 values hold. Six of them are only parts of the previous-hump target (`TP_Anticipation`, `MinRewardRisk`). That leaves nine: the seven in this table (M30 is a chart) and two rare ones.
+
+| Input | Value | Change | Better on (Bitcoin and gold included) | Bitcoin | Gold |
+|---|---|---|---|---|---|
+| `TP_RR` (`TP_Mode` 1) | no target (20, above H2 10) | +0.015R | 13 of 14 | +0.036R | +0.020R |
+| | 5 | +0.012R | 13 of 14 | +0.015R | +0.017R |
+| `MACD_Fast`/`MACD_Slow` | 16/35 | +0.012R | 11 of 14 | +0.010R | -0.006R |
+| `MaxSignalsPerBigHump` | 1 | -0.009R | 0 of 14 | -0.017R | -0.012R |
+| `TriggerTimeframe` | M30 | -0.025R | 1 of 14 | -0.025R | -0.065R |
+| `TP_Mode` | 0, the previous hump | -0.053R | 0 of 14 | -0.071R | -0.083R |
+| `TradeDirection` | 2, buys only | +0.015R | 12 of 14 | +0.036R | +0.020R |
+| | 1, sells only | -0.024R | 3 of 14 | -0.051R | -0.048R |
+
+![Which inputs did better and which did worse](../results/wide/inputs_simple.png)
+
+- **How much of this is luck?** With the values dealt out at random, about one would hold (24 tries: 1.1 on average, 3 at most). That leaves out the luck of the years. With each history cut in half, six hold in both halves: no target, 5R, the
+  previous hump, MACD 16/35, one signal per big hump and sells only.
+- **The target at the previous hump did the most harm.** It was worse than average on every market, and the worst of the six targets on 13 of 14 (on the S&P 500 that was no target).
+- **No target looks better here than it is**, because the damage of the previous hump is in the average. Against the targets of 1.5R to 5R it was better on only 8 of 14 markets (+0.013R; Bitcoin +0.040R, gold +0.015R). With nothing but a
+  trailing stop, as in the ten, it was better than average on 9 of 14 (+0.021R): the coins, gold, silver, oil and USDJPY, but not EURUSD, GBPUSD and the three stock indices.
+- **On gold the chart mattered more**: M30 -0.065R, H1 +0.015R, H2 +0.073R, H3 +0.065R. Over the 14 markets H2 and H6 (both +0.022R, 11 of 14) stood above H1 (+0.012R, 10 of 14), but H2 beat H1 directly on only 7 of 14, and none of the three
+  holds side by side with the other inputs. With all inputs open, gold's picks from all charts, mostly H2 and H3, did better than its one-hour picks, but not better than the old way (section 5).
+- **Which trailing system is used matters little on average**: all 14 lie between -0.008R (`HTF_CANDLE`) and +0.007R (`HUMP`). On Bitcoin alone they run from -0.026R (`PERCENT`) to +0.028R (`HUMP`), on gold from -0.025R (`HTF_CANDLE`) to +0.016R
+  (`HUMP`). On these two, tight trailing did worse: the tightest distance, step or period was behind the widest in all ten systems on Bitcoin (by 0.014R to 0.042R) and in nine of ten on gold. Over the 14 markets it is an even split.
+- **Buys did better than sells**, but 11 of these 14 markets rose over the years tested. That says little about the next years.
+- **Two rare choices hold too**, but luck alone gives about one such rare value: trailing behind swing points from the start (+0.012R, on gold -0.012R) and the H6 trend filter with an EMA of 200 on H3 (+0.029R, half of it from the H3 chart).
+  Each was in only 1 to 2 of 100 settings.
+
+Even with no target the average setting stays below zero on the average of the 14 markets. And 13 of 14 is weaker than it sounds: five of the markets are coins and three are stock indices, and those move together. **This table is
+no reason to change single inputs of the ten or of any other preset.** It shows averages over thousands of settings, not what a change does to one preset. Two of the ten (Bitcoin 5 and Gold 4) take only one signal per big hump; that
+alone is no reason to change them.
+
+## 8. Checks
+
+- The simulation was compared again after its last change: with the simulation of the ten (1,414,576 trades), with the older one of all trailing systems (60,699) and with a slow second program for the course of a trade (7,200 on Bitcoin
+  and gold, 9,621 on six of the related markets). All identical. A reviewer also wrote signals, filters and trailing levels a second time from the EA (49,868 signals, 6,103 whole trades) and got the same trades.
+- The first trial was run on made-up trades. With pure chance the ratios scatter around zero. With an advantage of 0.25R a trade hidden in 476 of the 30,000 settings, nearly every pick had it (ten draws): 231 of 250 on the one-hour chart,
+  249 of 250 on all charts, 250 of 250 with related markets.
+- No price of 2026 was used: every table is cut at 1 January 2026 before anything is calculated.
+- **Inside a minute** the adverse price counts first, with one exception: the EA's own trailing and the step trailing (the exit of the ten and a quarter of the 30,000 settings). There a stop raised within a minute is tested only against
+  that minute's close. If the price always fell back after the high, the old way would get 0.38 and 0.26 in the first trial, the way with related markets 0.49 and 0.46, and the rule of section 3 would have taken it. One-second Bitcoin
+  prices of March 2023, 2024 and 2025 do not support that order: the averages stay within 0.01R of the minute result.
+- On the related markets the widest stop is scaled with the size of their bars. There a sell's far target can lie below zero, which only means that it is never reached.

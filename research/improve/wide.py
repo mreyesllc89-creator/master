@@ -4,8 +4,10 @@ usage, in this order:
   wide.py run MARKET     every setting's trades on one market; only prices before 2026 are read       -> LOMA_IMPROVE/res/wide_MARKET_pre.npz
   wide.py ways           the ways to pick, tried year by year before 2026, and the one that is used   -> research/results/wide/ways.json, ways.txt
   wide.py inputs         what each input value did before 2026, on all markets                        -> research/results/wide/inputs.csv
-  wide.py pick           five settings per market, from the years before 2026 only                    -> research/results/wide/picks.json
-  wide.py check          those picks in 2026, next to the whole pool                                  -> research/results/wide/check_*.json, trades_2026_*.csv
+  wide.py picture        the inputs that matter most, in one simple picture                           -> research/results/wide/inputs_simple.png
+  wide.py ten MARKET     the 1,600 settings of the ten on one of the twelve related markets           -> LOMA_IMPROVE/res/best10_MARKET_pre.npz
+  wide.py more           the trial of "ways" on those twelve markets, with two minimums of trades     -> research/results/wide/more.json, more.txt
+Every price table is cut at 1 January 2026 before anything is calculated.
 LOMA_IMPROVE = working folder with the price tables of get_data.py; res/ in it also needs best10.py's best10_*_pre.npz for "ways". Nothing in it goes to git."""
 import json, os, random, sys, time
 import numpy as np, pandas as pd, numba as nb
@@ -14,7 +16,7 @@ import hump_engine as H, hump_trail as T1, hump_trail2 as T2, xlzc_backtest as B
 
 B.TF_MIN.update(H3=180, H6=360, W1=10080)
 CHARTS = ("M30", "H1", "H2", "H3", "H4", "H6")
-#: the two steps of the higher-timeframe filter on each chart (weekly EMAs only with 20 or 50 weeks: see one())
+#: the two steps of the higher-timeframe filter on each chart (weekly EMAs only with 20 or 50 weeks: see trend())
 HTF = dict(M30=("H4", "D1"), H1=("H4", "D1"), H2=("H4", "D1"), H3=("H6", "D1"), H4=("D1", "W1"), H6=("D1", "W1"))
 #: widest stop in % of the price and the target that stands for "no target" (their product stays under 100: a sell's target must lie above zero)
 WIDEST = dict(M30=(4.9, 20.0), H1=(4.9, 20.0), H2=(4.9, 20.0), H3=(9.8, 10.0), H4=(9.8, 10.0), H6=(9.8, 10.0))
@@ -327,6 +329,13 @@ def decide(R):
     return v, max(good, key=lambda w: v[w][1]) if good else None
 
 
+def leads(R, w, k, draws=20000):
+    """how sure the lead of a way over the old one is: the months are drawn again (the same ones for both ways); lead and the range that holds 9 of 10 draws, for both markets together and each alone"""
+    g = np.random.default_rng(1); f = lambda v: v.mean(-1) / v.std(-1, ddof=1) * 12 ** 0.5; now, again = {}, {}
+    for m in RELATED: a, b = (np.concatenate([x["months"] for x in R[m][v][k]]) for v in (w, WAYS[0])); q = g.integers(0, len(a), (draws, len(a))); now[m], again[m] = f(a) - f(b), f(a[q]) - f(b[q])
+    now["both"], again["both"] = (sum(d[m] for m in RELATED) / len(RELATED) for d in (now, again)); return {m: [round(float(x), 2) for x in (now[m], *np.quantile(again[m], (0.05, 0.95)))] for m in ("both", *RELATED)}
+
+
 def main_ways():
     import multiprocessing as mp
     with mp.get_context("spawn").Pool(2, initializer=setup) as q: R = dict(zip(RELATED, q.map(yearly, RELATED)))
@@ -337,11 +346,102 @@ def main_ways():
         for m in RELATED:
             for k in ("five", "best 50"):
                 L = R[m][w][k]; a = lambda q: sum(x[q] for x in L); n = len(L) * (TOP if k == "best 50" else 5); T.append(f"    {m} {k:8s} ratio {ratio(L):+.2f}, PF {a('won') / a('lost'):.2f}, {(a('won') - a('lost')) / a('trades'):+.3f}R a trade, {a('trades')} trades, {(a('won') - a('lost')) / n:+.1f}R a year and setting, years above zero {sum(x['won'] > x['lost'] for x in L)} of {len(L)}")
-    T.append(f"Used: {best or 'none of the new ways beats the old one'}"); os.makedirs(OUT, exist_ok=True); open(f"{OUT}/ways.txt", "w").write("\n".join(T) + "\n"); json.dump(dict(ratios=v, used=best, years=R), open(f"{OUT}/ways.json", "w"), indent=0); print("\n".join(T))
+    T.append(f"Used: {best or 'none of the new ways beats the old one on both'}"); L = {w: {k: leads(R, w, k) for k in ("five", "best 50")} for w in WAYS[1:]}; T.append("Lead of each new way over the old one in the ratio; in brackets the range that holds 9 of 10 draws when the months are drawn again:")
+    T += [f"    {w}, {k}: " + ", ".join(f"{m} {a:+.2f} ({lo:+.2f} to {hi:+.2f})" for m, (a, lo, hi) in L[w][k].items()) for w in L for k in L[w]]
+    os.makedirs(OUT, exist_ok=True); open(f"{OUT}/ways.txt", "w").write("\n".join(T) + "\n"); json.dump(dict(ratios=v, used=best, leads=L, years=R), open(f"{OUT}/ways.json", "w"), indent=0); print("\n".join(T))
+
+
+# ----------------------------------------------------------------------------- the same trial on the twelve related markets (WIDE.md, section 6)
+GROUPS = [(m, *RELATED[m]) for m in RELATED]; TWELVE = [m for g in GROUPS for m in g[1:]]; LEAST = (6, 20)       # smallest number of trades a year of the new ways: that of the trial above, that of the ten
+SINCE = dict({m: 2012 for m in GROUPS[1]}, **FIRST, ETHUSD=2020, BNBUSD=2022, XRPUSD=2022, SOLUSD=2023)             # first year of the trial: two years of prices before it
+
+
+def run_ten(name, end=Z.CUT):
+    """the 1,600 one-hour settings of the ten with their fixed exit on one market, stored as best10.py stores them"""
+    t0 = time.time(); Z.setup(); mk = Market(name, end); m = main_of(name); at = mk.atr_share("H1"); base = json.load(open(f"{K.HERE}/res/wide_atr.json"))[m]["H1"] if m else None; out = []
+    for n, p in enumerate(Z.P):
+        p = dict(p, chart="H1", sides=0, turn=0, hours=(0, 1440), weekend=0, hold=0, target="none", kind="R", ts=1.0, td=1.0, tp=0, skip_big=1); i, side, r = mk.trades(p, numbers(p, at, base, REF.get(name))); k = r[:, 0].astype(np.int64)
+        out.append((np.full(len(r), n, np.int32), i[k], side[k].astype(np.int8), mk.t[r[:, 1].astype(np.int64)], mk.t[r[:, 2].astype(np.int64)], r[:, 3]))
+    print(f"{name}: {sum(len(v[0]) for v in out)} trades of the {len(Z.P)} settings of the ten ({time.time() - t0:.0f}s)", flush=True); return dict(zip(("n", "bar", "side", "entry", "exit", "r"), (np.concatenate(v) for v in zip(*out))))
+
+
+def elsewhere(job):
+    """yearly(), unchanged, on any of the 14 markets: the related markets are the others of its group, and the new ways need at least so many trades a year"""
+    global MINTR; name, MINTR = job; RELATED[name] = tuple(m for g in GROUPS if name in g for m in g if m != name); FIRST[name] = SINCE[name]; return yearly(name)
+
+
+def more(R, draws=20000):
+    """R: elsewhere() for every market and minimum. The four ways on the average of the twelve markets, the lead over the old way with the calendar months drawn again (the same months for all markets and both ways), and the rule of section 6"""
+    g = np.random.default_rng(1); M0 = (min(SINCE.values()) - 1970) * 12; q = g.integers(0, (2026 - 1970) * 12 - M0, (draws, (2026 - 1970) * 12 - M0)); T = []; out = {}
+
+    def line(m, least, w, k):
+        x = np.full(q.shape[1], np.nan); v = np.concatenate([a["months"] for a in R[m, least][w][k]]); x[-len(v):] = v; return x
+    f = lambda x: np.nanmean(x, -1) / np.nanstd(x, -1, ddof=1) * 12 ** 0.5; trade = lambda L: (sum(a["won"] - a["lost"] for a in L)) / max(sum(a["trades"] for a in L), 1)
+    for ms, title in ((TWELVE, "twelve markets"), (list(RELATED)[:2], "Bitcoin and gold")):
+        for least in LEAST:
+            T.append(f"{title}, the new ways need {least} trades a year (the old way 20): averages over the markets; ratio, average trade, trades a year of one setting; lead in the ratio with the range that holds 9 of 10 draws"); base = {}
+            for w in WAYS:
+                for k in ("five", "best 50"):
+                    X = {m: line(m, least, w, k) for m in ms}; now = np.mean([f(X[m]) for m in ms]); tr = np.mean([trade(R[m, least][w][k]) for m in ms]); n = np.mean([sum(a["trades"] for a in R[m, least][w][k]) / len(R[m, least][w][k]) / (TOP if k == "best 50" else 5) for m in ms])
+                    again = np.mean([f(X[m][q]) for m in ms], 0); base.setdefault(k, (now, tr, again)); lo, hi = np.quantile(again - base[k][2], (0.05, 0.95)); out[f"{title}|{least}|{w}|{k}"] = dict(ratio=float(now), trade=float(tr), lead=float(now - base[k][0]), low=float(lo), high=float(hi), lead_trade=float(tr - base[k][1]))
+                    T.append(f"    {w:42s}{k:8s} ratio {now:+.2f}, {tr:+.3f}R a trade, {n:.0f} trades a year" + (f", lead {now - base[k][0]:+.2f} ({lo:+.2f} to {hi:+.2f})" if w != WAYS[0] else ""))
+    v = lambda least, w, k: out[f"twelve markets|{least}|{w}|{k}"]; good = [w for w in WAYS[1:] if all(v(n, w, "five")["lead"] > 0 and v(n, w, "best 50")["low"] > 0 and v(n, w, "best 50")["lead_trade"] > 0 for n in LEAST)]
+    used = max(good, key=lambda w: v(LEAST[0], w, "best 50")["ratio"]) if good else None; T.append(f"Used after all: {used or 'none of the new ways'}"); return T, out, used
+
+
+def main_more():
+    import multiprocessing as mp
+    jobs = [(m, least) for least in LEAST for g in GROUPS for m in g]
+    with mp.get_context("spawn").Pool(3, initializer=setup) as q: R = dict(zip(jobs, q.map(elsewhere, jobs, chunksize=1)))
+    T, out, used = more(R); json.dump(dict(used=used, table=out, years={f"{m}|{n}": R[m, n] for m, n in jobs}), open(f"{OUT}/more.json", "w"), indent=0); open(f"{OUT}/more.txt", "w").write("\n".join(T) + "\n"); print("\n".join(T))
+
+
+def main_inputs(deals=24):
+    """what each input value did before 2026: the average trade with it against the average of all, in R, market by market. Counted three ways: every admitted setting once; every trade once;
+    all input values side by side in one ridge regression over the settings, which takes out what comes from the other inputs. A value holds if all three ways agree: the same side on at least 10 of the 14 markets and 0.005R or more"""
+    names = list(RELATED) + [m for v in RELATED.values() for m in v]; L = []
+    for m in names: z = load(m); c = np.bincount(z["n"], minlength=N).astype(float); s = np.bincount(z["n"], z["r"], N); L.append((c, s, s / np.maximum(c, 1), c >= max(FEWEST, MINTR * (mins(2026) - z["first"]) / YEARMIN)))
+
+    def effects(M):
+        D = []; sizes = []
+        for c, s, a, ok in L:
+            X = M[ok]; Y = X - X.mean(0); size = X.sum(0); mean = a[ok].mean()
+            d = np.array([X.T @ a[ok] / np.maximum(size, 1) - mean, M.T @ s / np.maximum(M.T @ c, 1) - s.sum() / c.sum(), np.linalg.solve(Y.T @ Y + 20 * np.eye(len(KEYS)), Y.T @ (a[ok] - mean))]); d[:, size < 20] = np.nan; D.append(d); sizes.append(size)
+        D = np.array(D); better, known = (D > 0).sum(0), (~np.isnan(D)).sum(0); avg = np.nansum(D, 0) / np.maximum(known, 1); return D, sizes, better, known, avg, ((better >= 10) & (avg >= 0.005)).all(0) | ((known - better >= 10) & (avg <= -0.005)).all(0)
+    D, sizes, better, known, avg, holds = effects(DM); mean = [a[ok].mean() for _, _, a, ok in L]; os.makedirs(OUT, exist_ok=True)
+    with open(f"{OUT}/inputs.csv", "w") as g:
+        g.write("input_value,settings_bitcoin,settings_gold,bitcoin,gold,average_14_markets,better_on,every_trade_once,better_on,side_by_side,better_on,holds_all_three_ways\n"); g.write(f"average setting,,,{mean[0]:.4f},{mean[1]:.4f},{np.mean(mean):.4f},{sum(v > 0 for v in mean)} of 14 above zero,,,,,\n")
+        for i, k in enumerate(KEYS): g.write(f"\"{k}\",{int(sizes[0][i])},{int(sizes[1][i])},{D[0, 0, i]:+.4f},{D[1, 0, i]:+.4f}," + ",".join(f"{avg[j, i]:+.4f},{better[j, i]} of {known[j, i]}" for j in range(3)) + f",{'yes' if holds[i] else ''}\n")
+    rng = np.random.default_rng(1); other = np.array([not k.startswith("chart=") for k in KEYS]); luck = [int(effects(DM[np.concatenate([rng.permutation(PER_CHART) + q * PER_CHART for q in range(len(CHARTS))])])[5][other].sum()) for _ in range(deals)]
+    print(f"input values that hold, charts aside: {int(holds[other].sum())} of {int(other.sum())}; by luck {np.mean(luck):.1f} on average, {max(luck)} at most (the values dealt out {deals} times to other settings of the same chart)")
+
+
+def picture():
+    """the inputs whose effect holds in all three ways of counting, for a reader in a hurry"""
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    from matplotlib.patches import FancyBboxPatch
+    d = pd.read_csv(f"{OUT}/inputs.csv", index_col=0); INK, SOFT, BLUE, RED = "#191919", "#666666", "#257de0", "#ec4647"; w, h = 7.2, 10.1
+    row = [("target=none", "No real target: 10 to 20 times the risk"), ("target=5.0", "Far target: 5 times the risk"), ("macd=(16, 35)", "Slow MACD (16/35)"), ("max_signals=1", "Only one signal per big hump"), ("chart=M30", "30-minute chart"), ("target=hump", "Target at the previous hump")]
+    rest = [k for k in d.index[d.holds_all_three_ways == "yes"] if k not in dict(row) and not k.startswith(("anticip", "min_rr"))]                 # anticip and min_rr belong to the hump target
+    assert all(d.holds_all_three_ways[k] == "yes" for k, _ in row) and set(rest) == {"sides=1", "sides=-1", "trail=pivots,start=0.0", "trend=H6,ema=200"}, rest       # named in WIDE.md: the direction, and two rare choices
+    left = -100 * float(d.average_14_markets["average setting"]) - 100 * float(d.average_14_markets["target=none"]); assert 0.4 < left < 0.6                                # what the average setting without a target still lost, in cents
+    plt.rcParams.update({"font.family": ["Inter", "DejaVu Sans"], "text.parse_math": False}); f = plt.figure(figsize=(w, h), dpi=200, facecolor="#ffffff"); say = lambda y, text, **k: f.text(0.4 / w, 1 - y / h, text, **{"color": INK, "va": "center", "linespacing": 1.15, "fontsize": 16, **k})
+    say(0.80, "Which inputs did better,\nand which did worse", fontsize=27, fontweight="bold"); say(1.72, "Cents per $1 risked, compared with the average\nsetting. Past prices of 14 markets, before 2026.", fontsize=15, color=SOFT)
+    a = f.add_axes([0.4 / w, 1 - 8.35 / h, 6.4 / w, 6.05 / h]); a.set_xlim(-7.0, 4.0); a.set_ylim(-5.72, 0.62); a.axis("off"); a.plot([0, 0], [-5.3, 0.2], color=INK, lw=1.4, zorder=4)
+    for y, (k, name) in enumerate(row):
+        v = round(100 * float(d.average_14_markets[k]), 1); n = int(d.better_on[k].split()[0]); assert d.better_on[k].endswith("of 14"); up = v > 0; a.text(-7.0, -y + 0.36, name, fontsize=16, fontweight="semibold", color=INK, va="center", bbox=dict(fc="#ffffff", ec="none", pad=1.5), zorder=5)
+        a.add_patch(FancyBboxPatch((min(0, v), -y - 0.2), abs(v), 0.36, boxstyle="square,pad=0", fc=BLUE if up else RED, lw=0, zorder=3)); a.annotate(("+" if up else "\u2212") + f"{abs(v):.1f}\u00a2", (v, -y - 0.02), xytext=(7 if up else -7, 0), textcoords="offset points", ha="left" if up else "right", va="center", fontsize=19, fontweight="bold", color=INK)
+        odd = [m for m in ("bitcoin", "gold") if (float(d[m][k]) > 0) != up]; assert odd == (["gold"] if k.startswith("macd") else []); a.text(-0.2 if up else 0.2, -y - 0.02, (f"better on {n} of 14" if up else f"worse on {14 - n} of 14") + (", not on gold" if odd else ""), fontsize=13.5, color=SOFT, ha="right" if up else "left", va="center")
+    say(8.72, "Averages only: no reason to change your presets.", fontsize=17, fontweight="bold"); say(9.35, "Blue is not profit: even with no real target, the average\nsetting still lost half a cent per $1 risked, after costs.", fontsize=15, linespacing=1.3)
+    f.savefig(f"{OUT}/inputs_simple.png", facecolor="#ffffff"); plt.close(f)
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "atr":                                           # typical ATR of the two main markets, needed before the related ones are run
         json.dump({m: {c: v for mk in [Market(m, Z.CUT)] for c in CHARTS for v in [mk.atr_share(c)]} for m in RELATED}, open(f"{K.HERE}/res/wide_atr.json", "w"), indent=1); print(open(f"{K.HERE}/res/wide_atr.json").read())
     elif sys.argv[1] == "run": run(sys.argv[2])
-    else: {"ways": main_ways}[sys.argv[1]]()
+    elif sys.argv[1] == "ways": main_ways()
+    elif sys.argv[1] == "inputs": setup(); main_inputs()
+    elif sys.argv[1] == "ten":
+        assert sys.argv[2] in TWELVE; d = run_ten(sys.argv[2]); assert d["exit"].max() < mins(2026); np.savez_compressed(f"{K.HERE}/res/best10_{sys.argv[2]}_pre.npz", **d)
+    else: dict(picture=picture, more=main_more)[sys.argv[1]]()
