@@ -5,8 +5,8 @@ Each numbered update is marked in the script itself, so versions can't be mixed 
 - the script's title ends with the update number, for example `[Update 1]`;
 - the header at the top of the file starts with a block `UPDATE 1 (date)` saying what changed.
 
-A script without a number in its title is older than Update 1, except the indicator (v1.2.1) and
-Northstar v1 (v1.1).
+A script without a number in its title is older than Update 1, except the indicator (v1.2.1),
+Northstar v1 (v1.1) and the FlashGold 1-Day Signal (v1.0).
 
 ## Update 1 (2026-11-23): Inverted direction
 
@@ -316,3 +316,20 @@ opposite zone reverses the position: that has no on / off setting.
 Settings > Properties and check that Long leverage and Short leverage both read 500 (0.2% margin). If they
 read 100 (the old 1%), change both to 500. If your TradingView still shows margin in %, both should read
 0.2. Nothing was compiled in TradingView: if it reports an error when you paste a file, send it over.
+
+## New script (2026-12-26): FlashGold 1-Day Signal v1.0
+
+[FlashGold_1_Day_Signal.pine](FlashGold_1_Day_Signal.pine) sends an alert with a finished text, to share
+with a group, whenever the direction filter's signal on 1-day candles changes:
+
+- **BUY**: buy and hold until OUT.
+- **OUT**: close the BUY. It comes from the filter's SELL signal, but nobody opens a sell.
+- **still BUY / still OUT**: once a week, at the first daily close of the week, if nothing changed at it.
+
+The signals are those of FlashGold Direction Filter v1.2.1 with filter, parent and zone 1 on 1 day, zone 2
+on 2 days, zone 3 on 4 days and every other setting at its default. The script writes texts only: it places
+no trade and posts nothing itself. The steps to set it up are at the top of the file.
+
+**Tested** in a local Pine engine on 5,796 daily gold candles from June 2004 to December 2026: the same
+signal as the filter with these settings on every candle. It was not compiled in TradingView: if it reports
+an error when you paste the file, send it over.

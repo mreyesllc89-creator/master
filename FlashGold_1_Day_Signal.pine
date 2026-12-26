@@ -1,0 +1,218 @@
+//@version=6
+// ============================================================================
+//  FLASHGOLD 1-DAY SIGNAL  -  v1.0  (finished BUY and OUT texts to share)
+// ----------------------------------------------------------------------------
+//  The signals of "FlashGold Direction Filter v1.2.1" on 1-day candles, made
+//  for sharing with a group. At every change you get one alert with the
+//  finished text:
+//      BUY   buy and hold until OUT
+//      OUT   close the BUY (it comes from a SELL signal, but nobody opens a
+//            sell)
+//  You copy the text and post it. The script never places a trade and never
+//  posts anything itself.
+//
+//  HOW TO USE IT
+//    1. Open spot gold (for example XAUUSD, not the futures) on the 1-day chart
+//       with normal candles and add this script. Take the direction filter off
+//       that chart: its green background means something else.
+//    2. Open the settings: your name and your own position go into every text.
+//    3. Create an alert (this needs a paid TradingView plan). Condition: this
+//       script, then "Any alert() function call". Take the longest expiration
+//       and switch on the notification in the app. If TradingView warns that
+//       the script can repaint, go on: every BUY and OUT here is decided at the
+//       daily close.
+//    4. As soon as gold trades (not at the weekend) you get "Your alert works".
+//       That text is only for you.
+//    The texts come at the daily close (gold: 5 pm New York), at the latest when
+//    the market opens again. After any change in the settings or the script,
+//    delete the alert and create it again: it keeps the old ones.
+//    On the Essential and Plus plans an alert ends after two months at the
+//    latest (on Premium and Ultimate you can choose "Open-ended"), and then no
+//    text comes any more. The weekly text at Monday's close shows you that it
+//    still runs. When you have created it again, compare "Valid now" in the
+//    first text with your last post.
+//    Without a paid plan: open the chart after the daily close. The box shows
+//    what is valid.
+//
+//  THE SIGNAL (the filter's own rules, with the timeframes built in)
+//    Filter, parent and zone 1 = 1 day, zone 2 = 2 days, zone 3 = 4 days, every
+//    other signal input at the filter's default. When a daily candle closes:
+//      BUY   the TDI line (2-candle average of RSI 14) rises on 1 day, it also
+//            rose on the last 2-day or 4-day candle that had closed before this
+//            day began, and the close is at least 0.5 x ATR(14) above the close
+//            before.
+//      SELL  the same downwards.
+//    A signal in the direction that is already valid changes nothing and sends
+//    nothing. Only closed candles count, so a text is never taken back. If
+//    TradingView corrects an old close later, the chart can differ from a text
+//    that you have posted.
+//    The filter's BUY ZONE / SELL ZONE / NO TRADE box is left out on purpose: at
+//    the moment of a 1-day signal it shows the opposite side.
+//
+//  Not compiled in TradingView. If it reports an error when you paste the
+//  code, send the text of the error.
+// ============================================================================
+indicator("FlashGold 1-Day Signal v1.0: BUY and OUT", "FG 1-Day", overlay=true)
+
+NY = "America/New_York"
+
+GRP_T = "Text (after a change: delete the alert and create it again)"
+inName = input.string("", "Your name", group=GRP_T, tooltip="Goes into the line 'From ..., same for everyone, not personal advice.' You can add the name of your group.")
+inOwn  = input.string("I fill it in each time", "Your own position", options=["I fill it in each time", "I trade only this signal", "None"], group=GRP_T, tooltip="A line in every text. It must be true for all your trades in this market. 'I fill it in each time' writes 'My own position: BUY / SELL / none': keep the word that is true.")
+inMore = input.text_area("", "Extra text at the end (optional)", group=GRP_T, tooltip="For example a legal notice for your country.")
+inWeek = input.bool(true, "Weekly text at Monday's close", group=GRP_T, tooltip="'still BUY' or 'still OUT', at the first daily close of every week, when nothing changed on that day. It also shows you that your alert still runs.")
+GRP_C = "Chart"
+inBox  = input.bool(true, "Status box", inline="box", group=GRP_C)
+inPos  = input.string("bottom_right", "", options=["top_right", "middle_right", "bottom_right", "top_left", "middle_left", "bottom_left", "top_center", "bottom_center"], inline="box", group=GRP_C)
+
+// This script works on the 1-day chart with normal candles only.
+bool goodChart = timeframe.isdaily and timeframe.multiplier == 1 and chart.is_standard
+
+// ===== THE SIGNAL =============================================================
+// The filter's TDI direction: the 2-candle average of RSI 14 rises = 1, falls = -1.
+tdiDir() =>
+    float f = ta.sma(ta.rsi(close, 14), 2)
+    f > f[1] ? 1 : f < f[1] ? -1 : 0
+
+tdiDirPrev() =>
+    int d = tdiDir()
+    d[1]
+
+// 1 day: this chart's candle. 2 and 4 days: the last candle that had closed
+// before this day began, so past and live candles always agree.
+int dir1 = tdiDir()
+int dir2 = request.security(syminfo.tickerid, "2D", tdiDirPrev(), barmerge.gaps_off, barmerge.lookahead_on)
+int dir4 = request.security(syminfo.tickerid, "4D", tdiDirPrev(), barmerge.gaps_off, barmerge.lookahead_on)
+
+// At least 2 of the 3 zones in the direction of the 1-day line. Zone 1 is that
+// line itself; a zone without data yet is not counted.
+int  zones   = 1 + (na(dir2) ? 0 : 1) + (na(dir4) ? 0 : 1)
+int  aligned = 1 + (not na(dir2) and dir2 == dir1 ? 1 : 0) + (not na(dir4) and dir4 == dir1 ? 1 : 0)
+bool zonesOk = aligned >= math.min(2, zones)
+
+// The candle's move, close to close, is at least half an ATR(14).
+float move    = close - close[1]
+float need    = 0.5 * ta.atr(14)
+bool  buySig  = dir1 == 1 and zonesOk and move >= need
+bool  sellSig = dir1 == -1 and zonesOk and move <= -need
+
+// ===== WHAT IS VALID NOW ======================================================
+// 1 = BUY, -1 = OUT, 0 = no signal yet. It changes only when a daily candle has
+// closed.
+var int   state  = 0
+var int   sinceT = na
+var float sinceP = na
+bool  newBuy = false
+bool  newOut = false
+int   buyT   = na
+float buyP   = na
+if goodChart and barstate.isconfirmed and ((buySig and state != 1) or (sellSig and state != -1))
+    newBuy := buySig
+    newOut := sellSig and state == 1
+    buyT   := sinceT
+    buyP   := sinceP
+    state  := buySig ? 1 : -1
+    sinceT := time_close
+    sinceP := close
+
+// ===== THE TEXTS ==============================================================
+// "Mon 14 Dec 2026", in New York time
+dayText(int t) =>
+    string w = switch dayofweek(t, NY)
+        dayofweek.monday    => "Mon"
+        dayofweek.tuesday   => "Tue"
+        dayofweek.wednesday => "Wed"
+        dayofweek.thursday  => "Thu"
+        dayofweek.friday    => "Fri"
+        dayofweek.saturday  => "Sat"
+        => "Sun"
+    string m = switch month(t, NY)
+        1  => "Jan"
+        2  => "Feb"
+        3  => "Mar"
+        4  => "Apr"
+        5  => "May"
+        6  => "Jun"
+        7  => "Jul"
+        8  => "Aug"
+        9  => "Sep"
+        10 => "Oct"
+        11 => "Nov"
+        => "Dec"
+    w + " " + str.tostring(dayofmonth(t, NY)) + " " + m + " " + str.tostring(year(t, NY))
+
+// "Mon 14 Dec 2026, 5 pm New York"
+timeText(int t) =>
+    int h = hour(t, NY)
+    int m = minute(t, NY)
+    dayText(t) + ", " + str.tostring(h % 12 == 0 ? 12 : h % 12) + (m == 0 ? "" : ":" + str.tostring(m, "00")) + (h < 12 ? " am" : " pm") + " New York"
+
+// Gold, whatever the ticker (XAUUSD, GOLD, GC1! ...), but not a share
+bool   isGold = syminfo.type != "stock" and (str.contains(syminfo.ticker, "XAU") or str.contains(syminfo.ticker, "GOLD") or syminfo.root == "GC" or syminfo.root == "MGC")
+string market = isGold ? "GOLD" : syminfo.ticker
+
+// Gold closes at 5 pm New York (earlier before some holidays) and opens again
+// at 6 pm, after a Friday on Sunday. The spread is wide in the first minutes.
+// No line for other markets and other closing times.
+tradeText(int t) =>
+    int h = hour(t, NY)
+    not isGold or h < 12 or h > 17 ? "" : dayofweek(t, NY) == dayofweek.friday ? "Trade from Sunday 6:15 pm New York, once the market is open.\n" : "Trade from 6:15 pm New York, once the market is open.\n"
+
+pctText(float p) =>
+    (math.abs(p) < 0.05 ? "" : p > 0 ? "+" : "-") + str.tostring(math.abs(p), "0.0") + "%"
+
+string head   = market + " 1-DAY SIGNAL: "
+string own    = "My own position: " + (inOwn == "I trade only this signal" ? "I trade only this signal" : inOwn == "None" ? "none" : "BUY / SELL / none")
+string foot   = "From " + (inName == "" ? "[your name]" : inName) + ", same for everyone, not personal advice.\n" + own + (inMore == "" ? "" : "\n" + inMore)
+string price  = str.tostring(close, format.mintick)
+
+if newBuy
+    alert(head + "BUY\n" + timeText(time_close) + "\nDaily close: " + price + "\nNo leverage. Valid until I post OUT.\n" + tradeText(time_close) + foot, alert.freq_once_per_bar_close)
+
+if newOut
+    alert(head + "OUT\nClose your BUY. Don't open a SELL.\n" + timeText(time_close) + "\nDaily close: " + price + "\nPrice since the BUY on " + dayText(buyT) + ": " + pctText(100 * (close / buyP - 1)) + " before costs\n" + tradeText(time_close) + foot, alert.freq_once_per_bar_close)
+
+// The first daily close of a week (usually Monday's), and nothing changed at it
+bool weekStart = dayofweek(time_close, NY) < dayofweek(time_close[1], NY)
+if inWeek and goodChart and barstate.isconfirmed and state != 0 and not newBuy and not newOut and weekStart
+    string stillBuy = "Keep your BUY. Price since " + dayText(sinceT) + ": " + pctText(100 * (close / sinceP - 1)) + " before costs\nNo leverage. Valid until I post OUT.\n"
+    string stillOut = "No change since " + dayText(sinceT) + ". If you still hold the last BUY, close it. Wait for the next BUY.\n"
+    alert(head + (state == 1 ? "still BUY\n" : "still OUT\n") + timeText(time_close) + "\nDaily close: " + price + "\n" + (state == 1 ? stillBuy : stillOut) + foot, alert.freq_once_per_bar_close)
+
+// The first text after you create an alert: does it work, and what is valid now?
+// It is called at every price change of the first live candle, and TradingView
+// lets one text per candle through.
+var bool told = false
+if barstate.isrealtime and not told
+    told := true
+    string validNow = state == 0 ? "No signal yet: this chart has too little history." : "Valid now: " + (state == 1 ? "BUY" : "OUT") + " since " + dayText(sinceT) + ". If your last post says something else, tell your group now."
+    string nextText = "The next text comes at the next change" + (inWeek ? " or at Monday's close." : ".")
+    string noName   = inName == "" ? "\nYour name is missing. Fill it in, delete this alert and create it again." : ""
+    alert(goodChart ? "Your alert works. This text is only for you.\n" + validNow + "\n" + nextText + noName : "Wrong chart: this alert will send no signals. Delete it, set the chart to 1 day with normal candles and create it again.", alert.freq_once_per_bar)
+
+// ===== CHART ==================================================================
+bgcolor(state[1] == 1 ? color.new(color.green, 88) : na, title="BUY valid")
+plotshape(newBuy, "BUY", shape.labelup, location.belowbar, color.green, text="BUY", textcolor=color.white, size=size.small)
+plotshape(newOut, "OUT", shape.labeldown, location.abovebar, color.orange, text="OUT", textcolor=color.black, size=size.small)
+
+boxPos(string s) =>
+    switch s
+        "top_right"     => position.top_right
+        "middle_right"  => position.middle_right
+        "top_left"      => position.top_left
+        "middle_left"   => position.middle_left
+        "bottom_left"   => position.bottom_left
+        "top_center"    => position.top_center
+        "bottom_center" => position.bottom_center
+        => position.bottom_right
+
+var table panel = table.new(boxPos(inPos), 1, 2, bgcolor=color.new(color.black, 10), border_width=1)
+if inBox and barstate.islast
+    string line1 = not goodChart ? "Set this chart to 1 day (1D) with normal candles." : market + " 1-day signal: " + (state == 1 ? "BUY" : state == -1 ? "OUT" : "none yet")
+    string line2 = not goodChart ? "Here the script gives no signals." : state == 0 ? "This chart has too little history." : "since " + dayText(sinceT) + ", daily close " + str.tostring(sinceP, format.mintick) + (state == 1 ? ", now " + pctText(100 * (close / sinceP - 1)) : "")
+    table.cell(panel, 0, 0, line1, text_color=goodChart and state == 1 ? color.lime : color.orange, text_halign=text.align_left)
+    table.cell(panel, 0, 1, line2, text_color=color.white, text_halign=text.align_left)
+
+// For the Data Window and other scripts
+plot(state, "Valid (1 BUY, -1 OUT, 0 none)", display=display.data_window)
+plot(not goodChart or not barstate.isconfirmed ? 0 : buySig ? 1 : sellSig ? -1 : 0, "Signal of this candle (1 buy, -1 sell)", display=display.data_window)
