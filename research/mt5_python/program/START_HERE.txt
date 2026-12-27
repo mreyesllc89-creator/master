@@ -1,0 +1,74 @@
+LOMA IN PYTHON FOR METATRADER 5
+================================
+
+One program with eleven strategies. It works with the MT5 on your Windows PC:
+it reads the prices there, finds the signals and sends the orders to MT5.
+You see the trades in MT5 as usual, with names such as "Loma PY Gold 1".
+
+Real money can be lost with it. The strategies are not proven, and nobody
+has run this program on a broker account yet. I do not recommend live
+trading. Try it on a demo account first.
+
+
+HOW TO START
+------------
+1. Right-click the zip, "Extract All...", and take the folder that Windows offers.
+   Keep that folder: the program keeps its notes in it.
+2. Double-click 1_INSTALL.bat (once, it downloads about 30 MB). If Windows shows a
+   blue warning window: "More info", then "Run anyway".
+3. Open MT5 and log in to the account. Press the button "Algo Trading", it must be green.
+4. Double-click 2_CHECK.bat. It trades nothing. It tells you what is right and what is
+   not, and how big the usual trade of each strategy is on your account.
+5. Double-click 3_WATCH.bat to see what it would do, without orders,
+   or 4_TRADE.bat to trade.
+6. 5_RESULTS.bat shows what each strategy has made so far.
+
+
+YOUR REAL CENT ACCOUNT
+----------------------
+Without a change the program trades on demo accounts only. For your real cent account:
+open settings.txt, type the account number after "real_cent_account =" and save.
+Then log in to that account in MT5 and start with 2_CHECK.bat again.
+It trades on this one real account and on no other, and only if it is a cent account
+(MT5 shows the balance in USC). It never asks for your password.
+
+
+WHAT YOU SHOULD KNOW
+--------------------
+- The PC must stay on, with MT5 and the window of 4_TRADE open. If one of them is closed,
+  open trades keep their stop at the broker, but the stop no longer follows the price and
+  no new trades are made. After a restart of the PC (Windows updates!) open MT5 and
+  4_TRADE again: it goes on where it stopped.
+- A few signals a week are normal, and some days have none. The window writes a line for
+  every new bar, so you see that it is working.
+- Each strategy has one trade at a time, with a stop from the first second. One trade
+  risks 0.5% of the account. With ten strategies up to ten trades can be open: if all of
+  them lose, that is about 5%.
+- To stop: close the window or press Ctrl+C. Open trades stay open. You can close them in
+  MT5 yourself at any time.
+- After a change in settings.txt close the window of 4_TRADE and start it again.
+- After a loss of 20% on its own trades the program opens no new trades. It then writes
+  the file LOSS_LIMIT_REACHED.txt. Delete that file if you want it to go on.
+- Do not run the Loma EA with the same strategies on the same account:
+  every trade would be made twice.
+- It does not know the economic news. The EA can pause at news for the 30-minute strategy,
+  this program cannot.
+- Small account: the smallest lot can be too big for 0.5%. Then the strategy skips the
+  trade. 2_CHECK.bat shows this, and how much money the strategy would need.
+
+
+THE STRATEGIES (switch them yes or no in settings.txt)
+------------------------------------------------------
+bitcoin_1 to bitcoin_5    Bitcoin, 1-hour chart     on
+bitcoin_30min             Bitcoin, 30-minute chart  on, closes at 21:00 MT5 time
+gold_1, 3, 4, 5           Gold, 1-hour chart        on
+gold_2                    Gold, 1-hour chart        OFF, it lost money in the test of 2026
+
+They are on because they made money in the test of 2026. One good year is no promise:
+with the same way of choosing, the years before made only 1% to 2% a year.
+
+
+IF SOMETHING IS WRONG
+---------------------
+The window says in plain words what is missing. The folder "logs" keeps a text file for
+every day. It holds no account number and no password, so you can show it to Claude.

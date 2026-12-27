@@ -1,0 +1,30 @@
+; SETTINGS. Change only what is on the right of an "=" sign, then save.
+; Lines that begin with ; are remarks.
+
+; How much one trade may lose, in percent of the account (0.01 to 2).
+risk_percent = 0.5
+
+; The number of your real cent account. Leave it empty to trade on a demo account.
+; The program never trades on any other real account. The number stays on this PC.
+real_cent_account =
+
+; Which strategies trade: yes or no.
+bitcoin_1 = yes
+bitcoin_2 = yes
+bitcoin_3 = yes
+bitcoin_4 = yes
+bitcoin_5 = yes
+bitcoin_30min = yes
+gold_1 = yes
+gold_2 = no          ; it lost money in 2026
+gold_3 = yes
+gold_4 = yes
+gold_5 = yes
+
+; No new trades after the program's own trades have lost this much, in percent. 0 = never stop.
+stop_after_loss_percent = 20
+
+; Leave these on auto, unless the program asks you to change one of them.
+gold_symbol = auto
+bitcoin_symbol = auto
+mt5_path = auto
