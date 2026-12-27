@@ -316,3 +316,28 @@ opposite zone reverses the position: that has no on / off setting.
 Settings > Properties and check that Long leverage and Short leverage both read 500 (0.2% margin). If they
 read 100 (the old 1%), change both to 500. If your TradingView still shows margin in %, both should read
 0.2. Nothing was compiled in TradingView: if it reports an error when you paste a file, send it over.
+
+## DannyPhantomFX with the Ghostmaster filter (2026-12-27)
+
+New file: [DannyPhantomFX_V10_21_1_LiveSafe_FGF_GM.pine](DannyPhantomFX_V10_21_1_LiveSafe_FGF_GM.pine).
+It is the direction filter version at Update 2.1 plus "Ghostmaster Direction Permission v2.4 Auto Research"
+as a second entry filter. The existing file is untouched.
+
+- A buy needs the FlashGold BUY ZONE and Ghostmaster BUY ALLOWED; a sell needs both sell permissions.
+- Exits never look at either filter. "Enable Ghostmaster filter" off = exactly Update 2.1.
+- Data Window: "GM zone", "GM blocked long count" and "GM blocked short count" (entries the FlashGold
+  filter allowed and Ghostmaster stopped).
+
+**Estimate on BTCUSDT futures, 2024-01-01 to 2026-11-11.** Python copy, default settings, costs $0.10 + 0.02%
+per fill; not TradingView. Trades / profit factor / net:
+
+| Chart | FlashGold only | Both filters |
+|---|---|---|
+| 5m | 2710 / 0.74 / -99.6% | 497 / 0.72 / -72.0% |
+| 15m | 2082 / 0.74 / -97.1% | 268 / 0.87 / -23.0% |
+| 30m | 1543 / 0.86 / -78.4% | 166 / 0.95 / -5.1% |
+| 60m | 1181 / 0.85 / -64.5% | 153 / 0.79 / -18.6% |
+
+The second filter removes about nine trades in ten. The smaller loss comes mostly from trading less: the
+profit factor stays below 1 everywhere. Gold, silver and NAS100 were not tested, and the file was not
+compiled in TradingView.
