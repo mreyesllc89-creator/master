@@ -1,0 +1,696 @@
+//@version=6
+// ============================================================================
+//  GHOSTMASTER BUILD (2026-12-27)
+//    Direction filter: Ghostmaster Direction Permission v2.4 Auto Research, ON
+//    by default. It REPLACES the FlashGold direction filter; there is no Fresh
+//    Breaks switch here. Buys only while it says BUY ALLOWED, sells only while
+//    SELL ALLOWED, no new trade while NEUTRAL (inside its band, or before its
+//    first reference). Auto-select uses the chart's own timeframe. The
+//    indicator's exact research profiles are VANTAGE:XAUUSD 5/10/15/20m and
+//    BITGET:BTCUSDT 5/10/15/20/30m; elsewhere its box says PROVISIONAL.
+//    Not compiled in TradingView and not backtested with this filter. Results,
+//    "calibrated" remarks and FlashGold filter / Fresh Breaks settings
+//    described further down belong to the earlier builds, not to this one.
+//
+// ============================================================================
+//  TRIPLE RSI PULLBACK  +  FLASHGOLD DIRECTION FILTER (FGF build)
+// ----------------------------------------------------------------------------
+//  UPDATE 2 (2026-12-16): LIVE-SAFE GUARD
+//    Live must behave like the backtest. New settings group "Live-safe guard
+//    (Update 2)" (last group, after "Inverted direction (Update 1)"; no
+//    existing setting moves):
+//    - "Send orders only at the candle close" (on): the entry and the exit
+//      (normal or inverted) are sent only when the candle is closing, as on
+//      history, whatever Properties > Script execution says. This script has
+//      no calc_on_every_tick, so live it already decided once per candle at
+//      the close unless Properties made it run on every tick; then a buy or
+//      an exit could be sent on an RSI value, or a filter answer ("Check
+//      price on" = Tick), that still changes by the close. Now they wait for
+//      the close, as on history. Off: the previous behaviour. There is no
+//      stop or target in this script, so no bracket state to protect. The
+//      filter, its drawings, the FGD counts and the alert() calls are not
+//      gated (the alerts already fire once per candle close).
+//    - "Stop if a past candle is calculated more than once" (on): with
+//      Properties "On history bar tick" / "On order fill" ticked, TradingView
+//      runs the script inside past candles on 4 simulated prices; the script
+//      then stops with an error.
+//    Data Window rows "Guard: ..." (calculated live, calculations of this
+//    candle, entry/exit price this candle, position size, equity) are read by
+//    lookahead_check/lookahead_check.py. With process_orders_on_close the
+//    entry fills at the signal candle's close, so the entry-price row says so
+//    in its title.
+//    The historical backtest is unchanged: on history the script already ran
+//    once per candle at the close. Not compiled in TradingView. The title now
+//    ends with "[Update 2]" and the short title with "U2" (UPDATE 1 below
+//    still says "[Update 1]": that was true when it was written).
+// ----------------------------------------------------------------------------
+//  UPDATE 1 (2026-11-30, built into this file from the start)
+//    Option "Inverted direction: opposite side at the same entries" (group
+//    "Inverted direction (Update 1)", off by default, the last input). On:
+//    every buy signal is judged exactly as before (the triple RSI pullback,
+//    the trend MA, the direction filter, flat only) and then traded on the
+//    OTHER side, on the same candle and at the same price: a buy signal the
+//    filter allows opens "Short" instead of "Long". The exit is the same
+//    rule on the trade really open: when RSI rises above "Sell when RSI
+//    above", the short is closed. There is no stop or target in this
+//    script, so nothing else to mirror. The buy / sell marks and the alert()
+//    texts name the order really placed. The filter's "Allow buys" keeps
+//    meaning the signal's side: with the filter on, Allow buys off removes
+//    every entry (normal or inverted); "Allow sells" never matters here (the
+//    signal is long only).
+//    Off = exactly the strategy described below. The title ends with
+//    "[Update 1]" like the other filter strategies.
+//
+//  Same strategy as Triple_RSI_Pullback_Strategy.pine (your file): the RSI,
+//  the trend MA, the entry rule (RSI below "Buy when RSI below", three
+//  falling RSI values in a row, RSI 3 candles ago below "RSI 3 days ago
+//  below", close above the trend MA), the exit rule (RSI above "Sell when RSI
+//  above") and the Properties (100% of equity, 0.01% commission, orders
+//  processed on the candle close) are unchanged. Added: the FlashGold
+//  Direction Filter v1.2, between BEGIN and END FLASHGOLD DIRECTION FILTER,
+//  byte-identical to FlashGold_Direction_Filter_v1_2.pine (this script draws
+//  on the price chart, so FGF_FORCE_OVERLAY stays false), and the "Inverted
+//  direction" option (UPDATE 1 above).
+//
+//  WHAT THE FILTER GATES
+//    A buy signal opens "Long" only while the filter allows buys (BUY ZONE).
+//    In the SELL ZONE, in NO TRADE, before the first FlashGold signal and
+//    after a Minutes / Candles permission ends, it opens nothing. Your
+//    strategy is long only, so the SELL ZONE never opens anything either.
+//    With "Check price on" = Tick (default) or Candle close the filter is
+//    judged at the signal candle's close, like the signal itself; with
+//    Candle open, at that candle's open. Either way the order fills at that
+//    candle's close (process_orders_on_close, as in your file).
+//
+//  WHAT IT NEVER GATES
+//    The exit. An open trade is closed by your RSI exit rule whatever the
+//    filter says.
+//
+//  BLOCKED SIGNAL
+//    A buy signal while flat that the filter blocks does nothing (no trade,
+//    nothing closed: your strategy only enters when flat and never
+//    reverses). The chart gets a small gray x below that candle.
+//
+//  CHART
+//    The trend MA as in your file. The green triangle marks a buy signal that
+//    trades (with "Inverted direction" on, a red triangle above the candle
+//    marks the short it opens). The gray x marks a blocked buy signal. The
+//    filter draws its shading, level, zone names, status box and its own
+//    smaller triangles (lime below = FlashGold BUY signal, red above =
+//    FlashGold SELL signal; input "Signal marks"). Data
+//    Window: the filter outputs (FGF ...) and the counts of buy signals and
+//    of the ones the filter blocked (FGD ...).
+//
+//  ALERTS
+//    A strategy cannot create alerts from alertcondition() (TradingView only
+//    offers order fills and alert() calls for strategies), so your two
+//    alertconditions never fired; they are kept but do nothing (and are held
+//    off with "Inverted direction" on, since their fixed texts say BUY /
+//    SELL). This build adds alert() calls, once per candle close: on the
+//    entries the strategy takes, on the buy signals the filter blocks, and on
+//    the exits. To use them, create one alert on this strategy with "alert()
+//    function calls only" (or "Order fills and alert() function calls").
+//
+//  FILTER OFF
+//    With "Enable filter" off (and "Inverted direction" off, the default)
+//    every buy signal trades: the same orders as your file.
+//
+//  VERSION 6
+//    Your file is Pine v5; the filter block is Pine v6, so the whole script
+//    is v6 (nothing in your code changes meaning between the two). One
+//    difference is set back on purpose: v6 checks margin by default (100%),
+//    v5 did not, so the strategy() line sets margin_long = margin_short = 0,
+//    as in your v5 file.
+//
+//  NOTES ON THE ORIGINAL (unchanged here)
+//    - "RSI 3 days ago below" compares the RSI 3 CANDLES ago: 3 days on a
+//      daily chart, 3 hours on a 1h chart.
+//    - 100% of equity per trade with 0.01% commission per side; no slippage.
+//    - With process_orders_on_close the entry and the exit fill at the close
+//      of the signal candle, not at the next open.
+// ============================================================================
+strategy("Triple RSI Pullback [Ghostmaster]", "Triple RSI GM", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.01, process_orders_on_close=true, margin_long=0, margin_short=0, max_bars_back=500, max_lines_count=500, max_labels_count=500)
+
+rsiLen   = input.int(5, "RSI length", minval=1)
+maLen    = input.int(200, "Trend MA length", minval=1)
+useEma   = input.bool(false, "Use EMA instead of SMA")
+entryLvl = input.float(30, "Buy when RSI below")
+priorLvl = input.float(60, "RSI 3 days ago below")
+exitLvl  = input.float(50, "Sell when RSI above")
+
+
+// ==================== BEGIN GHOSTMASTER DIRECTION FILTER =====================
+// Ghostmaster Direction Permission v2.4 Auto Research, in place of the
+// FlashGold filter. Its calculations are the indicator's own; names carry a
+// "gm" prefix so they cannot clash with this strategy. The gates the strategy
+// reads keep their old names (fgfBuyOk, fgfSellOk, ...), see HOST ADAPTER.
+FGF_FORCE_OVERLAY = false   // true: the strategy has its own pane, the filter draws on the price chart
+
+GRP_FGF = "Ghostmaster filter"
+fgfOn      = input.bool(true, "Enable Ghostmaster filter", group=GRP_FGF, tooltip="On: buys only while the filter says BUY ALLOWED, sells only while it says SELL ALLOWED, nothing while NEUTRAL. Off: buys and sells are always allowed.")
+fgfShowBg  = input.bool(true, "Shade", inline="vis", group=GRP_FGF)
+fgfShowLv  = input.bool(true, "Band lines", inline="vis", group=GRP_FGF)
+fgfShowTbl = input.bool(true, "Status box", inline="tbl", group=GRP_FGF)
+fgfTblPos  = input.string("top_right", "", options=["top_right","middle_right","bottom_right","top_left","middle_left","bottom_left","top_center","bottom_center"], inline="tbl", group=GRP_FGF)
+
+const string gmG = "01   Automatic / manual preset"
+
+gmSideManual = input.string("Both", "Direction",
+     options=["Buy only", "Sell only", "Both"], group=gmG)
+
+gmActivationManual = input.timeframe("30S",
+     "Filter (match chart interval)", group=gmG)
+
+gmParentManual = input.timeframe("3",
+     "Parent", group=gmG)
+
+gmChildManual = input.timeframe("1",
+     "Child", group=gmG)
+
+gmLegsManual = input.timeframe("339",
+     "L1 / L2", group=gmG)
+
+gmCompManual = input.timeframe("60",
+     "Compression", group=gmG)
+
+gmGatePManual = input.bool(false,
+     "Require parent", group=gmG)
+
+gmGateCManual = input.bool(false,
+     "Require child", group=gmG)
+
+const string gmR = "02   Detection"
+
+gmUseCompManual = input.bool(true,
+     "Require compression", group=gmR)
+
+gmShortNManual = input.int(5,
+     "Recent true ranges",
+     minval=1, maxval=200, group=gmR)
+
+gmLongNManual = input.int(50,
+     "Baseline true ranges",
+     minval=2, maxval=300, group=gmR)
+
+gmLimitManual = input.float(0.75,
+     "Maximum range ratio",
+     minval=0.01, step=0.05, group=gmR)
+
+gmGapManual = input.int(24,
+     "Maximum bars between swings",
+     minval=3, maxval=200, group=gmR)
+
+gmLifeManual = input.int(5,
+     "L2 validity in divergence bars",
+     minval=1, group=gmR)
+
+gmRLenManual = input.int(14,
+     "RSI length",
+     minval=2, maxval=200, group=gmR)
+
+gmSmoothManual = input.int(2,
+     "Fast line SMA",
+     minval=1, maxval=100, group=gmR)
+
+gmAtrLenManual = input.int(14,
+     "Activation ATR length",
+     minval=1, maxval=200, group=gmR)
+
+gmBurstManual = input.float(0.50,
+     "Minimum burst in ATR",
+     minval=0.01, step=0.05, group=gmR)
+
+const string gmM = "03   Display and permissions"
+
+gmModeManual = input.string("Level polarity (research)",
+     "Permission",
+     options=["Signal bar only", "Hold above or below burst close", "Level polarity (research)"],
+     group=gmM)
+
+gmCapManual = input.int(0,
+     "Optional hold limit in minutes (0 = off)",
+     minval=0, group=gmM)
+
+gmBandManual = input.float(0.25,
+     "Hold band in activation ATR",
+     minval=0, step=0.05, group=gmM)
+
+gmRespectL2PolarityManual = input.bool(false, "Polarity: expire with original L2", group=gmM)
+
+// AUTO RESEARCH SETTINGS. Main-period and main-ticker identifiers stay tied to the chart inside security requests.
+gmAuto = input.bool(true, "Auto-select chart timeframe and research preset", group=gmG)
+simple string gmChartTf = timeframe.main_period
+simple bool gmTickChart = str.endswith(gmChartTf, "T")
+simple int gmChartSec = gmTickChart ? 0 : timeframe.in_seconds(gmChartTf)
+simple string gmMarketKey = ticker.standard(syminfo.main_tickerid)
+simple bool gmGoldMarket = gmMarketKey == "VANTAGE:XAUUSD"
+simple bool gmBtcMarket = gmMarketKey == "BITGET:BTCUSDT"
+simple bool gmGoldQualified = gmGoldMarket and (gmChartSec == 300 or gmChartSec == 600 or gmChartSec == 900 or gmChartSec == 1200)
+simple bool gmBtcQualified = gmBtcMarket and (gmChartSec == 300 or gmChartSec == 600 or gmChartSec == 900 or gmChartSec == 1200 or gmChartSec == 1800)
+simple bool gmTestedProfile = gmGoldQualified or gmBtcQualified
+
+// For calendar charts, preserve the calendar unit and cap at Pine's valid maximum.
+// For seconds/minutes, map upward to a Pine-supported interval, never below the chart.
+gmHigherTf(simple string tf, simple int s, simple int mult) =>
+    str.endswith(tf, "M") ? str.tostring(math.min(12, int(nz(str.tonumber(str.replace_all(tf, "M", "")), 1)) * mult)) + "M" : str.endswith(tf, "W") ? str.tostring(math.min(52, int(nz(str.tonumber(str.replace_all(tf, "W", "")), 1)) * mult)) + "W" : str.endswith(tf, "D") ? str.tostring(math.min(365, int(nz(str.tonumber(str.replace_all(tf, "D", "")), 1)) * mult)) + "D" : s > 0 ? timeframe.from_seconds(s * mult) : tf
+
+simple string gmActivation = gmAuto ? gmChartTf : gmActivationManual
+simple string gmAutoParent = gmTickChart ? gmChartTf : gmHigherTf(gmChartTf, gmChartSec, 3)
+simple string gmAutoChild = gmTickChart ? gmChartTf : gmHigherTf(gmChartTf, gmChartSec, 2)
+simple string gmParent = gmAuto ? gmAutoParent : gmParentManual
+simple string gmChild = gmAuto ? gmAutoChild : gmChildManual
+simple string gmLegs = gmAuto ? gmChartTf : gmLegsManual
+simple string gmComp = gmAuto ? gmAutoChild : gmCompManual
+simple string gmSide = gmAuto ? "Both" : gmSideManual
+simple bool gmGateP = gmAuto ? false : gmGatePManual
+simple bool gmGateC = gmAuto ? false : gmGateCManual
+simple bool gmUseComp = gmAuto ? false : gmUseCompManual
+simple int gmShortN = gmAuto ? 5 : gmShortNManual
+simple int gmLongN = gmAuto ? 20 : gmLongNManual
+simple float gmLimit = gmAuto ? 0.75 : gmLimitManual
+simple int gmGap = gmAuto ? 24 : gmGapManual
+simple int gmLife = gmAuto ? 5 : gmLifeManual
+simple int gmRLen = gmAuto ? (gmGoldMarket and gmChartSec == 600 or gmBtcMarket and (gmChartSec == 900 or gmChartSec == 1800) ? 7 : 14) : gmRLenManual
+simple int gmSmooth = gmAuto ? (gmBtcMarket and (gmChartSec == 600 or gmChartSec == 1200) ? 1 : 2) : gmSmoothManual
+simple int gmAtrLen = gmAuto ? 14 : gmAtrLenManual
+simple float gmBurst = gmAuto ? (gmGoldMarket and (gmChartSec == 300 or gmChartSec == 900) ? 0.25 : 0.50) : gmBurstManual
+simple string gmMode = gmAuto ? "Level polarity (research)" : gmModeManual
+simple int gmCap = gmAuto ? 0 : gmCapManual
+simple float gmBand = gmAuto ? (gmGoldMarket and gmChartSec == 1200 or gmBtcMarket and gmChartSec == 300 ? 1.0 : 0.50) : gmBandManual
+simple bool gmRespectL2Polarity = gmAuto ? false : gmRespectL2PolarityManual
+
+int gmSec = gmChartSec
+
+if fgfOn and barstate.isfirst and gmTickChart
+    runtime.error("Use time-based standard candles, not tick charts.")
+
+if fgfOn and barstate.isfirst and not gmAuto and gmSec != timeframe.in_seconds(gmActivation)
+    runtime.error("Match the chart to the manual filter interval or use Auto.")
+
+if fgfOn and barstate.isfirst and (not chart.is_standard or gmSec > timeframe.in_seconds(gmComp) or gmSec > timeframe.in_seconds(gmLegs) or gmShortN > gmLongN)
+    runtime.error("Use standard candles no longer than compression or divergence. Recent length must be <= baseline.")
+
+gmFast() =>
+    ta.sma(ta.rsi(close, gmRLen), gmSmooth)
+
+gmVote() =>
+    float d = ta.change(gmFast())
+    math.sign(d)
+
+// Average recent true range divided by baseline true range.
+// Default compression threshold = 0.75.
+
+gmRatio() =>
+    float tr = ta.tr(true)
+    float gmQ = ta.sma(tr, gmShortN) / ta.sma(tr, gmLongN)
+    gmQ[1]
+
+// Bullish divergence:
+// Price forms a lower low.
+// TDI forms a higher trough.
+//
+// Bearish divergence uses inverted highs and TDI.
+// Two closed candles confirm each price pivot.
+
+gmDivergence(float x, float y) =>
+    bool pivot = x[2] < math.min(x, x[1], x[3], x[4])
+
+    int k = y[3] <= y[2] and y[3] <= y[1] ? 3 : y[2] <= y[1] ? 2 : 1
+
+    bool trough = y[k] < y[k+1] and y[k] < y[k-1]
+
+    float oldX = ta.valuewhen(pivot, x[2], 1)
+
+    float oldY = ta.valuewhen(pivot, trough ? y[k] : na, 1)
+
+    int prior = ta.valuewhen(pivot, bar_index, 1)
+
+    bool valid = pivot and trough and x[2] < oldX and y[k] > oldY and bar_index - prior <= gmGap
+
+    int id = ta.valuewhen(pivot, valid ? time_close : 0, 0)
+
+    int live = ta.barssince(pivot) < gmLife ? id : 0
+
+    live[1]
+
+gmBothLegs() =>
+    float y = gmFast()
+    [gmDivergence(low, y), gmDivergence(-high, -y)]
+
+// Previous completed compression and divergence candles.
+
+gmQ = request.security(
+     syminfo.tickerid,
+     gmComp,
+     gmRatio(),
+     lookahead=barmerge.lookahead_on)
+
+[gmUpId, gmDnId] = request.security(
+     syminfo.tickerid,
+     gmLegs,
+     gmBothLegs(),
+     lookahead=barmerge.lookahead_on)
+
+gmPriorVote() =>
+    float v = gmVote()
+    v[1]
+
+// Parent timeframe.
+
+gmPOpen = request.security(
+     syminfo.tickerid,
+     gmParent,
+     gmPriorVote(),
+     lookahead=barmerge.lookahead_on)
+
+gmPEnd = request.security(
+     syminfo.tickerid,
+     gmParent,
+     gmVote(),
+     lookahead=barmerge.lookahead_off)
+
+// Child timeframe.
+
+gmCOpen = request.security(
+     syminfo.tickerid,
+     gmChild,
+     gmPriorVote(),
+     lookahead=barmerge.lookahead_on)
+
+gmCEnd = request.security(
+     syminfo.tickerid,
+     gmChild,
+     gmVote(),
+     lookahead=barmerge.lookahead_off)
+
+// Parent evaluated at decision close.
+// Higher child evaluated at activation open.
+
+gmP = timeframe.in_seconds(gmParent) <= gmSec or time_close(gmParent) == time_close ? gmPEnd : gmPOpen
+
+gmC = timeframe.in_seconds(gmChild) > gmSec ? gmCOpen : gmCEnd
+
+float gmA = ta.atr(gmAtrLen)
+
+float gmForceATR = ta.change(close) / gmA
+
+bool gmReady = not gmUseComp or gmQ <= gmLimit
+
+// Remember confirmed L2 patterns.
+// Each distinct L2 can activate once per direction.
+
+var int gmSeenUp = 0
+var int gmSeenDn = 0
+
+bool gmBuy = barstate.isconfirmed and
+     gmReady and
+     gmSide != "Sell only" and
+     gmUpId > gmSeenUp and
+     gmForceATR >= gmBurst and
+     (not gmGateP or gmP == 1) and
+     (not gmGateC or gmC == 1)
+
+bool gmSell = barstate.isconfirmed and
+     gmReady and
+     gmSide != "Buy only" and
+     gmDnId > gmSeenDn and
+     gmForceATR <= -gmBurst and
+     (not gmGateP or gmP == -1) and
+     (not gmGateC or gmC == -1)
+
+int gmPulse = gmBuy ? 1 : gmSell ? -1 : 0
+
+var int gmLast = 0
+var int gmStamp = na
+var float gmAnchor = na
+var float gmUnit = na
+var int gmZone = 0
+var int gmCount = 0
+var bool gmLevelOk = false   // host adapter: levelValid, kept for the outputs below
+
+if barstate.isconfirmed
+
+    if gmBuy
+        gmSeenUp := gmUpId
+
+    if gmSell
+        gmSeenDn := gmDnId
+
+    if gmPulse != 0
+        gmLast := gmPulse
+        gmStamp := time_close
+        gmAnchor := close
+        gmUnit := gmA
+        gmCount += 1
+
+    bool held = (gmLast == 1 and gmUpId == gmSeenUp) or (gmLast == -1 and gmDnId == gmSeenDn)
+
+    bool timely = gmCap == 0 or time_close - gmStamp < gmCap * 60000
+
+    // Original modes are unchanged. In polarity mode the activation direction is only the anchor origin.
+    // A valid reference permits the side price is on, not necessarily the original activation side.
+    bool levelValid = gmLast != 0 and not na(gmAnchor) and not na(gmUnit) and timely and (not gmRespectL2Polarity or held)
+    gmLevelOk := levelValid
+    int polarityZone = levelValid ? close > gmAnchor + gmBand * gmUnit ? 1 : close < gmAnchor - gmBand * gmUnit ? -1 : 0 : 0
+    gmZone := gmMode == "Level polarity (research)" ? polarityZone : gmMode == "Signal bar only" ? gmPulse : held and timely and gmLast * (close - gmAnchor) > gmBand * gmUnit ? gmLast : 0
+
+// RESEARCH CONSENSUS. Observational only; never changes pulse or zone.
+float gmParentVote = gmP
+float gmChildVote = gmC
+float gmDivergenceVote = na(gmUpId) or na(gmDnId) ? na : (gmUpId > 0) == (gmDnId > 0) ? 0.0 : gmUpId > 0 ? 1.0 : -1.0
+float gmBurstVote = na(gmForceATR) ? na : math.abs(gmForceATR) >= gmBurst ? math.sign(gmForceATR) : 0.0
+int gmEligible = (na(gmParentVote) ? 0 : 1) + (na(gmChildVote) ? 0 : 1) + (na(gmDivergenceVote) ? 0 : 1) + (na(gmBurstVote) ? 0 : 1)
+int gmBuys = (gmParentVote == 1 ? 1 : 0) + (gmChildVote == 1 ? 1 : 0) + (gmDivergenceVote == 1 ? 1 : 0) + (gmBurstVote == 1 ? 1 : 0)
+int gmSells = (gmParentVote == -1 ? 1 : 0) + (gmChildVote == -1 ? 1 : 0) + (gmDivergenceVote == -1 ? 1 : 0) + (gmBurstVote == -1 ? 1 : 0)
+int gmNeutral = gmEligible - gmBuys - gmSells
+float gmBuyPct = gmEligible > 0 ? 100.0 * gmBuys / gmEligible : na
+float gmSellPct = gmEligible > 0 ? 100.0 * gmSells / gmEligible : na
+float gmNeutralPct = gmEligible > 0 ? 100.0 * gmNeutral / gmEligible : na
+float gmNetConsensus = gmEligible > 0 ? 100.0 * (gmBuys-gmSells) / gmEligible : na
+// Agreement is not probability. Compression and gates are not votes.
+
+color gmGreen = #47E4A3
+color gmRed = #FF8585
+color gmGray = #C2CCDA
+
+gmTone(float x) =>
+    x > 0 ? gmGreen : x < 0 ? gmRed : gmGray
+
+gmWord(float x) =>
+    na(x) ? "Waiting" : x > 0 ? "Rising" : x < 0 ? "Falling" : "Flat"
+
+// ---- HOST ADAPTER: Ghostmaster's answer under the names this strategy reads
+// gmZone changes only when a candle closes: 1 buys allowed, -1 sells allowed,
+// 0 neutral. While a live candle forms it is still the last closed candle's.
+fgfBuyOk  = not fgfOn or gmZone == 1
+fgfSellOk = not fgfOn or gmZone == -1
+// May an entry order that is still waiting to fill stay? Not once its side is no
+// longer allowed ("Signal bar only" permits one candle, so there it may wait).
+bool  gmKeepBuy  = fgfBuyOk or gmMode == "Signal bar only"
+bool  gmKeepSell = fgfSellOk or gmMode == "Signal bar only"
+int   fgfZone    = not fgfOn ? 2 : gmZone
+int   fgfSigDir  = gmLast                       // direction of the last reference update
+bool  fgfNewSig  = gmPulse != 0                 // the reference was updated on this candle
+bool  fgfOpen    = gmLevelOk
+bool  fgfSigOk   = gmZone != 0 and gmZone == gmLast
+bool  fgfExpired = fgfOn and gmLevelOk[1] and not gmLevelOk and not barstate.isfirst
+float fgfLevel   = gmAnchor                     // reference price
+float fgfBand    = nz(gmBand * gmUnit)
+float fgfMt      = syminfo.mintick
+// the last tick that is still neutral on each side
+float fgfUpLv    = math.floor((gmAnchor + fgfBand) / fgfMt + 1e-9) * fgfMt
+float fgfDnLv    = math.ceil((gmAnchor - fgfBand) / fgfMt - 1e-9) * fgfMt
+
+// ---- Visuals
+fgfPosOf(string s) =>
+    switch s
+        "top_right"     => position.top_right
+        "bottom_right"  => position.bottom_right
+        "top_left"      => position.top_left
+        "middle_left"   => position.middle_left
+        "bottom_left"   => position.bottom_left
+        "top_center"    => position.top_center
+        "bottom_center" => position.bottom_center
+        => position.middle_right
+
+bgcolor(fgfShowBg and fgfOn and gmZone != 0 ? color.new(gmTone(gmZone), 86) : na, title="Ghostmaster permission", force_overlay=FGF_FORCE_OVERLAY)
+plot(fgfShowLv and fgfOn ? gmAnchor + fgfBand : na, "Ghostmaster upper band", color=color.new(#47E4A3, 30), style=plot.style_stepline, force_overlay=FGF_FORCE_OVERLAY)
+plot(fgfShowLv and fgfOn ? gmAnchor - fgfBand : na, "Ghostmaster lower band", color=color.new(#FF8585, 30), style=plot.style_stepline, force_overlay=FGF_FORCE_OVERLAY)
+
+var table gmBoxFG = table.new(fgfPosOf(fgfTblPos), 2, 16, bgcolor=#112035, border_width=1, border_color=#29415C, force_overlay=FGF_FORCE_OVERLAY)
+
+gmRow(int n, string l, string r, color col) =>
+    table.cell(
+         gmBoxFG, 0, n, l,
+         text_color=gmGray,
+         text_halign=text.align_left,
+         text_size=size.small)
+
+    table.cell(
+         gmBoxFG, 1, n, r,
+         text_color=col,
+         text_size=size.small)
+
+if fgfShowTbl and fgfOn and (barstate.islastconfirmedhistory or (barstate.islast and barstate.isconfirmed))
+
+    bool presetChart = gmAuto and gmTestedProfile
+
+    gmRow(0,
+         "GHOSTMASTER ZONES",
+         syminfo.ticker + "  " + timeframe.period + (presetChart ? "  R" : "  *"),
+         presetChart ? gmGreen : color.orange)
+
+    gmRow(1,
+         "Range ratio · " + gmComp,
+         na(gmQ) ? "Waiting" : str.tostring(gmQ, "#.00") + (gmQ <= gmLimit ? "  Tight" : "  Open"),
+         gmQ <= gmLimit ? gmGreen : gmGray)
+
+    gmRow(2,
+         "L1/L2 · " + gmLegs,
+         gmUpId > 0 and gmDnId > 0 ? "Both" : gmUpId > 0 ? "Bullish" : gmDnId > 0 ? "Bearish" : "None",
+         gmGray)
+
+    gmRow(3,
+         "Burst · ATR",
+         str.tostring(gmForceATR, "#.00"),
+         gmTone(gmForceATR))
+
+    gmRow(4,
+         "Parent " + gmParent + (gmGateP ? " required" : " watch"),
+         gmWord(gmP),
+         gmTone(gmP))
+
+    gmRow(5,
+         "Child " + gmChild + (gmGateC ? " required" : " watch"),
+         gmWord(gmC),
+         gmTone(gmC))
+
+    gmRow(6,
+         "Reference origin",
+         na(gmStamp) ? "None" : (gmLast == 1 ? "Upward " : "Downward ") + str.tostring((time_close-gmStamp)/60000.0, "#.#") + " min ago",
+         gmTone(gmLast))
+
+    gmRow(7,
+         "Since burst · ATR",
+         na(gmStamp) ? "—" : str.tostring((close-gmAnchor)/gmUnit, "#.00"),
+         gmTone(close-gmAnchor))
+
+    gmRow(8,
+         "Reference updates",
+         str.tostring(gmCount),
+         gmGray)
+
+    gmRow(9,
+         "Current permission (closed)",
+         gmZone == 1 ? "BUY ALLOWED" : gmZone == -1 ? "SELL ALLOWED" : "NEUTRAL",
+         gmTone(gmZone))
+
+    gmRow(10, "Buy / sell agreement", str.tostring(gmBuyPct, "#") + "% / " + str.tostring(gmSellPct, "#") + "%", gmTone(gmNetConsensus))
+    gmRow(11, "Neutral / coverage", str.tostring(gmNeutralPct, "#") + "% | " + str.tostring(gmEligible) + "/4", gmGray)
+    gmRow(12, "Net consensus", str.tostring(gmNetConsensus, "#") + "%", gmTone(gmNetConsensus))
+    gmRow(13, "Reference price", na(gmAnchor) ? "Waiting" : str.tostring(gmAnchor, format.mintick), #E9C46A)
+    gmRow(14, "Profile status", not gmAuto ? "MANUAL" : gmTestedProfile ? "FROZEN RESEARCH" : "PROVISIONAL / UNTESTED", presetChart ? gmGreen : color.orange)
+    gmRow(15, "Filter / parent / child", gmActivation + " / " + gmParent + " / " + gmChild, gmGray)
+// ===================== END GHOSTMASTER DIRECTION FILTER ======================
+
+// UPDATE 1: declared after every other input on purpose, so that no existing setting changes its place.
+trsiInv = input.bool(false, "Inverted direction: opposite side at the same entries", group="Inverted direction (Update 1)", tooltip="OFF (default): the strategy as described in the header. ON: every buy signal is judged as before (the triple RSI pullback, the trend MA, the direction filter, flat only) and then traded on the OTHER side, on the same candle and at the same price: a buy signal the filter allows opens 'Short' instead of 'Long'. The exit rule is the same on the trade really open: RSI above 'Sell when RSI above' closes the short. The strategy's triangles and the alert() texts name the order really placed; the gray x and the FGD rows keep the signal's side. The filter's 'Allow buys' keeps meaning the signal's side: With the filter on, 'Allow buys' off removes every entry, normal or inverted.")
+
+// ── LIVE-SAFE GUARD (Update 2) ───────────────────────────────────────────────
+lsCloseOnly = input.bool(true, "Send orders only at the candle close", group = "Live-safe guard (Update 2)", tooltip = "On: every entry, exit, close and cancel order is sent only when the candle is closing (barstate.isconfirmed), exactly as on history, whatever Properties > Script execution says. Off: the previous behaviour.")
+lsGuard     = input.bool(true, "Stop if a past candle is calculated more than once", group = "Live-safe guard (Update 2)", tooltip = "On history this script runs once per candle, at the close. With Properties > Script execution \"On history bar tick\" or \"On order fill\" (older TradingView: \"Recalculate after order is filled\") ticked, TradingView runs it again inside the candle on 4 simulated prices; fills then land on exact highs and lows and the backtest is not what live trading does. The guard then stops with an error. If TradingView does not let varip see those runs, the check never fires; the Data Window row \"Guard: calculations of this candle\" shows what it saw.")
+
+// ── LIVE-SAFE GUARD (Update 2): calculations per candle ──────────────────────
+// varip keeps its value across the calculations of one candle (live ticks, and
+// the simulated in-candle runs on history if TradingView lets varip see them).
+varip int  lsRunBar  = -1
+varip int  lsRuns    = 0
+varip int  lsFills   = -1
+varip bool lsBarFill = false
+int  lsFillsNow = strategy.opentrades + strategy.closedtrades
+bool lsSameBar  = lsRunBar == bar_index
+lsRuns    := lsSameBar ? lsRuns + 1 : 1
+lsBarFill := (lsSameBar and lsBarFill) or lsFillsNow != lsFills   // a fill happened on this candle
+lsRunBar  := bar_index
+lsFills   := lsFillsNow
+bool lsFillRerunOk = false   // true only where strategy() has calc_on_order_fills=true (recalculation after a fill is this strategy's design)
+if lsGuard and barstate.ishistory and lsRuns > 1 and not (lsFillRerunOk and lsBarFill)
+    runtime.error("Live-safe guard (Update 2): a past candle was calculated more than once. In Properties > Script execution untick \"On history bar tick\" and \"On order fill\" (older TradingView: \"Recalculate after order is filled\"), so the backtest decides once per candle, as live trading does.")
+bool lsCanOrder = not lsCloseOnly or barstate.isconfirmed
+
+// Filter outputs (Data Window)
+plot(fgfOn and fgfOpen ? 1 : 0, "FGF active", display=display.data_window)
+plot(fgfBuyOk ? 1 : 0, "FGF buy allowed", display=display.data_window)
+plot(fgfSellOk ? 1 : 0, "FGF sell allowed", display=display.data_window)
+plot(fgfLevel, "FGF level", display=display.data_window)
+plot(fgfNewSig ? fgfSigDir : 0, "FGF signal (1 buy, -1 sell)", display=display.data_window)
+plot(fgfExpired ? 1 : 0, "FGF ended", display=display.data_window)
+plot(fgfZone, "FGF zone (1 buy, -1 sell, 0 no trade, 2 off)", display=display.data_window)
+plot(fgfOn and fgfOpen and fgfSigOk ? 1 : 0, "FGF signal confirmed", display=display.data_window)
+plot(gmNetConsensus, "Ghostmaster net consensus %", display=display.data_window)
+
+// ── TRIPLE RSI PULLBACK (your logic, unchanged) ────
+r  = ta.rsi(close, rsiLen)
+ma = useEma ? ta.ema(close, maLen) : ta.sma(close, maLen)
+
+down3   = r < r[1] and r[1] < r[2] and r[2] < r[3]
+longCond = r < entryLvl and down3 and r[3] < priorLvl and close > ma
+exitCond = r > exitLvl
+
+// ── DIRECTION FILTER GATE (FGF build) + INVERTED DIRECTION (Update 1) ──
+// Decisions are taken in the normal frame: "flat" and "long" are read on the mirrored
+// position when inverted, so the inverted script enters and exits on the same candles.
+float  trsiPosN    = trsiInv ? -strategy.position_size : strategy.position_size
+bool   trsiFlat    = trsiPosN == 0
+bool   trsiGo      = longCond and fgfBuyOk
+bool   trsiBlocked = longCond and not fgfBuyOk
+string trsiId      = trsiInv ? "Short" : "Long"
+
+if lsCanOrder and trsiGo and trsiFlat
+    strategy.entry(trsiId, trsiInv ? strategy.short : strategy.long, comment=trsiInv ? "Triple RSI SELL (inverted)" : "Triple RSI BUY")
+if lsCanOrder and exitCond and trsiPosN > 0
+    strategy.close(trsiId, comment=trsiInv ? "Triple RSI exit short" : "Triple RSI exit long")
+
+// FGD counts (Data Window): buy signals while flat, and the ones the filter blocked.
+var int trsiRaw = 0
+var int trsiBlk = 0
+if longCond and trsiFlat
+    trsiRaw += 1
+    if not fgfBuyOk
+        trsiBlk += 1
+plot(trsiRaw, "FGD buy signals", display=display.data_window)
+plot(trsiBlk, "FGD buy signals blocked", display=display.data_window)
+
+plot(ma, "Trend MA", color.orange, 2)
+plotshape(not trsiInv and trsiGo and trsiFlat, "Buy", shape.triangleup, location.belowbar, color.green, size=size.small)
+plotshape(trsiInv and trsiGo and trsiFlat, "Sell (inverted)", shape.triangledown, location.abovebar, color.red, size=size.small)
+plotshape(trsiBlocked and trsiFlat, "Buy blocked by the filter", shape.xcross, location.belowbar, color.gray, size=size.tiny)
+
+// Kept from your file. They cannot fire on a strategy (see ALERTS); held off when inverted.
+alertcondition(not trsiInv and longCond, "Triple RSI buy", "Triple RSI BUY on {{ticker}} at {{close}}")
+alertcondition(not trsiInv and exitCond, "Triple RSI sell", "Triple RSI SELL on {{ticker}} at {{close}}")
+
+// alert() calls (the ones a strategy can use), once per candle close.
+if barstate.isconfirmed
+    if trsiGo and trsiFlat
+        alert("Triple RSI " + (trsiInv ? "SELL (direction inverted)" : "BUY") + " on " + syminfo.ticker + " at " + str.tostring(close, format.mintick), alert.freq_once_per_bar_close)
+    if trsiBlocked and trsiFlat
+        alert("Triple RSI buy signal BLOCKED by the direction filter on " + syminfo.ticker + " at " + str.tostring(close, format.mintick) + (trsiInv ? " (direction inverted: no sell)" : ""), alert.freq_once_per_bar_close)
+    if exitCond and trsiPosN > 0
+        alert("Triple RSI " + (trsiInv ? "exit: BUY to close the short" : "exit: SELL to close the long") + " on " + syminfo.ticker + " at " + str.tostring(close, format.mintick), alert.freq_once_per_bar_close)
+
+// ── LIVE-SAFE GUARD (Update 2): Data Window rows read by lookahead_check ─────
+float lsEntryPx = na
+float lsExitPx  = na
+if strategy.opentrades > 0 and strategy.opentrades.entry_bar_index(strategy.opentrades - 1) == bar_index
+    lsEntryPx := strategy.opentrades.entry_price(strategy.opentrades - 1)
+else if strategy.closedtrades > 0 and strategy.closedtrades.entry_bar_index(strategy.closedtrades - 1) == bar_index
+    lsEntryPx := strategy.closedtrades.entry_price(strategy.closedtrades - 1)
+if strategy.closedtrades > 0 and strategy.closedtrades.exit_bar_index(strategy.closedtrades - 1) == bar_index
+    lsExitPx := strategy.closedtrades.exit_price(strategy.closedtrades - 1)
+plot(barstate.isrealtime ? 1 : 0, "Guard: calculated live (1 = yes)", display = display.data_window)
+plot(lsRuns, "Guard: calculations of this candle", display = display.data_window)
+plot(lsEntryPx, "Guard: entry price of the last trade opened this candle (fills at the signal close by design)", display = display.data_window)
+plot(lsExitPx, "Guard: exit price of the last trade closed this candle", display = display.data_window)
+plot(strategy.position_size, "Guard: position size", display = display.data_window)
+plot(strategy.equity, "Guard: equity", display = display.data_window)

@@ -1,0 +1,1064 @@
+//@version=6
+// ============================================================================
+//  GHOSTMASTER BUILD (2026-12-27)
+//    Direction filter: Ghostmaster Direction Permission v2.4 Auto Research, ON
+//    by default. It REPLACES the FlashGold direction filter; there is no Fresh
+//    Breaks switch here. Buys only while it says BUY ALLOWED, sells only while
+//    SELL ALLOWED, no new trade while NEUTRAL (inside its band, or before its
+//    first reference). Auto-select uses the chart's own timeframe. The
+//    indicator's exact research profiles are VANTAGE:XAUUSD 5/10/15/20m and
+//    BITGET:BTCUSDT 5/10/15/20/30m; elsewhere its box says PROVISIONAL.
+//    "Trade direction" now defaults to "Follow the filter" (it was Inverted),
+//    so trades go the way Ghostmaster allows.
+//    Not compiled in TradingView and not backtested with this filter. Results,
+//    "calibrated" remarks and FlashGold filter / Fresh Breaks settings
+//    described further down belong to the earlier builds, not to this one.
+//
+// =====================================================================================
+// UPDATE 2 (2026-12-16): LIVE-SAFE GUARD
+//   Update 2 gives every strategy of the repo a live-safe guard (orders only at the
+//   candle close, stops set at the close, stop with an error when a past candle is
+//   calculated more than once, Data Window rows for lookahead_check). This file's 1/C
+//   checks (ONE TRADE PER CANDLE, v2, v3 below) already do the first three: otpcOk
+//   (barstate.isconfirmed) on every entry and reversal close, barstate.isconfirmed on
+//   the bracket and the Vol Collapse / Time Stop closes, entry ATR set in the gated
+//   entry block, otpcRuns + runtime.error on a historical candle calculated twice. They
+//   are always on: this file has no on/off inputs for them (the other strategies get
+//   the inputs "Send orders only at the candle close" and "Stop if a past candle is
+//   calculated more than once").
+//   Update 2 adds no Data Window rows: the script is at TradingView's plot limit (62 of
+//   64 plot counts; Update 2 keeps two spare). So lookahead_check gets no "Guard: ..."
+//   rows from this file (its Guard-row checks report "not checked"). It still reads the
+//   S3 rows "S3 quantity (entry on this bar)" and "S3 risk at the stop, % of equity";
+//   the 1/C and FGD rows ("Most entries on one candle", "1/C v3 check ...", "FGD ...")
+//   stay in the Data Window for a manual check.
+//   Changed lines: this block and the title. No code line, input or default changed.
+//   Not compiled in TradingView.
+// -------------------------------------------------------------------------------------
+// AMVI Full MTF Strategy (direction filter version): XAUUSD 15m
+// STATUS: CALIBRATED FOR THIS PAIR AND TIMEFRAME (rule v3.1, nested hold-outs passed)
+// READ FIRST: the result is concentrated in a few long trades (see below).
+// -------------------------------------------------------------------------------------
+// ONE TRADE PER CANDLE (2026-12-06)
+//   At most one new trade per candle:
+//    - Entries are decided only on the candle's closing calculation
+//      (barstate.isconfirmed), and at most one entry order is sent per candle. The
+//      order fills at the next candle's open, so no candle can get two entries (with
+//      "Recalculate: After order is filled" off, see below). The reversal close of a
+//      trigger whose size rounds to 0 follows the same rule.
+//    - The backtest does not change: on history the script already ran once per
+//      candle, at its close. What changes is live trading with Properties ->
+//      "Recalculate: On every tick": entries no longer fire in the middle of a
+//      candle, and a trade stopped out mid-candle is not re-entered on that candle.
+//    - The strategy() line now states calc_on_every_tick = false and
+//      calc_on_order_fills = false (the defaults). Keep "Recalculate: After order is
+//      filled" OFF in Properties: with it on, TradingView re-runs the script inside
+//      the candle after each fill, and on history those runs cannot be told apart
+//      from the candle's close, so a second entry could fill on the same candle.
+//    - A reversal still happens on one candle: the open trade is closed and the new
+//      one opened at the same open (one new trade). A new trade can also hit its
+//      stop on the candle it opened; nothing else opens on that candle.
+//    - Check: the Data Window row "Most entries on one candle" counts the trades
+//      entered on each candle and keeps the highest; it should never exceed 1.
+//   Changed lines: this block; the WARNING block below (new in this copy, comments
+//   only, taken from AMVI_by_timeframe/AMVI_FGF_XAUUSD_15m.pine); the title and
+//   short title; the strategy() line; the lines marked "1/C" in the STRATEGY ENGINE;
+//   and the check plot. No input or default changed.
+// -------------------------------------------------------------------------------------
+// v2 (2026-12-13): A FORWARD TEST MAKES THE SAME DECISIONS AS THE BACKTEST
+//   Why a forward test could look different: on history TradingView runs a strategy
+//   once per candle, at its close. Live it can also run on every tick ("On every
+//   tick" / "On realtime bar tick") and after every fill ("After order is filled" /
+//   "On order fill"; on history that one replays 4 prices per candle). The file
+//   without 1/C then re-entered after each stop or trail exit inside a live candle.
+//   v2 adds:
+//    - The bracket (stop, target, trail) and the Vol Collapse and Time Stop exits
+//      are also sent only on the candle's closing calculation, as on history. Stops
+//      and trails still fill inside the candle (on real ticks live).
+//    - The script stops with an error message, instead of showing a backtest that a
+//      live run would not repeat, when:
+//      * a historical candle is calculated more than once: turn off Properties ->
+//        "After order is filled" ("On order fill") and "On history bar tick". This
+//        check counts the calculations of a candle with varip; if TradingView does
+//        not let it count them, it never fires, so keep those settings off anyway;
+//      * the filter's Parent obedience timeframe is above its Filter timeframe while
+//        the parent steers signals (trade-zone filter on, or burst gate with "Allow
+//        any combo"): set them equal (a higher parent reads its forming candle live);
+//      * a child zone above the Filter timeframe is used while "Higher-TF zones use
+//        the last CLOSED bar" is off and Minimum child zones aligned > 0: turn it on;
+//      * "Non-Repainting MTF Values" is off while an AMVI timeframe above the chart
+//        timeframe is enabled: turn it on.
+//    - With the default Properties and inputs the backtest is unchanged.
+//   Still different live: fill prices (real ticks against the backtest's assumed
+//   path inside the candle; trailing stops differ most; Bar magnifier brings the
+//   backtest closer), and AMVI timeframes below the chart timeframe (for example
+//   1s-1m on a 5m chart), whose live reading TradingView does not document: if live
+//   and backtest still differ, turn those off. Nothing was compiled or run in
+//   TradingView. Changed lines: this block, the title and short title, and the
+//   lines marked "1/C v2". No input or default changed.
+// -------------------------------------------------------------------------------------
+// v3 (2026-12-13): A FILTER TIMEFRAME AT OR BELOW THE CHART TIMEFRAME CAN TRADE
+//   Why: in v2, a Filter timeframe at or below the chart timeframe (for example 1m
+//   on a 5m chart) allowed no trade with this file's filter inputs ("Signal
+//   close", no-trade band 0.5 ATR, "Allow any combo" on, burst gate off): 0 buy
+//   and 0 sell permissions in 60 days of BTC 5m with a 1m filter. The filter then
+//   signals on nearly every filter candle and puts the level on that candle's
+//   close. One filter candle closes together with each chart candle, so
+//   at the chart candle's close the level almost always equals the close and
+//   price sits inside the no-trade band. Live with "On every tick", the file
+//   without 1/C saw the previous filter candle's level on every tick before the
+//   close.
+//   v3: with such a Filter timeframe and Check price on "Tick" or "Candle close",
+//   a closed candle is judged one millisecond before its close, as a live tick
+//   just before the close saw it: against the level, direction and band left by
+//   the filter candles that closed before the chart candle's last one, with the
+//   closing price. Entries are still decided and sent only at the candle's close,
+//   at most one per candle.
+//    - Changed: every backtest with the filter on, such a Filter timeframe and
+//      Check price on "Tick" or "Candle close", whatever the other inputs. With a
+//      no-trade band of 0, v2 allowed the signal's own side at the level; v3
+//      compares price with the earlier level. "Permission lasts: Candles" still
+//      counts from the signal candle (1 = the signal candle only), but a closed
+//      candle is now judged in a filter candle after the signal, so Candles = 1
+//      allows nothing and Candles = N covers the N - 1 filter candles after it
+//      (use 2 or more, or "Until next signal"). "Minutes" ends 1 ms later.
+//    - Unchanged: Filter timeframes above the chart timeframe, and Check price on
+//      "Candle open". With the default inputs (Filter timeframe 60) the backtest
+//      is unchanged on charts below 1 hour (15m, 5m). On a 1-hour or higher chart,
+//      or with Filter timeframe "Chart", v3 changes it (v2 could not trade there).
+//    - Live: on the closing update of a realtime candle TradingView does not
+//      document which filter candle a lower-timeframe request returns. v3 reads
+//      the same filter candle as the backtest whether the request still returns
+//      the candle closing with the chart candle or has already moved one candle
+//      on (fr, the candle two back, was added to the request for this). The Data
+//      Window row starting "1/C v3 check" shows how many filter candles after the
+//      chart candle's close the request's latest filter candle closes: 0 on
+//      history (-1 where the feed has no filter candle closing with the chart
+//      candle; a fraction when the Filter timeframe does not divide the chart
+//      timeframe; empty when v3 does not apply). On a candle that closed live,
+//      -1 to 1 means the backtest's decision. 2 or more means the request had
+//      moved two or more filter candles on, or no filter candle traded right
+//      after the close (a session break, a quiet market): that candle gets the
+//      backtest's decision or no entry, never a different one (a signal on a
+//      filter candle closing at or after the chart close is not armed at the
+//      clock). Below -1 the request lagged and the decision can differ (as in
+//      v2). Check it on candles that closed live, before reloading the chart.
+//    - With Check price on "Candle close" and "On every tick", the live candle's
+//      shading, level line and status box can show the previous filter candle's
+//      level from the candle's second filter candle on. Orders are not affected.
+//    - On closed candles the status box, level line and signal marks show the
+//      filter candle the gate uses (the one before the last).
+//    - Keep Parent obedience timeframe equal to the Filter timeframe (for a 1m
+//      filter: 1). A parent above the filter stops the script (v2 check).
+//   Changed lines: this block, the title and short title, and the lines marked
+//   "1/C v3" (the filter's clock, its candle pick, the request, and one Data
+//   Window row). No input or default changed. Nothing was compiled or run in
+//   TradingView.
+// -------------------------------------------------------------------------------------
+// WARNING (2026-11-27): THIS SETTING LOST MONEY ON OTHER GOLD DATA.
+//   With exactly these inputs on Dukascopy XAUUSD 15m, 2017-01-02 to 2018-06-19 (a
+//   different feed and period, never used to choose it), it lost in both halves:
+//   206 trades, -0.72% of equity at 10% of equity per trade, with fills checked on
+//   1-minute candles and $0.30 per ounce per round trip (halves -0.62% / -0.10%);
+//   -1.89% with the file's own commission and slippage. A full search of this
+//   strategy's inputs on that data found no setting that holds up on any timeframe,
+//   15m included. The record below is in-sample on one feed and about 11 months:
+//   re-check it on recent gold data from your own broker before trading it. S3
+//   sizing changes the size of each trade, not which trades are taken (unless a size
+//   rounds to 0). This file trades much larger (1% of equity at the stop, up to 50
+//   oz, against about 0.78 oz at 10% of equity), so the same trades would lose many
+//   times more as a % of equity. Details: AMVI_by_timeframe/README.md. Nothing was
+//   compiled or run in TradingView.
+// -------------------------------------------------------------------------------------
+// Same code as AMVI_Full_MTF_Strategy_FGF.pine; only the strategy title and the
+// input defaults listed at the end of this record differ. Record date 2026-11-08.
+//
+//  - Calibrated for VANTAGE XAUUSD 15m. Trade direction = Inverted: a volatility
+//    trigger in the filter's BUY ZONE goes SHORT, in the SELL ZONE LONG; positions
+//    are held until the stop (1 x ATR14) or a reversal (no target, no volatility
+//    exit).
+//  - AMVI timeframes enabled: 15m, 1h and 4h only (High 60 / Low 30, confluence 1,
+//    fast ATR 7, slow ATR 100, candle range 20). Filter: 60m, level Signal close,
+//    band 0.5 ATR, burst gate off, any combo on, min child zones 0.
+//  - XAUV15 2025-11-30 to 2026-10-23: 106 trades (52L/54S), +226.9R, PF 3.71, max
+//    DD 9.4R, halves +116.4R/+110.5R, 24% winners, longest losing streak 8, 10 of
+//    11 trading months positive. R = 1 x ATR stop.
+//  - Costs: $0.30 spread +226.9R (+6.48% at 10% of equity); file's 0.04%/side + 1
+//    tick +199.6R (halves +100.4/+99.2, +5.66%); stressed $0.50 + 1 tick +225.1R;
+//    break-even 27.32 $ per round trip.
+//  - Hold-outs: the 40 best by first half made +39.3R on the second half (95%
+//    positive; random p95 +7.3); reverse +34.7R (p95 +13.0); walk-forward top 40
+//    +11.0R vs all rows -1.2R on the last third, this setting +7.8R.
+//  - Concentrated: the 10 biggest trades give +215.1R; without them +11.9R, without
+//    the top 20 -66.6R. Biggest: a long from 2026-07-29 held 1380 bars for +62.9R.
+//    Overnight swap is not modelled.
+//  - The out-of-sample edge leans on a few days (5 days carry 91% of the forward
+//    excess) but resampling market weeks keeps it positive in 99.6% of draws
+//    (reverse 93.3%).
+//  - Same settings with Trade direction = Follow the filter lose: 110 trades
+//    -53.6R, so the Inverted setting is essential.
+//  - Caveats: only one ~11-month VANTAGE dataset was available; the 60m filter on a
+//    15m chart with these settings was never compared to a TradingView export.
+//    Seconds timeframes (1s-45s) could not be tested (no seconds data) and were off
+//    in every run.
+//
+// COMPARED WITH THE OTHER VERSION AND THE DEFAULTS
+//  - Defaults (XAUV15: original 48 trades +12.1R (file costs +6.5R), FGF Follow 41
+//    trades +6.6R (file costs +2.0R), FGF Inverted 43 trades -4.1R (file costs
+//    -9.0R)).
+//  - Entries blocked at defaults: XAUV15 the filter gave no direction to 12 of 58
+//    volatility triggers (21%), trades 48 original vs 41 FGF.
+//  - Calibrated: original in-sample XAUV15 +109.9R, forward -8.9R / reverse +2.4R
+//    -> no_file; FGF Inverted, in-sample XAUV15 +226.9R, forward +39.3R / reverse
+//    +34.7R -> file.
+//  - Filter on vs off on the FGF pick's AMVI/exit settings: XAUV15 FGF Inverted 106
+//    trades +226.9R (file costs +199.6R) vs filter off (original file, EMA 50
+//    direction) 173 trades +120.4R (file costs +72.1R).
+//  - FGF pick: XAUV15 205 of 329 triggers blocked (62%); same settings, other trade
+//    direction (Follow the filter): XAUV15 -53.6R.
+//  - Original pick's AMVI/exit settings with the filter on (FGF version, filter
+//    defaults): XAUV15 Follow 192 trades +16.9R (file costs -33.0R), Inverted 177
+//    trades +185.1R (file costs +138.3R) vs original 154 trades +109.9R (file costs
+//    +68.2R).
+//
+// Rule v3.1: among settings positive in both halves, a plateau pick by worst half;
+// the 40 best chosen on one half must beat random draws on the other half (also
+// counted as distinct entry clusters), in both directions, on searches that never
+// saw the scored half; the pick must stay positive under stressed costs.
+// Inputs set in this file: fastATRPeriod = 7, slowATRPeriod = 100,
+// candleRangePeriod = 20, highVolThreshold = 60.0, en1s = False, en5s = False,
+// en15s = False, en30s = False, en45s = False, en1 = False, en5 = False, en30 =
+// False, enD = False, minConfluence = 1, slMult = 1.0, tpMult = 0.0, useVolExit =
+// False, fgfLvMode = Signal close, fgfBandAtr = 0.5, fgfUseBurst = False,
+// fgfAnyCombo = True, fgfMinAligned = 0, amviTradeDir = Inverted. Seconds
+// timeframes (1s-45s) are off because they could not be tested (no seconds data).
+//
+// SIZING (S3, added 2026-11-14; not part of the calibration above)
+//  - Group "S3. Sizing", the Danny Phantom FX rule (f_qty). Risk % (default):
+//    quantity = equity x Risk % / (stop distance x point value), with stop
+//    distance = Stop Loss x the exit ATR(14) at the signal, the stop the bracket
+//    places. A stop-out loses about Risk % of equity before costs and gaps: at
+//    the default 1%, 1R = 1% of equity. Fixed mode trades 10 oz every time.
+//  - Then capped at Max quantity (50 oz) and at what the equity can margin
+//    (equity / (price x point value x Margin %)), and rounded down to the step
+//    (0.001 oz). An entry that rounds to 0 is skipped; an opposite position is
+//    still closed. Risk % needs a stop: with Stop Loss = 0 nothing trades.
+//  - Properties: Margin for long / short positions = 1% in this file; keep it
+//    equal to "Margin %". Order size is not used (S3 sizes every entry).
+//  - R results above do not depend on size. The % figures above were measured
+//    at the former size, 10% of equity per trade.
+// =====================================================================================
+strategy("AMVI | XAUUSD 15m (not re-tested, risk-sized, 1 trade per candle v3) [Ghostmaster]", shorttitle="AMVI XAU15 GM 1/C v3", overlay=false, precision=2,
+     initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=1,
+     commission_type=strategy.commission.percent, commission_value=0.04, slippage=1, pyramiding=0,
+     margin_long=1, margin_short=1, calc_on_every_tick=false, calc_on_order_fills=false)
+
+// =====================================================================================
+// AMVI Full MTF -> Strategy
+// -------------------------------------------------------------------------------------
+// AMVI measures volatility, not direction. The strategy therefore works as a
+// "volatility expansion" system:
+//   1. TRIGGER   : an enabled timeframe's AMVI crosses above the High Vol threshold
+//                  while at least N enabled timeframes are above it (confluence).
+//   2. DIRECTION : the FlashGold Direction Filter (FGF build, see below): a trigger in the
+//                  BUY ZONE goes long, in the SELL ZONE short, in NO TRADE nothing.
+//   3. EXITS     : ATR stop / ATR target / optional ATR trailing stop, optional
+//                  "volatility collapse" exit (average AMVI crosses below Low Vol),
+//                  optional time stop, optional reversal on opposite signal.
+//   4. SIZING    : "S3. Sizing": the quantity that loses Risk % of equity at the
+//                  stop, or a fixed quantity; capped at Max quantity and at the
+//                  available margin, rounded down to the quantity step.
+// -------------------------------------------------------------------------------------
+// FGF build (2026-11-07): the FlashGold Direction Filter v1.2 is fused below, between
+// BEGIN and END FLASHGOLD DIRECTION FILTER, byte-identical to
+// FlashGold_Direction_Filter_v1_2.pine except FGF_FORCE_OVERLAY = true (this script
+// runs in its own pane, so the filter's shading, level lines, marks and status box
+// are drawn on the price chart). The filter IS the direction: the "Strategy -
+// Entries" inputs of the original (Trade Direction, Direction Filter EMA / Candle /
+// Donchian, EMA and Donchian lengths, Reverse on Opposite Signal) are removed. A
+// volatility trigger in the BUY ZONE goes long, in the SELL ZONE short, in NO TRADE
+// (or before the first signal) nothing; a trigger in the opposite zone reverses the
+// position. "Trade direction: Inverted" trades the same triggers the other way
+// round. Use the filter's Allow buys / Allow sells for long-only / short-only.
+// The confluence count (Min TFs Above High Vol) moved to Thresholds: it belongs to
+// the volatility trigger, not to direction. The backtest date range has its own
+// group. The filter must stay enabled: with it off both sides are allowed on every
+// bar, there is no direction, and nothing trades. Exits are unchanged. The Data
+// Window counts the triggers and how many had a direction (FGD ...).
+// =====================================================================================
+
+// --- Input Parameters ---
+fastATRPeriod       = input.int(7, "Fast ATR Period", minval=1, group="Calculation", tooltip="Calibrated for XAUUSD 15m (see the header).")
+slowATRPeriod       = input.int(100, "Slow ATR Period", minval=1, group="Calculation", tooltip="Calibrated for XAUUSD 15m (see the header).")
+stdDevPeriod        = input.int(20, "StdDev Period", minval=1, group="Calculation")
+candleRangePeriod   = input.int(20, "Candle Range Period", minval=1, group="Calculation", tooltip="Calibrated for XAUUSD 15m (see the header).")
+normalizationPeriod = input.int(200, "Normalization Period", minval=1, group="Calculation")
+noRepaint           = input.bool(true, "Non-Repainting MTF Values (use last confirmed bar)", group="Calculation",
+     tooltip="Recommended for strategies. Uses the previous confirmed bar of each requested timeframe so backtest and live behave the same.")
+
+aatrWeight = input.float(0.35, "AATR Weight", minval=0.0, maxval=1.0, group="Weights")
+vrWeight   = input.float(0.25, "VR Weight", minval=0.0, maxval=1.0, group="Weights")
+nsdWeight  = input.float(0.25, "NSD Weight", minval=0.0, maxval=1.0, group="Weights")
+acrWeight  = input.float(0.15, "ACR Weight", minval=0.0, maxval=1.0, group="Weights")
+
+highVolThreshold = input.float(60.0, "High Vol Threshold", group="Thresholds", tooltip="Calibrated for XAUUSD 15m (see the header).")
+lowVolThreshold  = input.float(30.0, "Low Vol Threshold", group="Thresholds")
+minConfluence    = input.int(1, "Min TFs Above High Vol (Confluence)", minval=1, maxval=12, group="Thresholds", tooltip="Calibrated for XAUUSD 15m (see the header).")
+
+// --- Timeframes (enable = fetch, plot and count toward signals) ---
+gTF = "Timeframes (enabled = fetched, plotted, used for signals)"
+en1s   = input.bool(false,  "1s",  group=gTF, inline="s", tooltip="Calibrated for XAUUSD 15m (see the header).")
+en5s   = input.bool(false,  "5s",  group=gTF, inline="s", tooltip="Calibrated for XAUUSD 15m (see the header).")
+en15s  = input.bool(false,  "15s", group=gTF, inline="s", tooltip="Calibrated for XAUUSD 15m (see the header).")
+en30s  = input.bool(false,  "30s", group=gTF, inline="s", tooltip="Calibrated for XAUUSD 15m (see the header).")
+en45s  = input.bool(false,  "45s", group=gTF, inline="s", tooltip="Calibrated for XAUUSD 15m (see the header).")
+en1    = input.bool(false,  "1m",  group=gTF, inline="m", tooltip="Calibrated for XAUUSD 15m (see the header).")
+en5    = input.bool(false,  "5m",  group=gTF, inline="m", tooltip="Calibrated for XAUUSD 15m (see the header).")
+en15   = input.bool(true,  "15m", group=gTF, inline="m")
+en30   = input.bool(false,  "30m", group=gTF, inline="m", tooltip="Calibrated for XAUUSD 15m (see the header).")
+en60   = input.bool(true,  "1h",  group=gTF, inline="h")
+en240  = input.bool(true,  "4h",  group=gTF, inline="h")
+enD    = input.bool(false,  "1D",  group=gTF, inline="h", tooltip="Calibrated for XAUUSD 15m (see the header).")
+
+// --- Backtest range (the "Strategy - Entries" section is removed: the direction filter is the guide) ---
+useDateRange  = input.bool(false, "Limit Backtest Date Range", group="Backtest range")
+startTime     = input.time(timestamp("2020-01-01T00:00:00"), "Start", group="Backtest range")
+endTime       = input.time(timestamp("2099-12-31T00:00:00"), "End", group="Backtest range")
+
+// --- Trade direction (same entries, optionally the other way round) ---
+amviTradeDir = input.string("Follow the filter", "Trade direction", options=["Follow the filter", "Inverted"], group="Trade direction", tooltip="Follow the filter: a trigger goes long while Ghostmaster allows buys, short while it allows sells. Inverted: the other way round, against the filter.")
+
+// --- Strategy: Exits ---
+gEx = "Strategy - Exits"
+exitAtrLen  = input.int(14, "Exit ATR Length", minval=1, group=gEx)
+slMult      = input.float(1.0, "Stop Loss (x ATR, 0 = off)", minval=0.0, step=0.1, group=gEx, tooltip="Calibrated for XAUUSD 15m (see the header).")
+tpMult      = input.float(0.0, "Take Profit (x ATR, 0 = off)", minval=0.0, step=0.1, group=gEx, tooltip="Calibrated for XAUUSD 15m (see the header).")
+useTrail    = input.bool(false, "Use ATR Trailing Stop", group=gEx)
+trailActMul = input.float(1.5, "Trail Activation (x ATR)", minval=0.0, step=0.1, group=gEx)
+trailOffMul = input.float(1.0, "Trail Offset (x ATR)", minval=0.0, step=0.1, group=gEx)
+useVolExit  = input.bool(false, "Exit on Volatility Collapse (avg AMVI < Low Vol)", group=gEx, tooltip="Calibrated for XAUUSD 15m (see the header).")
+maxBars     = input.int(0, "Time Stop (bars, 0 = off)", minval=0, group=gEx)
+
+// --- S3. Sizing (as in Danny Phantom FX: Fixed or Risk % quantity, max quantity,
+// quantity step, cap to available margin; see SIZING in the header) ---
+gS3 = "S3. Sizing"
+QtyMode     = input.string("Risk %", "Quantity", options=["Fixed", "Risk %"], group=gS3)
+fixedQtyS3  = input.float(10, "Fixed quantity (contracts = oz, 100 = 1 lot)", minval=0.0, group=gS3)
+riskPctS3   = input.float(1.0, "Risk % of equity per trade (Risk mode)", minval=0.0, step=0.25, group=gS3, tooltip="Quantity = equity x risk% / (stop distance x point value). Stop distance = Stop Loss x the exit ATR at the signal, so a stop-out loses about this % of equity (before costs and gaps). Needs a stop loss > 0: with Stop Loss = 0, Risk % places no trades.")
+maxQtyS3    = input.float(50, "Max quantity", minval=0.0, group=gS3)
+qtyStepS3   = input.float(0.001, "Quantity step (rounds down)", minval=0.000001, group=gS3)
+capMarginS3 = input.bool(true, "Cap quantity to available margin", group=gS3, tooltip="Quantity is also limited to equity / (price x point value x margin %), so an order never needs more margin than the account has.")
+marginPctS3 = input.float(1.0, "Margin % (match Properties -> Margin)", minval=0.0, step=0.5, group=gS3)
+
+// --- Global Toggles ---
+showOverlay = input.bool(true, "Master Toggle: Show Price Overlay Lines", group="Overlay")
+showLabels  = input.bool(true, "Show Timeframe Text Labels", group="Overlay")
+showLevels  = input.bool(true, "Show Stop / Target Levels", group="Overlay")
+
+// --- Individual Toggles ---
+showL1s = input.bool(true, "1s", group="Overlay"), showL5s = input.bool(true, "5s", group="Overlay"), showL15s = input.bool(true, "15s", group="Overlay")
+showL30s = input.bool(true, "30s", group="Overlay"), showL45s = input.bool(true, "45s", group="Overlay"), showL1 = input.bool(true, "1m", group="Overlay")
+showL5 = input.bool(true, "5m", group="Overlay"), showL15 = input.bool(true, "15m", group="Overlay"), showL30 = input.bool(true, "30m", group="Overlay")
+showL60 = input.bool(true, "1h", group="Overlay"), showL240 = input.bool(true, "4h", group="Overlay"), showLD = input.bool(true, "1D", group="Overlay")
+
+// --- Colors ---
+c1s = #FFCDD2, c5s = #F8BBD0, c15s = #E1BEE7, c30s = #D1C4E9, c45s = #C5CAE9
+c1 = #FF5252, c5 = #FF9800, c15 = #FFEB3B, c30 = #4CAF50, c60 = #00BCD4, c240 = #2196F3, cD = #9C27B0
+
+// ==================== BEGIN GHOSTMASTER DIRECTION FILTER =====================
+// Ghostmaster Direction Permission v2.4 Auto Research, in place of the
+// FlashGold filter. Its calculations are the indicator's own; names carry a
+// "gm" prefix so they cannot clash with this strategy. The gates the strategy
+// reads keep their old names (fgfBuyOk, fgfSellOk, ...), see HOST ADAPTER.
+FGF_FORCE_OVERLAY = true   // true: the strategy has its own pane, the filter draws on the price chart
+
+GRP_FGF = "Ghostmaster filter"
+fgfOn      = input.bool(true, "Enable Ghostmaster filter", group=GRP_FGF, tooltip="On: buys only while the filter says BUY ALLOWED, sells only while it says SELL ALLOWED, nothing while NEUTRAL. Off: this strategy opens no trades, because the filter gives it its direction.")
+fgfShowBg  = input.bool(true, "Shade", inline="vis", group=GRP_FGF)
+fgfShowLv  = input.bool(true, "Band lines", inline="vis", group=GRP_FGF)
+fgfShowTbl = input.bool(true, "Status box", inline="tbl", group=GRP_FGF)
+fgfTblPos  = input.string("top_right", "", options=["top_right","middle_right","bottom_right","top_left","middle_left","bottom_left","top_center","bottom_center"], inline="tbl", group=GRP_FGF)
+
+const string gmG = "01   Automatic / manual preset"
+
+gmSideManual = input.string("Both", "Direction",
+     options=["Buy only", "Sell only", "Both"], group=gmG)
+
+gmActivationManual = input.timeframe("30S",
+     "Filter (match chart interval)", group=gmG)
+
+gmParentManual = input.timeframe("3",
+     "Parent", group=gmG)
+
+gmChildManual = input.timeframe("1",
+     "Child", group=gmG)
+
+gmLegsManual = input.timeframe("339",
+     "L1 / L2", group=gmG)
+
+gmCompManual = input.timeframe("60",
+     "Compression", group=gmG)
+
+gmGatePManual = input.bool(false,
+     "Require parent", group=gmG)
+
+gmGateCManual = input.bool(false,
+     "Require child", group=gmG)
+
+const string gmR = "02   Detection"
+
+gmUseCompManual = input.bool(true,
+     "Require compression", group=gmR)
+
+gmShortNManual = input.int(5,
+     "Recent true ranges",
+     minval=1, maxval=200, group=gmR)
+
+gmLongNManual = input.int(50,
+     "Baseline true ranges",
+     minval=2, maxval=300, group=gmR)
+
+gmLimitManual = input.float(0.75,
+     "Maximum range ratio",
+     minval=0.01, step=0.05, group=gmR)
+
+gmGapManual = input.int(24,
+     "Maximum bars between swings",
+     minval=3, maxval=200, group=gmR)
+
+gmLifeManual = input.int(5,
+     "L2 validity in divergence bars",
+     minval=1, group=gmR)
+
+gmRLenManual = input.int(14,
+     "RSI length",
+     minval=2, maxval=200, group=gmR)
+
+gmSmoothManual = input.int(2,
+     "Fast line SMA",
+     minval=1, maxval=100, group=gmR)
+
+gmAtrLenManual = input.int(14,
+     "Activation ATR length",
+     minval=1, maxval=200, group=gmR)
+
+gmBurstManual = input.float(0.50,
+     "Minimum burst in ATR",
+     minval=0.01, step=0.05, group=gmR)
+
+const string gmM = "03   Display and permissions"
+
+gmModeManual = input.string("Level polarity (research)",
+     "Permission",
+     options=["Signal bar only", "Hold above or below burst close", "Level polarity (research)"],
+     group=gmM)
+
+gmCapManual = input.int(0,
+     "Optional hold limit in minutes (0 = off)",
+     minval=0, group=gmM)
+
+gmBandManual = input.float(0.25,
+     "Hold band in activation ATR",
+     minval=0, step=0.05, group=gmM)
+
+gmRespectL2PolarityManual = input.bool(false, "Polarity: expire with original L2", group=gmM)
+
+// AUTO RESEARCH SETTINGS. Main-period and main-ticker identifiers stay tied to the chart inside security requests.
+gmAuto = input.bool(true, "Auto-select chart timeframe and research preset", group=gmG)
+simple string gmChartTf = timeframe.main_period
+simple bool gmTickChart = str.endswith(gmChartTf, "T")
+simple int gmChartSec = gmTickChart ? 0 : timeframe.in_seconds(gmChartTf)
+simple string gmMarketKey = ticker.standard(syminfo.main_tickerid)
+simple bool gmGoldMarket = gmMarketKey == "VANTAGE:XAUUSD"
+simple bool gmBtcMarket = gmMarketKey == "BITGET:BTCUSDT"
+simple bool gmGoldQualified = gmGoldMarket and (gmChartSec == 300 or gmChartSec == 600 or gmChartSec == 900 or gmChartSec == 1200)
+simple bool gmBtcQualified = gmBtcMarket and (gmChartSec == 300 or gmChartSec == 600 or gmChartSec == 900 or gmChartSec == 1200 or gmChartSec == 1800)
+simple bool gmTestedProfile = gmGoldQualified or gmBtcQualified
+
+// For calendar charts, preserve the calendar unit and cap at Pine's valid maximum.
+// For seconds/minutes, map upward to a Pine-supported interval, never below the chart.
+gmHigherTf(simple string tf, simple int s, simple int mult) =>
+    str.endswith(tf, "M") ? str.tostring(math.min(12, int(nz(str.tonumber(str.replace_all(tf, "M", "")), 1)) * mult)) + "M" : str.endswith(tf, "W") ? str.tostring(math.min(52, int(nz(str.tonumber(str.replace_all(tf, "W", "")), 1)) * mult)) + "W" : str.endswith(tf, "D") ? str.tostring(math.min(365, int(nz(str.tonumber(str.replace_all(tf, "D", "")), 1)) * mult)) + "D" : s > 0 ? timeframe.from_seconds(s * mult) : tf
+
+simple string gmActivation = gmAuto ? gmChartTf : gmActivationManual
+simple string gmAutoParent = gmTickChart ? gmChartTf : gmHigherTf(gmChartTf, gmChartSec, 3)
+simple string gmAutoChild = gmTickChart ? gmChartTf : gmHigherTf(gmChartTf, gmChartSec, 2)
+simple string gmParent = gmAuto ? gmAutoParent : gmParentManual
+simple string gmChild = gmAuto ? gmAutoChild : gmChildManual
+simple string gmLegs = gmAuto ? gmChartTf : gmLegsManual
+simple string gmComp = gmAuto ? gmAutoChild : gmCompManual
+simple string gmSide = gmAuto ? "Both" : gmSideManual
+simple bool gmGateP = gmAuto ? false : gmGatePManual
+simple bool gmGateC = gmAuto ? false : gmGateCManual
+simple bool gmUseComp = gmAuto ? false : gmUseCompManual
+simple int gmShortN = gmAuto ? 5 : gmShortNManual
+simple int gmLongN = gmAuto ? 20 : gmLongNManual
+simple float gmLimit = gmAuto ? 0.75 : gmLimitManual
+simple int gmGap = gmAuto ? 24 : gmGapManual
+simple int gmLife = gmAuto ? 5 : gmLifeManual
+simple int gmRLen = gmAuto ? (gmGoldMarket and gmChartSec == 600 or gmBtcMarket and (gmChartSec == 900 or gmChartSec == 1800) ? 7 : 14) : gmRLenManual
+simple int gmSmooth = gmAuto ? (gmBtcMarket and (gmChartSec == 600 or gmChartSec == 1200) ? 1 : 2) : gmSmoothManual
+simple int gmAtrLen = gmAuto ? 14 : gmAtrLenManual
+simple float gmBurst = gmAuto ? (gmGoldMarket and (gmChartSec == 300 or gmChartSec == 900) ? 0.25 : 0.50) : gmBurstManual
+simple string gmMode = gmAuto ? "Level polarity (research)" : gmModeManual
+simple int gmCap = gmAuto ? 0 : gmCapManual
+simple float gmBand = gmAuto ? (gmGoldMarket and gmChartSec == 1200 or gmBtcMarket and gmChartSec == 300 ? 1.0 : 0.50) : gmBandManual
+simple bool gmRespectL2Polarity = gmAuto ? false : gmRespectL2PolarityManual
+
+int gmSec = gmChartSec
+
+if fgfOn and barstate.isfirst and gmTickChart
+    runtime.error("Use time-based standard candles, not tick charts.")
+
+if fgfOn and barstate.isfirst and not gmAuto and gmSec != timeframe.in_seconds(gmActivation)
+    runtime.error("Match the chart to the manual filter interval or use Auto.")
+
+if fgfOn and barstate.isfirst and (not chart.is_standard or gmSec > timeframe.in_seconds(gmComp) or gmSec > timeframe.in_seconds(gmLegs) or gmShortN > gmLongN)
+    runtime.error("Use standard candles no longer than compression or divergence. Recent length must be <= baseline.")
+
+gmFast() =>
+    ta.sma(ta.rsi(close, gmRLen), gmSmooth)
+
+gmVote() =>
+    float d = ta.change(gmFast())
+    math.sign(d)
+
+// Average recent true range divided by baseline true range.
+// Default compression threshold = 0.75.
+
+gmRatio() =>
+    float tr = ta.tr(true)
+    float gmQ = ta.sma(tr, gmShortN) / ta.sma(tr, gmLongN)
+    gmQ[1]
+
+// Bullish divergence:
+// Price forms a lower low.
+// TDI forms a higher trough.
+//
+// Bearish divergence uses inverted highs and TDI.
+// Two closed candles confirm each price pivot.
+
+gmDivergence(float x, float y) =>
+    bool pivot = x[2] < math.min(x, x[1], x[3], x[4])
+
+    int k = y[3] <= y[2] and y[3] <= y[1] ? 3 : y[2] <= y[1] ? 2 : 1
+
+    bool trough = y[k] < y[k+1] and y[k] < y[k-1]
+
+    float oldX = ta.valuewhen(pivot, x[2], 1)
+
+    float oldY = ta.valuewhen(pivot, trough ? y[k] : na, 1)
+
+    int prior = ta.valuewhen(pivot, bar_index, 1)
+
+    bool valid = pivot and trough and x[2] < oldX and y[k] > oldY and bar_index - prior <= gmGap
+
+    int id = ta.valuewhen(pivot, valid ? time_close : 0, 0)
+
+    int live = ta.barssince(pivot) < gmLife ? id : 0
+
+    live[1]
+
+gmBothLegs() =>
+    float y = gmFast()
+    [gmDivergence(low, y), gmDivergence(-high, -y)]
+
+// Previous completed compression and divergence candles.
+
+gmQ = request.security(
+     syminfo.tickerid,
+     gmComp,
+     gmRatio(),
+     lookahead=barmerge.lookahead_on)
+
+[gmUpId, gmDnId] = request.security(
+     syminfo.tickerid,
+     gmLegs,
+     gmBothLegs(),
+     lookahead=barmerge.lookahead_on)
+
+gmPriorVote() =>
+    float v = gmVote()
+    v[1]
+
+// Parent timeframe.
+
+gmPOpen = request.security(
+     syminfo.tickerid,
+     gmParent,
+     gmPriorVote(),
+     lookahead=barmerge.lookahead_on)
+
+gmPEnd = request.security(
+     syminfo.tickerid,
+     gmParent,
+     gmVote(),
+     lookahead=barmerge.lookahead_off)
+
+// Child timeframe.
+
+gmCOpen = request.security(
+     syminfo.tickerid,
+     gmChild,
+     gmPriorVote(),
+     lookahead=barmerge.lookahead_on)
+
+gmCEnd = request.security(
+     syminfo.tickerid,
+     gmChild,
+     gmVote(),
+     lookahead=barmerge.lookahead_off)
+
+// Parent evaluated at decision close.
+// Higher child evaluated at activation open.
+
+gmP = timeframe.in_seconds(gmParent) <= gmSec or time_close(gmParent) == time_close ? gmPEnd : gmPOpen
+
+gmC = timeframe.in_seconds(gmChild) > gmSec ? gmCOpen : gmCEnd
+
+float gmA = ta.atr(gmAtrLen)
+
+float gmForceATR = ta.change(close) / gmA
+
+bool gmReady = not gmUseComp or gmQ <= gmLimit
+
+// Remember confirmed L2 patterns.
+// Each distinct L2 can activate once per direction.
+
+var int gmSeenUp = 0
+var int gmSeenDn = 0
+
+bool gmBuy = barstate.isconfirmed and
+     gmReady and
+     gmSide != "Sell only" and
+     gmUpId > gmSeenUp and
+     gmForceATR >= gmBurst and
+     (not gmGateP or gmP == 1) and
+     (not gmGateC or gmC == 1)
+
+bool gmSell = barstate.isconfirmed and
+     gmReady and
+     gmSide != "Buy only" and
+     gmDnId > gmSeenDn and
+     gmForceATR <= -gmBurst and
+     (not gmGateP or gmP == -1) and
+     (not gmGateC or gmC == -1)
+
+int gmPulse = gmBuy ? 1 : gmSell ? -1 : 0
+
+var int gmLast = 0
+var int gmStamp = na
+var float gmAnchor = na
+var float gmUnit = na
+var int gmZone = 0
+var int gmCount = 0
+var bool gmLevelOk = false   // host adapter: levelValid, kept for the outputs below
+
+if barstate.isconfirmed
+
+    if gmBuy
+        gmSeenUp := gmUpId
+
+    if gmSell
+        gmSeenDn := gmDnId
+
+    if gmPulse != 0
+        gmLast := gmPulse
+        gmStamp := time_close
+        gmAnchor := close
+        gmUnit := gmA
+        gmCount += 1
+
+    bool held = (gmLast == 1 and gmUpId == gmSeenUp) or (gmLast == -1 and gmDnId == gmSeenDn)
+
+    bool timely = gmCap == 0 or time_close - gmStamp < gmCap * 60000
+
+    // Original modes are unchanged. In polarity mode the activation direction is only the anchor origin.
+    // A valid reference permits the side price is on, not necessarily the original activation side.
+    bool levelValid = gmLast != 0 and not na(gmAnchor) and not na(gmUnit) and timely and (not gmRespectL2Polarity or held)
+    gmLevelOk := levelValid
+    int polarityZone = levelValid ? close > gmAnchor + gmBand * gmUnit ? 1 : close < gmAnchor - gmBand * gmUnit ? -1 : 0 : 0
+    gmZone := gmMode == "Level polarity (research)" ? polarityZone : gmMode == "Signal bar only" ? gmPulse : held and timely and gmLast * (close - gmAnchor) > gmBand * gmUnit ? gmLast : 0
+
+// RESEARCH CONSENSUS. Observational only; never changes pulse or zone.
+float gmParentVote = gmP
+float gmChildVote = gmC
+float gmDivergenceVote = na(gmUpId) or na(gmDnId) ? na : (gmUpId > 0) == (gmDnId > 0) ? 0.0 : gmUpId > 0 ? 1.0 : -1.0
+float gmBurstVote = na(gmForceATR) ? na : math.abs(gmForceATR) >= gmBurst ? math.sign(gmForceATR) : 0.0
+int gmEligible = (na(gmParentVote) ? 0 : 1) + (na(gmChildVote) ? 0 : 1) + (na(gmDivergenceVote) ? 0 : 1) + (na(gmBurstVote) ? 0 : 1)
+int gmBuys = (gmParentVote == 1 ? 1 : 0) + (gmChildVote == 1 ? 1 : 0) + (gmDivergenceVote == 1 ? 1 : 0) + (gmBurstVote == 1 ? 1 : 0)
+int gmSells = (gmParentVote == -1 ? 1 : 0) + (gmChildVote == -1 ? 1 : 0) + (gmDivergenceVote == -1 ? 1 : 0) + (gmBurstVote == -1 ? 1 : 0)
+int gmNeutral = gmEligible - gmBuys - gmSells
+float gmBuyPct = gmEligible > 0 ? 100.0 * gmBuys / gmEligible : na
+float gmSellPct = gmEligible > 0 ? 100.0 * gmSells / gmEligible : na
+float gmNeutralPct = gmEligible > 0 ? 100.0 * gmNeutral / gmEligible : na
+float gmNetConsensus = gmEligible > 0 ? 100.0 * (gmBuys-gmSells) / gmEligible : na
+// Agreement is not probability. Compression and gates are not votes.
+
+color gmGreen = #47E4A3
+color gmRed = #FF8585
+color gmGray = #C2CCDA
+
+gmTone(float x) =>
+    x > 0 ? gmGreen : x < 0 ? gmRed : gmGray
+
+gmWord(float x) =>
+    na(x) ? "Waiting" : x > 0 ? "Rising" : x < 0 ? "Falling" : "Flat"
+
+// ---- HOST ADAPTER: Ghostmaster's answer under the names this strategy reads
+// gmZone changes only when a candle closes: 1 buys allowed, -1 sells allowed,
+// 0 neutral. While a live candle forms it is still the last closed candle's.
+fgfBuyOk  = not fgfOn or gmZone == 1
+fgfSellOk = not fgfOn or gmZone == -1
+// May an entry order that is still waiting to fill stay? Not once its side is no
+// longer allowed ("Signal bar only" permits one candle, so there it may wait).
+bool  gmKeepBuy  = fgfBuyOk or gmMode == "Signal bar only"
+bool  gmKeepSell = fgfSellOk or gmMode == "Signal bar only"
+int   fgfZone    = not fgfOn ? 2 : gmZone
+int   fgfSigDir  = gmLast                       // direction of the last reference update
+bool  fgfNewSig  = gmPulse != 0                 // the reference was updated on this candle
+bool  fgfOpen    = gmLevelOk
+bool  fgfSigOk   = gmZone != 0 and gmZone == gmLast
+bool  fgfExpired = fgfOn and gmLevelOk[1] and not gmLevelOk and not barstate.isfirst
+float fgfLevel   = gmAnchor                     // reference price
+float fgfBand    = nz(gmBand * gmUnit)
+float fgfMt      = syminfo.mintick
+// the last tick that is still neutral on each side
+float fgfUpLv    = math.floor((gmAnchor + fgfBand) / fgfMt + 1e-9) * fgfMt
+float fgfDnLv    = math.ceil((gmAnchor - fgfBand) / fgfMt - 1e-9) * fgfMt
+
+// ---- Visuals
+fgfPosOf(string s) =>
+    switch s
+        "top_right"     => position.top_right
+        "bottom_right"  => position.bottom_right
+        "top_left"      => position.top_left
+        "middle_left"   => position.middle_left
+        "bottom_left"   => position.bottom_left
+        "top_center"    => position.top_center
+        "bottom_center" => position.bottom_center
+        => position.middle_right
+
+bgcolor(fgfShowBg and fgfOn and gmZone != 0 ? color.new(gmTone(gmZone), 86) : na, title="Ghostmaster permission", force_overlay=FGF_FORCE_OVERLAY)
+plot(fgfShowLv and fgfOn ? gmAnchor + fgfBand : na, "Ghostmaster upper band", color=color.new(#47E4A3, 30), style=plot.style_stepline, force_overlay=FGF_FORCE_OVERLAY)
+plot(fgfShowLv and fgfOn ? gmAnchor - fgfBand : na, "Ghostmaster lower band", color=color.new(#FF8585, 30), style=plot.style_stepline, force_overlay=FGF_FORCE_OVERLAY)
+
+var table gmBoxFG = table.new(fgfPosOf(fgfTblPos), 2, 16, bgcolor=#112035, border_width=1, border_color=#29415C, force_overlay=FGF_FORCE_OVERLAY)
+
+gmRow(int n, string l, string r, color col) =>
+    table.cell(
+         gmBoxFG, 0, n, l,
+         text_color=gmGray,
+         text_halign=text.align_left,
+         text_size=size.small)
+
+    table.cell(
+         gmBoxFG, 1, n, r,
+         text_color=col,
+         text_size=size.small)
+
+if fgfShowTbl and fgfOn and (barstate.islastconfirmedhistory or (barstate.islast and barstate.isconfirmed))
+
+    bool presetChart = gmAuto and gmTestedProfile
+
+    gmRow(0,
+         "GHOSTMASTER ZONES",
+         syminfo.ticker + "  " + timeframe.period + (presetChart ? "  R" : "  *"),
+         presetChart ? gmGreen : color.orange)
+
+    gmRow(1,
+         "Range ratio · " + gmComp,
+         na(gmQ) ? "Waiting" : str.tostring(gmQ, "#.00") + (gmQ <= gmLimit ? "  Tight" : "  Open"),
+         gmQ <= gmLimit ? gmGreen : gmGray)
+
+    gmRow(2,
+         "L1/L2 · " + gmLegs,
+         gmUpId > 0 and gmDnId > 0 ? "Both" : gmUpId > 0 ? "Bullish" : gmDnId > 0 ? "Bearish" : "None",
+         gmGray)
+
+    gmRow(3,
+         "Burst · ATR",
+         str.tostring(gmForceATR, "#.00"),
+         gmTone(gmForceATR))
+
+    gmRow(4,
+         "Parent " + gmParent + (gmGateP ? " required" : " watch"),
+         gmWord(gmP),
+         gmTone(gmP))
+
+    gmRow(5,
+         "Child " + gmChild + (gmGateC ? " required" : " watch"),
+         gmWord(gmC),
+         gmTone(gmC))
+
+    gmRow(6,
+         "Reference origin",
+         na(gmStamp) ? "None" : (gmLast == 1 ? "Upward " : "Downward ") + str.tostring((time_close-gmStamp)/60000.0, "#.#") + " min ago",
+         gmTone(gmLast))
+
+    gmRow(7,
+         "Since burst · ATR",
+         na(gmStamp) ? "—" : str.tostring((close-gmAnchor)/gmUnit, "#.00"),
+         gmTone(close-gmAnchor))
+
+    gmRow(8,
+         "Reference updates",
+         str.tostring(gmCount),
+         gmGray)
+
+    gmRow(9,
+         "Current permission (closed)",
+         gmZone == 1 ? "BUY ALLOWED" : gmZone == -1 ? "SELL ALLOWED" : "NEUTRAL",
+         gmTone(gmZone))
+
+    gmRow(10, "Buy / sell agreement", str.tostring(gmBuyPct, "#") + "% / " + str.tostring(gmSellPct, "#") + "%", gmTone(gmNetConsensus))
+    gmRow(11, "Neutral / coverage", str.tostring(gmNeutralPct, "#") + "% | " + str.tostring(gmEligible) + "/4", gmGray)
+    gmRow(12, "Net consensus", str.tostring(gmNetConsensus, "#") + "%", gmTone(gmNetConsensus))
+    gmRow(13, "Reference price", na(gmAnchor) ? "Waiting" : str.tostring(gmAnchor, format.mintick), #E9C46A)
+    gmRow(14, "Profile status", not gmAuto ? "MANUAL" : gmTestedProfile ? "FROZEN RESEARCH" : "PROVISIONAL / UNTESTED", presetChart ? gmGreen : color.orange)
+    gmRow(15, "Filter / parent / child", gmActivation + " / " + gmParent + " / " + gmChild, gmGray)
+// ===================== END GHOSTMASTER DIRECTION FILTER ======================
+
+// --- Core Logic ---
+normalize(val, len) =>
+    float lo = ta.lowest(val, len), float hi = ta.highest(val, len)
+    hi <= lo ? 0.0 : (val - lo) / (hi - lo)
+
+calc_amvi() =>
+    float fATR = ta.atr(fastATRPeriod), float sATR = ta.atr(slowATRPeriod)
+    float vr   = sATR > 0 ? math.min(2.0, math.max(0.5, fATR / sATR)) : 1.0
+    float nVR  = (vr - 0.5) / 1.5
+    float sd   = ta.stdev(close, stdDevPeriod), float cr = ta.sma(high - low, candleRangePeriod)
+    float nATR = normalize(fATR, normalizationPeriod), float nSD = normalize(sd, normalizationPeriod), float nCR = normalize(cr, normalizationPeriod)
+    (aatrWeight * nATR + vrWeight * nVR + nsdWeight * nSD + acrWeight * nCR) * 100.0
+
+// Disabled timeframes request the chart timeframe instead (cheap, never errors on
+// unsupported seconds timeframes) and return na so they never plot or count.
+get_mtf(simple string tf, simple bool on) =>
+    float v = request.security(syminfo.tickerid, on ? tf : timeframe.period, calc_amvi()[noRepaint ? 1 : 0],
+         gaps=barmerge.gaps_off, lookahead=noRepaint ? barmerge.lookahead_on : barmerge.lookahead_off)
+    on ? v : na
+
+// --- Fetch MTF Data ---
+v1s = get_mtf("1S", en1s), v5s = get_mtf("5S", en5s), v15s = get_mtf("15S", en15s), v30s = get_mtf("30S", en30s), v45s = get_mtf("45S", en45s)
+v1 = get_mtf("1", en1), v5 = get_mtf("5", en5), v15 = get_mtf("15", en15), v30 = get_mtf("30", en30), v60 = get_mtf("60", en60)
+v240 = get_mtf("240", en240), vD = get_mtf("D", enD)
+
+// --- Cross Detection ---
+x1s = ta.crossover(v1s, highVolThreshold), x5s = ta.crossover(v5s, highVolThreshold), x15s = ta.crossover(v15s, highVolThreshold)
+x30s = ta.crossover(v30s, highVolThreshold), x45s = ta.crossover(v45s, highVolThreshold), x1 = ta.crossover(v1, highVolThreshold)
+x5 = ta.crossover(v5, highVolThreshold), x15 = ta.crossover(v15, highVolThreshold), x30 = ta.crossover(v30, highVolThreshold)
+x60 = ta.crossover(v60, highVolThreshold), x240 = ta.crossover(v240, highVolThreshold), xD = ta.crossover(vD, highVolThreshold)
+
+// --- Price Tracking ---
+p1s = ta.valuewhen(x1s, close, 0), p5s = ta.valuewhen(x5s, close, 0), p15s = ta.valuewhen(x15s, close, 0)
+p30s = ta.valuewhen(x30s, close, 0), p45s = ta.valuewhen(x45s, close, 0), p1 = ta.valuewhen(x1, close, 0)
+p5 = ta.valuewhen(x5, close, 0), p15 = ta.valuewhen(x15, close, 0), p30 = ta.valuewhen(x30, close, 0)
+p60 = ta.valuewhen(x60, close, 0), p240 = ta.valuewhen(x240, close, 0), pD = ta.valuewhen(xD, close, 0)
+
+no_stairs(p) => ta.change(p) != 0 ? na : p
+
+// =====================================================================================
+// STRATEGY ENGINE
+// =====================================================================================
+hot(v) => not na(v) and v > highVolThreshold ? 1 : 0
+val(v) => na(v) ? 0.0 : v
+cnt(v) => na(v) ? 0 : 1
+
+int hotCount = hot(v1s) + hot(v5s) + hot(v15s) + hot(v30s) + hot(v45s) + hot(v1) + hot(v5) + hot(v15) + hot(v30) + hot(v60) + hot(v240) + hot(vD)
+int enCount  = cnt(v1s) + cnt(v5s) + cnt(v15s) + cnt(v30s) + cnt(v45s) + cnt(v1) + cnt(v5) + cnt(v15) + cnt(v30) + cnt(v60) + cnt(v240) + cnt(vD)
+float amviSum = val(v1s) + val(v5s) + val(v15s) + val(v30s) + val(v45s) + val(v1) + val(v5) + val(v15) + val(v30) + val(v60) + val(v240) + val(vD)
+float avgAmvi = enCount > 0 ? amviSum / enCount : na
+
+bool anyCross = x1s or x5s or x15s or x30s or x45s or x1 or x5 or x15 or x30 or x60 or x240 or xD
+bool trigger  = anyCross and hotCount >= minConfluence
+
+// Direction: the FlashGold Direction Filter is the guide. A trigger in the BUY ZONE goes
+// long, in the SELL ZONE short; in NO TRADE (or before the first signal) nothing. A
+// trigger in the opposite zone reverses the position (strategy.entry reverses).
+// "Trade direction: Inverted" takes the same triggers the other way round.
+bool inRange   = not useDateRange or (time >= startTime and time <= endTime)
+bool amviDirUp = fgfOn and fgfBuyOk and not fgfSellOk
+bool amviDirDn = fgfOn and fgfSellOk and not fgfBuyOk
+bool amviInv   = amviTradeDir == "Inverted"
+bool longSig   = trigger and (amviInv ? amviDirDn : amviDirUp) and inRange
+bool shortSig  = trigger and (amviInv ? amviDirUp : amviDirDn) and inRange
+bool goLong    = longSig and strategy.position_size <= 0
+bool goShort   = shortSig and strategy.position_size >= 0
+
+// FGF diagnostics (Data Window only, no logic): volatility triggers and their direction.
+bool fgdTrig      = trigger and inRange
+bool fgdTrigLong  = fgdTrig and amviDirUp
+bool fgdTrigShort = fgdTrig and amviDirDn
+bool fgdTrigNone  = fgdTrig and not amviDirUp and not amviDirDn
+plot(fgfBuyOk  ? 1 : 0, "FGF buy allowed",  display = display.data_window)
+plot(fgfSellOk ? 1 : 0, "FGF sell allowed", display = display.data_window)
+plot(ta.cum(fgdTrig      ? 1 : 0), "FGD triggers",                   display = display.data_window)
+plot(ta.cum(fgdTrigLong  ? 1 : 0), "FGD triggers in BUY ZONE",       display = display.data_window)
+plot(ta.cum(fgdTrigShort ? 1 : 0), "FGD triggers in SELL ZONE",      display = display.data_window)
+plot(ta.cum(fgdTrigNone  ? 1 : 0), "FGD triggers with no direction", display = display.data_window)
+
+float atrX = ta.atr(exitAtrLen)
+var float entryAtr = na
+
+// S3. Sizing (Danny Phantom FX f_qty, unchanged): Risk % = the quantity that loses
+// Risk % of equity at the stop, else the fixed quantity; capped at Max quantity and,
+// when on, at what the equity can margin; rounded down to the step. 0 = no entry.
+f_qty(float stopDistance) =>
+    float pointValue = syminfo.pointvalue > 0 ? syminfo.pointvalue : 1.0
+    float q = fixedQtyS3
+    if QtyMode == "Risk %"
+        float stopCash = stopDistance * pointValue
+        q := stopCash > 0 ? strategy.equity * riskPctS3 / 100.0 / stopCash : 0.0
+    q := math.min(q, maxQtyS3)
+    if capMarginS3 and marginPctS3 > 0
+        q := math.min(q, strategy.equity / (close * pointValue * marginPctS3 / 100.0))
+    math.floor(q / qtyStepS3 + 1e-9) * qtyStepS3
+
+// The quantity of an entry on this bar, sized on the stop the bracket below places
+// for it (Stop Loss x the exit ATR on this bar). A trigger whose quantity rounds to
+// 0 opens nothing, but still closes an opposite position (its reversal exit).
+float s3Qty      = f_qty(slMult * atrX)
+
+// 1/C v2  Settings under which the backtest would not match a live run stop the
+// 1/C v2  script with a message (see v2 in the header).
+varip int otpcRunBar = -1                                   // 1/C v2
+varip int otpcRuns   = 0                                    // 1/C v2
+otpcRuns   := otpcRunBar == bar_index ? otpcRuns + 1 : 1    // 1/C v2
+otpcRunBar := bar_index                                     // 1/C v2
+if barstate.ishistory and otpcRuns > 1                      // 1/C v2
+    runtime.error("1/C v2: a historical candle was calculated more than once. Turn off Properties > \"After order is filled\" (\"On order fill\") and \"On history bar tick\", so the backtest decides once per candle, like a live run.")
+f_otpcAboveChart(simple string tf) => timeframe.in_seconds(tf) > timeframe.in_seconds(timeframe.period)   // 1/C v2
+bool otpcAmviAbove = (en1s and f_otpcAboveChart("1S")) or (en5s and f_otpcAboveChart("5S")) or (en15s and f_otpcAboveChart("15S")) or (en30s and f_otpcAboveChart("30S")) or (en45s and f_otpcAboveChart("45S")) or (en1 and f_otpcAboveChart("1")) or (en5 and f_otpcAboveChart("5")) or (en15 and f_otpcAboveChart("15")) or (en30 and f_otpcAboveChart("30")) or (en60 and f_otpcAboveChart("60")) or (en240 and f_otpcAboveChart("240")) or (enD and f_otpcAboveChart("D"))   // 1/C v2
+if barstate.isfirst and not noRepaint and otpcAmviAbove   // 1/C v2
+    runtime.error("1/C v2: Non-Repainting MTF Values is off, so higher-timeframe AMVI values would read their forming candle live and differ from the backtest. Turn it on.")
+
+// 1/C  One trade per candle: entries are decided only on the candle's closing
+// 1/C  calculation, and at most one entry order is sent per candle (see ONE TRADE PER
+// 1/C  CANDLE in the header). varip keeps the lock across live ticks of one candle.
+varip int otpcSentBar = -1
+bool  otpcOk     = barstate.isconfirmed and otpcSentBar != bar_index   // 1/C
+bool  enterLong  = otpcOk and goLong and s3Qty > 0                     // 1/C
+bool  enterShort = otpcOk and goShort and s3Qty > 0                    // 1/C
+
+if enterLong
+    entryAtr := atrX
+    otpcSentBar := bar_index   // 1/C
+    strategy.entry("Long", strategy.long, qty=s3Qty, comment="AMVI L " + str.tostring(hotCount) + "TF")
+if enterShort
+    entryAtr := atrX
+    otpcSentBar := bar_index   // 1/C
+    strategy.entry("Short", strategy.short, qty=s3Qty, comment="AMVI S " + str.tostring(hotCount) + "TF")
+if otpcOk and goLong and not enterLong and strategy.position_size < 0     // 1/C: otpcOk added
+    strategy.close("Short", comment="Reverse (qty 0)")
+if otpcOk and goShort and not enterShort and strategy.position_size > 0   // 1/C: otpcOk added
+    strategy.close("Long", comment="Reverse (qty 0)")
+
+// 1/C  Check (Data Window only): the trades entered on this candle (open or already
+// 1/C  closed), and the highest count on any candle so far. It should never exceed 1.
+int otpcHere = 0
+if strategy.opentrades > 0 and strategy.opentrades.entry_bar_index(strategy.opentrades - 1) == bar_index
+    otpcHere += 1
+if strategy.closedtrades > 0
+    for i = strategy.closedtrades - 1 to math.max(0, strategy.closedtrades - 5)
+        if strategy.closedtrades.entry_bar_index(i) == bar_index
+            otpcHere += 1
+var int otpcMax = 0
+otpcMax := math.max(otpcMax, otpcHere)
+plot(otpcMax, "Most entries on one candle (should be 1)", display = display.data_window)
+
+// S3 diagnostics (Data Window only): the quantity an entry on this bar gets, and what
+// its stop would lose as a % of equity (= Risk % unless Max quantity or margin caps it).
+plot(s3Qty, "S3 quantity (entry on this bar)", display = display.data_window, precision = 3)
+plot(strategy.equity > 0 ? 100.0 * s3Qty * slMult * atrX * syminfo.pointvalue / strategy.equity : na, "S3 risk at the stop, % of equity", display = display.data_window)
+
+// Exit orders are (re)placed on the signal bar too, so protection is active from the fill bar.
+float trailPts = useTrail and not na(entryAtr) ? math.max(1, math.round(entryAtr * trailActMul / syminfo.mintick)) : na
+float trailOff = useTrail and not na(entryAtr) ? math.max(1, math.round(entryAtr * trailOffMul / syminfo.mintick)) : na
+
+float longSL = na, float longTP = na, float shortSL = na, float shortTP = na
+bool hasBracket = slMult > 0 or tpMult > 0 or useTrail
+
+if hasBracket and (strategy.position_size > 0 or enterLong)
+    float ep = strategy.position_size > 0 ? strategy.position_avg_price : close
+    longSL := slMult > 0 ? ep - entryAtr * slMult : na
+    longTP := tpMult > 0 ? ep + entryAtr * tpMult : na
+    if barstate.isconfirmed   // 1/C v2: sent on the candle's close only, as on history
+        strategy.exit("L-Exit", "Long", stop=longSL, limit=longTP, trail_points=trailPts, trail_offset=trailOff,   // 1/C v2: indented
+             comment_loss="L SL", comment_profit="L TP", comment_trailing="L Trail")
+
+if hasBracket and (strategy.position_size < 0 or enterShort)
+    float ep = strategy.position_size < 0 ? strategy.position_avg_price : close
+    shortSL := slMult > 0 ? ep + entryAtr * slMult : na
+    shortTP := tpMult > 0 ? ep - entryAtr * tpMult : na
+    if barstate.isconfirmed   // 1/C v2: sent on the candle's close only, as on history
+        strategy.exit("S-Exit", "Short", stop=shortSL, limit=shortTP, trail_points=trailPts, trail_offset=trailOff,   // 1/C v2: indented
+             comment_loss="S SL", comment_profit="S TP", comment_trailing="S Trail")
+
+// Volatility collapse exit (crossunder computed every bar for consistent history)
+bool volCollapse = ta.crossunder(avgAmvi, lowVolThreshold)
+if barstate.isconfirmed and useVolExit and strategy.position_size != 0 and volCollapse   // 1/C v2: barstate.isconfirmed added
+    strategy.close_all(comment="Vol Collapse")
+
+// Time stop
+if barstate.isconfirmed and maxBars > 0 and strategy.opentrades > 0 and bar_index - strategy.opentrades.entry_bar_index(0) >= maxBars   // 1/C v2: barstate.isconfirmed added
+    strategy.close_all(comment="Time Stop")
+
+// =====================================================================================
+// PLOTS
+// =====================================================================================
+
+// --- Oscillator Plots ---
+plot(v1s, "1s AMVI", c1s), plot(v5s, "5s AMVI", c5s), plot(v15s, "15s AMVI", c15s)
+plot(v30s, "30s AMVI", c30s), plot(v45s, "45s AMVI", c45s), plot(v1, "1m AMVI", c1)
+plot(v5, "5m AMVI", c5), plot(v15, "15m AMVI", c15), plot(v30, "30m AMVI", c30)
+plot(v60, "1h AMVI", c60), plot(v240, "4h AMVI", c240), plot(vD, "1D AMVI", cD)
+plot(avgAmvi, "Avg AMVI (enabled TFs)", color.white, 3)
+hline(highVolThreshold, "High Vol", color.new(color.blue, 50)), hline(lowVolThreshold, "Low Vol", color.new(color.red, 50))
+bgcolor(trigger ? color.new(color.yellow, 85) : na, title="Trigger BG")
+
+// --- Signal markers on price chart ---
+plotshape(enterLong, "Long Signal", shape.triangleup, location.belowbar, color.lime, size=size.small, force_overlay=true)
+plotshape(enterShort, "Short Signal", shape.triangledown, location.abovebar, color.red, size=size.small, force_overlay=true)
+plot(showLevels and strategy.position_size > 0 ? longSL : na, "Long SL", color.red, 1, plot.style_linebr, force_overlay=true)
+plot(showLevels and strategy.position_size > 0 ? longTP : na, "Long TP", color.lime, 1, plot.style_linebr, force_overlay=true)
+plot(showLevels and strategy.position_size < 0 ? shortSL : na, "Short SL", color.red, 1, plot.style_linebr, force_overlay=true)
+plot(showLevels and strategy.position_size < 0 ? shortTP : na, "Short TP", color.lime, 1, plot.style_linebr, force_overlay=true)
+
+// --- Main Chart Overlay ---
+// 1s
+plot(showOverlay and showL1s ? no_stairs(p1s) : na, "1s P", c1s, 2, plot.style_linebr, force_overlay=true)
+plotchar(showOverlay and showLabels and showL1s and x1s ? p1s : na, "1s L", "", location.absolute, c1s, size=size.tiny, text="1s", textcolor=c1s, force_overlay=true)
+// 5s
+plot(showOverlay and showL5s ? no_stairs(p5s) : na, "5s P", c5s, 2, plot.style_linebr, force_overlay=true)
+plotchar(showOverlay and showLabels and showL5s and x5s ? p5s : na, "5s L", "", location.absolute, c5s, size=size.tiny, text="5s", textcolor=c5s, force_overlay=true)
+// 15s
+plot(showOverlay and showL15s ? no_stairs(p15s) : na, "15s P", c15s, 2, plot.style_linebr, force_overlay=true)
+plotchar(showOverlay and showLabels and showL15s and x15s ? p15s : na, "15s L", "", location.absolute, c15s, size=size.tiny, text="15s", textcolor=c15s, force_overlay=true)
+// 30s
+plot(showOverlay and showL30s ? no_stairs(p30s) : na, "30s P", c30s, 2, plot.style_linebr, force_overlay=true)
+plotchar(showOverlay and showLabels and showL30s and x30s ? p30s : na, "30s L", "", location.absolute, c30s, size=size.tiny, text="30s", textcolor=c30s, force_overlay=true)
+// 45s
+plot(showOverlay and showL45s ? no_stairs(p45s) : na, "45s P", c45s, 2, plot.style_linebr, force_overlay=true)
+plotchar(showOverlay and showLabels and showL45s and x45s ? p45s : na, "45s L", "", location.absolute, c45s, size=size.tiny, text="45s", textcolor=c45s, force_overlay=true)
+// 1m
+plot(showOverlay and showL1 ? no_stairs(p1) : na, "1m P", c1, 2, plot.style_linebr, force_overlay=true)
+plotchar(showOverlay and showLabels and showL1 and x1 ? p1 : na, "1m L", "", location.absolute, c1, size=size.tiny, text="1m", textcolor=c1, force_overlay=true)
+// 5m
+plot(showOverlay and showL5 ? no_stairs(p5) : na, "5m P", c5, 2, plot.style_linebr, force_overlay=true)
+plotchar(showOverlay and showLabels and showL5 and x5 ? p5 : na, "5m L", "", location.absolute, c5, size=size.tiny, text="5m", textcolor=c5, force_overlay=true)
+// 15m
+plot(showOverlay and showL15 ? no_stairs(p15) : na, "15m P", c15, 2, plot.style_linebr, force_overlay=true)
+plotchar(showOverlay and showLabels and showL15 and x15 ? p15 : na, "15m L", "", location.absolute, c15, size=size.tiny, text="15m", textcolor=c15, force_overlay=true)
+// 30m
+plot(showOverlay and showL30 ? no_stairs(p30) : na, "30m P", c30, 2, plot.style_linebr, force_overlay=true)
+plotchar(showOverlay and showLabels and showL30 and x30 ? p30 : na, "30m L", "", location.absolute, c30, size=size.tiny, text="30m", textcolor=c30, force_overlay=true)
+// 1h
+plot(showOverlay and showL60 ? no_stairs(p60) : na, "1h P", c60, 2, plot.style_linebr, force_overlay=true)
+plotchar(showOverlay and showLabels and showL60 and x60 ? p60 : na, "1h L", "", location.absolute, c60, size=size.tiny, text="1h", textcolor=c60, force_overlay=true)
+// 4h
+plot(showOverlay and showL240 ? no_stairs(p240) : na, "4h P", c240, 2, plot.style_linebr, force_overlay=true)
+plotchar(showOverlay and showLabels and showL240 and x240 ? p240 : na, "4h L", "", location.absolute, c240, size=size.tiny, text="4h", textcolor=c240, force_overlay=true)
+// 1D
+plot(showOverlay and showLD ? no_stairs(pD) : na, "1D P", cD, 2, plot.style_linebr, force_overlay=true)
+plotchar(showOverlay and showLabels and showLD and xD ? pD : na, "1D L", "", location.absolute, cD, size=size.tiny, text="1D", textcolor=cD, force_overlay=true)

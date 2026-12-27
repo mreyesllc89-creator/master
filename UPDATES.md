@@ -7,6 +7,12 @@ Each numbered update is marked in the script itself, so versions can't be mixed 
 
 A script without a number in its title is older than Update 1.
 
+## Ghostmaster versions (2026-12-27)
+
+All 30 strategies with Ghostmaster Direction Permission v2.4 in place of the FlashGold filter
+and Fresh Breaks: [Ghostmaster/](Ghostmaster/README.md). Titles end with `[Ghostmaster]`. The
+older files are unchanged. Not compiled in TradingView and not backtested with this filter.
+
 ## Update 1 (2026-11-23): Inverted direction
 
 New option on every strategy that carries the FlashGold Direction Filter:

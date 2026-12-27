@@ -1,0 +1,1396 @@
+//@version=6
+// ============================================================================
+//  GHOSTMASTER BUILD (2026-12-27)
+//    Direction filter: Ghostmaster Direction Permission v2.4 Auto Research, ON
+//    by default. It REPLACES the FlashGold direction filter; there is no Fresh
+//    Breaks switch here. Buys only while it says BUY ALLOWED, sells only while
+//    SELL ALLOWED, no new trade while NEUTRAL (inside its band, or before its
+//    first reference). Auto-select uses the chart's own timeframe. The
+//    indicator's exact research profiles are VANTAGE:XAUUSD 5/10/15/20m and
+//    BITGET:BTCUSDT 5/10/15/20/30m; elsewhere its box says PROVISIONAL.
+//    Not compiled in TradingView and not backtested with this filter. Results,
+//    "calibrated" remarks and FlashGold filter / Fresh Breaks settings
+//    described further down belong to the earlier builds, not to this one.
+//
+// ============================================================================
+// GVLiveV2 FGF: BTCUSD 240m
+// STATUS: CALIBRATED FOR THIS PAIR AND TIMEFRAME (rule v3.1 hold-out passed)
+// READ FIRST: the FRAGILITY lines below say where this result comes from.
+// ----------------------------------------------------------------------------
+//  UPDATE 2 (2026-12-16): LIVE-SAFE GUARD
+//    Live must behave like the backtest. New settings group "Live-safe guard
+//    (Update 2)" (last group):
+//    - "Send orders only at the candle close" (on): every entry, exit, close
+//      and cancel is sent only when the candle is closing, as on history,
+//      whatever Properties > Script execution says. This script calculates on
+//      every tick (calc_on_every_tick=true), so live the EMA-cross signal
+//      entries, the unfilled pre-stop cancel and the max-bars / time-stop /
+//      daily-lock / session-flat closes could go out inside a candle, on a
+//      tick history never saw; now they wait for the close. The pre-candle
+//      arms already required the closing tick (barstate.isconfirmed):
+//      unchanged.
+//    - "Stop if a past candle is calculated more than once" (on): with
+//      Properties "On history bar tick" ticked, TradingView runs the script
+//      inside past candles on 4 simulated prices; the script then stops with
+//      an error. This strategy recalculates after each fill by design
+//      (calc_on_order_fills=true), so a past candle with a fill may be
+//      calculated more than once; only candles without a fill are checked.
+//      Keep "On order fill" ticked, untick "On history bar tick".
+//    There are no Data Window rows: the script is at TradingView's plot limit
+//    (64 plot counts), so lookahead_check gets no "Guard: ..." rows from it.
+//    The historical backtest is unchanged: on history every calculation (the
+//    close, and the recalculation after a fill) runs with barstate.isconfirmed
+//    true, so the gate is always open there. Not compiled in TradingView. The
+//    title now ends with "[Update 2]" (was "[Update 1]"), the short title
+//    with "U2".
+// ----------------------------------------------------------------------------
+//  UPDATE 1 (2026-11-23)
+//    New option "Inverted direction: opposite side at the same entries" (group
+//    "Inverted direction (Update 1)", off by default). On: every entry this
+//    script would take is placed on the OPPOSITE side, same candle, same
+//    price. Arms, signals, gates and the direction filter decide as before: a
+//    PRE-L arm / long signal the filter allows (BUY ZONE) is SOLD, a PRE-S
+//    arm / short signal it allows (SELL ZONE) is BOUGHT, a blocked entry
+//    stays blocked. Market Next Candle and the EMA-cross signal stay market
+//    orders; in Stop Next Candle the buy stop above the candle becomes a SELL
+//    LIMIT at the same price, the sell stop below it a BUY LIMIT. Stop,
+//    target and trail keep their distances from the fill of the trade really
+//    open (a sell has its stop above, its target below); sizing, time stops,
+//    daily lock and the losing-trade count use that trade. Order ids, the
+//    training label, TD Entry Direction and the JSON alerts (side, stop,
+//    limit, planned price, plus "inverted":true) show what is really traded.
+//    So do the Pre Long / Short Stop circles: lime is the price of the
+//    pre-candle BUY order, red that of the SELL order (inverted: red above
+//    the candle, lime below; as before, drawn even when the filter blocks
+//    the order). The PRE-L / PRE-S flags and the signal triangles keep
+//    showing the signal. No Long / Short only setting and no other reverse
+//    option here; the filter's Allow buys / Allow sells keep acting on the
+//    signal's side (filter on, Allow buys off = no PRE-L / long-signal
+//    entries, which inverted are the SELLS). Not backtested: every result
+//    below is with the option off. Details: INVERTED DIRECTION (UPDATE 1) in
+//    the code.
+//    Off = exactly the previous version. The title now ends with "[Update 1]".
+//    Default off = the tested behaviour recorded below.
+//
+// Same code as GVLiveV2_Polymarket_PreCandle_Strategy_FGF.pine (the master
+// file). Only this record, the strategy title and the input defaults listed
+// below differ. Record date 2026-10-25, rule v3.1.
+//
+// FRAGILITY
+//  - Bitfinex BTCUSD: without the 10 biggest trades +54.1R (halves +23.5 /
+//    +30.6), without the 10 best entry days +55.1R; fee break-even 0.241% per
+//    side; TradingView's own report shows +246.9R because the file's
+//    strategy() properties have commission 0 and slippage 0 (no costs at
+//    all); live, the 4-bar time stop fires one bar early (the script
+//    calculates on every tick): with 3 bars +191.9R (halves +100.7 / +91.2);
+//    set 5 on a live chart to reproduce the tested exit.
+//
+// DATA AND COSTS
+//  - Bitfinex BTCUSD 240m: 4,380 bars, 2018-01-01 to 2019-12-31 (23.9 months)
+//  Costs: 0.02% fee per side + $0.20 spread per round trip, no slippage. Stop
+//    first when a bar touches both stop and target. R = the stop distance.
+//    One sample only: Bitfinex 2018-2019 (no later BTC data was tested); its
+//    volume differs from other exchanges'.
+//  Python replica of this script, swept over every setting of its input grid:
+//    Bitfinex BTCUSD 939,348 after cleaning (dropped 265,392 settings whose
+//    trail activation lies at or beyond the target and 52,380 with no exit
+//    rule). 368,073 have distinct results.
+//
+// RULE v3.1 (the same for every pair and timeframe)
+//  Candidates: at least 8 trades and a positive result in both halves of
+//    every dataset above. Pick: among the 40 best by worst half, the best by
+//    0.5 x worst half + 0.5 x the mean worst half of its clone-free grid
+//    neighbours (at least 5 neighbours with a positive mean). The pick is
+//    adopted only if (1) selecting on the first halves works on the second
+//    halves: the 40 best are at least 60% positive with a positive mean, the
+//    mean beats 95% of random 40-setting draws from the same pool, and the 40
+//    counted as their distinct entry-overlap clusters also beat random draws
+//    of that size; (2) the same two tests pass with the halves swapped; (3)
+//    the pick stays positive on every dataset under stressed costs. Otherwise
+//    the strategy's general set is used only if it is positive in both halves
+//    of every dataset with PF >= 1.10, positive under stressed costs and on a
+//    plateau in this timeframe's grid; otherwise no file is published for the
+//    timeframe.
+//
+// THIS TIMEFRAME
+//  154,923 candidates.
+//  Forward (select on first halves): the 40 best settings by the selection
+//    half average +125.6R on the other half, 100% positive; settings from the
+//    same pool average +5.2R (69% positive) and 95% of random 40-setting
+//    draws stay below +8.4R. Counted as their 3 distinct entry-overlap
+//    clusters, the representatives average +113.5R against a 95th percentile
+//    of +17.9R for random 3-setting draws. PASSED.
+//  Reverse (select on second halves): the 40 best settings by the selection
+//    half average +88.9R on the other half, 100% positive; settings from the
+//    same pool average +6.1R (80% positive) and 95% of random 40-setting
+//    draws stay below +8.8R. Counted as their 3 distinct entry-overlap
+//    clusters, the representatives average +83.3R against a 95th percentile
+//    of +16.2R for random 3-setting draws. PASSED.
+//  Stress test of the pick: PASSED.
+//  DECISION: the per-timeframe pick is the default set in this file.
+//
+// THE DEFAULTS IN THIS FILE (S2 unit: ATR)
+//    EMA 8 / 21, trend EMA 50, RSI filter off, pre-candle Market Next Candle,
+//    radar Chart, min vol score 0, vol rise 1, close location 0.75, trend
+//    direction off, SL 0.5 x ATR(14), no target, no trail, time stop 4 bars,
+//    no $ daily lock, max 3 losing trades per day (Pine default, kept),
+//    direction filter off
+//    Bitfinex BTCUSD: +224.9R, 423 trades, PF 1.8, win 34%, max DD 15.3R,
+//      halves +105.9 / +118.9, thirds +77.8 / +74.5 / +72.5, 19 of 24 months
+//      positive, best 2 months = 27% of the total, worst month -10.6R,
+//      longest losing streak 10 trades
+//    Bitfinex BTCUSD: fee 0.035%/side + $0.20 spread + 1 tick/side +207.9R
+//      (halves +98.1 / +109.8); fee 0.05%/side + $0.20 + 1 tick/side +192.7R;
+//      fee break-even 0.241% per side; best-case intrabar fills +224.9R; with
+//      the 3-losing-trades daily lock OFF +223.8R (424 trades)
+//    Bitfinex BTCUSD: 11% of the trades (+57.9R) come from the EMA-cross
+//      entry. That entry is not limited to closed bars while the script
+//      calculates on every tick, so live it can fire mid-bar; the backtest
+//      fills it at the bar close.
+//    Plateau: worst half +105.9R; 10 clone-free grid neighbours, mean worst
+//    half +66.1R, 80% of them positive in every half; two steps out 52
+//    settings, 69% positive in every half, mean worst half +36.7R.
+//
+// OTHER INPUT SETS ON THE SAME DATA
+//  Master-file hourly defaults: Bitfinex BTCUSD +36.7R (134 trades, PF 1.34)
+//  All-timeframe profile: Bitfinex BTCUSD +29.5R (85 trades, PF 1.45)
+//
+// CAVEATS
+//  Every result above is from the full dataset the rule saw, so it is
+//    in-sample; the hold-out lines are the honest guide to what selection
+//    delivers out of sample. Not modelled: the Max Quantity and margin caps
+//    in R results (see S3 SIZING where given), Polymarket settlement.
+//    Re-check with Bar Magnifier and on new data before trading live.
+// ============================================================================
+strategy("GVLiveV2 | BTCUSD 240m (not re-tested) [Ghostmaster]", shorttitle="GV2 BTC 240m GM", overlay=true, initial_capital=100000, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0, slippage=0, calc_on_every_tick=true, calc_on_order_fills=true, process_orders_on_close=false, pyramiding=0, max_labels_count=500, max_lines_count=500, max_bars_back=500)
+
+//==============================================================================
+// Volatility Filter (DEVMA)
+//==============================================================================
+group_devma = "Volatility Filter (DEVMA)"
+devLen = input.int(30, "Deviation Lookback", minval=10, group=group_devma)
+fastVoVixLen = input.int(10, "Fast VoVix Length", minval=5, group=group_devma)
+slowVoVixLen = input.int(30, "Slow VoVix Length", minval=15, group=group_devma)
+
+//==============================================================================
+// Directional Trend Logic
+//==============================================================================
+group_trend = "Directional Trend"
+fastEmaLen = input.int(8, "Fast EMA", group=group_trend, tooltip="Calibrated for BTCUSD 240m (see the header).")
+slowEmaLen = input.int(21, "Slow EMA", group=group_trend, tooltip="Calibrated for BTCUSD 240m (see the header).")
+trendFilterLen = input.int(50, "Trend Filter EMA", group=group_trend, tooltip="Calibrated for BTCUSD 240m (see the header).")
+
+//==============================================================================
+// Momentum Filter
+//==============================================================================
+group_mom = "Momentum Filter"
+useRsiFilter = input.bool(false, "Use RSI Filter", group=group_mom, tooltip="Calibrated for BTCUSD 240m (see the header).")
+rsiLen = input.int(14, "RSI Length", group=group_mom)
+rsiOverbought = input.int(70, "RSI Overbought", group=group_mom)
+rsiOversold = input.int(30, "RSI Oversold", group=group_mom)
+
+//==============================================================================
+// Execution, Sizing, And Paper Bridge Settings
+//==============================================================================
+group_execution = "Execution And Sizing"
+brokerPreset = input.string("Manual / custom", "Point-Value Preset", options=["Manual / custom", "Crypto 1 USD per qty"], group=group_execution, tooltip="Dollar value of a 1.00 price move for one quantity unit.")
+manualPointValue = input.float(1.0, "Manual Point Value", minval=0.01, step=0.01, group=group_execution)
+
+gS2 = "S2. Exits"
+ExitMode       = input.string("ATR", "SL / TP / trail unit", options=["Points", "ATR"], group=gS2, tooltip="ATR (the tested mode). Points: fixed distances in points (mintick units); the Points defaults below are the ATR defaults converted with this timeframe's median ATR.")
+slPoints       = input.float(6783, "Stop loss, pts (Points mode)", minval=0.0, step=1.0, group=gS2, tooltip="0.5 x the median ATR(14) of Bitfinex BTCUSD 240m ($135.66) in 0.01-tick points. BTC data is 2018-2019: use ATR mode.")
+tpPoints       = input.float(0, "Take profit, pts (Points mode)", minval=0.0, step=1.0, group=gS2, tooltip="0 x the stop distance in points. 0 = no target.")
+atrLen         = input.int(14, "ATR length (ATR mode)", minval=1, group=gS2)
+slAtrMult      = input.float(0.5, "Stop loss, ATR mult (ATR mode)", minval=0.01, step=0.05, group=gS2, tooltip="Calibrated for BTCUSD 240m (see the header).")
+tpR            = input.float(0.0, "Take profit, R multiple of SL (ATR mode)", minval=0.0, step=0.25, group=gS2, tooltip="Calibrated for BTCUSD 240m (see the header). 0 = no target.")
+useTrail       = input.bool(false, "Trailing stop", group=gS2, tooltip="Calibrated for BTCUSD 240m (see the header).")
+trailActPoints = input.float(99000, "Trail activation, pts of profit (Points mode)", minval=0.0, step=1.0, group=gS2)
+trailPoints    = input.float(16500, "Trail distance, pts (Points mode)", minval=1.0, step=1.0, group=gS2)
+trailActAtr    = input.float(6.0, "Trail activation, ATR mult (ATR mode)", minval=0.0, step=0.05, group=gS2)
+trailDstAtr    = input.float(1.0, "Trail distance, ATR mult (ATR mode)", minval=0.005, step=0.005, group=gS2)
+maxBarsHeld    = input.int(4, "Time stop, bars (0 = off)", minval=0, group=gS2, tooltip="Calibrated for BTCUSD 240m (see the header). 0 = off.")
+
+gS3 = "S3. Sizing"
+QtyMode    = input.string("Risk %", "Quantity", options=["Fixed", "Risk %"], group=gS3)
+fixedQty   = input.float(10, "Fixed quantity (contracts = oz, 100 = 1 lot)", minval=0.0, group=gS3)
+riskPct    = input.float(1.0, "Risk % of equity per trade (Risk mode)", minval=0.0, step=0.25, group=gS3, tooltip="Quantity = equity x risk% / (stop distance x point value). Needs a stop loss > 0.")
+maxQty     = input.float(50, "Max quantity", minval=0.0, group=gS3)
+qtyStep    = input.float(0.001, "Quantity step (rounds down)", minval=0.000001, group=gS3)
+capMargin  = input.bool(true, "Cap quantity to available margin", group=gS3, tooltip="Quantity is also limited to equity / (price x point value x margin %), so an order never needs more margin than the account has.")
+marginPct  = input.float(1.0, "Margin % (match Properties -> Margin)", minval=0.0, step=0.5, group=gS3)
+riskPercent = riskPct
+
+group_risk = "Paper Safety Layer"
+useMaxBarsExit = input.bool(false, "Close If Still Open After N Bars", group=group_risk, tooltip="Off (the S2 time stop is the tested bar exit). Turn on only for Polymarket reset use.")
+maxBarsInTrade = input.int(1, "Max Signal Bars In Trade", minval=1, group=group_risk, tooltip="This only resets the TradingView strategy position so another later window can signal. Polymarket paper exits are handled by market settlement.")
+useDailyLossLock = input.bool(true, "Use Daily Loss Lock", group=group_risk)
+maxDailyLossCurrency = input.float(0.0, "Max Daily Loss ($)", minval=0.0, step=10.0, group=group_risk, tooltip="Calibrated for BTCUSD 240m (see the header). 0 = off.")
+maxDailyLosses = input.int(3, "Max Losing Trades Per Day", minval=1, group=group_risk)
+useMaxStopDistance = input.bool(false, "Block Entries If ATR Stop Is Too Wide", group=group_risk)
+maxStopDistancePoints = input.float(8.0, "Max Stop Distance In Price Points", minval=0.1, step=0.1, group=group_risk)
+maxLiveSpreadPoints = input.float(0.50, "Max Live Spread Points For Bridge", minval=0.0, step=0.01, group=group_risk, tooltip="Included in JSON alerts for bridges that reject bad-spread orders.")
+
+group_poly = "Polymarket Paper Router"
+routerStrategyName = input.string("GVLiveV2_POLY_4H_FIRST_WINDOW", "Alert Strategy Name", group=group_poly)
+seriesSlug = input.string("btc-up-or-down-5m", "Polymarket Series", options=["btc-up-or-down-5m", "doge-up-or-down-5m"], group=group_poly)
+routerTimeframe = input.string("5", "Router Market Timeframe", group=group_poly, tooltip="Keep this at 5. The local paper router maps signals into 5-minute Polymarket Up/Down markets.")
+requiredSignalTimeframe = input.string("240", "Required Signal Chart Timeframe", group=group_poly, tooltip="Only used when Allow Any Chart Timeframe is OFF. Keep 240 for the original 4H-only validation mode.")
+allowAnyChartTimeframe = input.bool(true, "Allow Any Chart Timeframe", group=group_poly, tooltip="ON: run the strategy on any chart timeframe. OFF: only trade when the chart timeframe equals Required Signal Chart Timeframe.")
+maxSignalSecondsAfterWindowStart = input.int(90, "Max Seconds After 5M Window Start", minval=0, maxval=299, group=group_poly)
+oneSignalPerPolyWindow = input.bool(true, "Only One Signal Per 5M Window", group=group_poly)
+paperStakeUsd = input.float(5.0, "Paper Stake USD", minval=0.01, step=0.01, group=group_poly)
+sendEntryAlertsToWebhook = input.bool(true, "Send Entry Alerts To Webhook", group=group_poly)
+sendExitAlertsToWebhook = input.bool(false, "Send Exit/Close Alerts To Webhook", group=group_poly, tooltip="Leave off for Polymarket settle mode. The router waits for the market result instead of using strategy exits.")
+allowWeekendEntries = input.bool(true, "Allow Weekend Entries", group=group_poly, tooltip="This seconds-test variant defaults to 24/7 paper testing. Turn off to match the weekday-filtered validation exports.")
+
+group_pre = "Pre-Candle Early Confirmation"
+usePreCandleArm = input.bool(true, "Use Pre-Candle Arm", group=group_pre, tooltip="Calibrated for BTCUSD 240m (see the header).")
+preCandleEntryMode = input.string("Market Next Candle", "Pre-Candle Entry Mode", options=["Signal Only", "Market Next Candle", "Stop Next Candle"], group=group_pre, tooltip="Calibrated for BTCUSD 240m (see the header).")
+radarTimeframeMode = input.string("Chart", "Radar Timeframe", options=["Auto", "Chart", "1", "3", "5", "15", "30", "60", "120", "240"], group=group_pre, tooltip="Calibrated for BTCUSD 240m (see the header).")
+preMinScore = input.int(60, "Minimum Pre-Candle Score", minval=0, maxval=100, group=group_pre)
+preMinVolScore = input.float(0.0, "Minimum Radar Vol Score", minval=0.0, maxval=100.0, step=1.0, group=group_pre, tooltip="Calibrated for BTCUSD 240m (see the header).")
+preMinVolRise = input.float(1.0, "Minimum Radar Vol Rise", minval=0.0, step=0.5, group=group_pre, tooltip="Calibrated for BTCUSD 240m (see the header).")
+preCloseLocation = input.float(0.75, "Close Location Pressure", minval=0.50, maxval=0.95, step=0.05, group=group_pre, tooltip="Calibrated for BTCUSD 240m (see the header).")
+preUseTrend = input.bool(false, "Use Trend Direction", group=group_pre, tooltip="Calibrated for BTCUSD 240m (see the header).")
+preUseEmaSlope = input.bool(false, "Use Radar EMA Slope", group=group_pre)
+preUseRvol = input.bool(false, "Use Radar Relative Volume", group=group_pre)
+preRvolLength = input.int(20, "Radar RVOL Length", minval=1, group=group_pre)
+preMinRvol = input.float(1.10, "Minimum Radar RVOL", minval=0.0, step=0.05, group=group_pre)
+preUseBodyAtr = input.bool(false, "Use Radar Body/ATR Impulse", group=group_pre)
+preMinBodyAtr = input.float(0.20, "Minimum Radar Body/ATR", minval=0.0, step=0.05, group=group_pre)
+preUseMicroBreak = input.bool(false, "Use Radar Micro-Breakout", group=group_pre)
+preBreakoutLookback = input.int(2, "Radar Breakout Lookback", minval=1, maxval=20, group=group_pre)
+preStopAtrBuffer = input.float(0.03, "Stop Next Candle ATR Buffer", minval=0.0, step=0.01, group=group_pre)
+preCancelAfterBars = input.int(2, "Cancel Unfilled Pre-Stop After Bars", minval=1, maxval=10, group=group_pre)
+showPreDebug = input.bool(true, "Show Pre-Candle Debug", group=group_pre)
+
+group_data = "Training Data Capture"
+collectTrainingData = input.bool(true, "Collect Entry Training Data", group=group_data)
+includeTrainingDataInAlerts = input.bool(true, "Include Training Data In Entry Alerts", group=group_data)
+plotTrainingData = input.bool(true, "Plot Export Fields In Data Window", group=group_data, tooltip="Use TradingView Export chart data, then filter rows where TD Entry Direction is 1 or -1.")
+showTrainingLabels = input.bool(false, "Show Training Labels On Entry Bars", group=group_data)
+trainingLabelHistory = input.int(60, "Training Label History", minval=1, maxval=300, group=group_data)
+
+group_session = "New York Session"
+useSessionFilter = input.bool(false, "Use NY Session Filter", group=group_session, tooltip="This seconds-test variant defaults to 24/7 paper testing. Turn on to match the session-filtered validation exports.")
+tradePreset = input.string("Balanced", "Trade Preset", options=["Aggressive", "Balanced", "Conservative AM", "Custom"], group=group_session, tooltip="Balanced blocks the weak entry bars found in GVLive. Conservative AM trades the clean morning window only. Aggressive uses the full safe window.")
+entry_session = input.session("0945-1530", "Custom/Aggressive Entry Session", group=group_session, tooltip="Used by Aggressive, Balanced, and Custom presets.")
+morning_entry_session = input.session("0945-1115", "Conservative AM Entry Session", group=group_session)
+flat_session = input.session("0930-1545", "Must Be Flat Outside This NY Session", group=group_session)
+
+// ==================== BEGIN GHOSTMASTER DIRECTION FILTER =====================
+// Ghostmaster Direction Permission v2.4 Auto Research, in place of the
+// FlashGold filter. Its calculations are the indicator's own; names carry a
+// "gm" prefix so they cannot clash with this strategy. The gates the strategy
+// reads keep their old names (fgfBuyOk, fgfSellOk, ...), see HOST ADAPTER.
+FGF_FORCE_OVERLAY = false   // true: the strategy has its own pane, the filter draws on the price chart
+
+GRP_FGF = "Ghostmaster filter"
+fgfOn      = input.bool(true, "Enable Ghostmaster filter", group=GRP_FGF, tooltip="On: buys only while the filter says BUY ALLOWED, sells only while it says SELL ALLOWED, nothing while NEUTRAL. Off: buys and sells are always allowed.")
+fgfShowBg  = input.bool(true, "Shade", inline="vis", group=GRP_FGF)
+fgfShowLv  = input.bool(true, "Band lines", inline="vis", group=GRP_FGF)
+fgfShowTbl = input.bool(true, "Status box", inline="tbl", group=GRP_FGF)
+fgfTblPos  = input.string("top_right", "", options=["top_right","middle_right","bottom_right","top_left","middle_left","bottom_left","top_center","bottom_center"], inline="tbl", group=GRP_FGF)
+
+const string gmG = "01   Automatic / manual preset"
+
+gmSideManual = input.string("Both", "Direction",
+     options=["Buy only", "Sell only", "Both"], group=gmG)
+
+gmActivationManual = input.timeframe("30S",
+     "Filter (match chart interval)", group=gmG)
+
+gmParentManual = input.timeframe("3",
+     "Parent", group=gmG)
+
+gmChildManual = input.timeframe("1",
+     "Child", group=gmG)
+
+gmLegsManual = input.timeframe("339",
+     "L1 / L2", group=gmG)
+
+gmCompManual = input.timeframe("60",
+     "Compression", group=gmG)
+
+gmGatePManual = input.bool(false,
+     "Require parent", group=gmG)
+
+gmGateCManual = input.bool(false,
+     "Require child", group=gmG)
+
+const string gmR = "02   Detection"
+
+gmUseCompManual = input.bool(true,
+     "Require compression", group=gmR)
+
+gmShortNManual = input.int(5,
+     "Recent true ranges",
+     minval=1, maxval=200, group=gmR)
+
+gmLongNManual = input.int(50,
+     "Baseline true ranges",
+     minval=2, maxval=300, group=gmR)
+
+gmLimitManual = input.float(0.75,
+     "Maximum range ratio",
+     minval=0.01, step=0.05, group=gmR)
+
+gmGapManual = input.int(24,
+     "Maximum bars between swings",
+     minval=3, maxval=200, group=gmR)
+
+gmLifeManual = input.int(5,
+     "L2 validity in divergence bars",
+     minval=1, group=gmR)
+
+gmRLenManual = input.int(14,
+     "RSI length",
+     minval=2, maxval=200, group=gmR)
+
+gmSmoothManual = input.int(2,
+     "Fast line SMA",
+     minval=1, maxval=100, group=gmR)
+
+gmAtrLenManual = input.int(14,
+     "Activation ATR length",
+     minval=1, maxval=200, group=gmR)
+
+gmBurstManual = input.float(0.50,
+     "Minimum burst in ATR",
+     minval=0.01, step=0.05, group=gmR)
+
+const string gmM = "03   Display and permissions"
+
+gmModeManual = input.string("Level polarity (research)",
+     "Permission",
+     options=["Signal bar only", "Hold above or below burst close", "Level polarity (research)"],
+     group=gmM)
+
+gmCapManual = input.int(0,
+     "Optional hold limit in minutes (0 = off)",
+     minval=0, group=gmM)
+
+gmBandManual = input.float(0.25,
+     "Hold band in activation ATR",
+     minval=0, step=0.05, group=gmM)
+
+gmRespectL2PolarityManual = input.bool(false, "Polarity: expire with original L2", group=gmM)
+
+// AUTO RESEARCH SETTINGS. Main-period and main-ticker identifiers stay tied to the chart inside security requests.
+gmAuto = input.bool(true, "Auto-select chart timeframe and research preset", group=gmG)
+simple string gmChartTf = timeframe.main_period
+simple bool gmTickChart = str.endswith(gmChartTf, "T")
+simple int gmChartSec = gmTickChart ? 0 : timeframe.in_seconds(gmChartTf)
+simple string gmMarketKey = ticker.standard(syminfo.main_tickerid)
+simple bool gmGoldMarket = gmMarketKey == "VANTAGE:XAUUSD"
+simple bool gmBtcMarket = gmMarketKey == "BITGET:BTCUSDT"
+simple bool gmGoldQualified = gmGoldMarket and (gmChartSec == 300 or gmChartSec == 600 or gmChartSec == 900 or gmChartSec == 1200)
+simple bool gmBtcQualified = gmBtcMarket and (gmChartSec == 300 or gmChartSec == 600 or gmChartSec == 900 or gmChartSec == 1200 or gmChartSec == 1800)
+simple bool gmTestedProfile = gmGoldQualified or gmBtcQualified
+
+// For calendar charts, preserve the calendar unit and cap at Pine's valid maximum.
+// For seconds/minutes, map upward to a Pine-supported interval, never below the chart.
+gmHigherTf(simple string tf, simple int s, simple int mult) =>
+    str.endswith(tf, "M") ? str.tostring(math.min(12, int(nz(str.tonumber(str.replace_all(tf, "M", "")), 1)) * mult)) + "M" : str.endswith(tf, "W") ? str.tostring(math.min(52, int(nz(str.tonumber(str.replace_all(tf, "W", "")), 1)) * mult)) + "W" : str.endswith(tf, "D") ? str.tostring(math.min(365, int(nz(str.tonumber(str.replace_all(tf, "D", "")), 1)) * mult)) + "D" : s > 0 ? timeframe.from_seconds(s * mult) : tf
+
+simple string gmActivation = gmAuto ? gmChartTf : gmActivationManual
+simple string gmAutoParent = gmTickChart ? gmChartTf : gmHigherTf(gmChartTf, gmChartSec, 3)
+simple string gmAutoChild = gmTickChart ? gmChartTf : gmHigherTf(gmChartTf, gmChartSec, 2)
+simple string gmParent = gmAuto ? gmAutoParent : gmParentManual
+simple string gmChild = gmAuto ? gmAutoChild : gmChildManual
+simple string gmLegs = gmAuto ? gmChartTf : gmLegsManual
+simple string gmComp = gmAuto ? gmAutoChild : gmCompManual
+simple string gmSide = gmAuto ? "Both" : gmSideManual
+simple bool gmGateP = gmAuto ? false : gmGatePManual
+simple bool gmGateC = gmAuto ? false : gmGateCManual
+simple bool gmUseComp = gmAuto ? false : gmUseCompManual
+simple int gmShortN = gmAuto ? 5 : gmShortNManual
+simple int gmLongN = gmAuto ? 20 : gmLongNManual
+simple float gmLimit = gmAuto ? 0.75 : gmLimitManual
+simple int gmGap = gmAuto ? 24 : gmGapManual
+simple int gmLife = gmAuto ? 5 : gmLifeManual
+simple int gmRLen = gmAuto ? (gmGoldMarket and gmChartSec == 600 or gmBtcMarket and (gmChartSec == 900 or gmChartSec == 1800) ? 7 : 14) : gmRLenManual
+simple int gmSmooth = gmAuto ? (gmBtcMarket and (gmChartSec == 600 or gmChartSec == 1200) ? 1 : 2) : gmSmoothManual
+simple int gmAtrLen = gmAuto ? 14 : gmAtrLenManual
+simple float gmBurst = gmAuto ? (gmGoldMarket and (gmChartSec == 300 or gmChartSec == 900) ? 0.25 : 0.50) : gmBurstManual
+simple string gmMode = gmAuto ? "Level polarity (research)" : gmModeManual
+simple int gmCap = gmAuto ? 0 : gmCapManual
+simple float gmBand = gmAuto ? (gmGoldMarket and gmChartSec == 1200 or gmBtcMarket and gmChartSec == 300 ? 1.0 : 0.50) : gmBandManual
+simple bool gmRespectL2Polarity = gmAuto ? false : gmRespectL2PolarityManual
+
+int gmSec = gmChartSec
+
+if fgfOn and barstate.isfirst and gmTickChart
+    runtime.error("Use time-based standard candles, not tick charts.")
+
+if fgfOn and barstate.isfirst and not gmAuto and gmSec != timeframe.in_seconds(gmActivation)
+    runtime.error("Match the chart to the manual filter interval or use Auto.")
+
+if fgfOn and barstate.isfirst and (not chart.is_standard or gmSec > timeframe.in_seconds(gmComp) or gmSec > timeframe.in_seconds(gmLegs) or gmShortN > gmLongN)
+    runtime.error("Use standard candles no longer than compression or divergence. Recent length must be <= baseline.")
+
+gmFast() =>
+    ta.sma(ta.rsi(close, gmRLen), gmSmooth)
+
+gmVote() =>
+    float d = ta.change(gmFast())
+    math.sign(d)
+
+// Average recent true range divided by baseline true range.
+// Default compression threshold = 0.75.
+
+gmRatio() =>
+    float tr = ta.tr(true)
+    float gmQ = ta.sma(tr, gmShortN) / ta.sma(tr, gmLongN)
+    gmQ[1]
+
+// Bullish divergence:
+// Price forms a lower low.
+// TDI forms a higher trough.
+//
+// Bearish divergence uses inverted highs and TDI.
+// Two closed candles confirm each price pivot.
+
+gmDivergence(float x, float y) =>
+    bool pivot = x[2] < math.min(x, x[1], x[3], x[4])
+
+    int k = y[3] <= y[2] and y[3] <= y[1] ? 3 : y[2] <= y[1] ? 2 : 1
+
+    bool trough = y[k] < y[k+1] and y[k] < y[k-1]
+
+    float oldX = ta.valuewhen(pivot, x[2], 1)
+
+    float oldY = ta.valuewhen(pivot, trough ? y[k] : na, 1)
+
+    int prior = ta.valuewhen(pivot, bar_index, 1)
+
+    bool valid = pivot and trough and x[2] < oldX and y[k] > oldY and bar_index - prior <= gmGap
+
+    int id = ta.valuewhen(pivot, valid ? time_close : 0, 0)
+
+    int live = ta.barssince(pivot) < gmLife ? id : 0
+
+    live[1]
+
+gmBothLegs() =>
+    float y = gmFast()
+    [gmDivergence(low, y), gmDivergence(-high, -y)]
+
+// Previous completed compression and divergence candles.
+
+gmQ = request.security(
+     syminfo.tickerid,
+     gmComp,
+     gmRatio(),
+     lookahead=barmerge.lookahead_on)
+
+[gmUpId, gmDnId] = request.security(
+     syminfo.tickerid,
+     gmLegs,
+     gmBothLegs(),
+     lookahead=barmerge.lookahead_on)
+
+gmPriorVote() =>
+    float v = gmVote()
+    v[1]
+
+// Parent timeframe.
+
+gmPOpen = request.security(
+     syminfo.tickerid,
+     gmParent,
+     gmPriorVote(),
+     lookahead=barmerge.lookahead_on)
+
+gmPEnd = request.security(
+     syminfo.tickerid,
+     gmParent,
+     gmVote(),
+     lookahead=barmerge.lookahead_off)
+
+// Child timeframe.
+
+gmCOpen = request.security(
+     syminfo.tickerid,
+     gmChild,
+     gmPriorVote(),
+     lookahead=barmerge.lookahead_on)
+
+gmCEnd = request.security(
+     syminfo.tickerid,
+     gmChild,
+     gmVote(),
+     lookahead=barmerge.lookahead_off)
+
+// Parent evaluated at decision close.
+// Higher child evaluated at activation open.
+
+gmP = timeframe.in_seconds(gmParent) <= gmSec or time_close(gmParent) == time_close ? gmPEnd : gmPOpen
+
+gmC = timeframe.in_seconds(gmChild) > gmSec ? gmCOpen : gmCEnd
+
+float gmA = ta.atr(gmAtrLen)
+
+float gmForceATR = ta.change(close) / gmA
+
+bool gmReady = not gmUseComp or gmQ <= gmLimit
+
+// Remember confirmed L2 patterns.
+// Each distinct L2 can activate once per direction.
+
+var int gmSeenUp = 0
+var int gmSeenDn = 0
+
+bool gmBuy = barstate.isconfirmed and
+     gmReady and
+     gmSide != "Sell only" and
+     gmUpId > gmSeenUp and
+     gmForceATR >= gmBurst and
+     (not gmGateP or gmP == 1) and
+     (not gmGateC or gmC == 1)
+
+bool gmSell = barstate.isconfirmed and
+     gmReady and
+     gmSide != "Buy only" and
+     gmDnId > gmSeenDn and
+     gmForceATR <= -gmBurst and
+     (not gmGateP or gmP == -1) and
+     (not gmGateC or gmC == -1)
+
+int gmPulse = gmBuy ? 1 : gmSell ? -1 : 0
+
+var int gmLast = 0
+var int gmStamp = na
+var float gmAnchor = na
+var float gmUnit = na
+var int gmZone = 0
+var int gmCount = 0
+var bool gmLevelOk = false   // host adapter: levelValid, kept for the outputs below
+
+if barstate.isconfirmed
+
+    if gmBuy
+        gmSeenUp := gmUpId
+
+    if gmSell
+        gmSeenDn := gmDnId
+
+    if gmPulse != 0
+        gmLast := gmPulse
+        gmStamp := time_close
+        gmAnchor := close
+        gmUnit := gmA
+        gmCount += 1
+
+    bool held = (gmLast == 1 and gmUpId == gmSeenUp) or (gmLast == -1 and gmDnId == gmSeenDn)
+
+    bool timely = gmCap == 0 or time_close - gmStamp < gmCap * 60000
+
+    // Original modes are unchanged. In polarity mode the activation direction is only the anchor origin.
+    // A valid reference permits the side price is on, not necessarily the original activation side.
+    bool levelValid = gmLast != 0 and not na(gmAnchor) and not na(gmUnit) and timely and (not gmRespectL2Polarity or held)
+    gmLevelOk := levelValid
+    int polarityZone = levelValid ? close > gmAnchor + gmBand * gmUnit ? 1 : close < gmAnchor - gmBand * gmUnit ? -1 : 0 : 0
+    gmZone := gmMode == "Level polarity (research)" ? polarityZone : gmMode == "Signal bar only" ? gmPulse : held and timely and gmLast * (close - gmAnchor) > gmBand * gmUnit ? gmLast : 0
+
+// RESEARCH CONSENSUS. Observational only; never changes pulse or zone.
+float gmParentVote = gmP
+float gmChildVote = gmC
+float gmDivergenceVote = na(gmUpId) or na(gmDnId) ? na : (gmUpId > 0) == (gmDnId > 0) ? 0.0 : gmUpId > 0 ? 1.0 : -1.0
+float gmBurstVote = na(gmForceATR) ? na : math.abs(gmForceATR) >= gmBurst ? math.sign(gmForceATR) : 0.0
+int gmEligible = (na(gmParentVote) ? 0 : 1) + (na(gmChildVote) ? 0 : 1) + (na(gmDivergenceVote) ? 0 : 1) + (na(gmBurstVote) ? 0 : 1)
+int gmBuys = (gmParentVote == 1 ? 1 : 0) + (gmChildVote == 1 ? 1 : 0) + (gmDivergenceVote == 1 ? 1 : 0) + (gmBurstVote == 1 ? 1 : 0)
+int gmSells = (gmParentVote == -1 ? 1 : 0) + (gmChildVote == -1 ? 1 : 0) + (gmDivergenceVote == -1 ? 1 : 0) + (gmBurstVote == -1 ? 1 : 0)
+int gmNeutral = gmEligible - gmBuys - gmSells
+float gmBuyPct = gmEligible > 0 ? 100.0 * gmBuys / gmEligible : na
+float gmSellPct = gmEligible > 0 ? 100.0 * gmSells / gmEligible : na
+float gmNeutralPct = gmEligible > 0 ? 100.0 * gmNeutral / gmEligible : na
+float gmNetConsensus = gmEligible > 0 ? 100.0 * (gmBuys-gmSells) / gmEligible : na
+// Agreement is not probability. Compression and gates are not votes.
+
+color gmGreen = #47E4A3
+color gmRed = #FF8585
+color gmGray = #C2CCDA
+
+gmTone(float x) =>
+    x > 0 ? gmGreen : x < 0 ? gmRed : gmGray
+
+gmWord(float x) =>
+    na(x) ? "Waiting" : x > 0 ? "Rising" : x < 0 ? "Falling" : "Flat"
+
+// ---- HOST ADAPTER: Ghostmaster's answer under the names this strategy reads
+// gmZone changes only when a candle closes: 1 buys allowed, -1 sells allowed,
+// 0 neutral. While a live candle forms it is still the last closed candle's.
+fgfBuyOk  = not fgfOn or gmZone == 1
+fgfSellOk = not fgfOn or gmZone == -1
+// May an entry order that is still waiting to fill stay? Not once its side is no
+// longer allowed ("Signal bar only" permits one candle, so there it may wait).
+bool  gmKeepBuy  = fgfBuyOk or gmMode == "Signal bar only"
+bool  gmKeepSell = fgfSellOk or gmMode == "Signal bar only"
+int   fgfZone    = not fgfOn ? 2 : gmZone
+int   fgfSigDir  = gmLast                       // direction of the last reference update
+bool  fgfNewSig  = gmPulse != 0                 // the reference was updated on this candle
+bool  fgfOpen    = gmLevelOk
+bool  fgfSigOk   = gmZone != 0 and gmZone == gmLast
+bool  fgfExpired = fgfOn and gmLevelOk[1] and not gmLevelOk and not barstate.isfirst
+float fgfLevel   = gmAnchor                     // reference price
+float fgfBand    = nz(gmBand * gmUnit)
+float fgfMt      = syminfo.mintick
+// the last tick that is still neutral on each side
+float fgfUpLv    = math.floor((gmAnchor + fgfBand) / fgfMt + 1e-9) * fgfMt
+float fgfDnLv    = math.ceil((gmAnchor - fgfBand) / fgfMt - 1e-9) * fgfMt
+
+// ---- Visuals
+fgfPosOf(string s) =>
+    switch s
+        "top_right"     => position.top_right
+        "bottom_right"  => position.bottom_right
+        "top_left"      => position.top_left
+        "middle_left"   => position.middle_left
+        "bottom_left"   => position.bottom_left
+        "top_center"    => position.top_center
+        "bottom_center" => position.bottom_center
+        => position.middle_right
+
+bgcolor(fgfShowBg and fgfOn and gmZone != 0 ? color.new(gmTone(gmZone), 86) : na, title="Ghostmaster permission", force_overlay=FGF_FORCE_OVERLAY)
+plot(fgfShowLv and fgfOn ? gmAnchor + fgfBand : na, "Ghostmaster upper band", color=color.new(#47E4A3, 30), style=plot.style_stepline, force_overlay=FGF_FORCE_OVERLAY)
+plot(fgfShowLv and fgfOn ? gmAnchor - fgfBand : na, "Ghostmaster lower band", color=color.new(#FF8585, 30), style=plot.style_stepline, force_overlay=FGF_FORCE_OVERLAY)
+
+var table gmBoxFG = table.new(fgfPosOf(fgfTblPos), 2, 16, bgcolor=#112035, border_width=1, border_color=#29415C, force_overlay=FGF_FORCE_OVERLAY)
+
+gmRow(int n, string l, string r, color col) =>
+    table.cell(
+         gmBoxFG, 0, n, l,
+         text_color=gmGray,
+         text_halign=text.align_left,
+         text_size=size.small)
+
+    table.cell(
+         gmBoxFG, 1, n, r,
+         text_color=col,
+         text_size=size.small)
+
+if fgfShowTbl and fgfOn and (barstate.islastconfirmedhistory or (barstate.islast and barstate.isconfirmed))
+
+    bool presetChart = gmAuto and gmTestedProfile
+
+    gmRow(0,
+         "GHOSTMASTER ZONES",
+         syminfo.ticker + "  " + timeframe.period + (presetChart ? "  R" : "  *"),
+         presetChart ? gmGreen : color.orange)
+
+    gmRow(1,
+         "Range ratio · " + gmComp,
+         na(gmQ) ? "Waiting" : str.tostring(gmQ, "#.00") + (gmQ <= gmLimit ? "  Tight" : "  Open"),
+         gmQ <= gmLimit ? gmGreen : gmGray)
+
+    gmRow(2,
+         "L1/L2 · " + gmLegs,
+         gmUpId > 0 and gmDnId > 0 ? "Both" : gmUpId > 0 ? "Bullish" : gmDnId > 0 ? "Bearish" : "None",
+         gmGray)
+
+    gmRow(3,
+         "Burst · ATR",
+         str.tostring(gmForceATR, "#.00"),
+         gmTone(gmForceATR))
+
+    gmRow(4,
+         "Parent " + gmParent + (gmGateP ? " required" : " watch"),
+         gmWord(gmP),
+         gmTone(gmP))
+
+    gmRow(5,
+         "Child " + gmChild + (gmGateC ? " required" : " watch"),
+         gmWord(gmC),
+         gmTone(gmC))
+
+    gmRow(6,
+         "Reference origin",
+         na(gmStamp) ? "None" : (gmLast == 1 ? "Upward " : "Downward ") + str.tostring((time_close-gmStamp)/60000.0, "#.#") + " min ago",
+         gmTone(gmLast))
+
+    gmRow(7,
+         "Since burst · ATR",
+         na(gmStamp) ? "—" : str.tostring((close-gmAnchor)/gmUnit, "#.00"),
+         gmTone(close-gmAnchor))
+
+    gmRow(8,
+         "Reference updates",
+         str.tostring(gmCount),
+         gmGray)
+
+    gmRow(9,
+         "Current permission (closed)",
+         gmZone == 1 ? "BUY ALLOWED" : gmZone == -1 ? "SELL ALLOWED" : "NEUTRAL",
+         gmTone(gmZone))
+
+    gmRow(10, "Buy / sell agreement", str.tostring(gmBuyPct, "#") + "% / " + str.tostring(gmSellPct, "#") + "%", gmTone(gmNetConsensus))
+    gmRow(11, "Neutral / coverage", str.tostring(gmNeutralPct, "#") + "% | " + str.tostring(gmEligible) + "/4", gmGray)
+    gmRow(12, "Net consensus", str.tostring(gmNetConsensus, "#") + "%", gmTone(gmNetConsensus))
+    gmRow(13, "Reference price", na(gmAnchor) ? "Waiting" : str.tostring(gmAnchor, format.mintick), #E9C46A)
+    gmRow(14, "Profile status", not gmAuto ? "MANUAL" : gmTestedProfile ? "FROZEN RESEARCH" : "PROVISIONAL / UNTESTED", presetChart ? gmGreen : color.orange)
+    gmRow(15, "Filter / parent / child", gmActivation + " / " + gmParent + " / " + gmChild, gmGray)
+// ===================== END GHOSTMASTER DIRECTION FILTER ======================
+
+// UPDATE 1: declared after every other input on purpose, so that no existing setting changes its place.
+gvInv = input.bool(false, "Inverted direction: opposite side at the same entries", group="Inverted direction (Update 1)", tooltip="Off: exactly the previous version. On: every entry this script would take is placed on the OPPOSITE side, same candle, same price. Arms, signals, gates and the direction filter decide as before: a PRE-L arm or long signal the filter allows (BUY ZONE) is SOLD, a PRE-S arm or short signal it allows (SELL ZONE) is BOUGHT, an entry it blocks stays blocked. Market Next Candle and the EMA-cross signal stay market orders. Stop Next Candle: the buy stop above the candle becomes a SELL LIMIT at the same price, the sell stop below it a BUY LIMIT (same cancel rule). Stop loss, take profit and trailing keep their distances, measured from the fill of the trade really open (a sell has its stop above, its target below). Sizing, time stops, the daily lock and the losing-trades count use the real trade. Order ids, the training label, TD Entry Direction and the JSON alerts show the side and prices really traded (alerts add inverted = true and, on entries, order_type limit / market). The Pre Long / Short Stop circles follow the order too: lime is the price of the pre-candle buy order, red that of the sell order (with this on: red above the candle, lime below; the plots keep their names and, as before, also show when the filter blocks the order). The PRE-L / PRE-S flags and the signal triangles keep showing the signal. The filter's Allow buys / Allow sells act on the signal's side: with the filter and this option on, Allow buys off removes the sells, Allow sells off removes the buys. Not backtested: the results in the header are with this off.")
+
+// ── LIVE-SAFE GUARD (Update 2) ───────────────────────────────────────────────
+lsCloseOnly = input.bool(true, "Send orders only at the candle close", group = "Live-safe guard (Update 2)", tooltip = "On: every entry, exit, close and cancel order is sent only when the candle is closing (barstate.isconfirmed), exactly as on history, whatever Properties > Script execution says. Off: the previous behaviour.")
+lsGuard     = input.bool(true, "Stop if a past candle is calculated more than once", group = "Live-safe guard (Update 2)", tooltip = "On history this script runs once per candle, at the close. With Properties > Script execution \"On history bar tick\" or \"On order fill\" (older TradingView: \"Recalculate after order is filled\") ticked, TradingView runs it again inside the candle on 4 simulated prices; fills then land on exact highs and lows and the backtest is not what live trading does. The guard then stops with an error. This strategy recalculates after each fill by design (calc_on_order_fills=true), so a candle with a fill is calculated more than once and is allowed; only candles without a fill are checked. Keep \"On order fill\" ticked; untick \"On history bar tick\".")
+
+// ── LIVE-SAFE GUARD (Update 2): calculations per candle ──────────────────────
+// varip keeps its value across the calculations of one candle (live ticks, and
+// the simulated in-candle runs on history if TradingView lets varip see them).
+varip int  lsRunBar  = -1
+varip int  lsRuns    = 0
+varip int  lsFills   = -1
+varip bool lsBarFill = false
+int  lsFillsNow = strategy.closedtrades * 2 + strategy.opentrades   // grows on every fill (an exit moves a trade from open to closed, so the plain sum would not change)
+bool lsSameBar  = lsRunBar == bar_index
+lsRuns    := lsSameBar ? lsRuns + 1 : 1
+lsBarFill := (lsSameBar and lsBarFill) or lsFillsNow != lsFills   // a fill happened on this candle
+lsRunBar  := bar_index
+lsFills   := lsFillsNow
+bool lsFillRerunOk = true   // strategy() has calc_on_order_fills=true: recalculation after a fill is this strategy's design
+if lsGuard and barstate.ishistory and lsRuns > 1 and not (lsFillRerunOk and lsBarFill)
+    runtime.error("Live-safe guard (Update 2): a past candle without a fill was calculated more than once. In Properties > Script execution untick \"On history bar tick\" (keep \"On order fill\": this strategy recalculates after fills by design), so the backtest decides once per candle, as live trading does.")
+bool lsCanOrder = not lsCloseOnly or barstate.isconfirmed
+
+//==============================================================================
+// Calculations
+//==============================================================================
+atr_value = ta.atr(14)
+
+f_vovix_source() =>
+    (ta.atr(fastVoVixLen) - ta.atr(slowVoVixLen)) / (ta.stdev(ta.atr(fastVoVixLen), devLen) + 1e-6)
+
+f_clamp(_value, _min, _max) =>
+    math.max(_min, math.min(_max, _value))
+
+f_vol_score() =>
+    fastAtr = ta.atr(fastVoVixLen)
+    slowAtr = ta.atr(slowVoVixLen)
+    atrRatio = slowAtr > 0 ? fastAtr / slowAtr : 1.0
+    f_clamp((atrRatio - 0.50) / 1.50 * 100.0, 0.0, 100.0)
+
+f_auto_radar_tf() =>
+    chartSec = timeframe.in_seconds(timeframe.period)
+    chartSec >= 86400 ? "60" : chartSec >= 14400 ? "15" : chartSec >= 3600 ? "5" : chartSec >= 1800 ? "3" : chartSec >= 900 ? "1" : timeframe.period
+
+f_ema_slope(_len) =>
+    emaNow = ta.ema(close, _len)
+    emaNow - nz(emaNow[1], emaNow)
+
+f_rvol(_len) =>
+    avgVol = ta.sma(volume, _len)
+    na(volume) or na(avgVol) or avgVol <= 0 ? 1.0 : volume / avgVol
+
+f_body_atr() =>
+    atrNow = ta.atr(14)
+    atrNow > 0 ? math.abs(close - open) / atrNow : 0.0
+
+f_break_long(_lookback) =>
+    close > ta.highest(high[1], _lookback)
+
+f_break_short(_lookback) =>
+    close < ta.lowest(low[1], _lookback)
+
+src = f_vovix_source()
+dev = ta.stdev(src, devLen)
+fastDEVMA = ta.sma(dev, fastVoVixLen)
+slowDEVMA = ta.sma(dev, slowVoVixLen)
+expansion_regime = (fastDEVMA > slowDEVMA) or ta.rising(fastDEVMA, 2)
+
+fastEma = ta.ema(close, fastEmaLen)
+slowEma = ta.ema(close, slowEmaLen)
+trendEma = ta.ema(close, trendFilterLen)
+
+rsiVal = ta.rsi(close, rsiLen)
+rsiLongCondition = not useRsiFilter or rsiVal < rsiOverbought
+rsiShortCondition = not useRsiFilter or rsiVal > rsiOversold
+
+bullCross = ta.crossover(fastEma, slowEma)
+bearCross = ta.crossunder(fastEma, slowEma)
+upTrend = close > trendEma
+downTrend = close < trendEma
+
+chartSeconds = timeframe.in_seconds(timeframe.period)
+autoRadarTimeframe = f_auto_radar_tf()
+radarTimeframe = radarTimeframeMode == "Auto" ? autoRadarTimeframe : radarTimeframeMode == "Chart" ? timeframe.period : radarTimeframeMode
+radarSeconds = timeframe.in_seconds(radarTimeframe)
+useRadarTimeframe = radarTimeframe != timeframe.period and radarSeconds < chartSeconds
+
+radarVolRaw = request.security(syminfo.tickerid, radarTimeframe, f_vol_score(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+radarSlopeRaw = request.security(syminfo.tickerid, radarTimeframe, f_ema_slope(fastEmaLen), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+radarRvolRaw = request.security(syminfo.tickerid, radarTimeframe, f_rvol(preRvolLength), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+radarBodyAtrRaw = request.security(syminfo.tickerid, radarTimeframe, f_body_atr(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+radarBreakLongRaw = request.security(syminfo.tickerid, radarTimeframe, f_break_long(preBreakoutLookback), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+radarBreakShortRaw = request.security(syminfo.tickerid, radarTimeframe, f_break_short(preBreakoutLookback), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+
+radarVolScore = useRadarTimeframe ? radarVolRaw : f_vol_score()
+radarSlope = useRadarTimeframe ? radarSlopeRaw : f_ema_slope(fastEmaLen)
+radarRvol = useRadarTimeframe ? radarRvolRaw : f_rvol(preRvolLength)
+radarBodyAtr = useRadarTimeframe ? radarBodyAtrRaw : f_body_atr()
+radarBreakLong = useRadarTimeframe ? radarBreakLongRaw : f_break_long(preBreakoutLookback)
+radarBreakShort = useRadarTimeframe ? radarBreakShortRaw : f_break_short(preBreakoutLookback)
+radarVolRise = radarVolScore - nz(radarVolScore[1], radarVolScore)
+
+barRange = high - low
+closeLocation = barRange > 0 ? (close - low) / barRange : 0.50
+
+preVolOk = radarVolScore >= preMinVolScore and radarVolRise >= preMinVolRise
+preRvolOk = not preUseRvol or radarRvol >= preMinRvol
+preBodyOk = not preUseBodyAtr or radarBodyAtr >= preMinBodyAtr
+preLongTrendOk = not preUseTrend or upTrend
+preShortTrendOk = not preUseTrend or downTrend
+preLongSlopeOk = not preUseEmaSlope or radarSlope > 0
+preShortSlopeOk = not preUseEmaSlope or radarSlope < 0
+preLongPressureOk = closeLocation >= preCloseLocation
+preShortPressureOk = closeLocation <= 1.0 - preCloseLocation
+preLongBreakOk = not preUseMicroBreak or radarBreakLong
+preShortBreakOk = not preUseMicroBreak or radarBreakShort
+
+preLongScore = (preVolOk ? 25 : 0) + (preLongTrendOk ? 20 : 0) + (preLongSlopeOk ? 15 : 0) + (preRvolOk ? 10 : 0) + (preBodyOk ? 10 : 0) + (preLongPressureOk ? 10 : 0) + (preLongBreakOk ? 10 : 0)
+preShortScore = (preVolOk ? 25 : 0) + (preShortTrendOk ? 20 : 0) + (preShortSlopeOk ? 15 : 0) + (preRvolOk ? 10 : 0) + (preBodyOk ? 10 : 0) + (preShortPressureOk ? 10 : 0) + (preShortBreakOk ? 10 : 0)
+preLongArm = usePreCandleArm and barstate.isconfirmed and preVolOk and preLongTrendOk and preLongSlopeOk and preRvolOk and preBodyOk and preLongPressureOk and preLongBreakOk and preLongScore >= preMinScore
+preShortArm = usePreCandleArm and barstate.isconfirmed and preVolOk and preShortTrendOk and preShortSlopeOk and preRvolOk and preBodyOk and preShortPressureOk and preShortBreakOk and preShortScore >= preMinScore
+preLongBlocker = not preVolOk ? "VOL" : not preLongTrendOk ? "TREND" : not preLongSlopeOk ? "SLOPE" : not preRvolOk ? "RVOL" : not preBodyOk ? "BODY" : not preLongPressureOk ? "PRESS" : not preLongBreakOk ? "BREAK" : preLongScore < preMinScore ? "SCORE" : "READY"
+preShortBlocker = not preVolOk ? "VOL" : not preShortTrendOk ? "TREND" : not preShortSlopeOk ? "SLOPE" : not preRvolOk ? "RVOL" : not preBodyOk ? "BODY" : not preShortPressureOk ? "PRESS" : not preShortBreakOk ? "BREAK" : preShortScore < preMinScore ? "SCORE" : "READY"
+
+longCondition = bullCross and upTrend and expansion_regime and rsiLongCondition
+shortCondition = bearCross and downTrend and expansion_regime and rsiShortCondition
+
+signalBody = close - open
+signalBodyAbs = math.abs(signalBody)
+signalUpperWick = barRange > 0 ? high - math.max(open, close) : na
+signalLowerWick = barRange > 0 ? math.min(open, close) - low : na
+signalBodyPct = barRange > 0 ? signalBodyAbs / barRange : na
+signalDirection = close > open ? 1.0 : close < open ? -1.0 : 0.0
+signalEmaSpread = fastEma - slowEma
+signalTrendDistance = close - trendEma
+
+previousRange = high[1] - low[1]
+previousBody = close[1] - open[1]
+previousBodyAbs = math.abs(previousBody)
+previousUpperWick = previousRange > 0 ? high[1] - math.max(open[1], close[1]) : na
+previousLowerWick = previousRange > 0 ? math.min(open[1], close[1]) - low[1] : na
+previousBodyPct = previousRange > 0 ? previousBodyAbs / previousRange : na
+previousCloseLocation = previousRange > 0 ? (close[1] - low[1]) / previousRange : na
+previousDirection = close[1] > open[1] ? 1.0 : close[1] < open[1] ? -1.0 : 0.0
+previousEmaSpread = fastEma[1] - slowEma[1]
+previousTrendDistance = close[1] - trendEma[1]
+
+custom_entry_session_active = not na(time(timeframe.period, entry_session, "America/New_York"))
+morning_entry_session_active = not na(time(timeframe.period, morning_entry_session, "America/New_York"))
+flat_session_active = not na(time(timeframe.period, flat_session, "America/New_York"))
+ny_day_of_week = dayofweek(time, "America/New_York")
+is_weekday = ny_day_of_week != dayofweek.saturday and ny_day_of_week != dayofweek.sunday
+ny_hhmm = hour(time, "America/New_York") * 100 + minute(time, "America/New_York")
+
+entry_session_active = switch tradePreset
+    "Conservative AM" => morning_entry_session_active
+    => custom_entry_session_active
+
+polyWindowMs = 5 * 60 * 1000
+polyWindowStartMs = time - (time % polyWindowMs)
+secondsFromPolyWindowStart = int((time - polyWindowStartMs) / 1000)
+poly_window_time_ok = secondsFromPolyWindowStart <= maxSignalSecondsAfterWindowStart
+
+var int lastSignalPolyWindowStartMs = na
+var int lastPreStopOrderBar = na
+one_signal_window_ok = not oneSignalPerPolyWindow or na(lastSignalPolyWindowStartMs) or polyWindowStartMs != lastSignalPolyWindowStartMs
+
+timeframe_ok = allowAnyChartTimeframe or timeframe.period == requiredSignalTimeframe
+weekday_ok = allowWeekendEntries or is_weekday
+entry_window_ok = not useSessionFilter or entry_session_active
+flat_window_ok = not useSessionFilter or flat_session_active
+
+balanced_weak_entry_bar = useSessionFilter and tradePreset == "Balanced" and (ny_hhmm == 1245 or ny_hhmm == 1345 or ny_hhmm == 1400 or ny_hhmm == 1500)
+
+pointValue = switch brokerPreset
+    "Crypto 1 USD per qty" => 1.0
+    => manualPointValue
+
+//==============================================================================
+// INVERTED DIRECTION (UPDATE 1)
+//==============================================================================
+// gvInv off: every expression below reduces to the previous version's (each use is
+// "gvInv ? <inverted> : <previous>", or one of the six names below, whose off value is the
+// previous literal).
+// gvInv on: nothing that DECIDES changes. The arms, the EMA-cross signals, can_enter, the
+// one-order-per-bar and one-signal-per-window rules and the filter gate (fgfBuyOk for a
+// normal BUY, fgfSellOk for a normal SELL) are computed exactly as before. Only what an
+// entry branch PLACES is mirrored:
+//   normal BUY branch  (PRE-L arm, long signal)  -> entry "Short" (a sell), exit "Exit Short"
+//   normal SELL branch (PRE-S arm, short signal) -> entry "Long"  (a buy),  exit "Exit Long"
+//   Market Next Candle and the signal entries stay market orders (same fill: next open / tick).
+//   Stop Next Candle: a LIMIT order at the price the stop order had. The buy stop above the
+//     candle (preLongStopPrice) becomes a sell limit there, the sell stop below it
+//     (preShortStopPrice) a buy limit there: both fill when price reaches that price, or at the
+//     open when it gaps through it. The cancel-after-N-bars rule is unchanged. (Strategy
+//     Properties: slippage is added to stop and market fills, never to limit fills, and "Verify
+//     price for limit orders" delays limit fills; this script's own settings are 0 for both, so
+//     the fills are the same.)
+//   strategy.exit: the same loss / profit / trail ticks, attached to the entry really placed, so
+//     the engine measures them from that trade's fill, on that trade's side.
+//   Alert JSON: side, stop (stop loss) and limit (take profit) of the order really placed, i.e.
+//     the same distances on the other side of the planned entry price. With the option on every
+//     message also carries "inverted":true, and an entry message "order_type":"limit" (a Stop
+//     Next Candle entry) or "market". The "reason" names are unchanged: "pre_candle_stop" still
+//     names the Stop Next Candle mode, "entry_kind" 2.
+//   Training capture: TD Entry Direction, the training label and "entry_side_value" give the
+//     side really traded; the scores, arms and blockers describe the signal, as before.
+// The entry ids therefore always name the side really traded ("Long" = a buy, "Short" = a
+// sell), with the option on or off. That is why the strategy.cancel and strategy.close calls
+// below and every read of strategy.position_size are unchanged: each read is either a flat /
+// not-flat test (the same for a position and its mirror) or picks the id and the alert side
+// of the position really open. Sizing (same stop distance), the bar / time stops, the daily
+// lock and the losing-trade count measure the real trade.
+// The Pre Long Stop / Pre Short Stop circles (Stop Next Candle mode) sit at the price of the
+// pending order, so they follow the order: with the option on the two plots swap their series.
+// The lime plot then marks the buy limit below a PRE-S candle, the red plot the sell limit
+// above a PRE-L candle, so lime is the pending buy and red the pending sell with the option on
+// or off. Titles and colours stay constants (the script uses all 64 plot counts, and a colour
+// that is not a constant can cost one more). As before, the circles are drawn from the arm and
+// can_enter alone, so also on a candle where the filter blocks the order.
+// Not mirrored on purpose: the PRE-L / PRE-S flags, the Long / Short Signal triangles and the
+// debug table's scores describe the signal; the table's Pre Mode cell adds "INVERTED". The
+// script has no Long-only / Short-only input and no other reverse option.
+// The filter's own "Allow buys" / "Allow sells" are part of the filter's decision, so they act
+// on the normal direction: "Allow buys" off removes the PRE-L / long-signal entries, which
+// with the option on are the sells. With the filter off both gates are true and every entry
+// is simply taken the other way round.
+string gvBuyId    = gvInv ? "Short" : "Long"
+string gvBuyExit  = gvInv ? "Exit Short" : "Exit Long"
+string gvBuySide  = gvInv ? "short" : "long"
+string gvSellId   = gvInv ? "Long" : "Short"
+string gvSellExit = gvInv ? "Exit Long" : "Exit Short"
+string gvSellSide = gvInv ? "long" : "short"
+
+f_json_num(float _value) =>
+    na(_value) ? "null" : str.tostring(_value)
+
+f_json_int(int _value) =>
+    na(_value) ? "null" : str.tostring(_value)
+
+f_json_bool(bool _value) =>
+    _value ? "true" : "false"
+
+f_training_json(string _action, string _side, string _reason) =>
+    plannedOrderPrice = _action == "entry" ? (_reason == "pre_candle_stop" ? (_side == gvBuySide ? high + atr_value * preStopAtrBuffer : low - atr_value * preStopAtrBuffer) : close) : na
+    entryKind = _reason == "pre_candle_open" ? 1 : _reason == "pre_candle_stop" ? 2 : _reason == "signal" ? 3 : 0
+    collectTrainingData and includeTrainingDataInAlerts and _action == "entry" ? ",\"training\":{" +
+     "\"trade_number\":" + str.tostring(strategy.closedtrades + 1) + "," +
+     "\"entry_kind\":" + str.tostring(entryKind) + "," +
+     "\"planned_order_price\":" + f_json_num(plannedOrderPrice) + "," +
+     "\"entry_side_value\":" + (_side == "long" ? "1" : _side == "short" ? "-1" : "0") + "," +
+     "\"radar_timeframe\":\"" + radarTimeframe + "\"," +
+     "\"signal_candle\":{" +
+     "\"time\":" + f_json_int(time) + "," +
+     "\"open\":" + f_json_num(open) + "," +
+     "\"high\":" + f_json_num(high) + "," +
+     "\"low\":" + f_json_num(low) + "," +
+     "\"close\":" + f_json_num(close) + "," +
+     "\"volume\":" + f_json_num(volume) + "," +
+     "\"range\":" + f_json_num(barRange) + "," +
+     "\"body\":" + f_json_num(signalBody) + "," +
+     "\"body_abs\":" + f_json_num(signalBodyAbs) + "," +
+     "\"body_pct\":" + f_json_num(signalBodyPct) + "," +
+     "\"upper_wick\":" + f_json_num(signalUpperWick) + "," +
+     "\"lower_wick\":" + f_json_num(signalLowerWick) + "," +
+     "\"close_location\":" + f_json_num(closeLocation) + "," +
+     "\"direction\":" + f_json_num(signalDirection) +
+     "}," +
+     "\"previous_candle\":{" +
+     "\"time\":" + f_json_int(time[1]) + "," +
+     "\"open\":" + f_json_num(open[1]) + "," +
+     "\"high\":" + f_json_num(high[1]) + "," +
+     "\"low\":" + f_json_num(low[1]) + "," +
+     "\"close\":" + f_json_num(close[1]) + "," +
+     "\"volume\":" + f_json_num(volume[1]) + "," +
+     "\"range\":" + f_json_num(previousRange) + "," +
+     "\"body\":" + f_json_num(previousBody) + "," +
+     "\"body_abs\":" + f_json_num(previousBodyAbs) + "," +
+     "\"body_pct\":" + f_json_num(previousBodyPct) + "," +
+     "\"upper_wick\":" + f_json_num(previousUpperWick) + "," +
+     "\"lower_wick\":" + f_json_num(previousLowerWick) + "," +
+     "\"close_location\":" + f_json_num(previousCloseLocation) + "," +
+     "\"direction\":" + f_json_num(previousDirection) +
+     "}," +
+     "\"context\":{" +
+     "\"atr\":" + f_json_num(atr_value) + "," +
+     "\"rsi\":" + f_json_num(rsiVal) + "," +
+     "\"ema_spread\":" + f_json_num(signalEmaSpread) + "," +
+     "\"trend_distance\":" + f_json_num(signalTrendDistance) + "," +
+     "\"prev_atr\":" + f_json_num(atr_value[1]) + "," +
+     "\"prev_rsi\":" + f_json_num(rsiVal[1]) + "," +
+     "\"prev_ema_spread\":" + f_json_num(previousEmaSpread) + "," +
+     "\"prev_trend_distance\":" + f_json_num(previousTrendDistance) + "," +
+     "\"pre_long_score\":" + str.tostring(preLongScore) + "," +
+     "\"pre_short_score\":" + str.tostring(preShortScore) + "," +
+     "\"pre_long_blocker\":\"" + preLongBlocker + "\"," +
+     "\"pre_short_blocker\":\"" + preShortBlocker + "\"," +
+     "\"radar_vol_score\":" + f_json_num(radarVolScore) + "," +
+     "\"radar_vol_rise\":" + f_json_num(radarVolRise) + "," +
+     "\"radar_rvol\":" + f_json_num(radarRvol) + "," +
+     "\"radar_body_atr\":" + f_json_num(radarBodyAtr) + "," +
+     "\"long_condition\":" + f_json_bool(longCondition) + "," +
+     "\"short_condition\":" + f_json_bool(shortCondition) + "," +
+     "\"pre_long_arm\":" + f_json_bool(preLongArm) + "," +
+     "\"pre_short_arm\":" + f_json_bool(preShortArm) + "," +
+     "\"entry_allowed\":true" +
+     "}}}" : ""
+
+f_training_label(float _direction, string _reason, float _plannedPrice) =>
+    sideText = _direction > 0 ? "LONG" : "SHORT"
+    sideText + (gvInv ? (_reason == "pre_candle_stop" ? " INVERTED (limit) " : " INVERTED ") : " ") + _reason + "\n" +
+     "plan " + str.tostring(_plannedPrice, "#.##") + " | signal C " + str.tostring(close, "#.##") + "\n" +
+     "body% " + str.tostring(signalBodyPct, "#.##") + " | closeLoc " + str.tostring(closeLocation, "#.##") + "\n" +
+     "RSI " + str.tostring(rsiVal, "#.##") + " | ATR " + str.tostring(atr_value, "#.##") + "\n" +
+     "L/S " + str.tostring(preLongScore) + "/" + str.tostring(preShortScore)
+
+f_alert_message(string _action, string _side, string _reason, float _qty, float _stop, float _limit) =>
+    "{" +
+     "\"strategy\":\"" + routerStrategyName + "\"," +
+     "\"router_profile\":\"polymarket_crypto_any_chart_precandle\"," +
+     "\"series_slug\":\"" + seriesSlug + "\"," +
+     "\"ticker\":\"" + syminfo.tickerid + "\"," +
+     "\"timeframe\":\"" + routerTimeframe + "\"," +
+     "\"source_timeframe\":\"" + timeframe.period + "\"," +
+     "\"required_timeframe\":\"" + requiredSignalTimeframe + "\"," +
+     "\"signal_timeframe\":\"" + requiredSignalTimeframe + "\"," +
+     "\"action\":\"" + _action + "\"," +
+     "\"side\":\"" + _side + "\"," +
+     "\"reason\":\"" + _reason + "\"," +
+     (gvInv ? "\"inverted\":true," + (_action == "entry" ? "\"order_type\":\"" + (_reason == "pre_candle_stop" ? "limit" : "market") + "\"," : "") : "") +
+     "\"stake_usd\":" + f_json_num(paperStakeUsd) + "," +
+     "\"qty\":" + f_json_num(_qty) + "," +
+     "\"price\":" + f_json_num(close) + "," +
+     "\"stop\":" + f_json_num(_stop) + "," +
+     "\"limit\":" + f_json_num(_limit) + "," +
+     "\"point_value\":" + f_json_num(pointValue) + "," +
+     "\"risk_percent\":" + f_json_num(riskPercent) + "," +
+     "\"max_bars_in_trade\":" + str.tostring(maxBarsInTrade) + "," +
+     "\"max_live_spread_points\":" + f_json_num(maxLiveSpreadPoints) + "," +
+     "\"trade_preset\":\"" + tradePreset + "\"," +
+     "\"seconds_from_poly_window_start\":" + str.tostring(secondsFromPolyWindowStart) + "," +
+     "\"poly_window_start_ms\":" + str.tostring(polyWindowStartMs) + "," +
+     "\"bar_time\":" + str.tostring(time) +
+     f_training_json(_action, _side, _reason) +
+     "}"
+
+f_round_down_to_step(_qty, _step) =>
+    _step > 0 ? math.floor(_qty / _step) * _step : _qty
+
+f_get_qty(_stop_distance) =>
+    float q = fixedQty
+    if QtyMode == "Risk %"
+        stopCash = _stop_distance * pointValue
+        q := stopCash > 0 ? strategy.equity * riskPct / 100.0 / stopCash : 0.0
+    q := math.min(q, maxQty)
+    if capMargin and marginPct > 0
+        q := math.min(q, strategy.equity / (close * pointValue * marginPct / 100.0))
+    f_round_down_to_step(q + 1e-9 * qtyStep, qtyStep)
+
+//==============================================================================
+// Daily Risk Lock
+//==============================================================================
+ny_day_key = year(time, "America/New_York") * 10000 + month(time, "America/New_York") * 100 + dayofmonth(time, "America/New_York")
+
+var int activeDayKey = na
+var float dayStartEquity = na
+var int dayLossCount = 0
+var int lastClosedTrades = 0
+var bool dailyLocked = false
+
+is_new_day = na(activeDayKey) or ny_day_key != activeDayKey
+if is_new_day
+    activeDayKey := ny_day_key
+    dayStartEquity := strategy.equity
+    dayLossCount := 0
+    dailyLocked := false
+
+if strategy.closedtrades > lastClosedTrades
+    last_trade_index = strategy.closedtrades - 1
+    last_trade_profit = strategy.closedtrades.profit(last_trade_index)
+    if last_trade_profit < 0
+        dayLossCount += 1
+    lastClosedTrades := strategy.closedtrades
+
+dayPnL = strategy.equity - dayStartEquity
+dailyLossHit = useDailyLossLock and maxDailyLossCurrency > 0 and dayPnL <= -maxDailyLossCurrency
+dailyLossCountHit = useDailyLossLock and dayLossCount >= maxDailyLosses
+
+if (dailyLossHit or dailyLossCountHit) and not dailyLocked
+    dailyLocked := true
+
+//==============================================================================
+// Trade Entry And Exit
+//==============================================================================
+// S2 exit geometry, in ticks for strategy.exit (loss / profit / trail are
+// measured from the fill price).
+exitTick = syminfo.mintick
+exitAtr = ta.atr(atrLen)
+slTicks = ExitMode == "Points" ? slPoints : nz(slAtrMult * exitAtr / exitTick)
+tpTicks = ExitMode == "Points" ? tpPoints : slTicks * tpR
+trActTicks = ExitMode == "Points" ? trailActPoints : nz(trailActAtr * exitAtr / exitTick)
+trDstTicks = math.max(ExitMode == "Points" ? trailPoints : nz(trailDstAtr * exitAtr / exitTick), 1.0)
+exitLoss = slTicks > 0 ? slTicks : na
+exitProfit = tpTicks > 0 ? tpTicks : na
+stop_distance = slTicks * exitTick
+profit_distance = tpTicks * exitTick
+entry_qty = f_get_qty(stop_distance)
+stop_distance_ok = not useMaxStopDistance or stop_distance <= maxStopDistancePoints
+
+can_enter = strategy.position_size == 0 and timeframe_ok and poly_window_time_ok and one_signal_window_ok and entry_window_ok and weekday_ok and not dailyLocked and not balanced_weak_entry_bar and stop_distance_ok and entry_qty > 0
+
+preLongStopPrice = high + atr_value * preStopAtrBuffer
+preShortStopPrice = low - atr_value * preStopAtrBuffer
+preCanOrder = preCandleEntryMode != "Signal Only"
+preLongEntryArm = preLongArm and preLongScore >= preShortScore
+preShortEntryArm = preShortArm and preShortScore > preLongScore
+bool preOrderThisBar = false
+bool trainingEntrySignal = false
+float trainingEntryDirection = na
+float trainingEntryKind = na
+float trainingPlannedOrderPrice = na
+float trainingEntryNumber = na
+string trainingEntryReason = ""
+
+// Ghostmaster: a waiting entry order is cancelled at the close once the filter no longer allows its side.
+if lsCanOrder and preCandleEntryMode == "Stop Next Candle" and not gmKeepBuy
+    strategy.cancel(gvBuyId)
+if lsCanOrder and preCandleEntryMode == "Stop Next Candle" and not gmKeepSell
+    strategy.cancel(gvSellId)
+
+if lsCanOrder and preCanOrder and preLongEntryArm and can_enter and fgfBuyOk
+    expected_entry = preCandleEntryMode == "Stop Next Candle" ? preLongStopPrice : close
+    stop_loss = gvInv ? expected_entry + stop_distance : expected_entry - stop_distance
+    take_profit = gvInv ? expected_entry - profit_distance : expected_entry + profit_distance
+    if preCandleEntryMode == "Stop Next Candle"
+        strategy.entry(gvBuyId, gvInv ? strategy.short : strategy.long, qty=entry_qty, limit=gvInv ? preLongStopPrice : na, stop=gvInv ? na : preLongStopPrice, alert_message=f_alert_message("entry", gvBuySide, "pre_candle_stop", entry_qty, stop_loss, take_profit), disable_alert=not sendEntryAlertsToWebhook)
+        lastPreStopOrderBar := bar_index
+    else
+        strategy.entry(gvBuyId, gvInv ? strategy.short : strategy.long, qty=entry_qty, alert_message=f_alert_message("entry", gvBuySide, "pre_candle_open", entry_qty, stop_loss, take_profit), disable_alert=not sendEntryAlertsToWebhook)
+        lastPreStopOrderBar := na
+    lastSignalPolyWindowStartMs := polyWindowStartMs
+    preOrderThisBar := true
+    trainingEntrySignal := collectTrainingData
+    trainingEntryDirection := gvInv ? -1.0 : 1.0
+    trainingEntryKind := preCandleEntryMode == "Stop Next Candle" ? 2.0 : 1.0
+    trainingPlannedOrderPrice := expected_entry
+    trainingEntryNumber := strategy.closedtrades + 1
+    trainingEntryReason := preCandleEntryMode == "Stop Next Candle" ? "pre_candle_stop" : "pre_candle_open"
+    if useTrail
+        strategy.exit(gvBuyExit, gvBuyId, loss=exitLoss, profit=exitProfit, trail_points=trActTicks, trail_offset=trDstTicks, alert_message=f_alert_message("exit", gvBuySide, "pre_candle_atr_stop_target_or_trail", entry_qty, stop_loss, take_profit), disable_alert=not sendExitAlertsToWebhook)
+    else
+        strategy.exit(gvBuyExit, gvBuyId, loss=exitLoss, profit=exitProfit, alert_message=f_alert_message("exit", gvBuySide, "pre_candle_atr_stop_or_target", entry_qty, stop_loss, take_profit), disable_alert=not sendExitAlertsToWebhook)
+
+if lsCanOrder and preCanOrder and preShortEntryArm and can_enter and not preOrderThisBar and fgfSellOk
+    expected_entry = preCandleEntryMode == "Stop Next Candle" ? preShortStopPrice : close
+    stop_loss = gvInv ? expected_entry - stop_distance : expected_entry + stop_distance
+    take_profit = gvInv ? expected_entry + profit_distance : expected_entry - profit_distance
+    if preCandleEntryMode == "Stop Next Candle"
+        strategy.entry(gvSellId, gvInv ? strategy.long : strategy.short, qty=entry_qty, limit=gvInv ? preShortStopPrice : na, stop=gvInv ? na : preShortStopPrice, alert_message=f_alert_message("entry", gvSellSide, "pre_candle_stop", entry_qty, stop_loss, take_profit), disable_alert=not sendEntryAlertsToWebhook)
+        lastPreStopOrderBar := bar_index
+    else
+        strategy.entry(gvSellId, gvInv ? strategy.long : strategy.short, qty=entry_qty, alert_message=f_alert_message("entry", gvSellSide, "pre_candle_open", entry_qty, stop_loss, take_profit), disable_alert=not sendEntryAlertsToWebhook)
+        lastPreStopOrderBar := na
+    lastSignalPolyWindowStartMs := polyWindowStartMs
+    preOrderThisBar := true
+    trainingEntrySignal := collectTrainingData
+    trainingEntryDirection := gvInv ? 1.0 : -1.0
+    trainingEntryKind := preCandleEntryMode == "Stop Next Candle" ? 2.0 : 1.0
+    trainingPlannedOrderPrice := expected_entry
+    trainingEntryNumber := strategy.closedtrades + 1
+    trainingEntryReason := preCandleEntryMode == "Stop Next Candle" ? "pre_candle_stop" : "pre_candle_open"
+    if useTrail
+        strategy.exit(gvSellExit, gvSellId, loss=exitLoss, profit=exitProfit, trail_points=trActTicks, trail_offset=trDstTicks, alert_message=f_alert_message("exit", gvSellSide, "pre_candle_atr_stop_target_or_trail", entry_qty, stop_loss, take_profit), disable_alert=not sendExitAlertsToWebhook)
+    else
+        strategy.exit(gvSellExit, gvSellId, loss=exitLoss, profit=exitProfit, alert_message=f_alert_message("exit", gvSellSide, "pre_candle_atr_stop_or_target", entry_qty, stop_loss, take_profit), disable_alert=not sendExitAlertsToWebhook)
+
+if lsCanOrder and preCandleEntryMode == "Stop Next Candle" and strategy.position_size == 0 and not na(lastPreStopOrderBar) and bar_index - lastPreStopOrderBar > preCancelAfterBars
+    strategy.cancel("Long")
+    strategy.cancel("Short")
+    lastPreStopOrderBar := na
+
+if lsCanOrder and longCondition and can_enter and not preOrderThisBar and fgfBuyOk
+    stop_loss = gvInv ? close + stop_distance : close - stop_distance
+    take_profit = gvInv ? close - profit_distance : close + profit_distance
+    strategy.entry(gvBuyId, gvInv ? strategy.short : strategy.long, qty=entry_qty, alert_message=f_alert_message("entry", gvBuySide, "signal", entry_qty, stop_loss, take_profit), disable_alert=not sendEntryAlertsToWebhook)
+    lastSignalPolyWindowStartMs := polyWindowStartMs
+    trainingEntrySignal := collectTrainingData
+    trainingEntryDirection := gvInv ? -1.0 : 1.0
+    trainingEntryKind := 3.0
+    trainingPlannedOrderPrice := close
+    trainingEntryNumber := strategy.closedtrades + 1
+    trainingEntryReason := "signal"
+    if useTrail
+        strategy.exit(gvBuyExit, gvBuyId, loss=exitLoss, profit=exitProfit, trail_points=trActTicks, trail_offset=trDstTicks, alert_message=f_alert_message("exit", gvBuySide, "atr_stop_target_or_trail", entry_qty, stop_loss, take_profit), disable_alert=not sendExitAlertsToWebhook)
+    else
+        strategy.exit(gvBuyExit, gvBuyId, loss=exitLoss, profit=exitProfit, alert_message=f_alert_message("exit", gvBuySide, "atr_stop_or_target", entry_qty, stop_loss, take_profit), disable_alert=not sendExitAlertsToWebhook)
+
+if lsCanOrder and shortCondition and can_enter and not preOrderThisBar and fgfSellOk
+    stop_loss = gvInv ? close - stop_distance : close + stop_distance
+    take_profit = gvInv ? close + profit_distance : close - profit_distance
+    strategy.entry(gvSellId, gvInv ? strategy.long : strategy.short, qty=entry_qty, alert_message=f_alert_message("entry", gvSellSide, "signal", entry_qty, stop_loss, take_profit), disable_alert=not sendEntryAlertsToWebhook)
+    lastSignalPolyWindowStartMs := polyWindowStartMs
+    trainingEntrySignal := collectTrainingData
+    trainingEntryDirection := gvInv ? 1.0 : -1.0
+    trainingEntryKind := 3.0
+    trainingPlannedOrderPrice := close
+    trainingEntryNumber := strategy.closedtrades + 1
+    trainingEntryReason := "signal"
+    if useTrail
+        strategy.exit(gvSellExit, gvSellId, loss=exitLoss, profit=exitProfit, trail_points=trActTicks, trail_offset=trDstTicks, alert_message=f_alert_message("exit", gvSellSide, "atr_stop_target_or_trail", entry_qty, stop_loss, take_profit), disable_alert=not sendExitAlertsToWebhook)
+    else
+        strategy.exit(gvSellExit, gvSellId, loss=exitLoss, profit=exitProfit, alert_message=f_alert_message("exit", gvSellSide, "atr_stop_or_target", entry_qty, stop_loss, take_profit), disable_alert=not sendExitAlertsToWebhook)
+
+// Track bars in trade. The CSV showed that trades held beyond one bar were net negative.
+var int entryBarIndex = na
+if strategy.position_size != 0 and strategy.position_size[1] == 0
+    entryBarIndex := bar_index
+if strategy.position_size == 0
+    entryBarIndex := na
+
+barsInTrade = strategy.position_size != 0 and not na(entryBarIndex) ? bar_index - entryBarIndex : na
+maxBarsExitHit = useMaxBarsExit and strategy.position_size != 0 and not na(barsInTrade) and barsInTrade >= maxBarsInTrade
+
+if lsCanOrder and maxBarsExitHit
+    if strategy.position_size > 0
+        strategy.close("Long", comment="Max Bars Exit", alert_message=f_alert_message("close", "long", "max_bars_exit", math.abs(strategy.position_size), na, na), disable_alert=not sendExitAlertsToWebhook)
+    if strategy.position_size < 0
+        strategy.close("Short", comment="Max Bars Exit", alert_message=f_alert_message("close", "short", "max_bars_exit", math.abs(strategy.position_size), na, na), disable_alert=not sendExitAlertsToWebhook)
+
+timeStopHit = maxBarsHeld > 0 and strategy.position_size != 0 and not na(barsInTrade) and barsInTrade >= maxBarsHeld and not maxBarsExitHit
+if lsCanOrder and timeStopHit
+    if strategy.position_size > 0
+        strategy.close("Long", comment="Time stop", alert_message=f_alert_message("close", "long", "time_stop", math.abs(strategy.position_size), na, na), disable_alert=not sendExitAlertsToWebhook)
+    if strategy.position_size < 0
+        strategy.close("Short", comment="Time stop", alert_message=f_alert_message("close", "short", "time_stop", math.abs(strategy.position_size), na, na), disable_alert=not sendExitAlertsToWebhook)
+
+if lsCanOrder and dailyLocked and strategy.position_size != 0
+    if strategy.position_size > 0
+        strategy.close("Long", comment="Daily Lock", alert_message=f_alert_message("close", "long", "daily_lock", math.abs(strategy.position_size), na, na), disable_alert=not sendExitAlertsToWebhook)
+    if strategy.position_size < 0
+        strategy.close("Short", comment="Daily Lock", alert_message=f_alert_message("close", "short", "daily_lock", math.abs(strategy.position_size), na, na), disable_alert=not sendExitAlertsToWebhook)
+
+if lsCanOrder and not flat_window_ok and strategy.position_size != 0
+    if strategy.position_size > 0
+        strategy.close("Long", comment="EOD", alert_message=f_alert_message("close", "long", "session_flat", math.abs(strategy.position_size), na, na), disable_alert=not sendExitAlertsToWebhook)
+    if strategy.position_size < 0
+        strategy.close("Short", comment="EOD", alert_message=f_alert_message("close", "short", "session_flat", math.abs(strategy.position_size), na, na), disable_alert=not sendExitAlertsToWebhook)
+
+//==============================================================================
+// Plots
+//==============================================================================
+plot(fastEma, "Fast EMA", color=color.blue)
+plot(slowEma, "Slow EMA", color=color.orange)
+plot(trendEma, "Trend EMA", color=color.white, linewidth=2)
+
+plotshape(longCondition and can_enter, title="Long Signal", style=shape.triangleup, location=location.belowbar, color=color.green, size=size.small)
+plotshape(shortCondition and can_enter, title="Short Signal", style=shape.triangledown, location=location.abovebar, color=color.red, size=size.small)
+plotshape(preLongArm and can_enter, title="Pre-Candle Long Arm", style=shape.flag, location=location.belowbar, color=color.lime, text="PRE-L", textcolor=color.black, size=size.small)
+plotshape(preShortArm and can_enter, title="Pre-Candle Short Arm", style=shape.flag, location=location.abovebar, color=color.red, text="PRE-S", textcolor=color.white, size=size.small)
+// Update 1: with gvInv on the two plots swap their series, so that lime still marks the price of the
+// pending BUY and red the price of the pending SELL (see INVERTED DIRECTION (UPDATE 1) above).
+plot(preCandleEntryMode == "Stop Next Candle" and (gvInv ? preShortArm : preLongArm) and can_enter ? (gvInv ? preShortStopPrice : preLongStopPrice) : na, "Pre Long Stop", color=color.new(color.lime, 35), style=plot.style_circles, linewidth=2)
+plot(preCandleEntryMode == "Stop Next Candle" and (gvInv ? preLongArm : preShortArm) and can_enter ? (gvInv ? preLongStopPrice : preShortStopPrice) : na, "Pre Short Stop", color=color.new(color.red, 35), style=plot.style_circles, linewidth=2)
+
+var label[] trainingLabels = array.new_label()
+if collectTrainingData and showTrainingLabels and trainingEntrySignal
+    trainingLabelStyle = trainingEntryDirection > 0 ? label.style_label_up : label.style_label_down
+    trainingLabelColor = trainingEntryDirection > 0 ? color.new(color.lime, 10) : color.new(color.red, 10)
+    trainingLabelY = trainingEntryDirection > 0 ? low : high
+    trainingLabel = label.new(bar_index, trainingLabelY, f_training_label(trainingEntryDirection, trainingEntryReason, trainingPlannedOrderPrice), style=trainingLabelStyle, color=trainingLabelColor, textcolor=color.black, size=size.small)
+    array.push(trainingLabels, trainingLabel)
+    if array.size(trainingLabels) > trainingLabelHistory
+        label.delete(array.shift(trainingLabels))
+
+bgcolor(entry_window_ok and weekday_ok and poly_window_time_ok and one_signal_window_ok and not balanced_weak_entry_bar ? color.new(color.blue, 95) : na, title="Entry Session Background")
+bgcolor(balanced_weak_entry_bar ? color.new(color.orange, 88) : na, title="Balanced Block Background")
+bgcolor(dailyLocked ? color.new(color.red, 88) : na, title="Daily Lock Background")
+bgcolor(not timeframe_ok ? color.new(color.red, 82) : na, title="Wrong Timeframe Background")
+
+var table preDash = table.new(position.bottom_right, 2, 9, bgcolor=color.new(color.black, 20), border_width=1, border_color=color.gray)
+if showPreDebug and barstate.islast
+    table.cell(preDash, 0, 0, "Chart TF", text_color=color.white)
+    table.cell(preDash, 1, 0, timeframe.period, text_color=color.white)
+    table.cell(preDash, 0, 1, "Radar TF", text_color=color.white)
+    table.cell(preDash, 1, 1, radarTimeframe, text_color=useRadarTimeframe ? color.aqua : color.white)
+    table.cell(preDash, 0, 2, "TF Lock", text_color=color.white)
+    table.cell(preDash, 1, 2, timeframe_ok ? "OK" : "BLOCK", bgcolor=timeframe_ok ? color.new(color.green, 60) : color.new(color.red, 55), text_color=color.white)
+    table.cell(preDash, 0, 3, "Vol Score", text_color=color.white)
+    table.cell(preDash, 1, 3, str.tostring(radarVolScore, "#.##") + " / " + str.tostring(preMinVolScore, "#.##"), text_color=preVolOk ? color.lime : color.white)
+    table.cell(preDash, 0, 4, "Vol Rise", text_color=color.white)
+    table.cell(preDash, 1, 4, str.tostring(radarVolRise, "#.##"), text_color=radarVolRise >= preMinVolRise ? color.lime : color.white)
+    table.cell(preDash, 0, 5, "Long Pre", text_color=color.white)
+    table.cell(preDash, 1, 5, str.tostring(preLongScore) + " " + preLongBlocker, bgcolor=preLongBlocker == "READY" ? color.new(color.green, 55) : color.new(color.red, 65), text_color=color.white)
+    table.cell(preDash, 0, 6, "Short Pre", text_color=color.white)
+    table.cell(preDash, 1, 6, str.tostring(preShortScore) + " " + preShortBlocker, bgcolor=preShortBlocker == "READY" ? color.new(color.green, 55) : color.new(color.red, 65), text_color=color.white)
+    table.cell(preDash, 0, 7, "Can Enter", text_color=color.white)
+    table.cell(preDash, 1, 7, can_enter ? "YES" : "NO", bgcolor=can_enter ? color.new(color.green, 60) : color.new(color.red, 60), text_color=color.white)
+    table.cell(preDash, 0, 8, "Pre Mode", text_color=color.white)
+    table.cell(preDash, 1, 8, (usePreCandleArm ? preCandleEntryMode : "OFF") + (gvInv ? " | INVERTED" : ""), text_color=usePreCandleArm ? color.aqua : color.white)
+
+plot(useMaxBarsExit and strategy.position_size != 0 ? barsInTrade : na, "Bars In Trade", color=color.gray, display=display.data_window)
+plot(secondsFromPolyWindowStart, "Seconds From 5M Window Start", color=color.gray, display=display.data_window)
+plotchar(timeframe_ok, "Signal Timeframe OK", "TF", location=location.top, display=display.data_window)
+plotchar(poly_window_time_ok, "Polymarket Entry Window OK", "W", location=location.top, display=display.data_window)
+plotchar(sendExitAlertsToWebhook, "Exit Alerts Enabled", "E", location=location.top, display=display.data_window)
+plot(preLongScore, "Pre Long Score", color=color.lime, display=display.data_window)
+plot(preShortScore, "Pre Short Score", color=color.red, display=display.data_window)
+plot(radarVolScore, "Radar Vol Score", color=color.aqua, display=display.data_window)
+
+trainingPlotOk = collectTrainingData and plotTrainingData and trainingEntrySignal
+closedTradeThisBar = strategy.closedtrades > nz(strategy.closedtrades[1], 0)
+float trainingClosedProfit = na
+float trainingClosedBars = na
+float trainingClosedWin = na
+if collectTrainingData and closedTradeThisBar
+    closedTradeIndex = strategy.closedtrades - 1
+    trainingClosedProfit := strategy.closedtrades.profit(closedTradeIndex)
+    trainingClosedBars := strategy.closedtrades.exit_bar_index(closedTradeIndex) - strategy.closedtrades.entry_bar_index(closedTradeIndex)
+    trainingClosedWin := trainingClosedProfit > 0 ? 1.0 : trainingClosedProfit < 0 ? -1.0 : 0.0
+
+plot(trainingPlotOk ? trainingEntryNumber : na, "TD Entry Number", color=color.white, display=display.data_window)
+plot(trainingPlotOk ? trainingEntryDirection : na, "TD Entry Direction", color=color.white, display=display.data_window)
+plot(trainingPlotOk ? trainingEntryKind : na, "TD Entry Kind", color=color.white, display=display.data_window)
+plot(trainingPlotOk ? trainingPlannedOrderPrice : na, "TD Planned Order Price", color=color.white, display=display.data_window)
+plot(trainingPlotOk ? open : na, "TD Signal Open", color=color.white, display=display.data_window)
+plot(trainingPlotOk ? high : na, "TD Signal High", color=color.white, display=display.data_window)
+plot(trainingPlotOk ? low : na, "TD Signal Low", color=color.white, display=display.data_window)
+plot(trainingPlotOk ? close : na, "TD Signal Close", color=color.white, display=display.data_window)
+plot(trainingPlotOk ? volume : na, "TD Signal Volume", color=color.white, display=display.data_window)
+plot(trainingPlotOk ? barRange : na, "TD Signal Range", color=color.white, display=display.data_window)
+plot(trainingPlotOk ? signalBody : na, "TD Signal Body", color=color.white, display=display.data_window)
+plot(trainingPlotOk ? signalBodyPct : na, "TD Signal Body Pct", color=color.white, display=display.data_window)
+plot(trainingPlotOk ? signalUpperWick : na, "TD Signal Upper Wick", color=color.white, display=display.data_window)
+plot(trainingPlotOk ? signalLowerWick : na, "TD Signal Lower Wick", color=color.white, display=display.data_window)
+plot(trainingPlotOk ? closeLocation : na, "TD Signal Close Location", color=color.white, display=display.data_window)
+plot(trainingPlotOk ? signalDirection : na, "TD Signal Candle Direction", color=color.white, display=display.data_window)
+plot(trainingPlotOk ? open[1] : na, "TD Previous Open", color=color.gray, display=display.data_window)
+plot(trainingPlotOk ? high[1] : na, "TD Previous High", color=color.gray, display=display.data_window)
+plot(trainingPlotOk ? low[1] : na, "TD Previous Low", color=color.gray, display=display.data_window)
+plot(trainingPlotOk ? close[1] : na, "TD Previous Close", color=color.gray, display=display.data_window)
+plot(trainingPlotOk ? volume[1] : na, "TD Previous Volume", color=color.gray, display=display.data_window)
+plot(trainingPlotOk ? previousRange : na, "TD Previous Range", color=color.gray, display=display.data_window)
+plot(trainingPlotOk ? previousBody : na, "TD Previous Body", color=color.gray, display=display.data_window)
+plot(trainingPlotOk ? previousBodyPct : na, "TD Previous Body Pct", color=color.gray, display=display.data_window)
+plot(trainingPlotOk ? previousCloseLocation : na, "TD Previous Close Location", color=color.gray, display=display.data_window)
+plot(trainingPlotOk ? previousDirection : na, "TD Previous Candle Direction", color=color.gray, display=display.data_window)
+plot(trainingPlotOk ? atr_value : na, "TD ATR", color=color.aqua, display=display.data_window)
+plot(trainingPlotOk ? rsiVal : na, "TD RSI", color=color.aqua, display=display.data_window)
+plot(trainingPlotOk ? signalEmaSpread : na, "TD EMA Spread", color=color.aqua, display=display.data_window)
+plot(trainingPlotOk ? signalTrendDistance : na, "TD Trend Distance", color=color.aqua, display=display.data_window)
+plot(trainingPlotOk ? preLongScore : na, "TD Pre Long Score", color=color.lime, display=display.data_window)
+plot(trainingPlotOk ? preShortScore : na, "TD Pre Short Score", color=color.red, display=display.data_window)
+plot(trainingPlotOk ? radarVolScore : na, "TD Radar Vol Score", color=color.aqua, display=display.data_window)
+plot(trainingPlotOk ? radarVolRise : na, "TD Radar Vol Rise", color=color.aqua, display=display.data_window)
+plot(trainingPlotOk ? radarRvol : na, "TD Radar RVOL", color=color.aqua, display=display.data_window)
+plot(trainingPlotOk ? radarBodyAtr : na, "TD Radar Body ATR", color=color.aqua, display=display.data_window)
+plot(collectTrainingData and plotTrainingData and closedTradeThisBar ? strategy.closedtrades : na, "TD Closed Trade Number", color=color.yellow, display=display.data_window)
+plot(collectTrainingData and plotTrainingData and closedTradeThisBar ? trainingClosedProfit : na, "TD Closed Profit", color=color.yellow, display=display.data_window)
+plot(collectTrainingData and plotTrainingData and closedTradeThisBar ? trainingClosedWin : na, "TD Closed Win", color=color.yellow, display=display.data_window)
+plot(collectTrainingData and plotTrainingData and closedTradeThisBar ? trainingClosedBars : na, "TD Closed Bars", color=color.yellow, display=display.data_window)
