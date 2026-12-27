@@ -1,5 +1,5 @@
-; SETTINGS. Change only what is on the right of an "=" sign, then save.
-; Lines that begin with ; are remarks.
+; SETTINGS. Change only what is on the right of an "=" sign, then save with Ctrl+S.
+; (Notepad on Windows 11 does not ask when you close it.) Lines that begin with ; are remarks.
 
 ; How much one trade may lose, in percent of the account (0.01 to 2).
 risk_percent = 0.5
@@ -21,7 +21,8 @@ gold_3 = yes
 gold_4 = yes
 gold_5 = yes
 
-; No new trades after the program's own trades have lost this much, in percent. 0 = never stop.
+; No new trades once the program's own trades have lost this much from their best point,
+; in percent of the account. 0 = never stop.
 stop_after_loss_percent = 20
 
 ; Leave these on auto, unless the program asks you to change one of them.

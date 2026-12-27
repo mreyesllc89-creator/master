@@ -6,7 +6,12 @@ real package lets pass without a word (an unknown name in a request, say) is an 
 
 Prices are elements: a time when the element is known (ms, server time), its bid path open/high/low/close (hundredths) and its spread.
 A gold tick is an element with one price; a Bitcoin second is one with four, read as open, nearer extreme, farther extreme, close.
-The broker checks stop and target of every open trade on every price, before the program can react, and fills at that price."""
+The broker checks stop and target of every open trade on every price, before the program can react, and fills at that price.
+
+Bad moments that a test can switch on (all off at first): pipe: MT5 is open but has no link for Python (the real initialize() would START MT5, here it is counted
+in starts); no_ipc: no connection; slow: for so many seconds after a connection bars have a hole and the lists of deals are empty (lazy: bars so many seconds after the
+first question for them); gone: markets that MT5 knows nothing of (when they come back, their bars have a hole of their own); fail: the next calls of a function answer nothing; takes: the only filling type the broker accepts,
+whatever it announces; and the odd answers to an order in order_send."""
 import math
 from collections import namedtuple
 import numpy as np, numba as nb
@@ -117,7 +122,9 @@ class FakeMT5:
         self.m = {k.name: k for k in markets}; self.now = int(now); self.balance = float(balance); self.currency = currency; self.login = login; self.trade_mode = trade_mode; self.margin_mode = margin_mode; self.latency = latency; self.ahead = ahead
         self.money = 100.0 if currency in ("USC", "EUC", "GBC") else 1.0; self.linked = False; self.error = OK; self.open = {}; self.orders = []; self.deals = []; self.ticket = 1000; self.clock = Clock(self)
         self.terminal = dict(connected=True, trade_allowed=True, tradeapi_disabled=False, community_account=False, name="MetaTrader 5", company="Stand-in", build=6411); self.account = dict(trade_allowed=True, trade_expert=True, server="Stand-in-Live", company="Stand-in")
-        self.sent = []; self.answer = {}; self.no_ipc = lambda now: False; self.closed = lambda now, symbol: False; self.positions_answer_none_when_empty = False; self.drop_order_sl = False; self.worth = {}; self.by_position = {}; self.later = None
+        self.sent = []; self.answer = {}; self.no_ipc = lambda now: False; self.closed = lambda now, symbol: False; self.none_when_empty = False; self.drop_order_sl = False; self.worth = {}; self.by_position = {}; self.later = None
+        self.credit = 0.0; self.deals.append(make("TradeDeal", ticket=1, order=0, time=self.now // 1000 - 30 * 86400, time_msc=self.now - 30 * 86400000, type=2, entry=0, magic=0, position_id=0, reason=0, volume=0.0, price=0.0, commission=0.0, swap=0.0, profit=self.balance, fee=0.0, symbol="", comment="Deposit"))
+        self.pipe = lambda now: True; self.starts = 0; self.slow = 0; self.lost = None; self.hole = (0, 0); self.fail = {}; self.takes = None; self.gone = set(); self.lazy = False; self.asked = {}; self.left = {}; self.gaps = {}
 
     # ---- the broker
     def value(self, m, side, lots, a, b): return round(side * (b - a) * m.spec["trade_contract_size"] * lots * self.money, 2)
@@ -158,20 +165,33 @@ class FakeMT5:
     # ---- MT5's functions
     def initialize(self, path=None, **k):
         assert isinstance(path, str) and set(k) <= {"timeout", "portable", "login", "password", "server"}, k; assert not {"login", "password", "server"} & set(k), "the program must never log in"
-        self.linked = not self.no_ipc(self.now); self.error = OK if self.linked else (-10005, "IPC timeout"); return self.linked
+        if not self.pipe(self.now): self.starts += 1                            # the real one starts terminal64.exe here
+        self.linked = not self.no_ipc(self.now); self.error = OK if self.linked else (-10005, "IPC timeout")
+        if self.linked and self.lost is not None: self.hole = (self.lost, self.now); self.lost = None
+        return self.linked
+
+    def failing(self, what):
+        """True when this call answers nothing, as a test wants it."""
+        n = self.fail.get(what, 0); self.fail[what] = n - 1; return n > 0
+
+    def loading(self, hole, *bars): return self.now < (self.asked.setdefault((hole, *bars), self.now) if self.lazy and bars else hole[1]) + self.slow * 1000
 
     def shutdown(self): self.linked = False; self.error = OK; return True
     def last_error(self): return self.error
 
     def up(self):
         if self.no_ipc(self.now): self.linked = False
+        if (not self.linked or not self.terminal["connected"]) and self.lost is None: self.lost = self.now
+        elif self.linked and self.terminal["connected"] and self.lost is not None: self.hole = (self.lost, self.now); self.lost = None
+        for name in self.gone: self.left.setdefault(name, self.now)
+        for name in [n for n in self.left if n not in self.gone]: self.gaps[name] = (self.left.pop(name), self.now)          # a market that was away has its own hole
         self.error = OK if self.linked else NO_IPC; return self.linked
 
     def terminal_info(self): return make("TerminalInfo", **self.terminal) if self.up() else None
 
     def account_info(self):
         if not self.up(): return None
-        e = self.balance + self.floating(); g = self.used_margin(); return make("AccountInfo", login=self.login, trade_mode=self.trade_mode, leverage=100, margin_mode=self.margin_mode, currency=self.currency, currency_digits=2, balance=round(self.balance, 2), equity=round(e, 2), profit=round(e - self.balance, 2), margin=round(g, 2), margin_free=round(e - g, 2), name="A. Person", **self.account)
+        e = self.balance + self.credit + self.floating(); g = self.used_margin(); return make("AccountInfo", credit=self.credit, login=self.login, trade_mode=self.trade_mode, leverage=100, margin_mode=self.margin_mode, currency=self.currency, currency_digits=2, balance=round(self.balance, 2), equity=round(e, 2), profit=round(e - self.balance - self.credit, 2), margin=round(g, 2), margin_free=round(e - g, 2), name="A. Person", **self.account)
 
     def info(self, m):
         _, bid, ask = m.quote(self.now) or (0, 0.0, 0.0); s = m.spec; v = self.worth.get(m.name, 1.0) * s["trade_tick_size"] * s["trade_contract_size"] * self.money
@@ -179,22 +199,29 @@ class FakeMT5:
                     **{k: v for k, v in s.items() if k not in ("commission", "yearly", "leverage")})
 
     def symbols_get(self, group=None):
-        if not self.up(): return None
-        assert group and group.startswith("*") and group.endswith("*"); return tuple(self.info(m) for m in self.m.values() if group.strip("*") in m.name)
+        if not self.up() or self.failing("symbols_get"): return None
+        assert group and group.startswith("*") and group.endswith("*"); out = tuple(self.info(m) for m in self.m.values() if group.strip("*") in m.name and m.name not in self.gone); return None if not out and self.none_when_empty else out
 
     def symbol_select(self, name, on=True):
-        if not self.up(): return False
-        if name not in self.m: self.error = (-1, "Terminal: Call failed"); return False
+        if not self.up() or self.failing("symbol_select"): return False
+        if name not in self.m or name in self.gone: self.error = (-1, "Terminal: Call failed"); return False
         self.m[name].selected = on; return True
 
-    def symbol_info(self, name): return self.info(self.m[name]) if self.up() and name in self.m else None
+    def symbol_info(self, name): return self.info(self.m[name]) if self.up() and not self.failing("symbol_info") and name in self.m and name not in self.gone else None
 
     def symbol_info_tick(self, name):
-        if not self.up() or name not in self.m or not self.m[name].selected: return None
+        if not self.up() or name not in self.m or name in self.gone or not self.m[name].selected: return None
         q = self.m[name].quote(self.now); return make("Tick", time=q[0] // 1000, time_msc=q[0], bid=q[1], ask=q[2], last=0.0, volume=0, flags=6, volume_real=0.0) if q else make("Tick", time=0, time_msc=0, bid=0.0, ask=0.0, last=0.0, volume=0, flags=0, volume_real=0.0)
 
     def copy_rates_from_pos(self, name, chart, start, count):
-        assert type(chart) is int and type(start) is int and type(count) is int and start == 0 and count > 0, (chart, start, count); return self.m[name].rates(chart, self.now, count) if self.up() and self.m[name].selected else None
+        assert type(chart) is int and type(start) is int and type(count) is int and start == 0 and count > 0, (chart, start, count)
+        if not self.up() or name not in self.m or name in self.gone or not self.m[name].selected: return None
+        x = self.m[name].rates(chart, self.now, count)
+        for hole in (self.hole, self.gaps.get(name, (0, 0))):                              # MT5 gives what it has: the bars from before the break and the ones since, nothing in between
+            if x is None or not self.loading(hole, name, chart): continue
+            a, b = hole[0] // 1000, hole[1] // 1000; sec = SECONDS[chart]; x = x[(x["time"] <= a) | (x["time"] + sec > b)]; old = (x["time"] <= a) & (x["time"] + sec > a)
+            if old.any() and a < b: y = self.m[name].rates(chart, hole[0], 1); x[np.flatnonzero(old)[-1]] = y[-1] if len(y) and y["time"][-1] == x["time"][old][-1] else x[np.flatnonzero(old)[-1]]
+        return x
 
     def positions_get(self, **k):
         if not self.up(): return None
@@ -202,13 +229,14 @@ class FakeMT5:
         for p in self.open.values():
             m = self.m[p["symbol"]]; _, bid, ask = m.quote(self.now); now = bid if p["side"] > 0 else ask
             out.append(make("TradePosition", ticket=p["ticket"], identifier=p["identifier"], time=p["t"] // 1000, time_msc=p["t"], type=0 if p["side"] > 0 else 1, magic=p["magic"], reason=3, volume=p["volume"], price_open=p["price"], sl=p["sl"], tp=p["tp"], price_current=now, swap=round(p["swap"], 2), profit=self.value(m, p["side"], p["volume"], p["price"], now), symbol=p["symbol"], comment=p["comment"], external_id=""))
-        return None if not out and self.positions_answer_none_when_empty else tuple(out)
+        return None if not out and self.none_when_empty else tuple(out)
 
     def history_orders_get(self, *a, position=None):
-        assert not a and type(position) is int; return tuple(o for o in self.orders if o.position_id == position) if self.up() else None
+        assert not a and type(position) is int; return None if not self.up() else () if self.loading(self.hole) else tuple(o for o in self.orders if o.position_id == position)
 
     def history_deals_get(self, *a, position=None):
         if not self.up(): return None
+        if self.loading(self.hole): return ()
         if position is not None: assert not a and type(position) is int; return tuple(self.by_position.get(position, ()))
         assert len(a) == 2 and all(type(v) is int for v in a) and a[0] < a[1], a; return tuple(d for d in self.deals if a[0] <= d.time <= a[1])
 
@@ -247,14 +275,15 @@ class FakeMT5:
             if abs(sl - p["sl"]) < 1e-9 and abs(tp - p["tp"]) < 1e-9: return 10025
         else:
             side = 1 if r["type"] == 0 else -1; lots = r["volume"]
-            if not (s["filling_mode"] & 1 and r["type_filling"] == 0 or s["filling_mode"] & 2 and r["type_filling"] == 1 or s["filling_mode"] == 0 and r["type_filling"] == 2): return 10030
+            if self.takes is not None and r["type_filling"] != self.takes: return 10030
+            if self.takes is None and not (s["filling_mode"] & 1 and r["type_filling"] == 0 or s["filling_mode"] & 2 and r["type_filling"] == 1 or s["filling_mode"] == 0 and r["type_filling"] == 2): return 10030
             if lots < s["volume_min"] - 1e-9 or lots > s["volume_max"] + 1e-9 or abs(lots / s["volume_step"] - round(lots / s["volume_step"])) > 1e-6: return 10014
             if s["trade_exemode"] < 2 and abs(r["price"] - (ask if side > 0 else bid)) > r["deviation"] * s["point"] + 1e-9: return 10004              # a requote; market execution (2) fills at the price of the moment instead
             if "position" in r:
                 p = self.open.get(r["position"])
                 return 10036 if p is None else 10013 if p["side"] == side or lots > p["volume"] + 1e-9 else None
             if s["trade_mode"] != 4 and s["trade_mode"] != (1 if side > 0 else 2): return 10044 if s["trade_mode"] == 3 else 10017
-            if lots * s["trade_contract_size"] * r["price"] / s["leverage"] * self.money > self.balance + self.floating() - self.used_margin(): return 10019
+            if lots * s["trade_contract_size"] * r["price"] / s["leverage"] * self.money > self.balance + self.credit + self.floating() - self.used_margin(): return 10019
         now = bid if side > 0 else ask                                          # a trade is closed at the bid (buy) or the ask (sell)
         for v in (sl, tp):
             if v and abs(v / s["trade_tick_size"] - round(v / s["trade_tick_size"])) > 1e-6: return 10016
@@ -273,6 +302,10 @@ class FakeMT5:
         if odd == "none but done": self.carry_out(r); self.error = (-10005, "IPC timeout"); return None
         if type(odd) is tuple and odd[0] == "done later":                       # no answer in time, and the trade appears after a while
             self.later = (self.now + odd[1], dict(r)); return self.result(10012)
+        if odd in ("cut", "cut but done"):                                      # what the real package does when the link breaks: this error now, "no IPC connection" until the next initialize()
+            if odd == "cut but done": self.carry_out(r)
+            self.linked = False; self.error = (-10002, "IPC recv failed"); return None
+        if odd == "half": q = self.carry_out(dict(r, volume=round(r["volume"] / 2 // 0.01 * 0.01, 2))); return self.result(10010, q)
         code = odd if type(odd) is int else self.problem(r)
         if code: return self.result(code)
         d = self.carry_out(r); return self.result(10009, d)

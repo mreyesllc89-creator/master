@@ -3,6 +3,7 @@
 
     replay.py prices            price files for the replay out of the working folders of the backtest (LOMA_IMPROVE, TICK_DIR; see research/improve/best10_ticks.py)
     replay.py run BTC,XAU [from=2026-01-01] [to=2026-12-27] [every] [risk=0.5] [name=year_all]    every: a look every half second, without skipping the moments in which nothing can happen
+    replay.py same BTC,XAU from=... to=...      runs these days both ways, with and without "every", and compares every request to the broker
     replay.py rules BTC         every signal of 2026: the program's rules on the backtest's own 1-hour bars against the backtest's own signals (also XAU)
     replay.py compare [NAME]    a finished run (year_all) against research/results/best10/ticks_2026_* and research/results/best_of/seven_m30.json, for research/results/mt5_python/
 LOMA_REPLAY = working folder (about 3 GB). The published results are in research/results/mt5_python/."""
@@ -75,13 +76,14 @@ def up(ms): return int(-(-ms // GRID) * GRID)
 
 class Driver:
     """Calls the program's look(). every=True: each half second. Else only when something can happen for it: a new bar, a waiting signal, a price better than any that
-    it has seen since a trade was opened, a trade closed by the broker, and at least once a minute. (A stop moves only on a new best price.)"""
+    it has seen since a trade was opened, the end of one of its own waits, a trade closed by the broker, and at least once a minute; and at once after a request, because time has
+    passed since it read the prices, and in the first seconds after the start. (A stop moves only on a new best price or when such a wait ends.) replay.py same checks that both ways send the same requests at the same moments."""
 
     def __init__(self, bot, world, every=False): self.bot, self.w, self.every, self.best, self.looks, self.errors = bot, world, every, {}, 0, []
 
     def next(self):
         w = self.w; now = w.now
-        if self.every or self.bot.waiting: return up(now + 1)
+        if self.every or self.bot.waiting or self.bot.clock.monotonic() - self.bot.since < L.SETTLE + 1: return up(now + 1)
         end = now + 60000; found = [end]
         for m in w.m.values():
             i = m.seen(now); q = int(np.searchsorted(m.t, (int(m.t[i - 1]) // 1800000 + 1) * 1800000)) if i else 0
@@ -89,14 +91,14 @@ class Driver:
         for no, p in w.open.items():
             m = w.m[p["symbol"]]; _, bid, ask = m.quote(now); price = round((bid if p["side"] > 0 else ask) * 100); best = self.best.get(no)
             hold = max(self.bot.pause.get(no, 0), self.bot.moved.get(no, 0))
-            if hold: found.append(int((hold + 1.7e9) * 1000)); best = price if best is None else best              # the program may not move this stop freely now: what it sees meanwhile does not count
+            if hold: found += [int((v + 1.7e9) * 1000) for v in (self.bot.pause.get(no, 0), self.bot.moved.get(no, 0)) if v]; best = price if best is None else best              # the program may not move this stop freely now: what it sees meanwhile does not count
             else: best = self.best[no] = price if best is None or (price - best) * p["side"] > 0 else best
             i, j = m.seen(now), m.seen(end); q = F.first_better(m.c, m.sp, i, j, p["side"], best); found += [int(m.known[q])] if q < j else []; q = F.first_hit(m.o, m.h, m.l, m.c, m.sp, i, j, p["side"], round(p["sl"] * 100), round(p["tp"] * 100))[0]; found += [int(m.known[q])] if q >= 0 else []
         return max(up(min(found)), up(now + 1))
 
     def run(self, end):
         while self.w.now < end:
-            self.bot.look(); self.looks += 1; self.w.advance(self.next())
+            before = self.w.now; self.bot.look(); self.looks += 1; self.w.advance(self.next() if self.w.now == before else up(self.w.now + 1))
 
 
 SETTINGS = "risk_percent = {risk}\nreal_cent_account = 12345678\n" + "\n".join(f"{r['key']} = yes" for r in L.STRATEGIES)
@@ -120,11 +122,11 @@ def trades(world):
 
 
 def run(kinds, a=FIRST, b=LAST, every=False, risk=0.5, only=None):
-    t0 = time.time(); w = F.FakeMT5([market(k, a, b) for k in kinds], pd.Timestamp(a).value // 10**6 + 3600000); w.now = max([w.now] + [int(m.known[0]) for m in w.m.values()]); print(f"prices loaded ({time.time() - t0:.0f}s)", flush=True)
+    t0 = time.time(); w = F.FakeMT5([market(k, a, b) for k in kinds], pd.Timestamp(a).value // 10**6 + 3600000); w.now = max([w.now] + [int(m.known[0]) for m in w.m.values()]); assert w.now < pd.Timestamp(b).value // 10**6, "in this period at least one of the markets has no prices: begin on a day from Monday to Friday"; print(f"prices loaded ({time.time() - t0:.0f}s)", flush=True)
     with tempfile.TemporaryDirectory() as folder:
         text = SETTINGS.format(risk=risk); lines = text.splitlines(); on = [r["key"] for r in L.STRATEGIES if r["market"] in kinds and (only is None or r["key"] in only)]; lines = lines[:2] + [f"{r['key']} = {'yes' if r['key'] in on else 'no'}" for r in L.STRATEGIES]
         bot = start(w, folder, settings="\n".join(lines)); d = Driver(bot, w, every); d.run(pd.Timestamp(b).value // 10**6)
-    t = trades(w); moves = [n for n, r in w.sent if r["action"] == 6]; days = pd.Series(moves).floordiv(86400000).value_counts() if moves else pd.Series([0]); a = w.account_info()
+    run.sent = w.sent; t = trades(w); moves = [n for n, r in w.sent if r["action"] == 6]; days = pd.Series(moves).floordiv(86400000).value_counts() if moves else pd.Series([0]); a = w.account_info()
     facts = dict(markets=kinds, from_=str(np.datetime64(w.now, "ms")), looks=d.looks, trades=len(t), orders=sum(r["action"] == 1 for _, r in w.sent), stop_changes=len(moves), most_stop_changes_on_a_day=int(days.max()), days_over_500=int((days > 500).sum()), refused=sum(1 for _, x in bot.lines if "refused" in x), balance=round(w.balance, 2), equity=a.equity, seconds=round(time.time() - t0)); print(facts, flush=True)
     return t, facts, bot.lines
 
@@ -168,5 +170,9 @@ if __name__ == "__main__":
         ref = reference(); ref = ref[ref.preset.isin(set(r["key"] for r in L.STRATEGIES if r["market"] in sys.argv[2].split(",")) if "only" not in opt else opt["only"].split(",")) & (ref.entry >= opt.get("from", FIRST)) & (ref.entry < opt.get("to", LAST))].reset_index(drop=True); pairs, extra, missing = match(t, ref)
         print(f"{len(t)} trades, {len(ref)} in the backtest, {len(pairs)} the same; extra {len(extra)}, missing {len(missing)}"); print(t.loc[extra].to_string() if extra else "", ref.loc[missing].to_string() if missing else "")
         g = np.array([t.result_R[i] - ref.result_R[j] for i, j in pairs]); print("difference in R: average", np.nanmean(g).round(4), "widest", np.nanmax(np.abs(g)).round(3)) if len(g) else None
+    elif what == "same":
+        both = []
+        for every in (False, True): run(sys.argv[2].split(","), opt["from"], opt["to"], every); both.append(run.sent)
+        n = sum(a == b for a, b in zip(*both)); print(f"{opt['from']} to {opt['to']}: {len(both[0])} and {len(both[1])} requests, {n} the same" + ("" if both[0] == both[1] else "  DIFFERENT")); sys.exit(both[0] != both[1])
     elif what == "compare": compare(sys.argv[2] if len(sys.argv) > 2 else "year_all")
     else: sys.exit(__doc__)

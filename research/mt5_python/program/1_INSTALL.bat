@@ -15,7 +15,7 @@ echo.
 if exist "%PY%" goto :packages
 
 echo 1 of 3: downloading Python from nuget.org ...
-curl.exe -fL --retry 3 -o python.zip "%URL%"
+curl.exe -fL --ssl-no-revoke --retry 3 -o python.zip "%URL%"
 if errorlevel 1 goto :nodownload
 certutil -hashfile python.zip SHA256 | findstr /i %SUM% >nul
 if errorlevel 1 goto :wrongfile
@@ -48,6 +48,7 @@ echo Then start 1_INSTALL.bat from the new folder.
 goto :end
 :nodownload
 echo The download did not work. Check the internet connection and start this file again.
+echo If the internet works, show Claude the lines above.
 goto :end
 :wrongfile
 del python.zip
@@ -59,6 +60,9 @@ echo Unpacking did not work. Is another window of this program still open? Close
 goto :end
 :nopackages
 echo Adding the packages did not work. Check the internet connection and start this file again.
+echo If it happens twice, delete the folder "python" next to this file and start again.
+echo If the lines above speak of an "Application Control policy", Windows 11 blocks the files:
+echo that is its Smart App Control, not the internet. Then ask Claude what to do.
 echo It needs a normal 64-bit Windows 10 or 11.
 :end
 echo.
