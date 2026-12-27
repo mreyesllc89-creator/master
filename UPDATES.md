@@ -341,3 +341,20 @@ per fill; not TradingView. Trades / profit factor / net:
 The second filter removes about nine trades in ten. The smaller loss comes mostly from trading less: the
 profit factor stays below 1 everywhere. Gold, silver and NAS100 were not tested, and the file was not
 compiled in TradingView.
+
+### Ghostmaster as the only direction filter (2026-12-27)
+
+New file: [DannyPhantomFX_V10_21_1_LiveSafe_GM.pine](DannyPhantomFX_V10_21_1_LiveSafe_GM.pine). The FlashGold
+direction filter is removed completely; Ghostmaster alone gives permission to buy or sell. Everything else is
+the same. "Enable Ghostmaster filter" off = no direction filter at all.
+
+Same estimate, period and costs as the table above (Python copy, BTCUSDT futures). Trades / profit factor / net:
+
+| Chart | Ghostmaster only |
+|---|---|
+| 5m | 1539 / 0.78 / -96.2% |
+| 15m | 649 / 0.88 / -42.1% |
+| 30m | 363 / 0.89 / -22.9% |
+| 60m | 246 / 0.94 / -8.7% |
+
+A loss on every timeframe. Not tested on gold, silver or NAS100, and not compiled in TradingView.
