@@ -91,7 +91,7 @@ Every setup is in [results.csv](results.csv).
 ## How it was done
 
 - Main files at default settings on 5, 15, 30, 60, 120 and 240 minute charts; market files on their own chart. Filter in its automatic mode.
-- Prices: Binance Bitcoin, Ethereum, Solana and PAXG, January 2024 to November 2026 (AMVI from July 2024); spot gold March to November 2026. Exits are followed minute by minute.
+- Prices: Binance perpetual futures for Bitcoin, Ethereum and Solana (funding payments not included), Binance spot for PAXG, January 2024 to November 2026 (AMVI from July 2024); spot gold March to November 2026. Exits are followed minute by minute.
 - Costs per side: 0.05% crypto; 0.01% spot gold; PAXG 0.03% until 2025 and 0.01% in 2026.
 - "Net" adds up each trade's % result without compounding. XPW v2.8 can hold several trades at once, so its net is not an account return.
 - Profitable-year chance: 10,000 made-up years, each 52 random weeks from that setup's own history.
