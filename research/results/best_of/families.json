@@ -1,0 +1,234 @@
+{
+ "BTCUSD": {
+  "total": {
+   "nine": {
+    "trades": 4636,
+    "pf": 0.887
+   },
+   "ten": {
+    "trades": 1331,
+    "pf": 1.16
+   }
+  },
+  "goes_on": "ten",
+  "parts": [
+   {
+    "family": "nine",
+    "what": "2023",
+    "trades": 2185,
+    "sum": -228.0,
+    "pf": 0.75
+   },
+   {
+    "family": "nine",
+    "what": "2024",
+    "trades": 2240,
+    "sum": -11.2,
+    "pf": 0.986
+   },
+   {
+    "family": "nine",
+    "what": "14 November to 15 December 2026",
+    "trades": 211,
+    "sum": 37.4,
+    "pf": 1.637
+   },
+   {
+    "family": "ten",
+    "what": "2020 to 2025, five picked before each year",
+    "trades": 1184,
+    "sum": 59.43,
+    "pf": 1.102
+   },
+   {
+    "family": "ten",
+    "what": "1 January to 15 December 2026",
+    "trades": 147,
+    "sum": 44.84,
+    "pf": 1.637
+   }
+  ],
+  "month_new_for_both": {
+   "ten": [
+    {
+     "preset": 1,
+     "trades": 3,
+     "sum": 3.75
+    },
+    {
+     "preset": 2,
+     "trades": 3,
+     "sum": 1.61
+    },
+    {
+     "preset": 3,
+     "trades": 1,
+     "sum": -1.02
+    },
+    {
+     "preset": 4,
+     "trades": 5,
+     "sum": 3.33
+    },
+    {
+     "preset": 5,
+     "trades": 3,
+     "sum": 3.27
+    }
+   ],
+   "ten_together": {
+    "trades": 15,
+    "average": 0.7295,
+    "sum": 10.94,
+    "pf": 4.482,
+    "won": 80.0
+   },
+   "nine": [
+    {
+     "setup": "BTC M2 ATR at entry",
+     "presets": 3,
+     "trades": 16,
+     "sum": 6.06,
+     "per_preset": 2.02
+    },
+    {
+     "setup": "BTC M10 EMA",
+     "presets": 2,
+     "trades": 18,
+     "sum": 4.01,
+     "per_preset": 2.0
+    },
+    {
+     "setup": "BTC M5 candle lows / highs",
+     "presets": 3,
+     "trades": 28,
+     "sum": 1.82,
+     "per_preset": 0.61
+    },
+    {
+     "setup": "BTC M5 higher-timeframe candle",
+     "presets": 4,
+     "trades": 30,
+     "sum": 10.85,
+     "per_preset": 2.71
+    },
+    {
+     "setup": "BTC M10 swing pivots",
+     "presets": 4,
+     "trades": 39,
+     "sum": 15.93,
+     "per_preset": 3.98
+    },
+    {
+     "setup": "BTC M5 SMA",
+     "presets": 6,
+     "trades": 36,
+     "sum": -0.17,
+     "per_preset": -0.03
+    },
+    {
+     "setup": "BTC M3 candle lows / highs",
+     "presets": 3,
+     "trades": 27,
+     "sum": -1.51,
+     "per_preset": -0.5
+    },
+    {
+     "setup": "BTC M2 Parabolic SAR",
+     "presets": 3,
+     "trades": 17,
+     "sum": 0.42,
+     "per_preset": 0.14
+    }
+   ]
+  }
+ },
+ "XAUUSD": {
+  "total": {
+   "nine": {
+    "trades": 186,
+    "pf": 0.74
+   },
+   "ten": {
+    "trades": 2056,
+    "pf": 1.185
+   }
+  },
+  "goes_on": "ten",
+  "parts": [
+   {
+    "family": "nine",
+    "what": "15 July to 31 December 2024",
+    "trades": 154,
+    "sum": -22.63,
+    "pf": 0.582
+   },
+   {
+    "family": "nine",
+    "what": "14 November to 15 December 2026",
+    "trades": 32,
+    "sum": 5.94,
+    "pf": 1.594
+   },
+   {
+    "family": "ten",
+    "what": "2011 to 2025, five picked before each year",
+    "trades": 1956,
+    "sum": 175.32,
+    "pf": 1.179
+   },
+   {
+    "family": "ten",
+    "what": "1 January to 15 December 2026",
+    "trades": 100,
+    "sum": 15.19,
+    "pf": 1.284
+   }
+  ],
+  "month_new_for_both": {
+   "ten": [
+    {
+     "preset": 1,
+     "trades": 1,
+     "sum": -0.02
+    },
+    {
+     "preset": 2,
+     "trades": 1,
+     "sum": 0.15
+    },
+    {
+     "preset": 3,
+     "trades": 2,
+     "sum": -0.61
+    },
+    {
+     "preset": 4,
+     "trades": 2,
+     "sum": 0.81
+    },
+    {
+     "preset": 5,
+     "trades": 1,
+     "sum": -0.01
+    }
+   ],
+   "ten_together": {
+    "trades": 7,
+    "average": 0.0451,
+    "sum": 0.32,
+    "pf": 1.153,
+    "won": 42.9
+   },
+   "nine": [
+    {
+     "setup": "Gold M10 ATR at entry",
+     "presets": 4,
+     "trades": 32,
+     "sum": 5.94,
+     "per_preset": 1.49
+    }
+   ]
+  }
+ }
+}

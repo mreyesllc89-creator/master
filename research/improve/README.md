@@ -26,6 +26,9 @@ fixed beforehand, neither on Bitcoin and gold nor on twelve other markets, so no
 *Which time frame:* `CHARTS.md` runs the same 1,600 settings on all 19 time frames from M1 to D1 and ranks them. H2, H3 and H4 are in the first four places on both markets, too close to separate. What is faster than H1 lost on average
 before 2026 (Bitcoin M30 about broke even). It is a ranking of time frames, not of presets, and the lead over H1 did not repeat on twelve other markets.
 
+*Which setup is the best:* `WHICH_BEST.md` compares the ten presets with all older ones, only on times they were not picked on, and puts the best through seven tests, with prices to 26 December 2026. Bitcoin 1 and Gold 1 came first and passed
+every test. It is close: Gold 5 is level with Gold 1, and a 30-minute Bitcoin preset from November passed every test too but made less than half as much in 2026. None of it is a proven edge.
+
 | Change | What it takes | Gain per trade, Bitcoin 2020 to 2026 | Gain, gold 2019 to 2026 | Gain, Bitcoin and Ethereum 2017 to 2019 | Gain, gold 2006 to 2018 | Confirmed? |
 |---|---|---|---|---|---|---|
 | Slower chart: H1 instead of M5 | Inputs | +0.082R [+0.025 +0.140] | +0.122R [+0.056 +0.190] | +0.153R [+0.060 +0.247] | +0.145R [+0.090 +0.200] | Yes |

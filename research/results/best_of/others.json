@@ -1,0 +1,252 @@
+{
+ "presets": {
+  "presets": 5,
+  "trades": 355,
+  "pf": 0.76,
+  "sum": -39.0,
+  "parts": [
+   {
+    "what": "picked",
+    "trades": 306,
+    "pf": 0.712,
+    "sum": -41.2
+   },
+   {
+    "what": "forward",
+    "trades": 49,
+    "pf": 1.112,
+    "sum": 2.2
+   }
+  ]
+ },
+ "presets/best_trailing/btc": {
+  "presets": 19,
+  "trades": 3184,
+  "pf": 0.814,
+  "sum": -205.9,
+  "parts": [
+   {
+    "what": "2023",
+    "trades": 1524,
+    "pf": 0.652,
+    "sum": -200.7
+   },
+   {
+    "what": "2024",
+    "trades": 1524,
+    "pf": 0.941,
+    "sum": -29.3
+   },
+   {
+    "what": "forward",
+    "trades": 136,
+    "pf": 1.761,
+    "sum": 24.0
+   }
+  ]
+ },
+ "presets/best_trailing/gold": {
+  "presets": 20,
+  "trades": 932,
+  "pf": 0.874,
+  "sum": -54.5,
+  "parts": [
+   {
+    "what": "15 July to 31 December 2024",
+    "trades": 787,
+    "pf": 0.796,
+    "sum": -76.9
+   },
+   {
+    "what": "forward",
+    "trades": 145,
+    "pf": 1.403,
+    "sum": 22.4
+   }
+  ]
+ },
+ "presets/btc": {
+  "presets": 4,
+  "trades": 590,
+  "pf": 0.713,
+  "sum": -92.1,
+  "parts": [
+   {
+    "what": "2023",
+    "trades": 286,
+    "pf": 0.659,
+    "sum": -54.8
+   },
+   {
+    "what": "2024",
+    "trades": 275,
+    "pf": 0.719,
+    "sum": -41.5
+   },
+   {
+    "what": "forward",
+    "trades": 29,
+    "pf": 1.317,
+    "sum": 4.2
+   }
+  ]
+ },
+ "presets/btc_wf": {
+  "presets": 10,
+  "trades": 16,
+  "pf": 0.996,
+  "sum": -0.0,
+  "parts": [
+   {
+    "what": "forward",
+    "trades": 16,
+    "pf": 0.996,
+    "sum": -0.0
+   }
+  ]
+ },
+ "presets/btc_withdrawn": {
+  "presets": 4,
+  "trades": 1094,
+  "pf": 0.914,
+  "sum": -49.6,
+  "parts": [
+   {
+    "what": "2023",
+    "trades": 442,
+    "pf": 0.743,
+    "sum": -64.2
+   },
+   {
+    "what": "2024",
+    "trades": 422,
+    "pf": 1.013,
+    "sum": 2.6
+   },
+   {
+    "what": "picked",
+    "trades": 193,
+    "pf": 1.023,
+    "sum": 2.2
+   },
+   {
+    "what": "forward",
+    "trades": 37,
+    "pf": 1.592,
+    "sum": 9.7
+   }
+  ]
+ },
+ "presets/nine2026/btc": {
+  "presets": 28,
+  "trades": 4644,
+  "pf": 0.786,
+  "sum": -392.3,
+  "parts": [
+   {
+    "what": "2023",
+    "trades": 2195,
+    "pf": 0.614,
+    "sum": -373.1
+   },
+   {
+    "what": "2024",
+    "trades": 2238,
+    "pf": 0.929,
+    "sum": -57.6
+   },
+   {
+    "what": "forward",
+    "trades": 211,
+    "pf": 1.687,
+    "sum": 38.4
+   }
+  ]
+ },
+ "presets/nine2026/gold": {
+  "presets": 4,
+  "trades": 186,
+  "pf": 0.742,
+  "sum": -16.5,
+  "parts": [
+   {
+    "what": "15 July to 31 December 2024",
+    "trades": 154,
+    "pf": 0.582,
+    "sum": -22.6
+   },
+   {
+    "what": "forward",
+    "trades": 32,
+    "pf": 1.631,
+    "sum": 6.2
+   }
+  ]
+ },
+ "presets/top10": {
+  "presets": 10,
+  "trades": 610,
+  "pf": 0.858,
+  "sum": -50.7,
+  "parts": [
+   {
+    "what": "picked",
+    "trades": 529,
+    "pf": 0.78,
+    "sum": -70.4
+   },
+   {
+    "what": "forward",
+    "trades": 81,
+    "pf": 1.54,
+    "sum": 19.7
+   }
+  ]
+ },
+ "presets/trailing15/btc": {
+  "presets": 38,
+  "trades": 6686,
+  "pf": 0.768,
+  "sum": -643.9,
+  "parts": [
+   {
+    "what": "2023",
+    "trades": 3145,
+    "pf": 0.608,
+    "sum": -563.8
+   },
+   {
+    "what": "2024",
+    "trades": 3213,
+    "pf": 0.889,
+    "sum": -138.4
+   },
+   {
+    "what": "forward",
+    "trades": 328,
+    "pf": 1.603,
+    "sum": 58.2
+   }
+  ]
+ },
+ "presets/trailing15/gold": {
+  "presets": 16,
+  "trades": 626,
+  "pf": 0.795,
+  "sum": -57.4,
+  "parts": [
+   {
+    "what": "15 July to 31 December 2024",
+    "trades": 518,
+    "pf": 0.651,
+    "sum": -86.3
+   },
+   {
+    "what": "forward",
+    "trades": 108,
+    "pf": 1.908,
+    "sum": 28.9
+   }
+  ]
+ }
+}

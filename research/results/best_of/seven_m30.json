@@ -1,0 +1,5158 @@
+{
+ "futures_end": "2026-12-26 01:59:00",
+ "picks": [
+  {
+   "place": 1,
+   "name": "pick 11680",
+   "preset_file": null,
+   "year": {
+    "trades": 26,
+    "average": -0.0177,
+    "sum": -0.46,
+    "pf": 0.967,
+    "won": 42.3,
+    "without_best_trade": -3.46,
+    "drop": 8.0
+   },
+   "one_minute": {
+    "trades": 26,
+    "average": 0.0016,
+    "sum": 0.04,
+    "pf": 1.003,
+    "won": 42.3
+   },
+   "second_source": {
+    "trades": 26,
+    "average": -0.1537,
+    "sum": -4.0,
+    "pf": 0.72,
+    "won": 34.6
+   },
+   "twice_the_costs_late": {
+    "trades": 26,
+    "average": -0.0229,
+    "sum": -0.6,
+    "pf": 0.955,
+    "won": 42.3
+   },
+   "no_weekend_prices": {
+    "trades": 12,
+    "average": -0.3411,
+    "sum": -4.09,
+    "pf": 0.423,
+    "won": 8.3
+   },
+   "neighbours": {
+    "changed": 26,
+    "without_effect": 13,
+    "with_profit": 13,
+    "pf_1_3": 4,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.0,
+      "trades": 26,
+      "average": -0.0154,
+      "sum": -0.4,
+      "pf": 0.97,
+      "won": 38.5
+     },
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 23,
+      "average": -0.1252,
+      "sum": -2.88,
+      "pf": 0.768,
+      "won": 34.8
+     },
+     {
+      "input": "hist",
+      "value": 20,
+      "trades": 23,
+      "average": 0.0219,
+      "sum": 0.5,
+      "pf": 1.044,
+      "won": 39.1
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 21,
+      "average": -0.2562,
+      "sum": -5.38,
+      "pf": 0.523,
+      "won": 38.1
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.6,
+      "trades": 25,
+      "average": 0.0416,
+      "sum": 1.04,
+      "pf": 1.084,
+      "won": 44.0
+     },
+     {
+      "input": "max_signals",
+      "value": 2,
+      "trades": 31,
+      "average": 0.1234,
+      "sum": 3.83,
+      "pf": 1.249,
+      "won": 45.2
+     },
+     {
+      "input": "buf",
+      "value": 5,
+      "trades": 26,
+      "average": 0.0033,
+      "sum": 0.09,
+      "pf": 1.006,
+      "won": 42.3
+     },
+     {
+      "input": "buf",
+      "value": 20,
+      "trades": 26,
+      "average": -0.0018,
+      "sum": -0.05,
+      "pf": 0.997,
+      "won": 42.3
+     },
+     {
+      "input": "min_risk",
+      "value": 150,
+      "trades": 24,
+      "average": -0.1421,
+      "sum": -3.41,
+      "pf": 0.745,
+      "won": 37.5
+     },
+     {
+      "input": "tp_rr",
+      "value": 2.0,
+      "trades": 26,
+      "average": 0.0989,
+      "sum": 2.57,
+      "pf": 1.208,
+      "won": 46.2
+     },
+     {
+      "input": "htf_ema",
+      "value": 100,
+      "trades": 30,
+      "average": -0.0373,
+      "sum": -1.12,
+      "pf": 0.927,
+      "won": 43.3
+     },
+     {
+      "input": "max_hold",
+      "value": 480,
+      "trades": 27,
+      "average": 0.0375,
+      "sum": 1.01,
+      "pf": 1.082,
+      "won": 48.1
+     },
+     {
+      "input": "macd",
+      "value": "10-22",
+      "trades": 40,
+      "average": -0.0446,
+      "sum": -1.78,
+      "pf": 0.924,
+      "won": 35.0
+     },
+     {
+      "input": "macd",
+      "value": "16-35",
+      "trades": 12,
+      "average": -0.0766,
+      "sum": -0.92,
+      "pf": 0.825,
+      "won": 41.7
+     },
+     {
+      "input": "session",
+      "value": "ldn_ny_07-20",
+      "trades": 19,
+      "average": 0.2067,
+      "sum": 3.93,
+      "pf": 1.428,
+      "won": 47.4
+     },
+     {
+      "input": "session",
+      "value": "ny_12-1630",
+      "trades": 6,
+      "average": 0.6649,
+      "sum": 3.99,
+      "pf": 2.995,
+      "won": 66.7
+     },
+     {
+      "input": "session",
+      "value": "ny_12-20",
+      "trades": 14,
+      "average": 0.352,
+      "sum": 4.93,
+      "pf": 1.954,
+      "won": 57.1
+     },
+     {
+      "input": "session",
+      "value": "london_07-12",
+      "trades": 5,
+      "average": -0.2,
+      "sum": -1.0,
+      "pf": 0.75,
+      "won": 20.0
+     },
+     {
+      "input": "htf",
+      "value": "none",
+      "trades": 40,
+      "average": 0.0526,
+      "sum": 2.1,
+      "pf": 1.115,
+      "won": 42.5
+     },
+     {
+      "input": "htf",
+      "value": "H4",
+      "trades": 21,
+      "average": 0.0995,
+      "sum": 2.09,
+      "pf": 1.214,
+      "won": 47.6
+     },
+     {
+      "input": "htf",
+      "value": "D1",
+      "trades": 19,
+      "average": 0.2056,
+      "sum": 3.91,
+      "pf": 1.572,
+      "won": 52.6
+     },
+     {
+      "input": "eod",
+      "value": -1,
+      "trades": 25,
+      "average": -0.0131,
+      "sum": -0.33,
+      "pf": 0.979,
+      "won": 36.0
+     },
+     {
+      "input": "eod",
+      "value": 1260,
+      "trades": 26,
+      "average": -0.0027,
+      "sum": -0.07,
+      "pf": 0.995,
+      "won": 46.2
+     },
+     {
+      "input": "eod",
+      "value": 1380,
+      "trades": 26,
+      "average": -0.0409,
+      "sum": -1.06,
+      "pf": 0.92,
+      "won": 38.5
+     },
+     {
+      "input": "sides",
+      "value": -1,
+      "trades": 13,
+      "average": -0.1241,
+      "sum": -1.61,
+      "pf": 0.769,
+      "won": 46.2
+     },
+     {
+      "input": "sides",
+      "value": 1,
+      "trades": 13,
+      "average": 0.1273,
+      "sum": 1.65,
+      "pf": 1.26,
+      "won": 38.5
+     }
+    ]
+   },
+   "years_up": "4 of 8",
+   "trades": [
+    [
+     "2026-01-13 07:00:00",
+     "2026-01-13 17:36:41",
+     "buy",
+     3.0
+    ],
+    [
+     "2026-01-21 19:00:00",
+     "2026-01-21 21:48:53",
+     "sell",
+     -1.003
+    ],
+    [
+     "2026-02-10 05:30:00",
+     "2026-02-10 22:00:00",
+     "sell",
+     0.286
+    ],
+    [
+     "2026-02-15 06:00:00",
+     "2026-02-15 15:29:03",
+     "buy",
+     -1.016
+    ],
+    [
+     "2026-02-16 16:30:00",
+     "2026-02-16 22:00:00",
+     "sell",
+     0.208
+    ],
+    [
+     "2026-03-01 17:00:00",
+     "2026-03-01 18:49:17",
+     "buy",
+     -1.016
+    ],
+    [
+     "2026-03-05 12:30:00",
+     "2026-03-05 17:11:27",
+     "buy",
+     -1.056
+    ],
+    [
+     "2026-03-23 10:00:00",
+     "2026-03-23 14:05:21",
+     "sell",
+     -1.053
+    ],
+    [
+     "2026-03-24 10:00:00",
+     "2026-03-24 16:49:36",
+     "buy",
+     -1.015
+    ],
+    [
+     "2026-03-28 13:30:00",
+     "2026-03-28 16:32:15",
+     "sell",
+     -1.109
+    ],
+    [
+     "2026-04-08 23:30:00",
+     "2026-04-09 02:00:00",
+     "buy",
+     -1.1
+    ],
+    [
+     "2026-05-06 05:00:00",
+     "2026-05-06 22:00:00",
+     "buy",
+     -0.144
+    ],
+    [
+     "2026-05-13 15:00:00",
+     "2026-05-13 22:00:00",
+     "sell",
+     1.033
+    ],
+    [
+     "2026-05-26 19:00:00",
+     "2026-05-26 22:00:00",
+     "sell",
+     0.413
+    ],
+    [
+     "2026-07-07 18:30:00",
+     "2026-07-07 22:00:00",
+     "buy",
+     -0.083
+    ],
+    [
+     "2026-08-01 18:30:00",
+     "2026-08-01 20:34:50",
+     "sell",
+     3.0
+    ],
+    [
+     "2026-08-04 14:00:00",
+     "2026-08-04 22:00:00",
+     "buy",
+     1.531
+    ],
+    [
+     "2026-08-30 14:00:00",
+     "2026-08-30 15:33:04",
+     "buy",
+     3.0
+    ],
+    [
+     "2026-08-31 18:00:00",
+     "2026-08-31 22:00:00",
+     "buy",
+     0.43
+    ],
+    [
+     "2026-09-01 07:30:01",
+     "2026-09-01 11:18:10",
+     "buy",
+     -1.012
+    ],
+    [
+     "2026-09-14 02:30:00",
+     "2026-09-14 05:25:02",
+     "sell",
+     -1.037
+    ],
+    [
+     "2026-09-27 21:30:00",
+     "2026-09-27 22:00:00",
+     "buy",
+     0.137
+    ],
+    [
+     "2026-10-17 13:00:00",
+     "2026-10-17 22:00:00",
+     "sell",
+     0.491
+    ],
+    [
+     "2026-10-26 17:00:00",
+     "2026-10-26 18:18:05",
+     "sell",
+     -1.017
+    ],
+    [
+     "2026-11-29 10:30:00",
+     "2026-11-29 15:23:09",
+     "sell",
+     -1.291
+    ],
+    [
+     "2026-12-09 05:30:00",
+     "2026-12-09 09:08:06",
+     "sell",
+     -1.037
+    ]
+   ],
+   "tests": {
+    "1 finest prices": false,
+    "2 second source": false,
+    "3 twice the costs, late": false,
+    "4 without the best trade": false,
+    "5 one input changed": false,
+    "6 years before": false,
+    "7 no weekend prices": false
+   },
+   "points": 0
+  },
+  {
+   "place": 2,
+   "name": "pick 6470",
+   "preset_file": null,
+   "year": {
+    "trades": 23,
+    "average": 0.016,
+    "sum": 0.37,
+    "pf": 1.058,
+    "won": 47.8,
+    "without_best_trade": -1.63,
+    "drop": 2.5
+   },
+   "one_minute": {
+    "trades": 23,
+    "average": 0.033,
+    "sum": 0.76,
+    "pf": 1.125,
+    "won": 43.5
+   },
+   "second_source": {
+    "trades": 23,
+    "average": -0.0589,
+    "sum": -1.36,
+    "pf": 0.806,
+    "won": 39.1
+   },
+   "twice_the_costs_late": {
+    "trades": 23,
+    "average": -0.001,
+    "sum": -0.02,
+    "pf": 0.997,
+    "won": 43.5
+   },
+   "no_weekend_prices": {
+    "trades": 16,
+    "average": 0.0315,
+    "sum": 0.5,
+    "pf": 1.159,
+    "won": 56.2
+   },
+   "neighbours": {
+    "changed": 29,
+    "without_effect": 18,
+    "with_profit": 18,
+    "pf_1_3": 9,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.25,
+      "trades": 23,
+      "average": -0.0567,
+      "sum": -1.3,
+      "pf": 0.802,
+      "won": 43.5
+     },
+     {
+      "input": "hist",
+      "value": 10,
+      "trades": 23,
+      "average": 0.0418,
+      "sum": 0.96,
+      "pf": 1.177,
+      "won": 52.2
+     },
+     {
+      "input": "hist",
+      "value": 40,
+      "trades": 22,
+      "average": 0.1242,
+      "sum": 2.73,
+      "pf": 1.618,
+      "won": 50.0
+     },
+     {
+      "input": "big_min_bars",
+      "value": 12,
+      "trades": 24,
+      "average": 0.0941,
+      "sum": 2.26,
+      "pf": 1.381,
+      "won": 50.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 27,
+      "average": -0.0285,
+      "sum": -0.77,
+      "pf": 0.902,
+      "won": 40.7
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 4,
+      "trades": 15,
+      "average": -0.0035,
+      "sum": -0.05,
+      "pf": 0.988,
+      "won": 46.7
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.6,
+      "trades": 22,
+      "average": 0.0126,
+      "sum": 0.28,
+      "pf": 1.045,
+      "won": 40.9
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.6,
+      "trades": 22,
+      "average": 0.0126,
+      "sum": 0.28,
+      "pf": 1.045,
+      "won": 40.9
+     },
+     {
+      "input": "max_signals",
+      "value": 2,
+      "trades": 22,
+      "average": 0.0417,
+      "sum": 0.92,
+      "pf": 1.155,
+      "won": 45.5
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 40,
+      "trades": 22,
+      "average": 0.0799,
+      "sum": 1.76,
+      "pf": 1.346,
+      "won": 45.5
+     },
+     {
+      "input": "buf",
+      "value": 10,
+      "trades": 23,
+      "average": 0.0321,
+      "sum": 0.74,
+      "pf": 1.12,
+      "won": 43.5
+     },
+     {
+      "input": "buf",
+      "value": 35,
+      "trades": 23,
+      "average": -0.0016,
+      "sum": -0.04,
+      "pf": 0.994,
+      "won": 43.5
+     },
+     {
+      "input": "tp_rr",
+      "value": 1.5,
+      "trades": 23,
+      "average": -0.0105,
+      "sum": -0.24,
+      "pf": 0.96,
+      "won": 43.5
+     },
+     {
+      "input": "tp_rr",
+      "value": 3.0,
+      "trades": 23,
+      "average": -0.0146,
+      "sum": -0.34,
+      "pf": 0.945,
+      "won": 43.5
+     },
+     {
+      "input": "stoch_k",
+      "value": 10,
+      "trades": 22,
+      "average": 0.0648,
+      "sum": 1.43,
+      "pf": 1.263,
+      "won": 45.5
+     },
+     {
+      "input": "max_hold",
+      "value": 60,
+      "trades": 23,
+      "average": -0.0787,
+      "sum": -1.81,
+      "pf": 0.643,
+      "won": 39.1
+     },
+     {
+      "input": "max_hold",
+      "value": 240,
+      "trades": 23,
+      "average": 0.0973,
+      "sum": 2.24,
+      "pf": 1.277,
+      "won": 52.2
+     },
+     {
+      "input": "macd",
+      "value": "8-17",
+      "trades": 27,
+      "average": -0.2735,
+      "sum": -7.39,
+      "pf": 0.312,
+      "won": 29.6
+     },
+     {
+      "input": "macd",
+      "value": "12-26",
+      "trades": 13,
+      "average": -0.1408,
+      "sum": -1.83,
+      "pf": 0.644,
+      "won": 38.5
+     },
+     {
+      "input": "session",
+      "value": "all",
+      "trades": 50,
+      "average": 0.0709,
+      "sum": 3.55,
+      "pf": 1.295,
+      "won": 44.0
+     },
+     {
+      "input": "session",
+      "value": "ldn_ny_07-20",
+      "trades": 31,
+      "average": 0.0604,
+      "sum": 1.87,
+      "pf": 1.276,
+      "won": 45.2
+     },
+     {
+      "input": "session",
+      "value": "ny_12-1630",
+      "trades": 12,
+      "average": 0.2027,
+      "sum": 2.43,
+      "pf": 2.429,
+      "won": 50.0
+     },
+     {
+      "input": "session",
+      "value": "london_07-12",
+      "trades": 8,
+      "average": 0.1392,
+      "sum": 1.11,
+      "pf": 2.612,
+      "won": 50.0
+     },
+     {
+      "input": "htf",
+      "value": "H1",
+      "trades": 15,
+      "average": 0.1188,
+      "sum": 1.78,
+      "pf": 1.46,
+      "won": 46.7
+     },
+     {
+      "input": "htf",
+      "value": "H4",
+      "trades": 14,
+      "average": 0.1401,
+      "sum": 1.96,
+      "pf": 1.537,
+      "won": 50.0
+     },
+     {
+      "input": "htf",
+      "value": "D1",
+      "trades": 13,
+      "average": 0.2255,
+      "sum": 2.93,
+      "pf": 2.056,
+      "won": 53.8
+     },
+     {
+      "input": "sides",
+      "value": -1,
+      "trades": 14,
+      "average": -0.0206,
+      "sum": -0.29,
+      "pf": 0.928,
+      "won": 42.9
+     },
+     {
+      "input": "sides",
+      "value": 1,
+      "trades": 9,
+      "average": 0.1163,
+      "sum": 1.05,
+      "pf": 1.501,
+      "won": 44.4
+     },
+     {
+      "input": "trail_dist",
+      "value": 0.5,
+      "trades": 23,
+      "average": -0.0455,
+      "sum": -1.05,
+      "pf": 0.828,
+      "won": 43.5
+     }
+    ]
+   },
+   "years_up": "6 of 8",
+   "trades": [
+    [
+     "2026-01-21 19:00:00",
+     "2026-01-21 21:00:00",
+     "sell",
+     -0.299
+    ],
+    [
+     "2026-01-27 19:00:00",
+     "2026-01-27 19:37:57",
+     "buy",
+     -1.049
+    ],
+    [
+     "2026-02-16 16:30:00",
+     "2026-02-16 18:30:00",
+     "sell",
+     0.281
+    ],
+    [
+     "2026-02-27 12:30:00",
+     "2026-02-27 14:30:00",
+     "sell",
+     0.593
+    ],
+    [
+     "2026-03-05 12:30:00",
+     "2026-03-05 14:30:00",
+     "buy",
+     -0.253
+    ],
+    [
+     "2026-03-29 15:30:00",
+     "2026-03-29 17:30:00",
+     "buy",
+     -0.654
+    ],
+    [
+     "2026-04-15 19:00:00",
+     "2026-04-15 21:00:00",
+     "sell",
+     -0.442
+    ],
+    [
+     "2026-05-02 16:30:01",
+     "2026-05-02 18:30:01",
+     "buy",
+     0.19
+    ],
+    [
+     "2026-05-07 12:30:00",
+     "2026-05-07 14:30:00",
+     "sell",
+     0.17
+    ],
+    [
+     "2026-05-13 14:30:00",
+     "2026-05-13 16:30:00",
+     "sell",
+     0.504
+    ],
+    [
+     "2026-05-30 13:00:00",
+     "2026-05-30 15:00:00",
+     "buy",
+     -0.215
+    ],
+    [
+     "2026-06-03 16:30:00",
+     "2026-06-03 18:30:00",
+     "sell",
+     0.358
+    ],
+    [
+     "2026-06-06 13:30:00",
+     "2026-06-06 15:30:00",
+     "sell",
+     -0.227
+    ],
+    [
+     "2026-06-12 12:30:00",
+     "2026-06-12 14:30:00",
+     "buy",
+     0.037
+    ],
+    [
+     "2026-06-20 17:30:00",
+     "2026-06-20 17:46:26",
+     "sell",
+     -1.007
+    ],
+    [
+     "2026-08-01 13:30:00",
+     "2026-08-01 15:30:01",
+     "sell",
+     -0.47
+    ],
+    [
+     "2026-08-01 19:00:00",
+     "2026-08-01 20:50:55",
+     "sell",
+     2.0
+    ],
+    [
+     "2026-08-04 14:30:00",
+     "2026-08-04 16:30:00",
+     "buy",
+     0.237
+    ],
+    [
+     "2026-08-09 14:30:00",
+     "2026-08-09 16:30:00",
+     "buy",
+     0.315
+    ],
+    [
+     "2026-08-30 14:30:00",
+     "2026-08-30 15:33:04",
+     "buy",
+     2.0
+    ],
+    [
+     "2026-09-16 17:00:00",
+     "2026-09-16 19:00:00",
+     "sell",
+     -0.232
+    ],
+    [
+     "2026-10-26 17:00:00",
+     "2026-10-26 18:18:05",
+     "sell",
+     -1.005
+    ],
+    [
+     "2026-12-20 17:00:00",
+     "2026-12-20 19:00:00",
+     "sell",
+     -0.462
+    ]
+   ],
+   "tests": {
+    "1 finest prices": false,
+    "2 second source": false,
+    "3 twice the costs, late": false,
+    "4 without the best trade": false,
+    "5 one input changed": false,
+    "6 years before": true,
+    "7 no weekend prices": true
+   },
+   "points": 2
+  },
+  {
+   "place": 3,
+   "name": "pick 1647",
+   "preset_file": "Loma_WF_BTC_M30_xlzc_stoch_01_Buy_AllDay_NoFilter",
+   "year": {
+    "trades": 29,
+    "average": 0.2099,
+    "sum": 6.09,
+    "pf": 1.602,
+    "won": 65.5,
+    "without_best_trade": 3.09,
+    "drop": 3.5
+   },
+   "one_minute": {
+    "trades": 29,
+    "average": 0.2941,
+    "sum": 8.53,
+    "pf": 1.858,
+    "won": 65.5
+   },
+   "second_source": {
+    "trades": 28,
+    "average": 0.2003,
+    "sum": 5.61,
+    "pf": 1.57,
+    "won": 64.3
+   },
+   "twice_the_costs_late": {
+    "trades": 29,
+    "average": 0.2982,
+    "sum": 8.65,
+    "pf": 1.87,
+    "won": 65.5
+   },
+   "no_weekend_prices": {
+    "trades": 21,
+    "average": 0.1588,
+    "sum": 3.34,
+    "pf": 1.484,
+    "won": 57.1
+   },
+   "neighbours": {
+    "changed": 30,
+    "without_effect": 10,
+    "with_profit": 29,
+    "pf_1_3": 24,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.0,
+      "trades": 30,
+      "average": 0.0909,
+      "sum": 2.73,
+      "pf": 1.204,
+      "won": 53.3
+     },
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 27,
+      "average": 0.4055,
+      "sum": 10.95,
+      "pf": 2.515,
+      "won": 70.4
+     },
+     {
+      "input": "hist",
+      "value": 10,
+      "trades": 26,
+      "average": 0.1665,
+      "sum": 4.33,
+      "pf": 1.431,
+      "won": 57.7
+     },
+     {
+      "input": "hist",
+      "value": 40,
+      "trades": 32,
+      "average": 0.1547,
+      "sum": 4.95,
+      "pf": 1.418,
+      "won": 56.2
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 21,
+      "average": 0.1265,
+      "sum": 2.66,
+      "pf": 1.339,
+      "won": 61.9
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.6,
+      "trades": 28,
+      "average": 0.2649,
+      "sum": 7.42,
+      "pf": 1.746,
+      "won": 64.3
+     },
+     {
+      "input": "max_signals",
+      "value": 3,
+      "trades": 28,
+      "average": 0.2756,
+      "sum": 7.72,
+      "pf": 1.777,
+      "won": 64.3
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 40,
+      "trades": 26,
+      "average": 0.2199,
+      "sum": 5.72,
+      "pf": 1.64,
+      "won": 65.4
+     },
+     {
+      "input": "buf",
+      "value": 10,
+      "trades": 29,
+      "average": 0.2665,
+      "sum": 7.73,
+      "pf": 1.777,
+      "won": 65.5
+     },
+     {
+      "input": "buf",
+      "value": 35,
+      "trades": 29,
+      "average": 0.3283,
+      "sum": 9.52,
+      "pf": 1.96,
+      "won": 65.5
+     },
+     {
+      "input": "tp_rr",
+      "value": 2.0,
+      "trades": 29,
+      "average": 0.2597,
+      "sum": 7.53,
+      "pf": 1.758,
+      "won": 65.5
+     },
+     {
+      "input": "macd",
+      "value": "10-22",
+      "trades": 35,
+      "average": -0.0092,
+      "sum": -0.32,
+      "pf": 0.98,
+      "won": 51.4
+     },
+     {
+      "input": "macd",
+      "value": "16-35",
+      "trades": 13,
+      "average": 0.2215,
+      "sum": 2.88,
+      "pf": 2.283,
+      "won": 76.9
+     },
+     {
+      "input": "session",
+      "value": "ldn_ny_07-20",
+      "trades": 18,
+      "average": 0.3959,
+      "sum": 7.13,
+      "pf": 2.242,
+      "won": 66.7
+     },
+     {
+      "input": "session",
+      "value": "ny_12-1630",
+      "trades": 8,
+      "average": 0.3087,
+      "sum": 2.47,
+      "pf": 1.823,
+      "won": 62.5
+     },
+     {
+      "input": "session",
+      "value": "ny_12-20",
+      "trades": 13,
+      "average": 0.1933,
+      "sum": 2.51,
+      "pf": 1.53,
+      "won": 61.5
+     },
+     {
+      "input": "session",
+      "value": "london_07-12",
+      "trades": 5,
+      "average": 0.9226,
+      "sum": 4.61,
+      "pf": 5.613,
+      "won": 80.0
+     },
+     {
+      "input": "htf",
+      "value": "H1",
+      "trades": 21,
+      "average": 0.1103,
+      "sum": 2.32,
+      "pf": 1.292,
+      "won": 61.9
+     },
+     {
+      "input": "htf",
+      "value": "H4",
+      "trades": 15,
+      "average": 0.1974,
+      "sum": 2.96,
+      "pf": 1.499,
+      "won": 60.0
+     },
+     {
+      "input": "htf",
+      "value": "D1",
+      "trades": 11,
+      "average": 0.7049,
+      "sum": 7.75,
+      "pf": 3.728,
+      "won": 72.7
+     },
+     {
+      "input": "eod",
+      "value": -1,
+      "trades": 28,
+      "average": 0.0969,
+      "sum": 2.71,
+      "pf": 1.204,
+      "won": 53.6
+     },
+     {
+      "input": "eod",
+      "value": 1320,
+      "trades": 29,
+      "average": 0.2827,
+      "sum": 8.2,
+      "pf": 1.875,
+      "won": 62.1
+     },
+     {
+      "input": "eod",
+      "value": 1380,
+      "trades": 29,
+      "average": 0.2609,
+      "sum": 7.57,
+      "pf": 1.789,
+      "won": 62.1
+     },
+     {
+      "input": "sides",
+      "value": 0,
+      "trades": 52,
+      "average": 0.1741,
+      "sum": 9.05,
+      "pf": 1.508,
+      "won": 61.5
+     },
+     {
+      "input": "sides",
+      "value": -1,
+      "trades": 23,
+      "average": 0.0228,
+      "sum": 0.52,
+      "pf": 1.066,
+      "won": 56.5
+     },
+     {
+      "input": "trail_start",
+      "value": 0.5,
+      "trades": 29,
+      "average": 0.0591,
+      "sum": 1.71,
+      "pf": 1.218,
+      "won": 72.4
+     },
+     {
+      "input": "trail_start",
+      "value": 1.5,
+      "trades": 29,
+      "average": 0.4512,
+      "sum": 13.08,
+      "pf": 2.196,
+      "won": 62.1
+     },
+     {
+      "input": "trail_dist",
+      "value": 0.3,
+      "trades": 29,
+      "average": 0.2047,
+      "sum": 5.94,
+      "pf": 1.597,
+      "won": 65.5
+     },
+     {
+      "input": "trail_dist",
+      "value": 1.0,
+      "trades": 29,
+      "average": 0.3224,
+      "sum": 9.35,
+      "pf": 1.941,
+      "won": 65.5
+     },
+     {
+      "input": "trail_off",
+      "value": null,
+      "trades": 29,
+      "average": 0.3503,
+      "sum": 10.16,
+      "pf": 1.785,
+      "won": 55.2
+     }
+    ]
+   },
+   "years_up": "8 of 8",
+   "trades": [
+    [
+     "2026-01-13 07:00:00",
+     "2026-01-13 07:23:16",
+     "buy",
+     0.861
+    ],
+    [
+     "2026-01-15 19:30:00",
+     "2026-01-15 21:00:00",
+     "buy",
+     -0.685
+    ],
+    [
+     "2026-01-26 20:30:00",
+     "2026-01-26 21:00:00",
+     "buy",
+     0.276
+    ],
+    [
+     "2026-01-27 22:00:00",
+     "2026-01-28 16:34:16",
+     "buy",
+     1.23
+    ],
+    [
+     "2026-02-09 06:00:00",
+     "2026-02-09 10:30:54",
+     "buy",
+     -1.027
+    ],
+    [
+     "2026-02-15 06:00:00",
+     "2026-02-15 10:28:35",
+     "buy",
+     0.836
+    ],
+    [
+     "2026-03-01 17:00:00",
+     "2026-03-01 18:49:17",
+     "buy",
+     -1.004
+    ],
+    [
+     "2026-03-05 12:30:00",
+     "2026-03-05 17:11:27",
+     "buy",
+     -1.049
+    ],
+    [
+     "2026-03-24 10:00:00",
+     "2026-03-24 10:31:49",
+     "buy",
+     0.908
+    ],
+    [
+     "2026-03-29 15:30:00",
+     "2026-03-29 18:25:34",
+     "buy",
+     -1.038
+    ],
+    [
+     "2026-04-08 23:30:00",
+     "2026-04-09 02:00:26",
+     "buy",
+     -1.097
+    ],
+    [
+     "2026-05-06 05:00:00",
+     "2026-05-06 15:01:41",
+     "buy",
+     1.338
+    ],
+    [
+     "2026-05-11 18:30:00",
+     "2026-05-11 21:00:00",
+     "buy",
+     0.626
+    ],
+    [
+     "2026-05-25 03:00:00",
+     "2026-05-25 21:00:00",
+     "buy",
+     0.48
+    ],
+    [
+     "2026-06-12 12:00:00",
+     "2026-06-12 18:03:58",
+     "buy",
+     0.759
+    ],
+    [
+     "2026-07-07 18:30:00",
+     "2026-07-07 21:00:00",
+     "buy",
+     0.37
+    ],
+    [
+     "2026-08-04 14:00:00",
+     "2026-08-04 18:10:50",
+     "buy",
+     0.736
+    ],
+    [
+     "2026-08-10 15:00:00",
+     "2026-08-10 15:37:57",
+     "buy",
+     -1.016
+    ],
+    [
+     "2026-08-24 13:00:00",
+     "2026-08-24 14:49:00",
+     "buy",
+     0.848
+    ],
+    [
+     "2026-08-30 14:00:00",
+     "2026-08-30 15:05:31",
+     "buy",
+     0.783
+    ],
+    [
+     "2026-09-01 07:30:01",
+     "2026-09-01 11:18:20",
+     "buy",
+     -1.031
+    ],
+    [
+     "2026-09-27 21:30:00",
+     "2026-09-28 01:14:12",
+     "buy",
+     -1.147
+    ],
+    [
+     "2026-09-30 14:00:00",
+     "2026-09-30 15:40:26",
+     "buy",
+     0.058
+    ],
+    [
+     "2026-10-01 17:30:00",
+     "2026-10-01 21:00:00",
+     "buy",
+     1.006
+    ],
+    [
+     "2026-10-11 08:00:00",
+     "2026-10-11 18:58:35",
+     "buy",
+     3.0
+    ],
+    [
+     "2026-10-14 03:30:00",
+     "2026-10-14 06:55:37",
+     "buy",
+     0.782
+    ],
+    [
+     "2026-11-17 06:30:00",
+     "2026-11-17 08:33:25",
+     "buy",
+     -1.021
+    ],
+    [
+     "2026-11-27 03:00:00",
+     "2026-11-27 04:03:56",
+     "buy",
+     0.499
+    ],
+    [
+     "2026-12-09 07:00:00",
+     "2026-12-09 09:13:02",
+     "buy",
+     0.806
+    ]
+   ],
+   "alone": {
+    "end": 10292.93,
+    "trades": 29,
+    "won_percent": 65.5,
+    "drop_percent": 1.96,
+    "skipped": 0,
+    "lots": [
+     0.03,
+     0.27
+    ]
+   },
+   "tests": {
+    "1 finest prices": true,
+    "2 second source": true,
+    "3 twice the costs, late": true,
+    "4 without the best trade": true,
+    "5 one input changed": true,
+    "6 years before": true,
+    "7 no weekend prices": true
+   },
+   "points": 7
+  },
+  {
+   "place": 4,
+   "name": "pick 5750",
+   "preset_file": null,
+   "year": {
+    "trades": 18,
+    "average": 0.0723,
+    "sum": 1.3,
+    "pf": 1.139,
+    "won": 44.4,
+    "without_best_trade": -0.7,
+    "drop": 5.4
+   },
+   "one_minute": {
+    "trades": 18,
+    "average": 0.1209,
+    "sum": 2.18,
+    "pf": 1.254,
+    "won": 50.0
+   },
+   "second_source": {
+    "trades": 16,
+    "average": 0.2686,
+    "sum": 4.3,
+    "pf": 1.614,
+    "won": 56.2
+   },
+   "twice_the_costs_late": {
+    "trades": 18,
+    "average": 0.051,
+    "sum": 0.92,
+    "pf": 1.107,
+    "won": 50.0
+   },
+   "no_weekend_prices": {
+    "trades": 10,
+    "average": 0.1568,
+    "sum": 1.57,
+    "pf": 1.314,
+    "won": 50.0
+   },
+   "neighbours": {
+    "changed": 32,
+    "without_effect": 11,
+    "with_profit": 28,
+    "pf_1_3": 11,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 24,
+      "average": 0.2116,
+      "sum": 5.08,
+      "pf": 1.48,
+      "won": 54.2
+     },
+     {
+      "input": "big_mult",
+      "value": 2.5,
+      "trades": 13,
+      "average": 0.07,
+      "sum": 0.91,
+      "pf": 1.138,
+      "won": 46.2
+     },
+     {
+      "input": "hist",
+      "value": 10,
+      "trades": 15,
+      "average": 0.2009,
+      "sum": 3.01,
+      "pf": 1.458,
+      "won": 53.3
+     },
+     {
+      "input": "hist",
+      "value": 40,
+      "trades": 18,
+      "average": 0.064,
+      "sum": 1.15,
+      "pf": 1.12,
+      "won": 44.4
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 16,
+      "average": -0.0667,
+      "sum": -1.07,
+      "pf": 0.876,
+      "won": 43.8
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.25,
+      "trades": 16,
+      "average": 0.1686,
+      "sum": 2.7,
+      "pf": 1.337,
+      "won": 50.0
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.6,
+      "trades": 19,
+      "average": 0.1293,
+      "sum": 2.46,
+      "pf": 1.286,
+      "won": 52.6
+     },
+     {
+      "input": "max_signals",
+      "value": 2,
+      "trades": 17,
+      "average": 0.0687,
+      "sum": 1.17,
+      "pf": 1.136,
+      "won": 47.1
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 80,
+      "trades": 22,
+      "average": 0.1052,
+      "sum": 2.31,
+      "pf": 1.219,
+      "won": 50.0
+     },
+     {
+      "input": "buf",
+      "value": 5,
+      "trades": 18,
+      "average": 0.13,
+      "sum": 2.34,
+      "pf": 1.272,
+      "won": 50.0
+     },
+     {
+      "input": "buf",
+      "value": 20,
+      "trades": 18,
+      "average": 0.0946,
+      "sum": 1.7,
+      "pf": 1.199,
+      "won": 50.0
+     },
+     {
+      "input": "tp_rr",
+      "value": 1.5,
+      "trades": 18,
+      "average": 0.1112,
+      "sum": 2.0,
+      "pf": 1.233,
+      "won": 50.0
+     },
+     {
+      "input": "tp_rr",
+      "value": 3.0,
+      "trades": 18,
+      "average": 0.1154,
+      "sum": 2.08,
+      "pf": 1.242,
+      "won": 50.0
+     },
+     {
+      "input": "macd",
+      "value": "10-22",
+      "trades": 30,
+      "average": 0.1728,
+      "sum": 5.18,
+      "pf": 1.457,
+      "won": 50.0
+     },
+     {
+      "input": "macd",
+      "value": "16-35",
+      "trades": 9,
+      "average": 0.283,
+      "sum": 2.55,
+      "pf": 2.815,
+      "won": 66.7
+     },
+     {
+      "input": "session",
+      "value": "all",
+      "trades": 28,
+      "average": 0.2224,
+      "sum": 6.23,
+      "pf": 1.491,
+      "won": 53.6
+     },
+     {
+      "input": "session",
+      "value": "ny_12-1630",
+      "trades": 6,
+      "average": 0.3066,
+      "sum": 1.84,
+      "pf": 1.712,
+      "won": 50.0
+     },
+     {
+      "input": "session",
+      "value": "ny_12-20",
+      "trades": 14,
+      "average": 0.0126,
+      "sum": 0.18,
+      "pf": 1.027,
+      "won": 50.0
+     },
+     {
+      "input": "session",
+      "value": "london_07-12",
+      "trades": 4,
+      "average": 0.5,
+      "sum": 2.0,
+      "pf": 2.0,
+      "won": 50.0
+     },
+     {
+      "input": "htf",
+      "value": "H1",
+      "trades": 16,
+      "average": 0.2349,
+      "sum": 3.76,
+      "pf": 1.537,
+      "won": 56.2
+     },
+     {
+      "input": "htf",
+      "value": "H4",
+      "trades": 14,
+      "average": 0.0426,
+      "sum": 0.6,
+      "pf": 1.085,
+      "won": 50.0
+     },
+     {
+      "input": "htf",
+      "value": "D1",
+      "trades": 10,
+      "average": -0.1308,
+      "sum": -1.31,
+      "pf": 0.766,
+      "won": 40.0
+     },
+     {
+      "input": "eod",
+      "value": -1,
+      "trades": 18,
+      "average": 0.0634,
+      "sum": 1.14,
+      "pf": 1.113,
+      "won": 44.4
+     },
+     {
+      "input": "eod",
+      "value": 1260,
+      "trades": 18,
+      "average": 0.2592,
+      "sum": 4.66,
+      "pf": 1.702,
+      "won": 50.0
+     },
+     {
+      "input": "eod",
+      "value": 1320,
+      "trades": 18,
+      "average": 0.1292,
+      "sum": 2.33,
+      "pf": 1.275,
+      "won": 44.4
+     },
+     {
+      "input": "sides",
+      "value": -1,
+      "trades": 8,
+      "average": -0.3092,
+      "sum": -2.47,
+      "pf": 0.505,
+      "won": 37.5
+     },
+     {
+      "input": "sides",
+      "value": 1,
+      "trades": 10,
+      "average": 0.465,
+      "sum": 4.65,
+      "pf": 2.298,
+      "won": 60.0
+     },
+     {
+      "input": "trail_start",
+      "value": 1.0,
+      "trades": 18,
+      "average": -0.1266,
+      "sum": -2.28,
+      "pf": 0.735,
+      "won": 50.0
+     },
+     {
+      "input": "trail_start",
+      "value": 2.0,
+      "trades": 18,
+      "average": 0.1387,
+      "sum": 2.5,
+      "pf": 1.291,
+      "won": 50.0
+     },
+     {
+      "input": "trail_dist",
+      "value": 0.3,
+      "trades": 18,
+      "average": 0.1238,
+      "sum": 2.23,
+      "pf": 1.26,
+      "won": 50.0
+     },
+     {
+      "input": "trail_dist",
+      "value": 1.0,
+      "trades": 18,
+      "average": 0.096,
+      "sum": 1.73,
+      "pf": 1.201,
+      "won": 50.0
+     },
+     {
+      "input": "trail_off",
+      "value": null,
+      "trades": 18,
+      "average": 0.1387,
+      "sum": 2.5,
+      "pf": 1.291,
+      "won": 50.0
+     }
+    ]
+   },
+   "years_up": "6 of 8",
+   "trades": [
+    [
+     "2026-01-13 07:00:00",
+     "2026-01-13 11:21:14",
+     "buy",
+     2.0
+    ],
+    [
+     "2026-01-15 19:30:00",
+     "2026-01-15 21:31:11",
+     "buy",
+     -1.163
+    ],
+    [
+     "2026-01-21 19:00:00",
+     "2026-01-21 21:48:53",
+     "sell",
+     -1.003
+    ],
+    [
+     "2026-03-01 17:00:00",
+     "2026-03-01 18:49:17",
+     "buy",
+     -1.016
+    ],
+    [
+     "2026-03-05 12:30:00",
+     "2026-03-05 17:11:27",
+     "buy",
+     -1.056
+    ],
+    [
+     "2026-03-23 10:00:00",
+     "2026-03-23 14:05:21",
+     "sell",
+     -1.053
+    ],
+    [
+     "2026-03-24 10:00:00",
+     "2026-03-24 10:57:03",
+     "buy",
+     2.0
+    ],
+    [
+     "2026-03-28 13:30:00",
+     "2026-03-28 16:32:15",
+     "sell",
+     -1.109
+    ],
+    [
+     "2026-04-15 18:30:00",
+     "2026-04-15 22:03:16",
+     "sell",
+     -1.026
+    ],
+    [
+     "2026-06-12 12:00:00",
+     "2026-06-12 18:30:02",
+     "buy",
+     1.155
+    ],
+    [
+     "2026-07-07 18:30:00",
+     "2026-07-07 23:00:00",
+     "buy",
+     0.041
+    ],
+    [
+     "2026-08-01 18:30:00",
+     "2026-08-01 19:59:47",
+     "sell",
+     1.218
+    ],
+    [
+     "2026-08-13 19:00:00",
+     "2026-08-13 23:00:00",
+     "sell",
+     -0.013
+    ],
+    [
+     "2026-08-24 13:00:00",
+     "2026-08-24 15:51:05",
+     "buy",
+     2.0
+    ],
+    [
+     "2026-09-12 16:00:00",
+     "2026-09-12 23:00:00",
+     "buy",
+     -0.607
+    ],
+    [
+     "2026-10-01 17:30:00",
+     "2026-10-01 21:47:20",
+     "buy",
+     1.001
+    ],
+    [
+     "2026-10-17 13:00:00",
+     "2026-10-17 18:56:02",
+     "sell",
+     1.223
+    ],
+    [
+     "2026-11-29 10:30:00",
+     "2026-11-29 15:23:09",
+     "sell",
+     -1.291
+    ]
+   ],
+   "tests": {
+    "1 finest prices": false,
+    "2 second source": true,
+    "3 twice the costs, late": false,
+    "4 without the best trade": false,
+    "5 one input changed": true,
+    "6 years before": true,
+    "7 no weekend prices": true
+   },
+   "points": 4
+  },
+  {
+   "place": 5,
+   "name": "pick 11653",
+   "preset_file": null,
+   "year": {
+    "trades": 37,
+    "average": -0.0808,
+    "sum": -2.99,
+    "pf": 0.847,
+    "won": 35.1,
+    "without_best_trade": -5.99,
+    "drop": 9.7
+   },
+   "one_minute": {
+    "trades": 37,
+    "average": -0.0618,
+    "sum": -2.29,
+    "pf": 0.879,
+    "won": 37.8
+   },
+   "second_source": {
+    "trades": 38,
+    "average": -0.0474,
+    "sum": -1.8,
+    "pf": 0.905,
+    "won": 36.8
+   },
+   "twice_the_costs_late": {
+    "trades": 37,
+    "average": -0.1023,
+    "sum": -3.78,
+    "pf": 0.803,
+    "won": 37.8
+   },
+   "no_weekend_prices": {
+    "trades": 29,
+    "average": -0.0344,
+    "sum": -1.0,
+    "pf": 0.936,
+    "won": 41.4
+   },
+   "neighbours": {
+    "changed": 30,
+    "without_effect": 6,
+    "with_profit": 11,
+    "pf_1_3": 4,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 2.5,
+      "trades": 43,
+      "average": -0.0312,
+      "sum": -1.34,
+      "pf": 0.937,
+      "won": 39.5
+     },
+     {
+      "input": "hist",
+      "value": 20,
+      "trades": 36,
+      "average": -0.0266,
+      "sum": -0.96,
+      "pf": 0.946,
+      "won": 41.7
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 28,
+      "average": 0.0794,
+      "sum": 2.22,
+      "pf": 1.181,
+      "won": 42.9
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.4,
+      "trades": 35,
+      "average": -0.1283,
+      "sum": -4.49,
+      "pf": 0.774,
+      "won": 31.4
+     },
+     {
+      "input": "max_signals",
+      "value": 2,
+      "trades": 32,
+      "average": -0.0816,
+      "sum": -2.61,
+      "pf": 0.853,
+      "won": 34.4
+     },
+     {
+      "input": "max_signals",
+      "value": 99,
+      "trades": 48,
+      "average": -0.0576,
+      "sum": -2.76,
+      "pf": 0.887,
+      "won": 35.4
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 240,
+      "trades": 35,
+      "average": -0.0574,
+      "sum": -2.01,
+      "pf": 0.888,
+      "won": 37.1
+     },
+     {
+      "input": "buf",
+      "value": 10,
+      "trades": 37,
+      "average": -0.0673,
+      "sum": -2.49,
+      "pf": 0.868,
+      "won": 37.8
+     },
+     {
+      "input": "tp_rr",
+      "value": 2.0,
+      "trades": 37,
+      "average": -0.0723,
+      "sum": -2.67,
+      "pf": 0.859,
+      "won": 37.8
+     },
+     {
+      "input": "htf_ema",
+      "value": 50,
+      "trades": 38,
+      "average": -0.1349,
+      "sum": -5.13,
+      "pf": 0.753,
+      "won": 34.2
+     },
+     {
+      "input": "max_hold",
+      "value": 480,
+      "trades": 37,
+      "average": -0.0473,
+      "sum": -1.75,
+      "pf": 0.895,
+      "won": 43.2
+     },
+     {
+      "input": "macd",
+      "value": "8-17",
+      "trades": 62,
+      "average": 0.0465,
+      "sum": 2.88,
+      "pf": 1.101,
+      "won": 41.9
+     },
+     {
+      "input": "macd",
+      "value": "12-26",
+      "trades": 23,
+      "average": 0.2286,
+      "sum": 5.26,
+      "pf": 1.521,
+      "won": 56.5
+     },
+     {
+      "input": "session",
+      "value": "ldn_ny_07-20",
+      "trades": 21,
+      "average": 0.0674,
+      "sum": 1.42,
+      "pf": 1.155,
+      "won": 42.9
+     },
+     {
+      "input": "session",
+      "value": "ny_12-1630",
+      "trades": 7,
+      "average": 0.4383,
+      "sum": 3.07,
+      "pf": 2.45,
+      "won": 57.1
+     },
+     {
+      "input": "session",
+      "value": "ny_12-20",
+      "trades": 16,
+      "average": 0.151,
+      "sum": 2.42,
+      "pf": 1.469,
+      "won": 50.0
+     },
+     {
+      "input": "session",
+      "value": "london_07-12",
+      "trades": 5,
+      "average": -0.2,
+      "sum": -1.0,
+      "pf": 0.75,
+      "won": 20.0
+     },
+     {
+      "input": "htf",
+      "value": "none",
+      "trades": 58,
+      "average": -0.0759,
+      "sum": -4.4,
+      "pf": 0.853,
+      "won": 37.9
+     },
+     {
+      "input": "htf",
+      "value": "H1",
+      "trades": 44,
+      "average": -0.0353,
+      "sum": -1.55,
+      "pf": 0.928,
+      "won": 38.6
+     },
+     {
+      "input": "htf",
+      "value": "D1",
+      "trades": 36,
+      "average": -0.105,
+      "sum": -3.78,
+      "pf": 0.798,
+      "won": 33.3
+     },
+     {
+      "input": "eod",
+      "value": -1,
+      "trades": 37,
+      "average": 0.0106,
+      "sum": 0.39,
+      "pf": 1.018,
+      "won": 43.2
+     },
+     {
+      "input": "eod",
+      "value": 1260,
+      "trades": 37,
+      "average": 0.0919,
+      "sum": 3.4,
+      "pf": 1.209,
+      "won": 48.6
+     },
+     {
+      "input": "eod",
+      "value": 1320,
+      "trades": 37,
+      "average": -0.0352,
+      "sum": -1.3,
+      "pf": 0.931,
+      "won": 40.5
+     },
+     {
+      "input": "sides",
+      "value": -1,
+      "trades": 21,
+      "average": 0.0728,
+      "sum": 1.53,
+      "pf": 1.163,
+      "won": 42.9
+     },
+     {
+      "input": "sides",
+      "value": 1,
+      "trades": 16,
+      "average": -0.2383,
+      "sum": -3.81,
+      "pf": 0.6,
+      "won": 31.2
+     },
+     {
+      "input": "trail_start",
+      "value": 1.0,
+      "trades": 37,
+      "average": -0.107,
+      "sum": -3.96,
+      "pf": 0.764,
+      "won": 45.9
+     },
+     {
+      "input": "trail_start",
+      "value": 2.0,
+      "trades": 37,
+      "average": 0.0562,
+      "sum": 2.08,
+      "pf": 1.11,
+      "won": 37.8
+     },
+     {
+      "input": "trail_dist",
+      "value": 0.3,
+      "trades": 37,
+      "average": -0.0338,
+      "sum": -1.25,
+      "pf": 0.934,
+      "won": 37.8
+     },
+     {
+      "input": "trail_dist",
+      "value": 1.0,
+      "trades": 37,
+      "average": -0.0356,
+      "sum": -1.32,
+      "pf": 0.93,
+      "won": 37.8
+     },
+     {
+      "input": "trail_off",
+      "value": null,
+      "trades": 36,
+      "average": 0.171,
+      "sum": 6.16,
+      "pf": 1.327,
+      "won": 38.9
+     }
+    ]
+   },
+   "years_up": "7 of 8",
+   "trades": [
+    [
+     "2026-01-19 21:00:00",
+     "2026-01-19 23:00:00",
+     "sell",
+     -0.275
+    ],
+    [
+     "2026-01-21 10:00:00",
+     "2026-01-21 16:30:51",
+     "sell",
+     -1.047
+    ],
+    [
+     "2026-01-27 19:30:00",
+     "2026-01-27 22:19:10",
+     "sell",
+     -1.025
+    ],
+    [
+     "2026-02-09 06:00:00",
+     "2026-02-09 10:30:57",
+     "buy",
+     -1.034
+    ],
+    [
+     "2026-02-15 06:30:00",
+     "2026-02-15 15:29:03",
+     "buy",
+     -1.017
+    ],
+    [
+     "2026-02-26 12:00:00",
+     "2026-02-26 15:55:47",
+     "buy",
+     -1.014
+    ],
+    [
+     "2026-03-05 12:30:00",
+     "2026-03-05 17:11:27",
+     "buy",
+     -1.06
+    ],
+    [
+     "2026-03-23 10:30:00",
+     "2026-03-23 14:05:21",
+     "sell",
+     -1.044
+    ],
+    [
+     "2026-03-24 10:30:00",
+     "2026-03-24 16:52:00",
+     "buy",
+     -1.137
+    ],
+    [
+     "2026-04-08 20:00:00",
+     "2026-04-08 21:50:06",
+     "buy",
+     -1.001
+    ],
+    [
+     "2026-04-21 08:30:00",
+     "2026-04-21 11:47:51",
+     "buy",
+     3.0
+    ],
+    [
+     "2026-04-29 04:30:00",
+     "2026-04-29 04:48:24",
+     "sell",
+     -1.104
+    ],
+    [
+     "2026-05-02 16:30:01",
+     "2026-05-02 23:00:00",
+     "buy",
+     0.67
+    ],
+    [
+     "2026-05-04 05:00:00",
+     "2026-05-04 13:20:06",
+     "buy",
+     -1.018
+    ],
+    [
+     "2026-05-11 01:30:00",
+     "2026-05-11 06:14:03",
+     "buy",
+     -1.001
+    ],
+    [
+     "2026-05-11 18:30:00",
+     "2026-05-11 23:00:00",
+     "buy",
+     0.661
+    ],
+    [
+     "2026-05-18 02:00:00",
+     "2026-05-18 02:42:28",
+     "sell",
+     1.884
+    ],
+    [
+     "2026-05-18 17:00:00",
+     "2026-05-18 23:00:00",
+     "sell",
+     -0.014
+    ],
+    [
+     "2026-05-25 03:00:00",
+     "2026-05-25 23:00:00",
+     "buy",
+     0.363
+    ],
+    [
+     "2026-06-03 16:30:00",
+     "2026-06-03 19:04:57",
+     "sell",
+     1.062
+    ],
+    [
+     "2026-06-04 23:30:00",
+     "2026-06-05 09:06:14",
+     "sell",
+     0.974
+    ],
+    [
+     "2026-06-06 13:30:00",
+     "2026-06-06 23:00:00",
+     "sell",
+     -0.093
+    ],
+    [
+     "2026-06-28 13:30:00",
+     "2026-06-28 20:52:57",
+     "sell",
+     1.279
+    ],
+    [
+     "2026-07-09 04:00:00",
+     "2026-07-09 04:09:40",
+     "sell",
+     -1.339
+    ],
+    [
+     "2026-07-09 05:00:00",
+     "2026-07-09 09:01:16",
+     "sell",
+     -1.081
+    ],
+    [
+     "2026-08-01 13:30:00",
+     "2026-08-01 20:41:51",
+     "sell",
+     1.747
+    ],
+    [
+     "2026-08-13 19:00:00",
+     "2026-08-13 23:00:00",
+     "sell",
+     -0.013
+    ],
+    [
+     "2026-08-18 17:30:00",
+     "2026-08-18 23:00:00",
+     "buy",
+     -0.375
+    ],
+    [
+     "2026-09-08 06:00:00",
+     "2026-09-08 16:55:24",
+     "sell",
+     1.692
+    ],
+    [
+     "2026-09-16 17:00:00",
+     "2026-09-16 21:06:32",
+     "sell",
+     -1.071
+    ],
+    [
+     "2026-09-24 18:00:00",
+     "2026-09-24 23:00:00",
+     "sell",
+     -0.586
+    ],
+    [
+     "2026-09-27 22:00:00",
+     "2026-09-27 23:00:00",
+     "buy",
+     -0.205
+    ],
+    [
+     "2026-10-05 10:00:00",
+     "2026-10-05 18:32:25",
+     "buy",
+     -1.004
+    ],
+    [
+     "2026-10-14 16:00:00",
+     "2026-10-14 23:00:00",
+     "sell",
+     0.727
+    ],
+    [
+     "2026-10-18 00:30:00",
+     "2026-10-18 04:38:51",
+     "sell",
+     -1.024
+    ],
+    [
+     "2026-11-06 15:00:00",
+     "2026-11-06 16:36:05",
+     "sell",
+     1.443
+    ],
+    [
+     "2026-11-27 03:30:00",
+     "2026-11-27 04:10:15",
+     "buy",
+     1.091
+    ]
+   ],
+   "tests": {
+    "1 finest prices": false,
+    "2 second source": false,
+    "3 twice the costs, late": false,
+    "4 without the best trade": false,
+    "5 one input changed": false,
+    "6 years before": true,
+    "7 no weekend prices": false
+   },
+   "points": 1
+  },
+  {
+   "place": 6,
+   "name": "pick 2694",
+   "preset_file": null,
+   "year": {
+    "trades": 31,
+    "average": -0.1062,
+    "sum": -3.29,
+    "pf": 0.736,
+    "won": 38.7,
+    "without_best_trade": -4.79,
+    "drop": 5.5
+   },
+   "one_minute": {
+    "trades": 31,
+    "average": -0.0892,
+    "sum": -2.77,
+    "pf": 0.767,
+    "won": 38.7
+   },
+   "second_source": {
+    "trades": 29,
+    "average": -0.0227,
+    "sum": -0.66,
+    "pf": 0.94,
+    "won": 41.4
+   },
+   "twice_the_costs_late": {
+    "trades": 31,
+    "average": -0.1387,
+    "sum": -4.3,
+    "pf": 0.642,
+    "won": 38.7
+   },
+   "no_weekend_prices": {
+    "trades": 19,
+    "average": -0.0213,
+    "sum": -0.4,
+    "pf": 0.923,
+    "won": 47.4
+   },
+   "neighbours": {
+    "changed": 31,
+    "without_effect": 12,
+    "with_profit": 6,
+    "pf_1_3": 2,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.25,
+      "trades": 31,
+      "average": -0.0934,
+      "sum": -2.89,
+      "pf": 0.776,
+      "won": 35.5
+     },
+     {
+      "input": "big_mult",
+      "value": 2.0,
+      "trades": 23,
+      "average": -0.0761,
+      "sum": -1.75,
+      "pf": 0.801,
+      "won": 34.8
+     },
+     {
+      "input": "hist",
+      "value": 20,
+      "trades": 35,
+      "average": -0.058,
+      "sum": -2.03,
+      "pf": 0.842,
+      "won": 40.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 1,
+      "trades": 40,
+      "average": -0.0244,
+      "sum": -0.98,
+      "pf": 0.936,
+      "won": 40.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 3,
+      "trades": 24,
+      "average": -0.1059,
+      "sum": -2.54,
+      "pf": 0.718,
+      "won": 37.5
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.8,
+      "trades": 30,
+      "average": -0.1101,
+      "sum": -3.3,
+      "pf": 0.722,
+      "won": 36.7
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.8,
+      "trades": 30,
+      "average": -0.1101,
+      "sum": -3.3,
+      "pf": 0.722,
+      "won": 36.7
+     },
+     {
+      "input": "break_ratio",
+      "value": 1.5,
+      "trades": 33,
+      "average": -0.0993,
+      "sum": -3.28,
+      "pf": 0.746,
+      "won": 39.4
+     },
+     {
+      "input": "max_signals",
+      "value": 2,
+      "trades": 28,
+      "average": -0.0985,
+      "sum": -2.76,
+      "pf": 0.747,
+      "won": 35.7
+     },
+     {
+      "input": "max_signals",
+      "value": 99,
+      "trades": 33,
+      "average": -0.0635,
+      "sum": -2.1,
+      "pf": 0.83,
+      "won": 39.4
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 40,
+      "trades": 26,
+      "average": -0.017,
+      "sum": -0.44,
+      "pf": 0.954,
+      "won": 42.3
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 120,
+      "trades": 33,
+      "average": -0.1191,
+      "sum": -3.93,
+      "pf": 0.699,
+      "won": 36.4
+     },
+     {
+      "input": "buf",
+      "value": 10,
+      "trades": 31,
+      "average": -0.0908,
+      "sum": -2.82,
+      "pf": 0.763,
+      "won": 38.7
+     },
+     {
+      "input": "tp_rr",
+      "value": 1.0,
+      "trades": 31,
+      "average": -0.1342,
+      "sum": -4.16,
+      "pf": 0.65,
+      "won": 38.7
+     },
+     {
+      "input": "tp_rr",
+      "value": 2.0,
+      "trades": 31,
+      "average": -0.102,
+      "sum": -3.16,
+      "pf": 0.734,
+      "won": 38.7
+     },
+     {
+      "input": "max_hold",
+      "value": 120,
+      "trades": 31,
+      "average": 0.0089,
+      "sum": 0.27,
+      "pf": 1.034,
+      "won": 48.4
+     },
+     {
+      "input": "max_hold",
+      "value": 480,
+      "trades": 31,
+      "average": -0.0061,
+      "sum": -0.19,
+      "pf": 0.986,
+      "won": 48.4
+     },
+     {
+      "input": "macd",
+      "value": "10-22",
+      "trades": 51,
+      "average": 0.0237,
+      "sum": 1.21,
+      "pf": 1.079,
+      "won": 51.0
+     },
+     {
+      "input": "macd",
+      "value": "16-35",
+      "trades": 18,
+      "average": 0.1129,
+      "sum": 2.03,
+      "pf": 1.547,
+      "won": 50.0
+     },
+     {
+      "input": "session",
+      "value": "ldn_ny_07-20",
+      "trades": 21,
+      "average": -0.16,
+      "sum": -3.36,
+      "pf": 0.607,
+      "won": 38.1
+     },
+     {
+      "input": "session",
+      "value": "ny_12-1630",
+      "trades": 7,
+      "average": 0.1467,
+      "sum": 1.03,
+      "pf": 1.697,
+      "won": 42.9
+     },
+     {
+      "input": "session",
+      "value": "ny_12-20",
+      "trades": 18,
+      "average": -0.1626,
+      "sum": -2.93,
+      "pf": 0.571,
+      "won": 38.9
+     },
+     {
+      "input": "session",
+      "value": "london_07-12",
+      "trades": 3,
+      "average": -0.1443,
+      "sum": -0.43,
+      "pf": 0.751,
+      "won": 33.3
+     },
+     {
+      "input": "htf",
+      "value": "H1",
+      "trades": 25,
+      "average": -0.0018,
+      "sum": -0.05,
+      "pf": 0.995,
+      "won": 44.0
+     },
+     {
+      "input": "htf",
+      "value": "H4",
+      "trades": 19,
+      "average": -0.053,
+      "sum": -1.01,
+      "pf": 0.88,
+      "won": 42.1
+     },
+     {
+      "input": "htf",
+      "value": "D1",
+      "trades": 15,
+      "average": -0.2873,
+      "sum": -4.31,
+      "pf": 0.408,
+      "won": 26.7
+     },
+     {
+      "input": "eod",
+      "value": -1,
+      "trades": 31,
+      "average": -0.0851,
+      "sum": -2.64,
+      "pf": 0.775,
+      "won": 41.9
+     },
+     {
+      "input": "eod",
+      "value": 1260,
+      "trades": 31,
+      "average": 0.0158,
+      "sum": 0.49,
+      "pf": 1.053,
+      "won": 45.2
+     },
+     {
+      "input": "eod",
+      "value": 1320,
+      "trades": 31,
+      "average": -0.069,
+      "sum": -2.14,
+      "pf": 0.811,
+      "won": 38.7
+     },
+     {
+      "input": "sides",
+      "value": -1,
+      "trades": 14,
+      "average": -0.2467,
+      "sum": -3.45,
+      "pf": 0.499,
+      "won": 42.9
+     },
+     {
+      "input": "sides",
+      "value": 1,
+      "trades": 17,
+      "average": 0.0404,
+      "sum": 0.69,
+      "pf": 1.137,
+      "won": 35.3
+     }
+    ]
+   },
+   "years_up": "7 of 8",
+   "trades": [
+    [
+     "2026-01-13 07:00:00",
+     "2026-01-13 11:00:00",
+     "buy",
+     1.264
+    ],
+    [
+     "2026-01-15 19:30:00",
+     "2026-01-15 21:31:11",
+     "buy",
+     -1.169
+    ],
+    [
+     "2026-01-19 02:00:00",
+     "2026-01-19 06:00:00",
+     "sell",
+     0.511
+    ],
+    [
+     "2026-01-21 19:00:00",
+     "2026-01-21 21:48:26",
+     "sell",
+     -1.001
+    ],
+    [
+     "2026-01-27 22:00:00",
+     "2026-01-27 23:00:00",
+     "buy",
+     0.856
+    ],
+    [
+     "2026-02-15 06:00:00",
+     "2026-02-15 10:00:00",
+     "buy",
+     1.173
+    ],
+    [
+     "2026-02-16 16:30:00",
+     "2026-02-16 20:30:00",
+     "sell",
+     0.088
+    ],
+    [
+     "2026-02-27 12:30:00",
+     "2026-02-27 16:30:00",
+     "sell",
+     0.47
+    ],
+    [
+     "2026-03-01 17:00:00",
+     "2026-03-01 18:49:16",
+     "buy",
+     -1.006
+    ],
+    [
+     "2026-03-02 17:30:00",
+     "2026-03-02 21:30:00",
+     "buy",
+     0.075
+    ],
+    [
+     "2026-03-05 12:30:00",
+     "2026-03-05 16:30:00",
+     "buy",
+     -0.436
+    ],
+    [
+     "2026-03-23 10:00:00",
+     "2026-03-23 14:00:00",
+     "sell",
+     -0.661
+    ],
+    [
+     "2026-03-28 13:30:00",
+     "2026-03-28 16:32:15",
+     "sell",
+     -1.121
+    ],
+    [
+     "2026-04-15 18:30:00",
+     "2026-04-15 22:03:16",
+     "sell",
+     -1.036
+    ],
+    [
+     "2026-05-06 05:00:00",
+     "2026-05-06 09:00:00",
+     "buy",
+     -0.172
+    ],
+    [
+     "2026-05-18 02:30:00",
+     "2026-05-18 02:41:56",
+     "sell",
+     1.5
+    ],
+    [
+     "2026-05-25 03:00:00",
+     "2026-05-25 07:00:00",
+     "buy",
+     -0.059
+    ],
+    [
+     "2026-05-26 19:00:00",
+     "2026-05-26 23:00:00",
+     "sell",
+     0.281
+    ],
+    [
+     "2026-06-12 12:00:00",
+     "2026-06-12 16:00:00",
+     "buy",
+     -0.047
+    ],
+    [
+     "2026-07-07 18:30:00",
+     "2026-07-07 22:30:00",
+     "buy",
+     -0.154
+    ],
+    [
+     "2026-07-16 20:30:00",
+     "2026-07-16 23:00:00",
+     "sell",
+     -0.142
+    ],
+    [
+     "2026-08-24 13:00:00",
+     "2026-08-24 15:32:19",
+     "buy",
+     1.5
+    ],
+    [
+     "2026-09-12 16:00:00",
+     "2026-09-12 20:00:00",
+     "buy",
+     -0.005
+    ],
+    [
+     "2026-09-13 09:30:00",
+     "2026-09-13 11:13:02",
+     "buy",
+     -1.051
+    ],
+    [
+     "2026-09-14 02:30:00",
+     "2026-09-14 05:25:02",
+     "sell",
+     -1.045
+    ],
+    [
+     "2026-10-01 17:30:00",
+     "2026-10-01 21:30:00",
+     "buy",
+     0.889
+    ],
+    [
+     "2026-10-17 13:00:00",
+     "2026-10-17 17:00:00",
+     "sell",
+     0.571
+    ],
+    [
+     "2026-10-20 17:30:00",
+     "2026-10-20 21:30:00",
+     "buy",
+     -0.249
+    ],
+    [
+     "2026-10-26 17:00:00",
+     "2026-10-26 18:18:05",
+     "sell",
+     -1.023
+    ],
+    [
+     "2026-11-17 06:30:00",
+     "2026-11-17 08:33:24",
+     "buy",
+     -1.019
+    ],
+    [
+     "2026-12-22 20:00:00",
+     "2026-12-22 22:25:29",
+     "sell",
+     -1.073
+    ]
+   ],
+   "tests": {
+    "1 finest prices": false,
+    "2 second source": false,
+    "3 twice the costs, late": false,
+    "4 without the best trade": false,
+    "5 one input changed": false,
+    "6 years before": true,
+    "7 no weekend prices": false
+   },
+   "points": 1
+  },
+  {
+   "place": 7,
+   "name": "pick 7788",
+   "preset_file": null,
+   "year": {
+    "trades": 30,
+    "average": -0.0661,
+    "sum": -1.98,
+    "pf": 0.879,
+    "won": 50.0,
+    "without_best_trade": -2.98,
+    "drop": 6.6
+   },
+   "one_minute": {
+    "trades": 30,
+    "average": -0.0212,
+    "sum": -0.64,
+    "pf": 0.958,
+    "won": 50.0
+   },
+   "second_source": {
+    "trades": 27,
+    "average": 0.0137,
+    "sum": 0.37,
+    "pf": 1.028,
+    "won": 51.9
+   },
+   "twice_the_costs_late": {
+    "trades": 30,
+    "average": -0.017,
+    "sum": -0.51,
+    "pf": 0.966,
+    "won": 50.0
+   },
+   "no_weekend_prices": {
+    "trades": 29,
+    "average": -0.2668,
+    "sum": -7.74,
+    "pf": 0.62,
+    "won": 37.9
+   },
+   "neighbours": {
+    "changed": 28,
+    "without_effect": 15,
+    "with_profit": 9,
+    "pf_1_3": 1,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.25,
+      "trades": 25,
+      "average": -0.1441,
+      "sum": -3.6,
+      "pf": 0.744,
+      "won": 44.0
+     },
+     {
+      "input": "big_mult",
+      "value": 2.0,
+      "trades": 35,
+      "average": -0.1583,
+      "sum": -5.54,
+      "pf": 0.725,
+      "won": 42.9
+     },
+     {
+      "input": "hist",
+      "value": 10,
+      "trades": 29,
+      "average": -0.1906,
+      "sum": -5.53,
+      "pf": 0.678,
+      "won": 41.4
+     },
+     {
+      "input": "hist",
+      "value": 40,
+      "trades": 30,
+      "average": -0.0834,
+      "sum": -2.5,
+      "pf": 0.845,
+      "won": 46.7
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 3,
+      "trades": 38,
+      "average": -0.0722,
+      "sum": -2.74,
+      "pf": 0.864,
+      "won": 47.4
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 6,
+      "trades": 21,
+      "average": 0.1215,
+      "sum": 2.55,
+      "pf": 1.283,
+      "won": 57.1
+     },
+     {
+      "input": "max_signals",
+      "value": 3,
+      "trades": 29,
+      "average": 0.0125,
+      "sum": 0.36,
+      "pf": 1.026,
+      "won": 51.7
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 40,
+      "trades": 26,
+      "average": 0.0524,
+      "sum": 1.36,
+      "pf": 1.113,
+      "won": 53.8
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 120,
+      "trades": 34,
+      "average": -0.0213,
+      "sum": -0.72,
+      "pf": 0.958,
+      "won": 50.0
+     },
+     {
+      "input": "buf",
+      "value": 5,
+      "trades": 30,
+      "average": -0.0214,
+      "sum": -0.64,
+      "pf": 0.957,
+      "won": 50.0
+     },
+     {
+      "input": "buf",
+      "value": 20,
+      "trades": 30,
+      "average": -0.0208,
+      "sum": -0.62,
+      "pf": 0.959,
+      "won": 50.0
+     },
+     {
+      "input": "tp_rr",
+      "value": 1.5,
+      "trades": 30,
+      "average": 0.2246,
+      "sum": 6.74,
+      "pf": 1.447,
+      "won": 50.0
+     },
+     {
+      "input": "htf_ema",
+      "value": 50,
+      "trades": 24,
+      "average": -0.1012,
+      "sum": -2.43,
+      "pf": 0.814,
+      "won": 45.8
+     },
+     {
+      "input": "max_hold",
+      "value": 1440,
+      "trades": 31,
+      "average": -0.1346,
+      "sum": -4.17,
+      "pf": 0.739,
+      "won": 41.9
+     },
+     {
+      "input": "macd",
+      "value": "10-22",
+      "trades": 25,
+      "average": -0.2132,
+      "sum": -5.33,
+      "pf": 0.651,
+      "won": 40.0
+     },
+     {
+      "input": "stoch_lv",
+      "value": "15-85",
+      "trades": 31,
+      "average": 0.0117,
+      "sum": 0.36,
+      "pf": 1.024,
+      "won": 51.6
+     },
+     {
+      "input": "session",
+      "value": "ldn_ny_07-20",
+      "trades": 22,
+      "average": -0.0201,
+      "sum": -0.44,
+      "pf": 0.96,
+      "won": 50.0
+     },
+     {
+      "input": "session",
+      "value": "ny_12-1630",
+      "trades": 5,
+      "average": -0.6,
+      "sum": -3.0,
+      "pf": 0.25,
+      "won": 20.0
+     },
+     {
+      "input": "session",
+      "value": "ny_12-20",
+      "trades": 15,
+      "average": 0.0372,
+      "sum": 0.56,
+      "pf": 1.08,
+      "won": 53.3
+     },
+     {
+      "input": "session",
+      "value": "london_07-12",
+      "trades": 7,
+      "average": -0.1429,
+      "sum": -1.0,
+      "pf": 0.75,
+      "won": 42.9
+     },
+     {
+      "input": "htf",
+      "value": "none",
+      "trades": 51,
+      "average": 0.1191,
+      "sum": 6.08,
+      "pf": 1.275,
+      "won": 56.9
+     },
+     {
+      "input": "htf",
+      "value": "H1",
+      "trades": 46,
+      "average": 0.1132,
+      "sum": 5.21,
+      "pf": 1.259,
+      "won": 56.5
+     },
+     {
+      "input": "htf",
+      "value": "H4",
+      "trades": 37,
+      "average": 0.0606,
+      "sum": 2.24,
+      "pf": 1.131,
+      "won": 54.1
+     },
+     {
+      "input": "eod",
+      "value": 1260,
+      "trades": 31,
+      "average": -0.1269,
+      "sum": -3.94,
+      "pf": 0.731,
+      "won": 45.2
+     },
+     {
+      "input": "eod",
+      "value": 1320,
+      "trades": 31,
+      "average": -0.1979,
+      "sum": -6.14,
+      "pf": 0.62,
+      "won": 41.9
+     },
+     {
+      "input": "eod",
+      "value": 1380,
+      "trades": 31,
+      "average": -0.1472,
+      "sum": -4.56,
+      "pf": 0.693,
+      "won": 45.2
+     },
+     {
+      "input": "sides",
+      "value": -1,
+      "trades": 22,
+      "average": -0.0153,
+      "sum": -0.34,
+      "pf": 0.969,
+      "won": 50.0
+     },
+     {
+      "input": "sides",
+      "value": 1,
+      "trades": 8,
+      "average": -0.0374,
+      "sum": -0.3,
+      "pf": 0.925,
+      "won": 50.0
+     }
+    ]
+   },
+   "years_up": "5 of 8",
+   "trades": [
+    [
+     "2026-01-13 07:00:00",
+     "2026-01-13 07:19:18",
+     "buy",
+     1.0
+    ],
+    [
+     "2026-02-10 21:30:00",
+     "2026-02-11 06:23:28",
+     "sell",
+     0.965
+    ],
+    [
+     "2026-02-16 16:30:00",
+     "2026-02-18 20:43:07",
+     "sell",
+     0.959
+    ],
+    [
+     "2026-02-27 12:30:00",
+     "2026-02-27 19:22:10",
+     "sell",
+     1.0
+    ],
+    [
+     "2026-03-05 12:30:00",
+     "2026-03-05 17:11:27",
+     "buy",
+     -1.056
+    ],
+    [
+     "2026-03-11 17:00:00",
+     "2026-03-13 03:15:38",
+     "buy",
+     0.938
+    ],
+    [
+     "2026-03-23 10:30:00",
+     "2026-03-23 14:05:21",
+     "sell",
+     -1.04
+    ],
+    [
+     "2026-04-24 14:30:00",
+     "2026-04-24 21:17:23",
+     "buy",
+     -1.024
+    ],
+    [
+     "2026-05-02 17:00:00",
+     "2026-05-03 00:37:08",
+     "buy",
+     0.858
+    ],
+    [
+     "2026-05-18 02:00:00",
+     "2026-05-18 02:40:27",
+     "sell",
+     1.0
+    ],
+    [
+     "2026-05-22 09:30:00",
+     "2026-05-22 17:07:34",
+     "sell",
+     1.0
+    ],
+    [
+     "2026-05-27 15:00:00",
+     "2026-05-27 15:22:36",
+     "sell",
+     -1.116
+    ],
+    [
+     "2026-06-09 11:30:00",
+     "2026-06-09 16:37:34",
+     "sell",
+     1.0
+    ],
+    [
+     "2026-06-20 17:00:00",
+     "2026-06-20 17:46:26",
+     "sell",
+     -1.023
+    ],
+    [
+     "2026-07-05 23:00:00",
+     "2026-07-06 00:55:12",
+     "buy",
+     0.905
+    ],
+    [
+     "2026-07-09 05:00:00",
+     "2026-07-09 09:01:16",
+     "sell",
+     -1.075
+    ],
+    [
+     "2026-08-01 19:00:00",
+     "2026-08-01 20:25:41",
+     "sell",
+     1.0
+    ],
+    [
+     "2026-08-16 09:00:00",
+     "2026-08-16 19:11:24",
+     "sell",
+     -1.225
+    ],
+    [
+     "2026-09-04 12:00:00",
+     "2026-09-04 15:30:13",
+     "buy",
+     -1.229
+    ],
+    [
+     "2026-09-16 17:00:00",
+     "2026-09-16 21:06:32",
+     "sell",
+     -1.063
+    ],
+    [
+     "2026-10-05 10:30:00",
+     "2026-10-05 18:32:46",
+     "buy",
+     -1.129
+    ],
+    [
+     "2026-10-23 18:30:00",
+     "2026-10-24 01:47:33",
+     "sell",
+     0.91
+    ],
+    [
+     "2026-10-26 17:00:00",
+     "2026-10-26 18:18:05",
+     "sell",
+     -1.017
+    ],
+    [
+     "2026-10-27 05:30:00",
+     "2026-10-27 15:48:59",
+     "sell",
+     -1.021
+    ],
+    [
+     "2026-11-06 16:30:00",
+     "2026-11-08 23:55:13",
+     "sell",
+     0.893
+    ],
+    [
+     "2026-11-12 01:30:00",
+     "2026-11-12 14:08:56",
+     "sell",
+     1.0
+    ],
+    [
+     "2026-11-29 10:30:00",
+     "2026-11-29 15:23:09",
+     "sell",
+     -1.291
+    ],
+    [
+     "2026-12-04 17:30:00",
+     "2026-12-04 20:59:28",
+     "sell",
+     1.0
+    ],
+    [
+     "2026-12-08 03:00:00",
+     "2026-12-09 09:08:23",
+     "sell",
+     -1.051
+    ],
+    [
+     "2026-12-11 22:30:00",
+     "2026-12-12 02:05:34",
+     "sell",
+     -1.048
+    ]
+   ],
+   "tests": {
+    "1 finest prices": false,
+    "2 second source": false,
+    "3 twice the costs, late": false,
+    "4 without the best trade": false,
+    "5 one input changed": false,
+    "6 years before": false,
+    "7 no weekend prices": false
+   },
+   "points": 0
+  },
+  {
+   "place": 8,
+   "name": "pick 894",
+   "preset_file": null,
+   "year": {
+    "trades": 30,
+    "average": 0.2092,
+    "sum": 6.28,
+    "pf": 1.47,
+    "won": 50.0,
+    "without_best_trade": 4.28,
+    "drop": 6.1
+   },
+   "one_minute": {
+    "trades": 30,
+    "average": 0.2368,
+    "sum": 7.1,
+    "pf": 1.565,
+    "won": 50.0
+   },
+   "second_source": {
+    "trades": 30,
+    "average": 0.0457,
+    "sum": 1.37,
+    "pf": 1.094,
+    "won": 43.3
+   },
+   "twice_the_costs_late": {
+    "trades": 30,
+    "average": 0.3162,
+    "sum": 9.49,
+    "pf": 1.757,
+    "won": 50.0
+   },
+   "no_weekend_prices": {
+    "trades": 28,
+    "average": -0.0462,
+    "sum": -1.29,
+    "pf": 0.907,
+    "won": 42.9
+   },
+   "neighbours": {
+    "changed": 39,
+    "without_effect": 7,
+    "with_profit": 38,
+    "pf_1_3": 34,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.0,
+      "trades": 32,
+      "average": 0.1267,
+      "sum": 4.06,
+      "pf": 1.272,
+      "won": 43.8
+     },
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 32,
+      "average": 0.255,
+      "sum": 8.16,
+      "pf": 1.603,
+      "won": 53.1
+     },
+     {
+      "input": "hist",
+      "value": 10,
+      "trades": 32,
+      "average": 0.2189,
+      "sum": 7.0,
+      "pf": 1.506,
+      "won": 50.0
+     },
+     {
+      "input": "hist",
+      "value": 40,
+      "trades": 34,
+      "average": 0.1685,
+      "sum": 5.73,
+      "pf": 1.385,
+      "won": 47.1
+     },
+     {
+      "input": "big_min_bars",
+      "value": 8,
+      "trades": 29,
+      "average": 0.2171,
+      "sum": 6.3,
+      "pf": 1.501,
+      "won": 48.3
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 1,
+      "trades": 39,
+      "average": -0.0008,
+      "sum": -0.03,
+      "pf": 0.998,
+      "won": 41.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 3,
+      "trades": 23,
+      "average": 0.2256,
+      "sum": 5.19,
+      "pf": 1.536,
+      "won": 52.2
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.4,
+      "trades": 34,
+      "average": 0.2173,
+      "sum": 7.39,
+      "pf": 1.507,
+      "won": 50.0
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.6,
+      "trades": 29,
+      "average": 0.2202,
+      "sum": 6.39,
+      "pf": 1.508,
+      "won": 48.3
+     },
+     {
+      "input": "max_signals",
+      "value": 1,
+      "trades": 25,
+      "average": 0.1091,
+      "sum": 2.73,
+      "pf": 1.236,
+      "won": 44.0
+     },
+     {
+      "input": "max_signals",
+      "value": 3,
+      "trades": 32,
+      "average": 0.1796,
+      "sum": 5.75,
+      "pf": 1.413,
+      "won": 46.9
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 120,
+      "trades": 29,
+      "average": 0.2202,
+      "sum": 6.39,
+      "pf": 1.508,
+      "won": 48.3
+     },
+     {
+      "input": "buf",
+      "value": 10,
+      "trades": 31,
+      "average": 0.1459,
+      "sum": 4.52,
+      "pf": 1.333,
+      "won": 48.4
+     },
+     {
+      "input": "buf",
+      "value": 35,
+      "trades": 30,
+      "average": 0.2264,
+      "sum": 6.79,
+      "pf": 1.542,
+      "won": 50.0
+     },
+     {
+      "input": "tp_rr",
+      "value": 1.5,
+      "trades": 30,
+      "average": 0.2114,
+      "sum": 6.34,
+      "pf": 1.505,
+      "won": 50.0
+     },
+     {
+      "input": "tp_rr",
+      "value": 3.0,
+      "trades": 30,
+      "average": 0.2928,
+      "sum": 8.78,
+      "pf": 1.699,
+      "won": 50.0
+     },
+     {
+      "input": "htf_ema",
+      "value": 50,
+      "trades": 29,
+      "average": 0.1713,
+      "sum": 4.97,
+      "pf": 1.395,
+      "won": 48.3
+     },
+     {
+      "input": "max_hold",
+      "value": 480,
+      "trades": 30,
+      "average": 0.2797,
+      "sum": 8.39,
+      "pf": 1.719,
+      "won": 50.0
+     },
+     {
+      "input": "macd",
+      "value": "10-22",
+      "trades": 26,
+      "average": 0.2611,
+      "sum": 6.79,
+      "pf": 1.581,
+      "won": 46.2
+     },
+     {
+      "input": "stoch_req",
+      "value": 0,
+      "trades": 29,
+      "average": 0.176,
+      "sum": 5.1,
+      "pf": 1.406,
+      "won": 48.3
+     },
+     {
+      "input": "stoch_lv",
+      "value": "20-80",
+      "trades": 29,
+      "average": 0.176,
+      "sum": 5.1,
+      "pf": 1.406,
+      "won": 48.3
+     },
+     {
+      "input": "stoch_lv",
+      "value": "25-75",
+      "trades": 29,
+      "average": 0.176,
+      "sum": 5.1,
+      "pf": 1.406,
+      "won": 48.3
+     },
+     {
+      "input": "session",
+      "value": "all",
+      "trades": 57,
+      "average": 0.1499,
+      "sum": 8.54,
+      "pf": 1.342,
+      "won": 45.6
+     },
+     {
+      "input": "session",
+      "value": "ny_12-1630",
+      "trades": 12,
+      "average": 0.0323,
+      "sum": 0.39,
+      "pf": 1.057,
+      "won": 41.7
+     },
+     {
+      "input": "session",
+      "value": "ny_12-20",
+      "trades": 23,
+      "average": 0.1937,
+      "sum": 4.46,
+      "pf": 1.466,
+      "won": 47.8
+     },
+     {
+      "input": "session",
+      "value": "london_07-12",
+      "trades": 9,
+      "average": 0.2087,
+      "sum": 1.88,
+      "pf": 1.47,
+      "won": 55.6
+     },
+     {
+      "input": "htf",
+      "value": "none",
+      "trades": 35,
+      "average": 0.1947,
+      "sum": 6.82,
+      "pf": 1.438,
+      "won": 48.6
+     },
+     {
+      "input": "htf",
+      "value": "H4",
+      "trades": 23,
+      "average": 0.1449,
+      "sum": 3.33,
+      "pf": 1.312,
+      "won": 47.8
+     },
+     {
+      "input": "htf",
+      "value": "D1",
+      "trades": 21,
+      "average": 0.2062,
+      "sum": 4.33,
+      "pf": 1.499,
+      "won": 52.4
+     },
+     {
+      "input": "eod",
+      "value": -1,
+      "trades": 30,
+      "average": 0.3929,
+      "sum": 11.79,
+      "pf": 1.946,
+      "won": 56.7
+     },
+     {
+      "input": "eod",
+      "value": 1260,
+      "trades": 30,
+      "average": 0.2046,
+      "sum": 6.14,
+      "pf": 1.558,
+      "won": 50.0
+     },
+     {
+      "input": "eod",
+      "value": 1320,
+      "trades": 30,
+      "average": 0.2402,
+      "sum": 7.21,
+      "pf": 1.613,
+      "won": 53.3
+     },
+     {
+      "input": "sides",
+      "value": -1,
+      "trades": 16,
+      "average": 0.3702,
+      "sum": 5.92,
+      "pf": 1.907,
+      "won": 50.0
+     },
+     {
+      "input": "sides",
+      "value": 1,
+      "trades": 14,
+      "average": 0.0843,
+      "sum": 1.18,
+      "pf": 1.196,
+      "won": 50.0
+     },
+     {
+      "input": "trail_start",
+      "value": 1.0,
+      "trades": 30,
+      "average": 0.1637,
+      "sum": 4.91,
+      "pf": 1.391,
+      "won": 50.0
+     },
+     {
+      "input": "trail_start",
+      "value": 2.0,
+      "trades": 30,
+      "average": 0.3659,
+      "sum": 10.98,
+      "pf": 1.874,
+      "won": 50.0
+     },
+     {
+      "input": "trail_dist",
+      "value": 0.5,
+      "trades": 30,
+      "average": 0.2291,
+      "sum": 6.87,
+      "pf": 1.547,
+      "won": 50.0
+     },
+     {
+      "input": "trail_dist",
+      "value": 1.5,
+      "trades": 30,
+      "average": 0.3659,
+      "sum": 10.98,
+      "pf": 1.874,
+      "won": 50.0
+     },
+     {
+      "input": "trail_off",
+      "value": null,
+      "trades": 30,
+      "average": 0.3659,
+      "sum": 10.98,
+      "pf": 1.874,
+      "won": 50.0
+     }
+    ]
+   },
+   "years_up": "6 of 8",
+   "trades": [
+    [
+     "2026-01-14 15:00:00",
+     "2026-01-14 16:42:53",
+     "buy",
+     2.0
+    ],
+    [
+     "2026-01-16 12:30:00",
+     "2026-01-16 17:33:34",
+     "sell",
+     2.0
+    ],
+    [
+     "2026-02-22 15:30:00",
+     "2026-02-22 17:35:45",
+     "sell",
+     0.718
+    ],
+    [
+     "2026-03-05 12:30:00",
+     "2026-03-05 17:11:27",
+     "buy",
+     -1.049
+    ],
+    [
+     "2026-04-04 09:00:00",
+     "2026-04-04 17:39:37",
+     "buy",
+     0.834
+    ],
+    [
+     "2026-04-07 14:00:00",
+     "2026-04-07 23:00:00",
+     "sell",
+     -0.76
+    ],
+    [
+     "2026-05-02 10:30:00",
+     "2026-05-02 23:00:00",
+     "buy",
+     0.577
+    ],
+    [
+     "2026-05-18 17:30:00",
+     "2026-05-18 23:00:00",
+     "sell",
+     -0.255
+    ],
+    [
+     "2026-05-27 12:30:00",
+     "2026-05-27 15:22:39",
+     "sell",
+     -1.101
+    ],
+    [
+     "2026-05-30 13:00:00",
+     "2026-05-30 17:10:18",
+     "buy",
+     2.0
+    ],
+    [
+     "2026-06-03 16:30:00",
+     "2026-06-03 22:54:01",
+     "sell",
+     2.0
+    ],
+    [
+     "2026-06-14 11:30:00",
+     "2026-06-14 17:29:14",
+     "buy",
+     -1.041
+    ],
+    [
+     "2026-06-20 18:00:00",
+     "2026-06-20 23:00:00",
+     "buy",
+     -0.042
+    ],
+    [
+     "2026-08-01 19:00:00",
+     "2026-08-01 21:03:52",
+     "sell",
+     2.0
+    ],
+    [
+     "2026-08-04 15:00:00",
+     "2026-08-04 23:00:00",
+     "buy",
+     0.561
+    ],
+    [
+     "2026-09-04 12:00:00",
+     "2026-09-04 15:30:13",
+     "buy",
+     -1.209
+    ],
+    [
+     "2026-09-10 10:30:00",
+     "2026-09-10 15:47:05",
+     "sell",
+     2.0
+    ],
+    [
+     "2026-09-13 07:00:00",
+     "2026-09-13 11:39:26",
+     "sell",
+     2.0
+    ],
+    [
+     "2026-09-16 17:00:00",
+     "2026-09-16 21:06:32",
+     "sell",
+     -1.047
+    ],
+    [
+     "2026-09-28 18:00:00",
+     "2026-09-28 19:23:53",
+     "sell",
+     -1.013
+    ],
+    [
+     "2026-10-01 17:30:00",
+     "2026-10-01 23:00:00",
+     "buy",
+     0.701
+    ],
+    [
+     "2026-10-05 10:30:00",
+     "2026-10-05 18:32:46",
+     "buy",
+     -1.114
+    ],
+    [
+     "2026-10-16 14:30:00",
+     "2026-10-16 16:31:32",
+     "buy",
+     -1.004
+    ],
+    [
+     "2026-10-19 16:00:00",
+     "2026-10-19 16:59:29",
+     "buy",
+     -1.061
+    ],
+    [
+     "2026-10-20 09:00:00",
+     "2026-10-20 17:01:04",
+     "sell",
+     -1.028
+    ],
+    [
+     "2026-10-21 10:30:00",
+     "2026-10-21 16:34:41",
+     "buy",
+     0.552
+    ],
+    [
+     "2026-10-23 18:30:00",
+     "2026-10-23 23:00:00",
+     "sell",
+     0.578
+    ],
+    [
+     "2026-11-06 16:30:00",
+     "2026-11-06 23:00:00",
+     "sell",
+     -0.34
+    ],
+    [
+     "2026-11-29 10:30:00",
+     "2026-11-29 15:23:09",
+     "sell",
+     -1.279
+    ],
+    [
+     "2026-12-04 17:30:00",
+     "2026-12-04 23:00:00",
+     "sell",
+     1.099
+    ]
+   ],
+   "tests": {
+    "1 finest prices": true,
+    "2 second source": false,
+    "3 twice the costs, late": true,
+    "4 without the best trade": true,
+    "5 one input changed": true,
+    "6 years before": true,
+    "7 no weekend prices": false
+   },
+   "points": 5
+  },
+  {
+   "place": 9,
+   "name": "pick 1635",
+   "preset_file": null,
+   "year": {
+    "trades": 27,
+    "average": 0.2827,
+    "sum": 7.63,
+    "pf": 1.569,
+    "won": 48.1,
+    "without_best_trade": 5.63,
+    "drop": 5.4
+   },
+   "one_minute": {
+    "trades": 27,
+    "average": 0.3147,
+    "sum": 8.5,
+    "pf": 1.68,
+    "won": 51.9
+   },
+   "second_source": {
+    "trades": 25,
+    "average": 0.3012,
+    "sum": 7.53,
+    "pf": 1.656,
+    "won": 52.0
+   },
+   "twice_the_costs_late": {
+    "trades": 27,
+    "average": 0.3101,
+    "sum": 8.37,
+    "pf": 1.673,
+    "won": 51.9
+   },
+   "no_weekend_prices": {
+    "trades": 22,
+    "average": 0.0944,
+    "sum": 2.08,
+    "pf": 1.163,
+    "won": 40.9
+   },
+   "neighbours": {
+    "changed": 28,
+    "without_effect": 8,
+    "with_profit": 27,
+    "pf_1_3": 23,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.25,
+      "trades": 30,
+      "average": 0.3337,
+      "sum": 10.01,
+      "pf": 1.742,
+      "won": 53.3
+     },
+     {
+      "input": "hist",
+      "value": 20,
+      "trades": 28,
+      "average": 0.183,
+      "sum": 5.12,
+      "pf": 1.371,
+      "won": 46.4
+     },
+     {
+      "input": "big_min_bars",
+      "value": 5,
+      "trades": 27,
+      "average": 0.4237,
+      "sum": 11.44,
+      "pf": 1.995,
+      "won": 55.6
+     },
+     {
+      "input": "big_min_bars",
+      "value": 12,
+      "trades": 30,
+      "average": 0.3232,
+      "sum": 9.7,
+      "pf": 1.721,
+      "won": 53.3
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 1,
+      "trades": 35,
+      "average": 0.2701,
+      "sum": 9.45,
+      "pf": 1.541,
+      "won": 48.6
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 3,
+      "trades": 21,
+      "average": 0.3436,
+      "sum": 7.22,
+      "pf": 1.76,
+      "won": 52.4
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.4,
+      "trades": 26,
+      "average": 0.2991,
+      "sum": 7.78,
+      "pf": 1.623,
+      "won": 50.0
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.8,
+      "trades": 28,
+      "average": 0.3093,
+      "sum": 8.66,
+      "pf": 1.693,
+      "won": 53.6
+     },
+     {
+      "input": "max_signals",
+      "value": 3,
+      "trades": 26,
+      "average": 0.3653,
+      "sum": 9.5,
+      "pf": 1.826,
+      "won": 53.8
+     },
+     {
+      "input": "buf",
+      "value": 35,
+      "trades": 27,
+      "average": 0.3145,
+      "sum": 8.49,
+      "pf": 1.679,
+      "won": 51.9
+     },
+     {
+      "input": "tp_rr",
+      "value": 1.5,
+      "trades": 27,
+      "average": 0.179,
+      "sum": 4.83,
+      "pf": 1.387,
+      "won": 51.9
+     },
+     {
+      "input": "tp_rr",
+      "value": 3.0,
+      "trades": 27,
+      "average": 0.6008,
+      "sum": 16.22,
+      "pf": 2.299,
+      "won": 51.9
+     },
+     {
+      "input": "htf_ema",
+      "value": 100,
+      "trades": 26,
+      "average": 0.4806,
+      "sum": 12.5,
+      "pf": 2.191,
+      "won": 57.7
+     },
+     {
+      "input": "max_hold",
+      "value": 480,
+      "trades": 27,
+      "average": 0.1958,
+      "sum": 5.29,
+      "pf": 1.495,
+      "won": 44.4
+     },
+     {
+      "input": "max_hold",
+      "value": 0,
+      "trades": 27,
+      "average": 0.3101,
+      "sum": 8.37,
+      "pf": 1.548,
+      "won": 44.4
+     },
+     {
+      "input": "macd",
+      "value": "10-22",
+      "trades": 27,
+      "average": 0.5449,
+      "sum": 14.71,
+      "pf": 2.538,
+      "won": 63.0
+     },
+     {
+      "input": "session",
+      "value": "all",
+      "trades": 42,
+      "average": 0.0725,
+      "sum": 3.04,
+      "pf": 1.127,
+      "won": 40.5
+     },
+     {
+      "input": "session",
+      "value": "ny_12-1630",
+      "trades": 11,
+      "average": -0.0875,
+      "sum": -0.96,
+      "pf": 0.863,
+      "won": 36.4
+     },
+     {
+      "input": "session",
+      "value": "ny_12-20",
+      "trades": 20,
+      "average": 0.1779,
+      "sum": 3.56,
+      "pf": 1.375,
+      "won": 50.0
+     },
+     {
+      "input": "session",
+      "value": "london_07-12",
+      "trades": 9,
+      "average": 0.6461,
+      "sum": 5.82,
+      "pf": 2.454,
+      "won": 55.6
+     },
+     {
+      "input": "htf",
+      "value": "none",
+      "trades": 49,
+      "average": 0.1785,
+      "sum": 8.75,
+      "pf": 1.356,
+      "won": 46.9
+     },
+     {
+      "input": "htf",
+      "value": "H1",
+      "trades": 30,
+      "average": 0.3236,
+      "sum": 9.71,
+      "pf": 1.72,
+      "won": 53.3
+     },
+     {
+      "input": "htf",
+      "value": "D1",
+      "trades": 27,
+      "average": 0.0443,
+      "sum": 1.2,
+      "pf": 1.077,
+      "won": 40.7
+     },
+     {
+      "input": "eod",
+      "value": 1260,
+      "trades": 27,
+      "average": 0.1178,
+      "sum": 3.18,
+      "pf": 1.273,
+      "won": 44.4
+     },
+     {
+      "input": "eod",
+      "value": 1320,
+      "trades": 27,
+      "average": 0.1663,
+      "sum": 4.49,
+      "pf": 1.396,
+      "won": 48.1
+     },
+     {
+      "input": "eod",
+      "value": 1380,
+      "trades": 27,
+      "average": 0.1224,
+      "sum": 3.3,
+      "pf": 1.271,
+      "won": 44.4
+     },
+     {
+      "input": "sides",
+      "value": -1,
+      "trades": 14,
+      "average": 0.3083,
+      "sum": 4.32,
+      "pf": 1.669,
+      "won": 50.0
+     },
+     {
+      "input": "sides",
+      "value": 1,
+      "trades": 13,
+      "average": 0.3216,
+      "sum": 4.18,
+      "pf": 1.692,
+      "won": 53.8
+     }
+    ]
+   },
+   "years_up": "7 of 8",
+   "trades": [
+    [
+     "2026-01-13 07:00:00",
+     "2026-01-13 11:21:54",
+     "buy",
+     2.0
+    ],
+    [
+     "2026-01-14 15:00:00",
+     "2026-01-14 16:46:11",
+     "buy",
+     2.0
+    ],
+    [
+     "2026-02-27 12:30:00",
+     "2026-02-28 08:36:34",
+     "sell",
+     1.975
+    ],
+    [
+     "2026-03-05 12:30:00",
+     "2026-03-05 17:11:27",
+     "buy",
+     -1.027
+    ],
+    [
+     "2026-03-23 10:30:00",
+     "2026-03-23 14:05:21",
+     "sell",
+     -1.006
+    ],
+    [
+     "2026-04-07 14:00:00",
+     "2026-04-07 23:01:27",
+     "sell",
+     -1.041
+    ],
+    [
+     "2026-05-02 10:30:00",
+     "2026-05-03 00:37:14",
+     "buy",
+     1.849
+    ],
+    [
+     "2026-05-18 17:30:00",
+     "2026-05-19 17:30:00",
+     "sell",
+     0.105
+    ],
+    [
+     "2026-05-27 12:30:00",
+     "2026-05-27 15:22:40",
+     "sell",
+     -1.115
+    ],
+    [
+     "2026-06-09 11:30:00",
+     "2026-06-09 17:35:38",
+     "sell",
+     2.0
+    ],
+    [
+     "2026-07-07 16:30:00",
+     "2026-07-07 18:36:40",
+     "sell",
+     -1.056
+    ],
+    [
+     "2026-08-01 19:00:00",
+     "2026-08-01 21:20:36",
+     "sell",
+     2.0
+    ],
+    [
+     "2026-08-09 13:30:00",
+     "2026-08-10 13:30:00",
+     "buy",
+     -0.029
+    ],
+    [
+     "2026-08-16 09:00:00",
+     "2026-08-16 19:13:23",
+     "sell",
+     -1.05
+    ],
+    [
+     "2026-08-18 17:30:00",
+     "2026-08-19 17:30:00",
+     "buy",
+     0.349
+    ],
+    [
+     "2026-08-30 14:30:00",
+     "2026-08-30 16:46:09",
+     "buy",
+     2.0
+    ],
+    [
+     "2026-08-31 18:00:00",
+     "2026-09-01 16:06:48",
+     "buy",
+     -1.105
+    ],
+    [
+     "2026-09-04 12:00:00",
+     "2026-09-04 15:30:13",
+     "buy",
+     -1.152
+    ],
+    [
+     "2026-10-05 10:30:00",
+     "2026-10-05 18:32:46",
+     "buy",
+     -1.073
+    ],
+    [
+     "2026-10-16 14:30:00",
+     "2026-10-16 16:34:54",
+     "buy",
+     -1.007
+    ],
+    [
+     "2026-10-19 16:00:00",
+     "2026-10-19 16:59:33",
+     "buy",
+     -1.049
+    ],
+    [
+     "2026-10-21 10:30:00",
+     "2026-10-21 17:36:32",
+     "buy",
+     2.0
+    ],
+    [
+     "2026-11-06 16:30:00",
+     "2026-11-07 16:30:00",
+     "sell",
+     -0.446
+    ],
+    [
+     "2026-11-29 10:30:00",
+     "2026-11-29 15:23:09",
+     "sell",
+     -1.243
+    ],
+    [
+     "2026-12-02 11:30:00",
+     "2026-12-03 07:25:16",
+     "sell",
+     1.966
+    ],
+    [
+     "2026-12-04 17:30:00",
+     "2026-12-05 00:40:28",
+     "sell",
+     1.985
+    ],
+    [
+     "2026-12-20 17:00:00",
+     "2026-12-21 17:00:00",
+     "sell",
+     0.802
+    ]
+   ],
+   "tests": {
+    "1 finest prices": true,
+    "2 second source": true,
+    "3 twice the costs, late": true,
+    "4 without the best trade": true,
+    "5 one input changed": true,
+    "6 years before": true,
+    "7 no weekend prices": true
+   },
+   "points": 7
+  },
+  {
+   "place": 10,
+   "name": "pick 6523",
+   "preset_file": null,
+   "year": {
+    "trades": 39,
+    "average": 0.0928,
+    "sum": 3.62,
+    "pf": 1.284,
+    "won": 43.6,
+    "without_best_trade": 1.62,
+    "drop": 4.0
+   },
+   "one_minute": {
+    "trades": 39,
+    "average": 0.1145,
+    "sum": 4.46,
+    "pf": 1.373,
+    "won": 46.2
+   },
+   "second_source": {
+    "trades": 36,
+    "average": 0.0164,
+    "sum": 0.59,
+    "pf": 1.046,
+    "won": 44.4
+   },
+   "twice_the_costs_late": {
+    "trades": 39,
+    "average": 0.0464,
+    "sum": 1.81,
+    "pf": 1.139,
+    "won": 41.0
+   },
+   "no_weekend_prices": {
+    "trades": 28,
+    "average": -0.1007,
+    "sum": -2.82,
+    "pf": 0.751,
+    "won": 28.6
+   },
+   "neighbours": {
+    "changed": 35,
+    "without_effect": 5,
+    "with_profit": 30,
+    "pf_1_3": 18,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 2.0,
+      "trades": 41,
+      "average": 0.1254,
+      "sum": 5.14,
+      "pf": 1.409,
+      "won": 46.3
+     },
+     {
+      "input": "big_mult",
+      "value": 3.0,
+      "trades": 32,
+      "average": 0.044,
+      "sum": 1.41,
+      "pf": 1.138,
+      "won": 43.8
+     },
+     {
+      "input": "hist",
+      "value": 20,
+      "trades": 40,
+      "average": -0.0592,
+      "sum": -2.37,
+      "pf": 0.826,
+      "won": 37.5
+     },
+     {
+      "input": "big_min_bars",
+      "value": 12,
+      "trades": 39,
+      "average": 0.1571,
+      "sum": 6.13,
+      "pf": 1.523,
+      "won": 46.2
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 34,
+      "average": 0.2066,
+      "sum": 7.03,
+      "pf": 1.782,
+      "won": 47.1
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.25,
+      "trades": 33,
+      "average": 0.1025,
+      "sum": 3.38,
+      "pf": 1.377,
+      "won": 45.5
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.6,
+      "trades": 42,
+      "average": 0.1004,
+      "sum": 4.22,
+      "pf": 1.339,
+      "won": 45.2
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.6,
+      "trades": 36,
+      "average": 0.0969,
+      "sum": 3.49,
+      "pf": 1.293,
+      "won": 44.4
+     },
+     {
+      "input": "max_signals",
+      "value": 3,
+      "trades": 33,
+      "average": 0.1536,
+      "sum": 5.07,
+      "pf": 1.45,
+      "won": 51.5
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 120,
+      "trades": 35,
+      "average": 0.0848,
+      "sum": 2.97,
+      "pf": 1.253,
+      "won": 45.7
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 100000,
+      "trades": 41,
+      "average": 0.0974,
+      "sum": 3.99,
+      "pf": 1.32,
+      "won": 43.9
+     },
+     {
+      "input": "buf",
+      "value": 10,
+      "trades": 39,
+      "average": 0.0879,
+      "sum": 3.43,
+      "pf": 1.287,
+      "won": 46.2
+     },
+     {
+      "input": "buf",
+      "value": 35,
+      "trades": 39,
+      "average": 0.1032,
+      "sum": 4.02,
+      "pf": 1.334,
+      "won": 46.2
+     },
+     {
+      "input": "tp_rr",
+      "value": 1.5,
+      "trades": 39,
+      "average": 0.0923,
+      "sum": 3.6,
+      "pf": 1.3,
+      "won": 46.2
+     },
+     {
+      "input": "tp_rr",
+      "value": 3.0,
+      "trades": 39,
+      "average": 0.1224,
+      "sum": 4.78,
+      "pf": 1.398,
+      "won": 46.2
+     },
+     {
+      "input": "htf_ema",
+      "value": 50,
+      "trades": 38,
+      "average": -0.009,
+      "sum": -0.34,
+      "pf": 0.975,
+      "won": 42.1
+     },
+     {
+      "input": "max_hold",
+      "value": 240,
+      "trades": 40,
+      "average": 0.1,
+      "sum": 4.0,
+      "pf": 1.361,
+      "won": 50.0
+     },
+     {
+      "input": "max_hold",
+      "value": 1440,
+      "trades": 39,
+      "average": 0.1146,
+      "sum": 4.47,
+      "pf": 1.364,
+      "won": 48.7
+     },
+     {
+      "input": "macd",
+      "value": "10-22",
+      "trades": 34,
+      "average": 0.2279,
+      "sum": 7.75,
+      "pf": 1.86,
+      "won": 52.9
+     },
+     {
+      "input": "session",
+      "value": "all",
+      "trades": 54,
+      "average": 0.0227,
+      "sum": 1.23,
+      "pf": 1.061,
+      "won": 42.6
+     },
+     {
+      "input": "session",
+      "value": "ny_12-1630",
+      "trades": 12,
+      "average": -0.0399,
+      "sum": -0.48,
+      "pf": 0.909,
+      "won": 33.3
+     },
+     {
+      "input": "session",
+      "value": "ny_12-20",
+      "trades": 30,
+      "average": -0.0321,
+      "sum": -0.96,
+      "pf": 0.913,
+      "won": 40.0
+     },
+     {
+      "input": "session",
+      "value": "london_07-12",
+      "trades": 11,
+      "average": 0.3115,
+      "sum": 3.43,
+      "pf": 2.151,
+      "won": 54.5
+     },
+     {
+      "input": "htf",
+      "value": "none",
+      "trades": 60,
+      "average": 0.0174,
+      "sum": 1.04,
+      "pf": 1.05,
+      "won": 43.3
+     },
+     {
+      "input": "htf",
+      "value": "H1",
+      "trades": 53,
+      "average": 0.0139,
+      "sum": 0.74,
+      "pf": 1.041,
+      "won": 43.4
+     },
+     {
+      "input": "htf",
+      "value": "H4",
+      "trades": 43,
+      "average": 0.049,
+      "sum": 2.11,
+      "pf": 1.159,
+      "won": 46.5
+     },
+     {
+      "input": "eod",
+      "value": -1,
+      "trades": 39,
+      "average": 0.1383,
+      "sum": 5.39,
+      "pf": 1.384,
+      "won": 38.5
+     },
+     {
+      "input": "eod",
+      "value": 1320,
+      "trades": 39,
+      "average": 0.081,
+      "sum": 3.16,
+      "pf": 1.234,
+      "won": 43.6
+     },
+     {
+      "input": "eod",
+      "value": 1380,
+      "trades": 39,
+      "average": 0.1069,
+      "sum": 4.17,
+      "pf": 1.306,
+      "won": 41.0
+     },
+     {
+      "input": "sides",
+      "value": -1,
+      "trades": 19,
+      "average": 0.179,
+      "sum": 3.4,
+      "pf": 1.731,
+      "won": 47.4
+     },
+     {
+      "input": "sides",
+      "value": 1,
+      "trades": 20,
+      "average": 0.0531,
+      "sum": 1.06,
+      "pf": 1.145,
+      "won": 45.0
+     },
+     {
+      "input": "trail_start",
+      "value": 1.0,
+      "trades": 39,
+      "average": 0.0898,
+      "sum": 3.5,
+      "pf": 1.253,
+      "won": 48.7
+     },
+     {
+      "input": "trail_dist",
+      "value": 0.5,
+      "trades": 39,
+      "average": -0.0786,
+      "sum": -3.07,
+      "pf": 0.733,
+      "won": 59.0
+     },
+     {
+      "input": "trail_dist",
+      "value": 1.5,
+      "trades": 39,
+      "average": 0.1275,
+      "sum": 4.97,
+      "pf": 1.372,
+      "won": 46.2
+     },
+     {
+      "input": "trail_off",
+      "value": null,
+      "trades": 39,
+      "average": 0.0967,
+      "sum": 3.77,
+      "pf": 1.254,
+      "won": 46.2
+     }
+    ]
+   },
+   "years_up": "4 of 8",
+   "trades": [
+    [
+     "2026-01-04 17:00:00",
+     "2026-01-04 17:45:46",
+     "buy",
+     -1.065
+    ],
+    [
+     "2026-01-13 07:00:00",
+     "2026-01-13 11:21:14",
+     "buy",
+     2.0
+    ],
+    [
+     "2026-01-14 15:00:00",
+     "2026-01-14 16:42:53",
+     "buy",
+     2.0
+    ],
+    [
+     "2026-01-18 12:00:00",
+     "2026-01-18 20:00:00",
+     "buy",
+     -0.048
+    ],
+    [
+     "2026-02-01 13:00:00",
+     "2026-02-01 16:50:16",
+     "sell",
+     0.04
+    ],
+    [
+     "2026-03-05 12:30:00",
+     "2026-03-05 17:11:27",
+     "buy",
+     -1.049
+    ],
+    [
+     "2026-03-23 10:30:00",
+     "2026-03-23 14:05:21",
+     "sell",
+     -1.031
+    ],
+    [
+     "2026-03-31 18:00:00",
+     "2026-03-31 19:41:09",
+     "sell",
+     -1.066
+    ],
+    [
+     "2026-04-09 19:00:00",
+     "2026-04-09 21:00:00",
+     "buy",
+     0.112
+    ],
+    [
+     "2026-04-24 14:30:00",
+     "2026-04-24 21:00:00",
+     "buy",
+     -0.687
+    ],
+    [
+     "2026-04-25 12:00:00",
+     "2026-04-25 14:23:50",
+     "buy",
+     -0.057
+    ],
+    [
+     "2026-04-26 08:00:00",
+     "2026-04-26 16:00:00",
+     "buy",
+     0.079
+    ],
+    [
+     "2026-05-11 18:30:00",
+     "2026-05-11 21:00:00",
+     "buy",
+     0.626
+    ],
+    [
+     "2026-05-18 17:30:00",
+     "2026-05-18 21:00:00",
+     "sell",
+     -0.071
+    ],
+    [
+     "2026-05-22 09:30:00",
+     "2026-05-22 17:30:00",
+     "sell",
+     1.239
+    ],
+    [
+     "2026-06-03 16:30:00",
+     "2026-06-03 21:00:00",
+     "sell",
+     1.261
+    ],
+    [
+     "2026-06-09 11:30:00",
+     "2026-06-09 17:30:27",
+     "sell",
+     2.0
+    ],
+    [
+     "2026-06-20 17:00:00",
+     "2026-06-20 17:46:26",
+     "sell",
+     -1.007
+    ],
+    [
+     "2026-06-21 15:30:00",
+     "2026-06-21 21:00:00",
+     "sell",
+     -0.3
+    ],
+    [
+     "2026-07-07 18:30:00",
+     "2026-07-07 21:00:00",
+     "buy",
+     0.37
+    ],
+    [
+     "2026-08-01 19:00:00",
+     "2026-08-01 21:00:00",
+     "sell",
+     1.547
+    ],
+    [
+     "2026-08-09 13:30:00",
+     "2026-08-09 21:00:00",
+     "buy",
+     0.749
+    ],
+    [
+     "2026-08-13 19:00:00",
+     "2026-08-13 21:00:00",
+     "sell",
+     0.415
+    ],
+    [
+     "2026-08-16 09:00:00",
+     "2026-08-16 17:00:00",
+     "sell",
+     -0.083
+    ],
+    [
+     "2026-08-18 12:00:00",
+     "2026-08-18 16:29:14",
+     "buy",
+     -1.033
+    ],
+    [
+     "2026-08-18 17:30:00",
+     "2026-08-18 21:00:00",
+     "buy",
+     -0.343
+    ],
+    [
+     "2026-08-24 13:00:00",
+     "2026-08-24 15:51:09",
+     "buy",
+     2.0
+    ],
+    [
+     "2026-09-04 12:00:00",
+     "2026-09-04 15:30:13",
+     "buy",
+     -1.209
+    ],
+    [
+     "2026-09-13 09:00:00",
+     "2026-09-13 09:54:35",
+     "buy",
+     -1.071
+    ],
+    [
+     "2026-09-16 10:30:00",
+     "2026-09-16 11:56:18",
+     "sell",
+     0.371
+    ],
+    [
+     "2026-09-16 17:00:00",
+     "2026-09-16 21:00:00",
+     "sell",
+     -0.207
+    ],
+    [
+     "2026-10-01 17:30:00",
+     "2026-10-01 18:09:52",
+     "buy",
+     -0.254
+    ],
+    [
+     "2026-10-05 10:30:00",
+     "2026-10-05 18:30:01",
+     "buy",
+     -0.828
+    ],
+    [
+     "2026-10-21 10:30:00",
+     "2026-10-21 16:34:41",
+     "buy",
+     0.552
+    ],
+    [
+     "2026-10-23 18:30:00",
+     "2026-10-23 21:00:00",
+     "sell",
+     -0.145
+    ],
+    [
+     "2026-10-26 17:00:00",
+     "2026-10-26 18:18:05",
+     "sell",
+     -1.005
+    ],
+    [
+     "2026-11-06 16:30:00",
+     "2026-11-06 17:14:18",
+     "sell",
+     -0.077
+    ],
+    [
+     "2026-11-17 08:30:00",
+     "2026-11-17 13:31:44",
+     "sell",
+     -0.092
+    ],
+    [
+     "2026-12-04 17:30:00",
+     "2026-12-04 21:00:00",
+     "sell",
+     0.984
+    ]
+   ],
+   "tests": {
+    "1 finest prices": false,
+    "2 second source": false,
+    "3 twice the costs, late": false,
+    "4 without the best trade": true,
+    "5 one input changed": true,
+    "6 years before": false,
+    "7 no weekend prices": false
+   },
+   "points": 2
+  }
+ ]
+}

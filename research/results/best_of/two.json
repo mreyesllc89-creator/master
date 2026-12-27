@@ -1,0 +1,110 @@
+{
+ "five 1-hour presets, picked before each year": {
+  "2020 to 2022": {
+   "trades": 630,
+   "pf": 1.397,
+   "sum": 112.0
+  },
+  "2023 to 2025": {
+   "trades": 554,
+   "pf": 0.825,
+   "sum": -52.5
+  },
+  "2021 to 2025": {
+   "trades": 857,
+   "pf": 0.954,
+   "sum": -20.5
+  },
+  "2026 to 26 December": {
+   "trades": 150,
+   "pf": 1.66,
+   "sum": 47.4
+  },
+  "2020 to 2026, all of it": {
+   "trades": 1334,
+   "pf": 1.163,
+   "sum": 106.8
+  },
+  "2020 to 2022 and 2026": {
+   "trades": 780,
+   "pf": 1.45,
+   "sum": 159.4
+  },
+  "2023 to 2026": {
+   "trades": 704,
+   "pf": 0.986,
+   "sum": -5.1
+  }
+ },
+ "ten 30-minute presets": {
+  "2018 to 2022, the ten files": {
+   "trades": 871,
+   "pf": 1.204,
+   "sum": 70.6
+  },
+  "2020 to 2022, the ten files": {
+   "trades": 588,
+   "pf": 1.348,
+   "sum": 78.6
+  },
+  "2023 to 2025, picked before each year; no test, the entry rule was chosen because of these years": {
+   "trades": 486,
+   "pf": 1.497,
+   "sum": 77.7
+  },
+  "2026 to 26 December, the ten picks for 2026": {
+   "trades": 290,
+   "pf": 1.13,
+   "sum": 16.6
+  },
+  "2018 to 2022 and 2026, all of it": {
+   "trades": 1161,
+   "pf": 1.184,
+   "sum": 87.2
+  },
+  "2020 to 2022 and 2026": {
+   "trades": 878,
+   "pf": 1.269,
+   "sum": 95.1
+  },
+  "2023 to 2026, picked before each year": {
+   "trades": 776,
+   "pf": 1.332,
+   "sum": 94.3
+  }
+ },
+ "the ten 30-minute picks for 2026 alone": {
+  "2018 to 2022": {
+   "trades": 1176,
+   "pf": 1.057,
+   "sum": 27.4
+  },
+  "2018 to 2022 and 2026": {
+   "trades": 1466,
+   "pf": 1.072,
+   "sum": 43.9
+  }
+ },
+ "five 1-hour presets with the presets' spread limit": {
+  "2025 without it": {
+   "trades": 180,
+   "pf": 0.855,
+   "sum": -14.3
+  },
+  "2025 with it": {
+   "trades": 79,
+   "pf": 0.922,
+   "sum": -3.1
+  },
+  "2020 to 2025 with it": {
+   "trades": 1083,
+   "pf": 1.135,
+   "sum": 70.6
+  },
+  "together with 2026": {
+   "trades": 1233,
+   "pf": 1.198,
+   "sum": 118.1
+  }
+ }
+}

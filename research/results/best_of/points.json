@@ -1,0 +1,762 @@
+{
+ "markets": {
+  "BTCUSD": {
+   "best": 1,
+   "order": [
+    1,
+    4,
+    2,
+    5,
+    3
+   ],
+   "new_days": {
+    "trades": 3,
+    "average": 0.855,
+    "sum": 2.57,
+    "pf": 2.852,
+    "won": 33.3,
+    "open": 1
+   },
+   "five": {
+    "trades": 150,
+    "average": 0.3161,
+    "sum": 47.41,
+    "pf": 1.66,
+    "won": 53.3
+   },
+   "presets": [
+    {
+     "no": 1,
+     "points": 7,
+     "of": 7,
+     "rank_before": 1,
+     "tests": {
+      "1 finest prices": true,
+      "2 second source": true,
+      "3 twice the costs, late": true,
+      "4 without the best trade": true,
+      "5 one input changed": true,
+      "6 years before": true,
+      "7 no weekend prices": true
+     },
+     "year": {
+      "trades": 24,
+      "average": 0.6636,
+      "sum": 15.93,
+      "pf": 2.884,
+      "won": 66.7,
+      "drop": 3.1,
+      "best_trade": 4.15,
+      "without_best_trade": 11.78
+     },
+     "second_source": {
+      "trades": 25,
+      "average": 0.6913,
+      "sum": 17.28,
+      "pf": 3.396,
+      "won": 72.0
+     },
+     "twice_the_costs_late": {
+      "trades": 25,
+      "average": 0.609,
+      "sum": 15.23,
+      "pf": 2.849,
+      "won": 68.0
+     },
+     "neighbours": {
+      "changed": 33,
+      "without_effect": 17,
+      "with_profit": 33,
+      "share": 1.0,
+      "middle_sum": 16.25,
+      "pf_1_3": 32,
+      "better_than_the_preset": 15
+     },
+     "years_up": "8 of 9",
+     "no_weekend_prices": {
+      "trades": 16,
+      "average": 0.057,
+      "sum": 0.91,
+      "pf": 1.111,
+      "won": 50.0
+     },
+     "new_days": {
+      "trades": 0,
+      "sum": 0.0
+     },
+     "first_place_in_draws": 0.547,
+     "alone": {
+      "end": 10737.99,
+      "trades": 24,
+      "won_percent": 66.7,
+      "drop_percent": 1.56,
+      "drop_from": "2026-03-30",
+      "drop_to": "2026-05-22",
+      "open_at_end": 0,
+      "skipped": 0
+     }
+    },
+    {
+     "no": 2,
+     "points": 6,
+     "of": 7,
+     "rank_before": 24,
+     "tests": {
+      "1 finest prices": true,
+      "2 second source": true,
+      "3 twice the costs, late": true,
+      "4 without the best trade": true,
+      "5 one input changed": true,
+      "6 years before": true,
+      "7 no weekend prices": false
+     },
+     "year": {
+      "trades": 21,
+      "average": 0.5407,
+      "sum": 11.35,
+      "pf": 2.085,
+      "won": 52.4,
+      "drop": 4.2,
+      "best_trade": 6.96,
+      "without_best_trade": 4.39
+     },
+     "second_source": {
+      "trades": 25,
+      "average": 0.3498,
+      "sum": 8.74,
+      "pf": 1.713,
+      "won": 52.0
+     },
+     "twice_the_costs_late": {
+      "trades": 21,
+      "average": 0.4863,
+      "sum": 10.21,
+      "pf": 1.996,
+      "won": 52.4
+     },
+     "neighbours": {
+      "changed": 42,
+      "without_effect": 8,
+      "with_profit": 42,
+      "share": 1.0,
+      "middle_sum": 11.2,
+      "pf_1_3": 41,
+      "better_than_the_preset": 17
+     },
+     "years_up": "6 of 9",
+     "no_weekend_prices": {
+      "trades": 13,
+      "average": -0.3285,
+      "sum": -4.27,
+      "pf": 0.479,
+      "won": 38.5
+     },
+     "new_days": {
+      "trades": 0,
+      "sum": 0.0
+     },
+     "first_place_in_draws": 0.28,
+     "alone": {
+      "end": 10548.88,
+      "trades": 21,
+      "won_percent": 52.4,
+      "drop_percent": 2.6,
+      "drop_from": "2026-06-25",
+      "drop_to": "2026-09-21",
+      "open_at_end": 0,
+      "skipped": 0
+     }
+    },
+    {
+     "no": 3,
+     "points": 3,
+     "of": 7,
+     "rank_before": 32,
+     "tests": {
+      "1 finest prices": false,
+      "2 second source": false,
+      "3 twice the costs, late": false,
+      "4 without the best trade": false,
+      "5 one input changed": true,
+      "6 years before": true,
+      "7 no weekend prices": true
+     },
+     "year": {
+      "trades": 37,
+      "average": 0.1074,
+      "sum": 3.97,
+      "pf": 1.198,
+      "won": 45.9,
+      "drop": 6.7,
+      "best_trade": 4.39,
+      "without_best_trade": -0.41
+     },
+     "second_source": {
+      "trades": 38,
+      "average": 0.0704,
+      "sum": 2.67,
+      "pf": 1.136,
+      "won": 47.4
+     },
+     "twice_the_costs_late": {
+      "trades": 37,
+      "average": 0.1057,
+      "sum": 3.91,
+      "pf": 1.189,
+      "won": 45.9
+     },
+     "neighbours": {
+      "changed": 35,
+      "without_effect": 15,
+      "with_profit": 28,
+      "share": 0.8,
+      "middle_sum": 3.04,
+      "pf_1_3": 7,
+      "better_than_the_preset": 11
+     },
+     "years_up": "7 of 9",
+     "no_weekend_prices": {
+      "trades": 27,
+      "average": 0.0504,
+      "sum": 1.36,
+      "pf": 1.1,
+      "won": 48.1
+     },
+     "new_days": {
+      "trades": 1,
+      "sum": 3.95
+     },
+     "first_place_in_draws": 0.038,
+     "alone": {
+      "end": 10157.92,
+      "trades": 37,
+      "won_percent": 45.9,
+      "drop_percent": 3.5,
+      "drop_from": "2026-02-18",
+      "drop_to": "2026-08-19",
+      "open_at_end": 0,
+      "skipped": 0
+     }
+    },
+    {
+     "no": 4,
+     "points": 7,
+     "of": 7,
+     "rank_before": 67,
+     "tests": {
+      "1 finest prices": true,
+      "2 second source": true,
+      "3 twice the costs, late": true,
+      "4 without the best trade": true,
+      "5 one input changed": true,
+      "6 years before": true,
+      "7 no weekend prices": true
+     },
+     "year": {
+      "trades": 41,
+      "average": 0.1989,
+      "sum": 8.15,
+      "pf": 1.389,
+      "won": 51.2,
+      "drop": 6.6,
+      "best_trade": 4.39,
+      "without_best_trade": 3.77
+     },
+     "second_source": {
+      "trades": 41,
+      "average": 0.1766,
+      "sum": 7.24,
+      "pf": 1.371,
+      "won": 53.7
+     },
+     "twice_the_costs_late": {
+      "trades": 41,
+      "average": 0.1564,
+      "sum": 6.41,
+      "pf": 1.312,
+      "won": 48.8
+     },
+     "neighbours": {
+      "changed": 35,
+      "without_effect": 15,
+      "with_profit": 34,
+      "share": 0.971,
+      "middle_sum": 7.77,
+      "pf_1_3": 19,
+      "better_than_the_preset": 15
+     },
+     "years_up": "8 of 9",
+     "no_weekend_prices": {
+      "trades": 32,
+      "average": 0.0548,
+      "sum": 1.75,
+      "pf": 1.088,
+      "won": 40.6
+     },
+     "new_days": {
+      "trades": 0,
+      "sum": 0.0
+     },
+     "first_place_in_draws": 0.116,
+     "alone": {
+      "end": 10273.38,
+      "trades": 41,
+      "won_percent": 51.2,
+      "drop_percent": 3.92,
+      "drop_from": "2026-03-30",
+      "drop_to": "2026-05-31",
+      "open_at_end": 0,
+      "skipped": 0
+     }
+    },
+    {
+     "no": 5,
+     "points": 6,
+     "of": 7,
+     "rank_before": 99,
+     "tests": {
+      "1 finest prices": true,
+      "2 second source": true,
+      "3 twice the costs, late": true,
+      "4 without the best trade": true,
+      "5 one input changed": true,
+      "6 years before": true,
+      "7 no weekend prices": false
+     },
+     "year": {
+      "trades": 27,
+      "average": 0.2964,
+      "sum": 8.0,
+      "pf": 1.675,
+      "won": 55.6,
+      "drop": 3.2,
+      "best_trade": 4.44,
+      "without_best_trade": 3.56
+     },
+     "second_source": {
+      "trades": 26,
+      "average": 0.3505,
+      "sum": 9.11,
+      "pf": 1.804,
+      "won": 57.7
+     },
+     "twice_the_costs_late": {
+      "trades": 27,
+      "average": 0.2936,
+      "sum": 7.93,
+      "pf": 1.68,
+      "won": 55.6
+     },
+     "neighbours": {
+      "changed": 37,
+      "without_effect": 13,
+      "with_profit": 37,
+      "share": 1.0,
+      "middle_sum": 8.3,
+      "pf_1_3": 32,
+      "better_than_the_preset": 15
+     },
+     "years_up": "6 of 9",
+     "no_weekend_prices": {
+      "trades": 15,
+      "average": -0.113,
+      "sum": -1.7,
+      "pf": 0.793,
+      "won": 46.7
+     },
+     "new_days": {
+      "trades": 2,
+      "sum": -1.39
+     },
+     "first_place_in_draws": 0.019,
+     "alone": {
+      "end": 10346.91,
+      "trades": 27,
+      "won_percent": 55.6,
+      "drop_percent": 1.92,
+      "drop_from": "2026-03-30",
+      "drop_to": "2026-05-13",
+      "open_at_end": 1,
+      "skipped": 0
+     }
+    }
+   ]
+  },
+  "XAUUSD": {
+   "best": 1,
+   "order": [
+    1,
+    5,
+    4,
+    2,
+    3
+   ],
+   "new_days": {
+    "trades": 7,
+    "average": 0.7364,
+    "sum": 5.15,
+    "won": 100.0,
+    "open": 0
+   },
+   "five": {
+    "trades": 107,
+    "average": 0.1902,
+    "sum": 20.35,
+    "pf": 1.38,
+    "won": 48.6
+   },
+   "presets": [
+    {
+     "no": 1,
+     "points": 6,
+     "of": 6,
+     "rank_before": 1,
+     "tests": {
+      "1 finest prices": true,
+      "2 second source": true,
+      "3 twice the costs, late": true,
+      "4 without the best trade": true,
+      "5 one input changed": true,
+      "6 years before": true
+     },
+     "year": {
+      "trades": 23,
+      "average": 0.408,
+      "sum": 9.38,
+      "pf": 2.015,
+      "won": 56.5,
+      "drop": 3.8,
+      "best_trade": 5.67,
+      "without_best_trade": 3.71
+     },
+     "second_source": {
+      "trades": 18,
+      "average": 0.5528,
+      "sum": 9.95,
+      "pf": 2.414,
+      "won": 55.6
+     },
+     "twice_the_costs_late": {
+      "trades": 17,
+      "average": 0.5929,
+      "sum": 10.08,
+      "pf": 2.434,
+      "won": 58.8
+     },
+     "neighbours": {
+      "changed": 33,
+      "without_effect": 17,
+      "with_profit": 33,
+      "share": 1.0,
+      "middle_sum": 8.11,
+      "pf_1_3": 27,
+      "better_than_the_preset": 6
+     },
+     "years_up": "15 of 20",
+     "no_weekend_prices": null,
+     "new_days": {
+      "trades": 2,
+      "sum": 1.88
+     },
+     "first_place_in_draws": 0.469,
+     "alone": {
+      "end": 10460.27,
+      "trades": 23,
+      "won_percent": 56.5,
+      "drop_percent": 2.49,
+      "drop_from": "2026-08-20",
+      "drop_to": "2026-12-14",
+      "open_at_end": 0,
+      "skipped": 0
+     }
+    },
+    {
+     "no": 2,
+     "points": 1,
+     "of": 6,
+     "rank_before": 30,
+     "tests": {
+      "1 finest prices": false,
+      "2 second source": false,
+      "3 twice the costs, late": false,
+      "4 without the best trade": false,
+      "5 one input changed": false,
+      "6 years before": true
+     },
+     "year": {
+      "trades": 19,
+      "average": -0.1891,
+      "sum": -3.59,
+      "pf": 0.708,
+      "won": 36.8,
+      "drop": 11.6,
+      "best_trade": 5.47,
+      "without_best_trade": -9.06
+     },
+     "second_source": {
+      "trades": 17,
+      "average": -0.2768,
+      "sum": -4.71,
+      "pf": 0.614,
+      "won": 29.4
+     },
+     "twice_the_costs_late": {
+      "trades": 17,
+      "average": -0.2815,
+      "sum": -4.79,
+      "pf": 0.607,
+      "won": 29.4
+     },
+     "neighbours": {
+      "changed": 30,
+      "without_effect": 20,
+      "with_profit": 5,
+      "share": 0.167,
+      "middle_sum": -3.17,
+      "pf_1_3": 3,
+      "better_than_the_preset": 23
+     },
+     "years_up": "15 of 20",
+     "no_weekend_prices": null,
+     "new_days": {
+      "trades": 2,
+      "sum": 1.1
+     },
+     "first_place_in_draws": 0.0,
+     "alone": {
+      "end": 9819.0,
+      "trades": 19,
+      "won_percent": 36.8,
+      "drop_percent": 6.22,
+      "drop_from": "2026-01-29",
+      "drop_to": "2026-10-12",
+      "open_at_end": 0,
+      "skipped": 0
+     }
+    },
+    {
+     "no": 3,
+     "points": 1,
+     "of": 6,
+     "rank_before": 32,
+     "tests": {
+      "1 finest prices": false,
+      "2 second source": false,
+      "3 twice the costs, late": false,
+      "4 without the best trade": false,
+      "5 one input changed": false,
+      "6 years before": true
+     },
+     "year": {
+      "trades": 28,
+      "average": 0.1341,
+      "sum": 3.75,
+      "pf": 1.258,
+      "won": 46.4,
+      "drop": 6.6,
+      "best_trade": 5.54,
+      "without_best_trade": -1.78
+     },
+     "second_source": {
+      "trades": 28,
+      "average": 0.0668,
+      "sum": 1.87,
+      "pf": 1.116,
+      "won": 42.9
+     },
+     "twice_the_costs_late": {
+      "trades": 28,
+      "average": 0.0193,
+      "sum": 0.54,
+      "pf": 1.031,
+      "won": 39.3
+     },
+     "neighbours": {
+      "changed": 34,
+      "without_effect": 16,
+      "with_profit": 21,
+      "share": 0.618,
+      "middle_sum": 1.33,
+      "pf_1_3": 3,
+      "better_than_the_preset": 15
+     },
+     "years_up": "15 of 20",
+     "no_weekend_prices": null,
+     "new_days": {
+      "trades": 2,
+      "sum": 1.19
+     },
+     "first_place_in_draws": 0.088,
+     "alone": {
+      "end": 10173.91,
+      "trades": 28,
+      "won_percent": 46.4,
+      "drop_percent": 3.76,
+      "drop_from": "2026-02-17",
+      "drop_to": "2026-06-05",
+      "open_at_end": 0,
+      "skipped": 0
+     }
+    },
+    {
+     "no": 4,
+     "points": 3,
+     "of": 6,
+     "rank_before": 42,
+     "tests": {
+      "1 finest prices": false,
+      "2 second source": false,
+      "3 twice the costs, late": true,
+      "4 without the best trade": false,
+      "5 one input changed": true,
+      "6 years before": true
+     },
+     "year": {
+      "trades": 21,
+      "average": 0.1049,
+      "sum": 2.2,
+      "pf": 1.179,
+      "won": 42.9,
+      "drop": 5.8,
+      "best_trade": 5.67,
+      "without_best_trade": -3.47
+     },
+     "second_source": {
+      "trades": 21,
+      "average": 0.1626,
+      "sum": 3.41,
+      "pf": 1.281,
+      "won": 42.9
+     },
+     "twice_the_costs_late": {
+      "trades": 21,
+      "average": 0.2342,
+      "sum": 4.92,
+      "pf": 1.406,
+      "won": 42.9
+     },
+     "neighbours": {
+      "changed": 31,
+      "without_effect": 19,
+      "with_profit": 27,
+      "share": 0.871,
+      "middle_sum": 4.15,
+      "pf_1_3": 17,
+      "better_than_the_preset": 18
+     },
+     "years_up": "14 of 20",
+     "no_weekend_prices": null,
+     "new_days": {
+      "trades": 0,
+      "sum": 0.0
+     },
+     "first_place_in_draws": 0.09,
+     "alone": {
+      "end": 10105.61,
+      "trades": 21,
+      "won_percent": 42.9,
+      "drop_percent": 3.52,
+      "drop_from": "2026-01-29",
+      "drop_to": "2026-07-13",
+      "open_at_end": 0,
+      "skipped": 0
+     }
+    },
+    {
+     "no": 5,
+     "points": 6,
+     "of": 6,
+     "rank_before": 85,
+     "tests": {
+      "1 finest prices": true,
+      "2 second source": true,
+      "3 twice the costs, late": true,
+      "4 without the best trade": true,
+      "5 one input changed": true,
+      "6 years before": true
+     },
+     "year": {
+      "trades": 16,
+      "average": 0.5377,
+      "sum": 8.6,
+      "pf": 2.667,
+      "won": 62.5,
+      "drop": 1.1,
+      "best_trade": 5.7,
+      "without_best_trade": 2.91
+     },
+     "second_source": {
+      "trades": 16,
+      "average": 0.4134,
+      "sum": 6.61,
+      "pf": 2.082,
+      "won": 56.2
+     },
+     "twice_the_costs_late": {
+      "trades": 16,
+      "average": 0.2866,
+      "sum": 4.59,
+      "pf": 1.565,
+      "won": 50.0
+     },
+     "neighbours": {
+      "changed": 33,
+      "without_effect": 17,
+      "with_profit": 31,
+      "share": 0.939,
+      "middle_sum": 5.6,
+      "pf_1_3": 28,
+      "better_than_the_preset": 11
+     },
+     "years_up": "17 of 20",
+     "no_weekend_prices": null,
+     "new_days": {
+      "trades": 1,
+      "sum": 0.98
+     },
+     "first_place_in_draws": 0.353,
+     "alone": {
+      "end": 10426.07,
+      "trades": 16,
+      "won_percent": 62.5,
+      "drop_percent": 1.42,
+      "drop_from": "2026-03-02",
+      "drop_to": "2026-04-27",
+      "open_at_end": 0,
+      "skipped": 0
+     }
+    }
+   ]
+  }
+ },
+ "the_two_best_on_one_account": {
+  "end": 11207.64,
+  "trades": 47,
+  "won_percent": 61.7,
+  "drop_percent": 2.36,
+  "drop_from": "2026-03-30",
+  "drop_to": "2026-04-27",
+  "open_at_end": 0,
+  "skipped": 0
+ },
+ "all_ten_on_one_account": {
+  "end": 13487.95,
+  "trades": 257,
+  "won_percent": 51.4,
+  "drop_percent": 13.18,
+  "drop_from": "2026-03-30",
+  "drop_to": "2026-05-21",
+  "open_at_end": 1,
+  "skipped": 0
+ },
+ "the_best_on_Bitcoin_without_weekend_prices": {
+  "end": 10067.29,
+  "trades": 16,
+  "won_percent": 50.0,
+  "drop_percent": 2.5,
+  "drop_from": "2026-01-09",
+  "drop_to": "2026-05-21",
+  "open_at_end": 0,
+  "skipped": 0
+ }
+}
