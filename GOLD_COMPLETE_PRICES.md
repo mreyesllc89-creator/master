@@ -2,7 +2,7 @@
 
 The gold (XAUUSD) backtests in this repository were first run on prices with a hole: the source has no file for the hour from 00:00 to 01:00 UTC, on any day. In December 2026 they were repeated with that hour filled, with the same scripts, settings, costs and period (2 January 2017 to 19 June 2018). Not affected are the Bitcoin results and the tables of the gold files that Danny Phantom, GVLiveV2 and AMVI have per timeframe: those were calibrated on TradingView exports.
 
-No Pine script and no default setting was changed.
+No code, input or default of any Pine script was changed. Only the figures in the comments of six AMVI gold files were brought up to date.
 
 ## What changed
 
@@ -208,7 +208,6 @@ Two price sources for gold never agree to the cent, and neither do two brokers. 
 
 ## What still shows the first version
 
-- **Headers of six Pine files:** [`AMVI_FGF_XAUUSD_15m.pine`](AMVI_by_timeframe/AMVI_FGF_XAUUSD_15m.pine), its two risk-sized copies, and the same three in `Fresh_Breaks/AMVI_by_timeframe/`. They quote the loss of -0.72% from the first check; it is -0.69% now. They are Pine files, so they were left alone.
 - **The separate Danny Phantom calibration in [`danny_phantom_calibration/`](danny_phantom_calibration/REPORT.md)** (October 2026, gold from 2011 to 2018). Its price file has the same hole: in the 2017 file not one of 337,395 minutes lies between 00:00 and 01:00 UTC. None of its 1,091 listed 1h gold trades from 2011 to 2018 starts in that hour, against 180 in the hour before and 223 in the hour after. It has its own test engine and was not repeated here.
 - **The log in [UPDATES.md](UPDATES.md)** describes past changes with the numbers of their time.
 - **Working notes in `backtest_replicas/`** (SPEC, notes and reconcile files) keep the candle counts and test results of the first version.

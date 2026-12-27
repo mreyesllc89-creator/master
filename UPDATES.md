@@ -292,6 +292,12 @@ account, the same trades would have lost roughly 40% of the account at those cos
 of it with the file's own commission. Both figures are estimates from the published totals, not a backtest.
 The warning in all four files now says so. The two files without "1 trade per candle" had no warning at all.
 
+**Figures in these warnings renewed (2026-12-27).** The first check had no gold prices from 00:00 to 01:00 UTC on
+any day. With complete prices the loss is 0.69% instead of 0.72%. "Roughly 40%" and "about three quarters" still
+hold, now with the trades replayed at the 1% size. The plain 15m file and its Fresh copy have the new figures too.
+Only comment lines changed, so the titles stay as they are. Details:
+[GOLD_COMPLETE_PRICES.md](GOLD_COMPLETE_PRICES.md).
+
 **Margin.** The default margin in Properties is now 0.2% (was 1%), as in Danny Phantom FX. At 1%, the same as
 the "Margin %" setting, an entry sized by the margin cap needed the whole account as margin, so the
 commission or the first tick against it could trigger a margin call. This matters only when that cap sets

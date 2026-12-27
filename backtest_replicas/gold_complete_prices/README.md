@@ -49,6 +49,7 @@ After that `sets/complete` is a folder like the one the older scripts were writt
 | `moved_prices.py` | Candles from prices in which every minute is moved by about 10 cents at random |
 | `single_settings.py` | Scores a list of settings as the calibrations do: for the runs on moved prices, and with two dates for other years than the tested ones |
 | `trailing_singles.py` | The same for single settings of the trailing sweeps |
+| `amvi_published_file.py` | The published AMVI gold 15m file with its own inputs, and the same trades at the size of its risk-sized copies |
 | `jobs.sh` | Runs a list of commands, several at a time |
 
 | Result table in `results/` | What is in it |

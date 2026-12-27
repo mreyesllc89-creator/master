@@ -65,19 +65,23 @@
 // WARNING (2026-11-27): THIS SETTING LOST MONEY ON OTHER GOLD DATA.
 //   With exactly these inputs on Dukascopy XAUUSD 15m, 2017-01-02 to 2018-06-19 (a
 //   different feed and period, never used to choose it), it lost in both halves:
-//   206 trades, -0.72% of equity at 10% of equity per trade, with fills checked on
-//   1-minute candles and $0.30 per ounce per round trip (halves -0.62% / -0.10%);
-//   -1.89% with the file's own commission and slippage. A full search of this
+//   204 trades, -0.69% of equity at 10% of equity per trade, with fills checked on
+//   1-minute candles and $0.30 per ounce per round trip (halves -0.57% / -0.12%);
+//   -1.85% with the file's own commission and slippage. A full search of this
 //   strategy's inputs on that data found no setting that holds up on any timeframe,
 //   15m included. The record below is in-sample on one feed and about 11 months:
 //   re-check it on recent gold data from your own broker before trading it. S3
 //   sizing changes the size of each trade, not which trades are taken (unless a size
 //   rounds to 0). This file trades much larger: on that data and a 10,000 account it
-//   starts at about 50 oz, against about 0.78 oz at 10% of equity. The same trades
+//   starts at about 45 oz, against about 0.87 oz at 10% of equity. The same trades
 //   would have lost roughly 40% of the account at the $0.30 cost, and about three
-//   quarters of it with the file's own commission (estimates from the totals above,
-//   not a backtest). Details: AMVI_by_timeframe/README.md. Nothing was compiled or
-//   run in TradingView.
+//   quarters of it with the file's own commission (the trades above replayed at this
+//   file's size). A few cents matter: in 24 runs with every minute's price moved by
+//   about 10 cents at random, these two were -49% to +25%, and -78% to -43%. Details:
+//   AMVI_by_timeframe/README.md. Nothing was compiled or run in TradingView.
+//   Updated 2026-12-27 (comment lines only): the figures now come from complete
+//   prices. The first check (206 trades, -0.72%) had no prices from 00:00 to 01:00 UTC
+//   on any day and used the ask instead of the bid. See GOLD_COMPLETE_PRICES.md.
 // -------------------------------------------------------------------------------------
 // Same code as AMVI_Full_MTF_Strategy_FGF.pine; only the strategy title and the
 // input defaults listed at the end of this record differ. Record date 2026-11-08.
@@ -170,8 +174,8 @@
 //    candle it fills. At Pine v6's default of 100%, TradingView does not open
 //    entries that cost more than the equity, so almost no S3-sized entry would
 //    fill. Order size is not used (S3 sizes every entry).
-//  - R results above do not depend on size. The backtest results in % above (-0.72%,
-//    -1.89%, +6.48%, +5.66%) were measured at the former size, 10% of equity per
+//  - R results above do not depend on size. The backtest results in % above (-0.69%,
+//    -1.85%, +6.48%, +5.66%) were measured at the former size, 10% of equity per
 //    trade. The loss estimates in the WARNING and the Risk 1% figures under Costs are
 //    at this file's size.
 // =====================================================================================

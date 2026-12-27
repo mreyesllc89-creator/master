@@ -60,11 +60,13 @@
 // WARNING (2026-11-27): THIS SETTING LOST MONEY ON OTHER GOLD DATA.
 //   Run with exactly these inputs on Dukascopy XAUUSD 15m, 2017-01-02 to 2018-06-19
 //   (a different feed and period, never used to choose it), it lost in both halves:
-//    - 206 trades, -0.72% of equity with fills checked on 1-minute candles and
-//      $0.30 per ounce per round trip (halves -0.62% / -0.10%); -1.89% with this
-//      file's own commission and slippage; -1.07% with stressed costs.
-//    - The same inputs with Trade direction = Follow the filter: +0.33%, but the
-//      second half lost (-0.40%).
+//    - 204 trades, -0.69% of equity with fills checked on 1-minute candles and
+//      $0.30 per ounce per round trip (halves -0.57% / -0.12%); -1.85% with this
+//      file's own commission and slippage; -1.04% with stressed costs. A few cents
+//      matter: in 24 runs with every minute's price moved by about 10 cents at
+//      random, the first figure was -0.88% to +0.46%.
+//    - The same inputs with Trade direction = Follow the filter: -0.49%, also a
+//      loss in both halves (-0.22% / -0.28%).
 //    - A full search of this strategy's inputs on that data, with the direction as an
 //      input, found no setting that holds up on any timeframe, 15m included.
 //   The record below is in-sample on one feed and about 11 months. Do not trade this
@@ -74,6 +76,10 @@
 //   Nothing was compiled or run in TradingView; the check used the Python replica of
 //   this script (backtest_replicas/amvi.py). Only these comment lines were added: no
 //   code, input or default changed.
+//   Updated 2026-12-27 (comment lines only): the figures now come from complete
+//   prices. The first check (206 trades, -0.72%; Follow the filter +0.33%) had no
+//   prices from 00:00 to 01:00 UTC on any day and used the ask instead of the bid.
+//   See GOLD_COMPLETE_PRICES.md.
 // -------------------------------------------------------------------------------------
 // UPDATE 1 (2026-11-23)
 //   This file ALREADY HAD the option to trade the opposite side, so no new input was
