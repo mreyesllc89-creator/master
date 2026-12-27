@@ -103,7 +103,7 @@ With the same money at risk, thirty made less than ten and fell deeper, in 2026 
 (+34.8% and +34.0%), and the thirty still fell deeper. So thirty bring neither more profit nor more safety. They add more of the same trades. At 0.5% each, the account would have lost almost three quarters of its value from the top in June
 2021 to the low in November 2023, and had not made that good by the end of 2025.
 
-Lots are rounded down to 0.01, so at 0.17% risk 47 Bitcoin signals of 2026 were too small to trade. Without the rounding an independent calculation gives +32.3% for the thirty and +36.8% for the ten.
+Lots are rounded down to 0.01, so at 0.17% risk 47 Bitcoin signals of 2026 were too small to trade. Without the rounding it is +33.0% for the thirty (largest drop 18.1%) and +36.8% for the ten (13.7%).
 
 ### What to expect
 
@@ -159,8 +159,8 @@ thirty too.
 - One Bitcoin buy of 26 December, taken by Bitcoin 5, 6, 12 and 15, was still open at the end. It counts at the last price: -1.3R for the four together.
 - The gold spread is usually 0.15 USD and widens when Dukascopy's does. When it is above 0.60 USD at the first price of the hour, the EA does not enter. That left out twelve trades of places 6 to 15, at the reopening in the night of 1 July
   and of 17 September, and each would have lost about 1R. With a spread of always 0.15 USD places 6 to 15 come to PF 1.06 instead of 1.14, and 24 of the thirty made money instead of 25.
-- Bitcoin's costs are assumed: 20 USD spread, no commission. Above a spread of 30 USD the Bitcoin settings take no trade at all.
-- Checked by three independent recalculations with their own code: the picks, all 937 trades, every figure of the account runs and of the tables. Everything came out the same, except the last digit of seven cells, now corrected.
+- Bitcoin's costs are assumed: 20 USD spread, no commission, 1 Bitcoin per lot. Above a spread of 30 USD the Bitcoin settings take no trade at all.
+- Checked by three independent recalculations with their own code: the picks, all 937 trades, every figure of the account runs and of the tables. Everything came out the same, except the last digit of a few cells, now corrected. Three more checks then went through every remark; they are worked in.
 
 **So:** the longer list is no improvement on the ten. It is for the Strategy Tester and a demo account only: none of the thirty is a proven edge, one year is no proof, and none of this was traded in MetaTrader.
 
