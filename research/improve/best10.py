@@ -190,7 +190,7 @@ def main_ways():
 
 # ----------------------------------------------------------------------------- the ten
 RULE = "own record and similar settings"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "best10")
+OUT = os.environ.get("LOMA_BEST_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "best10")      # best30.py uses its own folder
 
 
 def ea_inputs(p, sym, atr, no):
