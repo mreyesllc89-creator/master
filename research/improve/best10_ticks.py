@@ -1,6 +1,7 @@
 """The ten presets in 2026 on finer prices with the EA's order handling (hump_tick.simulate_tick: stops and targets on the cent, the trailing on every tick, the spread at entry in the stop of a sell).
 usage: best10_ticks.py BTCUSD [half spread in USD, default 10] [weekdays]   Binance one-second prices       best10_ticks.py XAUUSD   Dukascopy's ticks at VT Markets' costs (spread 0.15 USD, 0.60 USD commission per ounce)
        weekdays: Bitcoin at a broker that shows no prices on Saturday and Sunday (bars, signals and stops from the weekday prices only)
+       until=2026-12-27: prices up to the start of that day (UTC) instead of 16 December; every result then goes to files of its own (..._until_2026-12-27), the published ones stay
        best10_ticks.py months FOLDER [_raw]   gold month files for TICK_DIR out of a public copy of Dukascopy's ticks (XAUUSD-2026-MM-*.parquet of huggingface.co/datasets/CarlosSilva1/xauusd-ticks); _raw: Dukascopy's own hourly files to compare it with
 TICK_DIR = folder with btc/ and gold/ month files (tick_download.py); LOMA_IMPROVE as for best10.py. The ten come from picks.json and are compared with trades_2026_*.csv of best10.py check (both in research/results/best10); the gold run also needs best10.py pool pre first (it writes second_XAUUSD.json).
 Every run also stores each signal's own trade, as if the preset were free, and the minute closes in LOMA_IMPROVE/res/best10_signals_*.npz for account_best10.py."""
@@ -20,13 +21,13 @@ def months(folder, raw=None):
 
 
 if sys.argv[1] == "months": months(*sys.argv[2:]); sys.exit()
-WEEKDAYS = "weekdays" in sys.argv; sys.argv = [v for v in sys.argv if v != "weekdays"]; SYMBOL = sys.argv[1]; os.environ["HUMP_SYMBOL"] = SYMBOL
+WEEKDAYS = "weekdays" in sys.argv; UNTIL = next((v[6:] for v in sys.argv if v.startswith("until=")), None); sys.argv = [v for v in sys.argv if v != "weekdays" and not v.startswith("until=")]; SYMBOL = sys.argv[1]; os.environ["HUMP_SYMBOL"] = SYMBOL
 import best10 as Z
 import core as K, tick_data as D, hump_tick as T
 OUT = Z.OUT; HALF = float(sys.argv[2]) if len(sys.argv) > 2 else 10.0; BTC = SYMBOL == "BTCUSD"; COMM = 0.0 if BTC else 0.60; t0 = time.time()
-FIRST, LAST = pd.Timestamp("2026-01-01"), pd.Timestamp("2026-12-16 02:00") if BTC else pd.Timestamp("2026-12-16")
+FIRST, LAST = pd.Timestamp("2026-01-01"), pd.Timestamp(UNTIL or "2026-12-16") + pd.Timedelta(hours=2 if BTC else 0)
 
-old = Z.minutes(SYMBOL); TAG = f"{SYMBOL}{'' if not BTC or HALF == 10 else f'_{2 * HALF:.0f}'}{'_weekdays' if WEEKDAYS else ''}"; assert BTC or not WEEKDAYS
+old = Z.minutes(SYMBOL); TAG = f"{SYMBOL}{'' if not BTC or HALF == 10 else f'_{2 * HALF:.0f}'}{'_weekdays' if WEEKDAYS else ''}{f'_until_{UNTIL}' if UNTIL else ''}"; assert BTC or not WEEKDAYS
 if BTC:
     ref = old[(old.index >= FIRST) & (old.index < LAST)]; sec = D.load_btc(FIRST, LAST, ref); bars, st, en = D.btc_m1(sec); m1 = bars / D.BTC_DIV; same = (m1.values.round(2) == ref.reindex(m1.index).values.round(2)).all(1)
     print(f"{len(m1)} minutes from {len(sec.t)} seconds, {int(same.sum())} equal to the one-minute bars", flush=True)
@@ -64,4 +65,4 @@ json.dump(dict(first=str(m1.index[0]), last=str(m1.index[-1]), costs=f"{2 * HALF
 s = lambda v: pd.to_datetime(v.astype("int64"), unit="ms").dt.strftime("%Y-%m-%d %H:%M:%S")
 pd.DataFrame(dict(preset=w.no, entry=s(w.entry_ms), side=np.where(w.side > 0, "buy", "sell"), entry_price=w.entry_px.round(2), first_stop=w.sl0.round(2), exit=s(w.exit_ms), exit_price=w.exit_px.round(2), result_R=w.net.round(3), ended=w.reason.map({1: "stop", 2: "target", 7: "still open"}))).to_csv(f"{OUT}/ticks_2026_{TAG}.csv", index=False)
 W = pd.concat(alone, ignore_index=True); np.savez_compressed(f"{K.HERE}/res/best10_signals_{TAG}.npz", minute=m1.index.values.astype("datetime64[m]").astype(np.int64), close=m1.close.values, half=HALF if BTC else D.VT_HALF, commission=COMM, rate=rate, **{c: W[c].values for c in ("no", "side", "entry_ms", "exit_ms", "entry_q", "exit_q", "entry_px", "exit_px", "sl0", "risk", "r", "net", "reason")}); print(len(W), "signals with their own trade stored for account_best10.py")
-if not BTC: R = dict(prices="Dukascopy, one minute (made from the ticks)", **Z.again(hour, SYMBOL)); json.dump(R, open(f"{OUT}/second_{SYMBOL}.json", "w"), indent=1); [print(k, v) for k, v in R.items()]      # the second price source in the one-minute test, costs of best10.py check
+if not BTC: R = dict(prices="Dukascopy, one minute (made from the ticks)", **Z.again(hour, SYMBOL)); json.dump(R, open(f"{OUT}/second_{TAG}.json", "w"), indent=1); [print(k, v) for k, v in R.items()]      # the second price source in the one-minute test, costs of best10.py check
