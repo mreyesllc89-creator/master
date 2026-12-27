@@ -1,0 +1,6 @@
+1357a1358,1362
+>         # Ghostmaster: cancel a waiting order whose signal side is no longer allowed
+>         for s_ in range(2):
+>             if SI[s_, 0] == 1 and ((SI[s_, 3] > 0 and not bok[k]) or (SI[s_, 3] < 0 and not sok[k])):
+>                 SI[s_, 0] = 0
+>                 CNT[C_CANC] += 1

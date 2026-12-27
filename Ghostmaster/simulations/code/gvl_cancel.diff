@@ -1,0 +1,7 @@
+1272a1273,1278
+>         # Ghostmaster: cancel a waiting stop entry whose signal side is no longer allowed
+>         if stop_mode:
+>             for s_ in range(2):
+>                 if SI[s_, SI_ACT] != 0 and ((SI[s_, SI_SIG] > 0 and not buyOk[k]) or (SI[s_, SI_SIG] < 0 and not sellOk[k])):
+>                     SI[s_, SI_ACT] = 0
+>                     n_pcancel += 1

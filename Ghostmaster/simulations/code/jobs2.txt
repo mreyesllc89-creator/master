@@ -1,0 +1,80 @@
+BTC fgv5 5
+BTC fgv5 15,30,60,120,240
+PAXG fgv5 5
+PAXG fgv5 15,30,60,120,240
+XAU fgv5 5
+XAU fgv5 15,30,60,120,240
+BTC gvl 5
+BTC gvl 15,30,60,120,240
+ETH gvl 5
+ETH gvl 15,30,60,120,240
+SOL gvl 5
+SOL gvl 15,30,60,120,240
+PAXG gvl 5
+PAXG gvl 15,30,60,120,240
+XAU gvl 5
+XAU gvl 15,30,60,120,240
+BTC danny 5
+BTC danny 15,30,60,120,240
+ETH danny 5
+ETH danny 15,30,60,120,240
+PAXG danny 5
+PAXG danny 15,30,60,120,240
+XAU danny 5
+XAU danny 15,30,60,120,240
+BTC xpw23 5,15,30,60,120,240
+ETH xpw23 5,15,30,60,120,240
+SOL xpw23 5,15,30,60,120,240
+PAXG xpw23 5,15,30,60,120,240
+XAU xpw23 5,15,30,60,120,240
+BTC xpw24 5,15,30,60,120,240
+ETH xpw24 5,15,30,60,120,240
+SOL xpw24 5,15,30,60,120,240
+PAXG xpw24 5,15,30,60,120,240
+XAU xpw24 5,15,30,60,120,240
+BTC xpwtp 5,15,30,60,120,240
+ETH xpwtp 5,15,30,60,120,240
+SOL xpwtp 5,15,30,60,120,240
+PAXG xpwtp 5,15,30,60,120,240
+XAU xpwtp 5,15,30,60,120,240
+BTC fgds 5,15,30,60,120,240
+ETH fgds 5,15,30,60,120,240
+SOL fgds 5,15,30,60,120,240
+PAXG fgds 5,15,30,60,120,240
+XAU fgds 5,15,30,60,120,240
+BTC hrd 5,15,30,60,120,240
+ETH hrd 5,15,30,60,120,240
+SOL hrd 5,15,30,60,120,240
+PAXG hrd 5,15,30,60,120,240
+XAU hrd 5,15,30,60,120,240
+BTC apex 5,15,30,60,120,240
+ETH apex 5,15,30,60,120,240
+SOL apex 5,15,30,60,120,240
+PAXG apex 5,15,30,60,120,240
+XAU apex 5,15,30,60,120,240
+BTC amvi 5,15,30,60,120,240
+ETH amvi 5,15,30,60,120,240
+SOL amvi 5,15,30,60,120,240
+PAXG amvi 5,15,30,60,120,240
+BTC trsi 5,15,30,60,120,240
+ETH trsi 5,15,30,60,120,240
+SOL trsi 5,15,30,60,120,240
+PAXG trsi 5,15,30,60,120,240
+XAU trsi 5,15,30,60,120,240
+XAU amvi 15 AMVI_by_timeframe/AMVI_XAUUSD_15m_GM.pine
+BTC danny 120 DannyPhantomFX_by_timeframe/DannyPhantomFX_BTCUSD_120m_GM.pine
+BTC danny 15 DannyPhantomFX_by_timeframe/DannyPhantomFX_BTCUSD_15m_GM.pine
+BTC danny 240 DannyPhantomFX_by_timeframe/DannyPhantomFX_BTCUSD_240m_GM.pine
+BTC danny 30 DannyPhantomFX_by_timeframe/DannyPhantomFX_BTCUSD_30m_GM.pine
+BTC danny 60 DannyPhantomFX_by_timeframe/DannyPhantomFX_BTCUSD_60m_GM.pine
+XAU danny 30 DannyPhantomFX_by_timeframe/DannyPhantomFX_XAUUSD_30m_GM.pine
+XAU danny 45 DannyPhantomFX_by_timeframe/DannyPhantomFX_XAUUSD_45m_GM.pine
+BTC gvl 120 GVLiveV2_by_timeframe/GVLiveV2_BTCUSD_120m_GM.pine
+BTC gvl 240 GVLiveV2_by_timeframe/GVLiveV2_BTCUSD_240m_GM.pine
+BTC gvl 30 GVLiveV2_by_timeframe/GVLiveV2_BTCUSD_30m_GM.pine
+BTC gvl 5 GVLiveV2_by_timeframe/GVLiveV2_BTCUSD_5m_GM.pine
+BTC gvl 60 GVLiveV2_by_timeframe/GVLiveV2_BTCUSD_60m_GM.pine
+XAU gvl 120 GVLiveV2_by_timeframe/GVLiveV2_XAUUSD_120m_GM.pine
+XAU gvl 240 GVLiveV2_by_timeframe/GVLiveV2_XAUUSD_240m_GM.pine
+XAU gvl 30 GVLiveV2_by_timeframe/GVLiveV2_XAUUSD_30m_GM.pine
+XAU gvl 60 GVLiveV2_by_timeframe/GVLiveV2_XAUUSD_60m_GM.pine

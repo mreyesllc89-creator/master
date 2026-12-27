@@ -4,7 +4,7 @@ All 30 strategies with **Ghostmaster Direction Permission v2.4 Auto Research** a
 direction filter. It replaces the FlashGold filter, and there is no Fresh Breaks switch.
 The older files are unchanged.
 
-**Not compiled in TradingView and not backtested with this filter. Paper only.**
+**Not compiled in TradingView. Backtested only on Python copies (27 December 2026): most setups lost money after costs, see [simulations](simulations/README.md). Paper only.**
 
 ## What the filter does here
 
