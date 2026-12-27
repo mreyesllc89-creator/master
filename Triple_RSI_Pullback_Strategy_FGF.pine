@@ -116,7 +116,7 @@
 //    - With process_orders_on_close the entry and the exit fill at the close
 //      of the signal candle, not at the next open.
 // ============================================================================
-strategy("Triple RSI Pullback FGF [Update 2]", "Triple RSI FGF U2", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.01, process_orders_on_close=true, margin_long=0, margin_short=0, max_bars_back=500, max_lines_count=500, max_labels_count=500)
+strategy("FGF Triple RSI Pullback [Update 2]", shorttitle="FGF Triple RSI", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.01, process_orders_on_close=true, margin_long=0, margin_short=0, max_bars_back=500, max_lines_count=500, max_labels_count=500)
 
 rsiLen   = input.int(5, "RSI length", minval=1)
 maLen    = input.int(200, "Trend MA length", minval=1)

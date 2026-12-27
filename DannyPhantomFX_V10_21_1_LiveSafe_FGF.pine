@@ -103,7 +103,7 @@
 //   acceptance. Validate end-to-end at minimum lot before increasing risk.
 //====================================================//
 
-strategy("OF S/D Robust — Inverted FX Top 3 V10.21.1 LiveSafe [Update 2]", shorttitle="DPFX10.211 U2", overlay=true, pyramiding=0, initial_capital=2000, default_qty_type=strategy.fixed, default_qty_value=1, calc_on_every_tick=false, calc_on_order_fills=true, process_orders_on_close=true, commission_type=strategy.commission.percent, commission_value=0.001, slippage=75, margin_long=0.2, margin_short=0.2, max_lines_count=500, max_labels_count=500, max_bars_back=500)
+strategy("FGF Danny Phantom FX V10.21.1 [Update 2]", shorttitle="FGF Danny", overlay=true, pyramiding=0, initial_capital=2000, default_qty_type=strategy.fixed, default_qty_value=1, calc_on_every_tick=false, calc_on_order_fills=true, process_orders_on_close=true, commission_type=strategy.commission.percent, commission_value=0.001, slippage=75, margin_long=0.2, margin_short=0.2, max_lines_count=500, max_labels_count=500, max_bars_back=500)
 
 //====================================================//
 // PRESET MODE

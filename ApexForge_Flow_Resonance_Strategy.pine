@@ -28,7 +28,7 @@
 //    ends with "[Update 2]"; there is no short title. The two //@version
 //    lines above are your file's and are left as they are.
 // ----------------------------------------------------------------------------
-strategy("ApexForge Flow Resonance Strategy [Grok Team] [Update 2]", overlay=true, default_qty_type=strategy.percent_of_equity, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0.04)
+strategy("OG ApexForge Flow Resonance [Update 2]", shorttitle="OG ApexForge", overlay=true, default_qty_type=strategy.percent_of_equity, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0.04)
 
 // ── USER INPUTS ─────────────────────────────────────
 htfTimeframe   = input.timeframe("15", "Higher Timeframe for Structure (Forge Levels)")

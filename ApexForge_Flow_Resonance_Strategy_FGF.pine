@@ -171,7 +171,7 @@
 //    - Its alertcondition() alerts cannot be created on a strategy (see
 //      ALERTS).
 // ============================================================================
-strategy("ApexForge Flow Resonance Strategy [Grok Team] [Update 2]", overlay=true, default_qty_type=strategy.percent_of_equity, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0.04, max_bars_back=500, max_lines_count=500, max_labels_count=500)
+strategy("FGF ApexForge Flow Resonance [Update 2]", shorttitle="FGF ApexForge", overlay=true, default_qty_type=strategy.percent_of_equity, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0.04, max_bars_back=500, max_lines_count=500, max_labels_count=500)
 
 // ── USER INPUTS ─────────────────────────────────────
 htfTimeframe   = input.timeframe("15", "Higher Timeframe for Structure (Forge Levels)")

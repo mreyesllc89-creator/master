@@ -323,7 +323,7 @@
 //    ends with "[Update 2]" (was "[Update 1]"); the short title ends with
 //    "U2" (was "U1").
 // ----------------------------------------------------------------------------
-strategy("FlashGold v5 Strategy (BTCUSD) [Update 2]", "FlashGold v5 S (BTCUSD) U2", overlay = true, max_labels_count = 500, max_lines_count = 500,
+strategy("FGF FlashGold v5 Bitcoin [Update 2]", shorttitle="FGF FG v5 BTC", overlay = true, max_labels_count = 500, max_lines_count = 500,
      pyramiding = 0, initial_capital = 100000, currency = currency.NONE,
      default_qty_type = strategy.fixed, default_qty_value = 10,
      commission_type = strategy.commission.percent, commission_value = 0.02,  // % of notional per side (typical crypto futures taker fee)

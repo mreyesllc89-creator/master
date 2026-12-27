@@ -25,7 +25,7 @@
 //    once per candle at the close. Not compiled in TradingView. The title now
 //    ends with "[Update 2]"; the script has no short title.
 // ----------------------------------------------------------------------------
-strategy("Triple RSI Pullback [Update 2]", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.01, process_orders_on_close=true)
+strategy("OG Triple RSI Pullback [Update 2]", shorttitle="OG Triple RSI", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=100, commission_type=strategy.commission.percent, commission_value=0.01, process_orders_on_close=true)
 
 rsiLen   = input.int(5, "RSI length", minval=1)
 maLen    = input.int(200, "Trend MA length", minval=1)

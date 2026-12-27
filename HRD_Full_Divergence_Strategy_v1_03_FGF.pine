@@ -198,7 +198,7 @@
 //    - The strategy() declaration sets no commission or slippage, so
 //      TradingView reports the results without costs.
 // ============================================================================
-strategy("HRD Full Divergence Strategy v1.03 [Update 2]", overlay=true, calc_on_every_tick=false, max_lines_count=500, max_labels_count=500, max_bars_back=500)
+strategy("FGF HRD Full Divergence v1.03 [Update 2]", shorttitle="FGF HRD", overlay=true, calc_on_every_tick=false, max_lines_count=500, max_labels_count=500, max_bars_back=500)
 
 // ============================ INDICATOR INPUTS ============================
 grpColors    = "Horizon Colors"

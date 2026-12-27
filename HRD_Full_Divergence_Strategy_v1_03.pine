@@ -27,7 +27,7 @@
 //    once per candle at the close. Not compiled in TradingView. The title now
 //    ends with "[Update 2]"; the script has no short title.
 // ----------------------------------------------------------------------------
-strategy("HRD Full Divergence Strategy v1.03 [Update 2]", overlay=true, calc_on_every_tick=true, max_lines_count=500, max_labels_count=500)
+strategy("OG HRD Full Divergence v1.03 [Update 2]", shorttitle="OG HRD", overlay=true, calc_on_every_tick=true, max_lines_count=500, max_labels_count=500)
 
 // ============================ INDICATOR INPUTS ============================
 grpColors    = "Horizon Colors"

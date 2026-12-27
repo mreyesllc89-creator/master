@@ -344,7 +344,7 @@
 //   acceptance. Validate end-to-end at minimum lot before increasing risk.
 //====================================================//
 
-strategy("Danny Phantom FX V10.21.1 LiveSafe FGF | BTCUSD 240m (calibrated) [Update 3]", shorttitle="DPFX BTC 240m U3", overlay=true, pyramiding=0, initial_capital=2000, default_qty_type=strategy.fixed, default_qty_value=1, calc_on_every_tick=false, calc_on_order_fills=true, process_orders_on_close=true, commission_type=strategy.commission.percent, commission_value=0.001, slippage=75, margin_long=0.2, margin_short=0.2, max_lines_count=500, max_labels_count=500, max_bars_back=500)
+strategy("FB Danny Phantom Bitcoin 4h [Update 3]", shorttitle="FB Danny BTC 4h", overlay=true, pyramiding=0, initial_capital=2000, default_qty_type=strategy.fixed, default_qty_value=1, calc_on_every_tick=false, calc_on_order_fills=true, process_orders_on_close=true, commission_type=strategy.commission.percent, commission_value=0.001, slippage=75, margin_long=0.2, margin_short=0.2, max_lines_count=500, max_labels_count=500, max_bars_back=500)
 
 //====================================================//
 // PRESET MODE

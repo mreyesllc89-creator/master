@@ -24,7 +24,7 @@
 //   counter block, "lsCanOrder and" in the six order conditions and the Data Window
 //   rows at the end of the file. No input default changed. Not compiled in TradingView.
 // =====================================================================================
-strategy("Adaptive Market Volatility Indicator (AMVI) - Full MTF Strategy [Update 2]", shorttitle="AMVI Full+ Strat", overlay=false, precision=2,
+strategy("OG AMVI Full MTF [Update 2]", shorttitle="OG AMVI", overlay=false, precision=2,
      initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=10,
      commission_type=strategy.commission.percent, commission_value=0.04, slippage=1, pyramiding=0)
 
