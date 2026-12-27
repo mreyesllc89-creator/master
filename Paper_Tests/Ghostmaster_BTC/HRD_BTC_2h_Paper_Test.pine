@@ -18,7 +18,7 @@
 //  No trade is opened before "Paper test starts". Every trade uses 10 % of the account.
 //  The score adds up each trade's result in % of its entry value, after commission.
 // ============================================================================
-strategy("HRD BTC Paper Test", overlay = true, calc_on_every_tick = false, process_orders_on_close = false, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 10, pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.05, max_lines_count = 500, max_bars_back = 500)
+strategy("GM PAPER HRD Bitcoin 2h", shorttitle="GM PAPER HRD 2h", overlay = true, calc_on_every_tick = false, process_orders_on_close = false, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 10, pyramiding = 0, commission_type = strategy.commission.percent, commission_value = 0.05, max_lines_count = 500, max_bars_back = 500)
 
 string GRP = "Paper test"
 int  ptStart = input.time(timestamp("2027-01-01T00:00:00+00:00"), "Paper test starts", group = GRP, tooltip = "No trade opens before this time. Leave it alone during the test. An earlier date shows past trades, which do not count as paper-test results.")

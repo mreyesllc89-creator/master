@@ -162,7 +162,7 @@
 //    in R results (see S3 SIZING where given), Polymarket settlement.
 //    Re-check with Bar Magnifier and on new data before trading live.
 // ============================================================================
-strategy("GVLiveV2 | BTCUSD 60m (not re-tested) [Ghostmaster]", shorttitle="GV2 BTC 60m GM", overlay=true, initial_capital=100000, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0, slippage=0, calc_on_every_tick=true, calc_on_order_fills=true, process_orders_on_close=false, pyramiding=0, max_labels_count=500, max_lines_count=500, max_bars_back=500)
+strategy("GM GVLiveV2 Bitcoin 1h [Ghostmaster]", shorttitle="GM GVLive BTC 1h", overlay=true, initial_capital=100000, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0, slippage=0, calc_on_every_tick=true, calc_on_order_fills=true, process_orders_on_close=false, pyramiding=0, max_labels_count=500, max_lines_count=500, max_bars_back=500)
 
 //==============================================================================
 // Volatility Filter (DEVMA)

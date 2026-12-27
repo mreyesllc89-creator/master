@@ -136,7 +136,7 @@
 //  hold-outs but lost under stressed costs (-235R at 0.035% per side).
 //  Treat the defaults as a starting point for your own tests.
 // ============================================================================
-strategy("FlashGold Direction Strategy [Ghostmaster]", "FG-DS GM", overlay=true, initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=1, pyramiding=0, calc_on_every_tick=false, calc_on_order_fills=false, process_orders_on_close=false, commission_type=strategy.commission.percent, commission_value=0, slippage=0, margin_long=1, margin_short=1, max_lines_count=500, max_labels_count=500, max_bars_back=500)
+strategy("GM FlashGold Direction [Ghostmaster]", shorttitle="GM FG Direction", overlay=true, initial_capital=10000, default_qty_type=strategy.fixed, default_qty_value=1, pyramiding=0, calc_on_every_tick=false, calc_on_order_fills=false, process_orders_on_close=false, commission_type=strategy.commission.percent, commission_value=0, slippage=0, margin_long=1, margin_short=1, max_lines_count=500, max_labels_count=500, max_bars_back=500)
 
 
 // ==================== BEGIN GHOSTMASTER DIRECTION FILTER =====================

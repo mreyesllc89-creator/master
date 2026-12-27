@@ -117,7 +117,7 @@
 //  the map for location. Do not trade the verdict column on its own.
 // ============================================================================
 
-strategy("XPW Orientation TDI v2.4 Strategy [Ghostmaster]", shorttitle="XPW-OTDI4 S GM", overlay=false, max_labels_count=500, max_lines_count=500, max_bars_back=500, pyramiding=0, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=10)
+strategy("GM XPW Orientation TDI v2.4 [Ghostmaster]", shorttitle="GM XPW 2.4", overlay=false, max_labels_count=500, max_lines_count=500, max_bars_back=500, pyramiding=0, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=10)
 
 // ---------------------------------------------------------------- INPUTS ----
 rsiLen   = input.int(13,       "RSI length",            group="TDI core")

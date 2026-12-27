@@ -72,3 +72,42 @@ The older files are unchanged.
 - [GVLiveV2_XAUUSD_240m_GM](GVLiveV2_by_timeframe/GVLiveV2_XAUUSD_240m_GM.pine)
 - [GVLiveV2_XAUUSD_30m_GM](GVLiveV2_by_timeframe/GVLiveV2_XAUUSD_30m_GM.pine)
 - [GVLiveV2_XAUUSD_60m_GM](GVLiveV2_by_timeframe/GVLiveV2_XAUUSD_60m_GM.pine)
+
+## Names in TradingView
+
+Every name here starts with "GM", so it cannot be mistaken for the older versions. File names are unchanged.
+
+| Name on the chart | File |
+|---|---|
+| GM AMVI | [AMVI_Full_MTF_Strategy_GM.pine](AMVI_Full_MTF_Strategy_GM.pine) |
+| GM AMVI Gold 15m | [AMVI_XAUUSD_15m_GM.pine](AMVI_by_timeframe/AMVI_XAUUSD_15m_GM.pine) |
+| GM AMVI Gold 15m Risk 1/C | [AMVI_XAUUSD_15m_risk_sized_1trade_per_candle_GM.pine](AMVI_by_timeframe/AMVI_XAUUSD_15m_risk_sized_1trade_per_candle_GM.pine) |
+| GM AMVI Gold 15m Risk | [AMVI_XAUUSD_15m_risk_sized_GM.pine](AMVI_by_timeframe/AMVI_XAUUSD_15m_risk_sized_GM.pine) |
+| GM ApexForge | [ApexForge_Flow_Resonance_Strategy_GM.pine](ApexForge_Flow_Resonance_Strategy_GM.pine) |
+| GM Danny | [DannyPhantomFX_V10_21_1_LiveSafe_GM.pine](DannyPhantomFX_V10_21_1_LiveSafe_GM.pine) |
+| GM Danny BTC 2h | [DannyPhantomFX_BTCUSD_120m_GM.pine](DannyPhantomFX_by_timeframe/DannyPhantomFX_BTCUSD_120m_GM.pine) |
+| GM Danny BTC 15m | [DannyPhantomFX_BTCUSD_15m_GM.pine](DannyPhantomFX_by_timeframe/DannyPhantomFX_BTCUSD_15m_GM.pine) |
+| GM Danny BTC 4h | [DannyPhantomFX_BTCUSD_240m_GM.pine](DannyPhantomFX_by_timeframe/DannyPhantomFX_BTCUSD_240m_GM.pine) |
+| GM Danny BTC 30m | [DannyPhantomFX_BTCUSD_30m_GM.pine](DannyPhantomFX_by_timeframe/DannyPhantomFX_BTCUSD_30m_GM.pine) |
+| GM Danny BTC 1h | [DannyPhantomFX_BTCUSD_60m_GM.pine](DannyPhantomFX_by_timeframe/DannyPhantomFX_BTCUSD_60m_GM.pine) |
+| GM Danny Gold 30m | [DannyPhantomFX_XAUUSD_30m_GM.pine](DannyPhantomFX_by_timeframe/DannyPhantomFX_XAUUSD_30m_GM.pine) |
+| GM Danny Gold 45m | [DannyPhantomFX_XAUUSD_45m_GM.pine](DannyPhantomFX_by_timeframe/DannyPhantomFX_XAUUSD_45m_GM.pine) |
+| GM FG Direction | [FlashGold_Direction_Strategy_GM.pine](FlashGold_Direction_Strategy_GM.pine) |
+| GM FG v5 BTC | [FlashGold_v5_Strategy_BTCUSD_GM.pine](FlashGold_v5_Strategy_BTCUSD_GM.pine) |
+| GM GVLive | [GVLiveV2_Polymarket_PreCandle_Strategy_GM.pine](GVLiveV2_Polymarket_PreCandle_Strategy_GM.pine) |
+| GM GVLive BTC 2h | [GVLiveV2_BTCUSD_120m_GM.pine](GVLiveV2_by_timeframe/GVLiveV2_BTCUSD_120m_GM.pine) |
+| GM GVLive BTC 4h | [GVLiveV2_BTCUSD_240m_GM.pine](GVLiveV2_by_timeframe/GVLiveV2_BTCUSD_240m_GM.pine) |
+| GM GVLive BTC 30m | [GVLiveV2_BTCUSD_30m_GM.pine](GVLiveV2_by_timeframe/GVLiveV2_BTCUSD_30m_GM.pine) |
+| GM GVLive BTC 5m | [GVLiveV2_BTCUSD_5m_GM.pine](GVLiveV2_by_timeframe/GVLiveV2_BTCUSD_5m_GM.pine) |
+| GM GVLive BTC 1h | [GVLiveV2_BTCUSD_60m_GM.pine](GVLiveV2_by_timeframe/GVLiveV2_BTCUSD_60m_GM.pine) |
+| GM GVLive Gold 2h | [GVLiveV2_XAUUSD_120m_GM.pine](GVLiveV2_by_timeframe/GVLiveV2_XAUUSD_120m_GM.pine) |
+| GM GVLive Gold 4h | [GVLiveV2_XAUUSD_240m_GM.pine](GVLiveV2_by_timeframe/GVLiveV2_XAUUSD_240m_GM.pine) |
+| GM GVLive Gold 30m | [GVLiveV2_XAUUSD_30m_GM.pine](GVLiveV2_by_timeframe/GVLiveV2_XAUUSD_30m_GM.pine) |
+| GM GVLive Gold 1h | [GVLiveV2_XAUUSD_60m_GM.pine](GVLiveV2_by_timeframe/GVLiveV2_XAUUSD_60m_GM.pine) |
+| GM HRD | [HRD_Full_Divergence_Strategy_v1_03_GM.pine](HRD_Full_Divergence_Strategy_v1_03_GM.pine) |
+| GM Triple RSI | [Triple_RSI_Pullback_Strategy_GM.pine](Triple_RSI_Pullback_Strategy_GM.pine) |
+| GM XPW 2.4 | [xpw_orientation_tdi_v2.4_strategy_GM.pine](xpw_orientation_tdi_v2.4_strategy_GM.pine) |
+| GM XPW 2.8 ATR | [xpw_orientation_tdi_v2.8_strategy_GM.pine](xpw_orientation_tdi_v2.8_strategy_GM.pine) |
+| GM XPW 2.8 Trail | [xpw_orientation_tdi_v2.8_strategy_trailtp_GM.pine](xpw_orientation_tdi_v2.8_strategy_trailtp_GM.pine) |
+| GM PAPER AMVI 4h | [AMVI_BTC_4h_Paper_Test.pine](../Paper_Tests/Ghostmaster_BTC/AMVI_BTC_4h_Paper_Test.pine) |
+| GM PAPER HRD 2h | [HRD_BTC_2h_Paper_Test.pine](../Paper_Tests/Ghostmaster_BTC/HRD_BTC_2h_Paper_Test.pine) |
