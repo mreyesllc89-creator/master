@@ -1,0 +1,494 @@
+{
+ "first": "2026-01-02T01:04",
+ "last": "2026-12-11T20:07",
+ "fifteen": {
+  "trades": 354,
+  "average": 0.1467,
+  "sum": 51.94,
+  "pf": 1.276,
+  "won": 44.9,
+  "interval": [
+   -0.3559,
+   0.8806
+  ],
+  "drop": 60.2,
+  "months": {
+   "2026-01": 94.1,
+   "2026-02": 3.7,
+   "2026-03": -10.4,
+   "2026-04": -6.2,
+   "2026-05": -36.5,
+   "2026-06": 15.0,
+   "2026-07": 7.3,
+   "2026-08": 20.4,
+   "2026-09": -23.5,
+   "2026-10": 6.6,
+   "2026-11": -14.9,
+   "2026-12": -3.6
+  }
+ },
+ "pool": {
+  "trades": 46312,
+  "average": -0.024,
+  "sum": -1112.99,
+  "pf": 0.959,
+  "won": 42.2,
+  "interval": [
+   -0.3553,
+   0.3948
+  ],
+  "settings_above_zero": 46
+ },
+ "picks": [
+  {
+   "no": 1,
+   "trades": 18,
+   "average": 0.5528,
+   "sum": 9.95,
+   "pf": 2.41374,
+   "won": 55.6,
+   "interval": [
+    -0.3177,
+    1.5733
+   ],
+   "drop": 3.7,
+   "buys": {
+    "trades": 6,
+    "average": 1.2259,
+    "sum": 7.36,
+    "pf": 4.658,
+    "won": 66.7
+   },
+   "sells": {
+    "trades": 12,
+    "average": 0.2162,
+    "sum": 2.59,
+    "pf": 1.516,
+    "won": 50.0
+   },
+   "open_at_end": 0,
+   "hours_held": 41.8,
+   "better_than": 99.0
+  },
+  {
+   "no": 2,
+   "trades": 17,
+   "average": -0.2768,
+   "sum": -4.71,
+   "pf": 0.61364,
+   "won": 29.4,
+   "interval": [
+    -0.9172,
+    1.0408
+   ],
+   "drop": 11.5,
+   "buys": {
+    "trades": 8,
+    "average": 0.075,
+    "sum": 0.6,
+    "pf": 1.099,
+    "won": 25.0
+   },
+   "sells": {
+    "trades": 9,
+    "average": -0.5895,
+    "sum": -5.31,
+    "pf": 0.135,
+    "won": 33.3
+   },
+   "open_at_end": 0,
+   "hours_held": 41.5,
+   "better_than": 12.0
+  },
+  {
+   "no": 3,
+   "trades": 28,
+   "average": 0.0668,
+   "sum": 1.87,
+   "pf": 1.11601,
+   "won": 42.9,
+   "interval": [
+    -0.4929,
+    0.9594
+   ],
+   "drop": 6.6,
+   "buys": {
+    "trades": 11,
+    "average": 0.3671,
+    "sum": 4.04,
+    "pf": 1.574,
+    "won": 36.4
+   },
+   "sells": {
+    "trades": 17,
+    "average": -0.1275,
+    "sum": -2.17,
+    "pf": 0.762,
+    "won": 47.1
+   },
+   "open_at_end": 0,
+   "hours_held": 29.7,
+   "better_than": 66.0
+  },
+  {
+   "no": 4,
+   "trades": 21,
+   "average": 0.1626,
+   "sum": 3.41,
+   "pf": 1.28136,
+   "won": 42.9,
+   "interval": [
+    -0.481,
+    0.9717
+   ],
+   "drop": 5.1,
+   "buys": {
+    "trades": 8,
+    "average": 0.6485,
+    "sum": 5.19,
+    "pf": 2.289,
+    "won": 50.0
+   },
+   "sells": {
+    "trades": 13,
+    "average": -0.1364,
+    "sum": -1.77,
+    "pf": 0.781,
+    "won": 38.5
+   },
+   "open_at_end": 0,
+   "hours_held": 26.2,
+   "better_than": 82.0
+  },
+  {
+   "no": 5,
+   "trades": 16,
+   "average": 0.4134,
+   "sum": 6.61,
+   "pf": 2.08206,
+   "won": 56.2,
+   "interval": [
+    -0.1336,
+    1.4855
+   ],
+   "drop": 2.0,
+   "buys": {
+    "trades": 5,
+    "average": 0.8317,
+    "sum": 4.16,
+    "pf": 2.368,
+    "won": 40.0
+   },
+   "sells": {
+    "trades": 11,
+    "average": 0.2232,
+    "sum": 2.46,
+    "pf": 1.799,
+    "won": 63.6
+   },
+   "open_at_end": 0,
+   "hours_held": 32.6,
+   "better_than": 97.0
+  },
+  {
+   "no": 6,
+   "trades": 28,
+   "average": 0.1455,
+   "sum": 4.07,
+   "pf": 1.28017,
+   "won": 46.4,
+   "interval": [
+    -0.4708,
+    0.9626
+   ],
+   "drop": 6.3,
+   "buys": {
+    "trades": 15,
+    "average": 0.1013,
+    "sum": 1.52,
+    "pf": 1.16,
+    "won": 40.0
+   },
+   "sells": {
+    "trades": 13,
+    "average": 0.1965,
+    "sum": 2.55,
+    "pf": 1.509,
+    "won": 53.8
+   },
+   "open_at_end": 0,
+   "hours_held": 31.3,
+   "better_than": 79.0
+  },
+  {
+   "no": 7,
+   "trades": 25,
+   "average": 0.2605,
+   "sum": 6.51,
+   "pf": 1.49481,
+   "won": 44.0,
+   "interval": [
+    -0.4234,
+    0.9868
+   ],
+   "drop": 3.1,
+   "buys": {
+    "trades": 9,
+    "average": 0.3498,
+    "sum": 3.15,
+    "pf": 1.52,
+    "won": 33.3
+   },
+   "sells": {
+    "trades": 16,
+    "average": 0.2103,
+    "sum": 3.36,
+    "pf": 1.474,
+    "won": 50.0
+   },
+   "open_at_end": 0,
+   "hours_held": 35.8,
+   "better_than": 91.0
+  },
+  {
+   "no": 8,
+   "trades": 23,
+   "average": -0.1375,
+   "sum": -3.16,
+   "pf": 0.78734,
+   "won": 30.4,
+   "interval": [
+    -0.536,
+    0.3418
+   ],
+   "drop": 7.1,
+   "buys": {
+    "trades": 12,
+    "average": -0.3602,
+    "sum": -4.32,
+    "pf": 0.511,
+    "won": 25.0
+   },
+   "sells": {
+    "trades": 11,
+    "average": 0.1054,
+    "sum": 1.16,
+    "pf": 1.192,
+    "won": 36.4
+   },
+   "open_at_end": 1,
+   "hours_held": 25.9,
+   "better_than": 28.0
+  },
+  {
+   "no": 9,
+   "trades": 25,
+   "average": 0.0105,
+   "sum": 0.26,
+   "pf": 1.01727,
+   "won": 40.0,
+   "interval": [
+    -0.5002,
+    0.6413
+   ],
+   "drop": 4.3,
+   "buys": {
+    "trades": 10,
+    "average": -0.1556,
+    "sum": -1.56,
+    "pf": 0.807,
+    "won": 20.0
+   },
+   "sells": {
+    "trades": 15,
+    "average": 0.1212,
+    "sum": 1.82,
+    "pf": 1.256,
+    "won": 53.3
+   },
+   "open_at_end": 0,
+   "hours_held": 25.9,
+   "better_than": 56.0
+  },
+  {
+   "no": 10,
+   "trades": 21,
+   "average": 0.2968,
+   "sum": 6.23,
+   "pf": 1.61602,
+   "won": 52.4,
+   "interval": [
+    -0.2913,
+    1.2965
+   ],
+   "drop": 5.3,
+   "buys": {
+    "trades": 6,
+    "average": 0.7792,
+    "sum": 4.68,
+    "pf": 2.157,
+    "won": 33.3
+   },
+   "sells": {
+    "trades": 15,
+    "average": 0.1038,
+    "sum": 1.56,
+    "pf": 1.256,
+    "won": 60.0
+   },
+   "open_at_end": 0,
+   "hours_held": 22.6,
+   "better_than": 93.0
+  },
+  {
+   "no": 11,
+   "trades": 26,
+   "average": 0.1799,
+   "sum": 4.68,
+   "pf": 1.39222,
+   "won": 53.8,
+   "interval": [
+    -0.2557,
+    0.7428
+   ],
+   "drop": 5.3,
+   "buys": {
+    "trades": 9,
+    "average": 0.5282,
+    "sum": 4.75,
+    "pf": 1.989,
+    "won": 44.4
+   },
+   "sells": {
+    "trades": 17,
+    "average": -0.0045,
+    "sum": -0.08,
+    "pf": 0.989,
+    "won": 58.8
+   },
+   "open_at_end": 1,
+   "hours_held": 34.9,
+   "better_than": 84.0
+  },
+  {
+   "no": 12,
+   "trades": 27,
+   "average": 0.2883,
+   "sum": 7.78,
+   "pf": 1.61969,
+   "won": 51.9,
+   "interval": [
+    -0.3993,
+    1.1336
+   ],
+   "drop": 6.3,
+   "buys": {
+    "trades": 12,
+    "average": 0.2562,
+    "sum": 3.07,
+    "pf": 1.474,
+    "won": 50.0
+   },
+   "sells": {
+    "trades": 15,
+    "average": 0.3139,
+    "sum": 4.71,
+    "pf": 1.775,
+    "won": 53.3
+   },
+   "open_at_end": 0,
+   "hours_held": 41.1,
+   "better_than": 93.0
+  },
+  {
+   "no": 13,
+   "trades": 23,
+   "average": 0.1205,
+   "sum": 2.77,
+   "pf": 1.22097,
+   "won": 43.5,
+   "interval": [
+    -0.558,
+    1.1086
+   ],
+   "drop": 7.3,
+   "buys": {
+    "trades": 12,
+    "average": 0.2229,
+    "sum": 2.68,
+    "pf": 1.355,
+    "won": 41.7
+   },
+   "sells": {
+    "trades": 11,
+    "average": 0.0089,
+    "sum": 0.1,
+    "pf": 1.019,
+    "won": 45.5
+   },
+   "open_at_end": 0,
+   "hours_held": 41.1,
+   "better_than": 75.0
+  },
+  {
+   "no": 14,
+   "trades": 26,
+   "average": 0.1182,
+   "sum": 3.07,
+   "pf": 1.25326,
+   "won": 50.0,
+   "interval": [
+    -0.3422,
+    0.9161
+   ],
+   "drop": 4.0,
+   "buys": {
+    "trades": 7,
+    "average": 0.2083,
+    "sum": 1.46,
+    "pf": 1.289,
+    "won": 28.6
+   },
+   "sells": {
+    "trades": 19,
+    "average": 0.085,
+    "sum": 1.61,
+    "pf": 1.228,
+    "won": 57.9
+   },
+   "open_at_end": 0,
+   "hours_held": 24.8,
+   "better_than": 75.0
+  },
+  {
+   "no": 15,
+   "trades": 30,
+   "average": 0.0856,
+   "sum": 2.57,
+   "pf": 1.14635,
+   "won": 36.7,
+   "interval": [
+    -0.4435,
+    0.8382
+   ],
+   "drop": 7.6,
+   "buys": {
+    "trades": 12,
+    "average": 0.4329,
+    "sum": 5.19,
+    "pf": 1.701,
+    "won": 33.3
+   },
+   "sells": {
+    "trades": 18,
+    "average": -0.1459,
+    "sum": -2.63,
+    "pf": 0.741,
+    "won": 38.9
+   },
+   "open_at_end": 1,
+   "hours_held": 28.0,
+   "better_than": 69.0
+  }
+ ]
+}

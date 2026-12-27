@@ -1,0 +1,5037 @@
+{
+ "first": "2026-01-02T01:04",
+ "last": "2026-12-11T20:07",
+ "picks": [
+  {
+   "no": 1,
+   "main": {
+    "trades": 18,
+    "average": 0.5528,
+    "sum": 9.95,
+    "pf": 2.414,
+    "won": 55.6
+   },
+   "twice_the_costs_one_minute_late": {
+    "trades": 17,
+    "average": 0.5929,
+    "sum": 10.08,
+    "pf": 2.434,
+    "won": 58.8
+   },
+   "second_source": {
+    "trades": 18,
+    "average": 0.5528,
+    "sum": 9.95,
+    "pf": 2.414,
+    "won": 55.6
+   },
+   "neighbours": {
+    "changed": 33,
+    "without_effect": 17,
+    "with_profit": 33,
+    "share": 1.0,
+    "middle_sum": 8.11,
+    "pf_1_3": 27,
+    "better_than_the_preset": 6,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.0,
+      "trades": 19,
+      "average": 0.3541,
+      "sum": 6.73,
+      "pf": 1.741,
+      "won": 47.4
+     },
+     {
+      "input": "big_mult",
+      "value": 1.25,
+      "trades": 21,
+      "average": 0.326,
+      "sum": 6.85,
+      "pf": 1.678,
+      "won": 47.6
+     },
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 20,
+      "average": 0.4208,
+      "sum": 8.42,
+      "pf": 1.926,
+      "won": 50.0
+     },
+     {
+      "input": "big_mult",
+      "value": 2.5,
+      "trades": 15,
+      "average": 0.8311,
+      "sum": 12.47,
+      "pf": 4.095,
+      "won": 66.7
+     },
+     {
+      "input": "big_mult",
+      "value": 3.0,
+      "trades": 14,
+      "average": 0.6092,
+      "sum": 8.53,
+      "pf": 3.106,
+      "won": 71.4
+     },
+     {
+      "input": "hist",
+      "value": 10,
+      "trades": 18,
+      "average": 0.6823,
+      "sum": 12.28,
+      "pf": 2.733,
+      "won": 55.6
+     },
+     {
+      "input": "hist",
+      "value": 40,
+      "trades": 21,
+      "average": 0.565,
+      "sum": 11.86,
+      "pf": 2.476,
+      "won": 57.1
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 1,
+      "trades": 23,
+      "average": 0.2865,
+      "sum": 6.59,
+      "pf": 1.594,
+      "won": 47.8
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 22,
+      "average": 0.3464,
+      "sum": 7.62,
+      "pf": 1.758,
+      "won": 50.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 3,
+      "trades": 21,
+      "average": 0.4113,
+      "sum": 8.64,
+      "pf": 1.956,
+      "won": 52.4
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 4,
+      "trades": 20,
+      "average": 0.4818,
+      "sum": 9.64,
+      "pf": 2.199,
+      "won": 55.0
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.25,
+      "trades": 9,
+      "average": 0.901,
+      "sum": 8.11,
+      "pf": 3.703,
+      "won": 66.7
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.4,
+      "trades": 11,
+      "average": 0.6958,
+      "sum": 7.65,
+      "pf": 2.9,
+      "won": 54.5
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.8,
+      "trades": 20,
+      "average": 0.4667,
+      "sum": 9.33,
+      "pf": 2.154,
+      "won": 55.0
+     },
+     {
+      "input": "break_ratio",
+      "value": 1.0,
+      "trades": 20,
+      "average": 0.4667,
+      "sum": 9.33,
+      "pf": 2.154,
+      "won": 55.0
+     },
+     {
+      "input": "break_ratio",
+      "value": 1.5,
+      "trades": 20,
+      "average": 0.4667,
+      "sum": 9.33,
+      "pf": 2.154,
+      "won": 55.0
+     },
+     {
+      "input": "break_ratio",
+      "value": 99.0,
+      "trades": 20,
+      "average": 0.4667,
+      "sum": 9.33,
+      "pf": 2.154,
+      "won": 55.0
+     },
+     {
+      "input": "max_signals",
+      "value": 1,
+      "trades": 15,
+      "average": 0.7003,
+      "sum": 10.5,
+      "pf": 2.743,
+      "won": 53.3
+     },
+     {
+      "input": "max_signals",
+      "value": 2,
+      "trades": 17,
+      "average": 0.5677,
+      "sum": 9.65,
+      "pf": 2.371,
+      "won": 52.9
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 40,
+      "trades": 14,
+      "average": 0.3488,
+      "sum": 4.88,
+      "pf": 1.81,
+      "won": 50.0
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 240,
+      "trades": 20,
+      "average": 0.3955,
+      "sum": 7.91,
+      "pf": 1.871,
+      "won": 50.0
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 100000,
+      "trades": 20,
+      "average": 0.3955,
+      "sum": 7.91,
+      "pf": 1.871,
+      "won": 50.0
+     },
+     {
+      "input": "macd",
+      "value": [
+       8,
+       17
+      ],
+      "trades": 29,
+      "average": 0.1432,
+      "sum": 4.15,
+      "pf": 1.257,
+      "won": 44.8
+     },
+     {
+      "input": "macd",
+      "value": [
+       10,
+       22
+      ],
+      "trades": 25,
+      "average": 0.0825,
+      "sum": 2.06,
+      "pf": 1.145,
+      "won": 44.0
+     },
+     {
+      "input": "macd",
+      "value": [
+       16,
+       35
+      ],
+      "trades": 12,
+      "average": 0.0402,
+      "sum": 0.48,
+      "pf": 1.068,
+      "won": 41.7
+     },
+     {
+      "input": "htf_step",
+      "value": 0,
+      "trades": 32,
+      "average": 0.0919,
+      "sum": 2.94,
+      "pf": 1.174,
+      "won": 43.8
+     },
+     {
+      "input": "htf_step",
+      "value": 1,
+      "trades": 25,
+      "average": 0.122,
+      "sum": 3.05,
+      "pf": 1.22,
+      "won": 40.0
+     },
+     {
+      "input": "htf_ema",
+      "value": 20,
+      "trades": 22,
+      "average": 0.3181,
+      "sum": 7.0,
+      "pf": 1.694,
+      "won": 50.0
+     },
+     {
+      "input": "htf_ema",
+      "value": 100,
+      "trades": 20,
+      "average": 0.2797,
+      "sum": 5.59,
+      "pf": 1.589,
+      "won": 50.0
+     },
+     {
+      "input": "htf_ema",
+      "value": 200,
+      "trades": 21,
+      "average": 0.1621,
+      "sum": 3.4,
+      "pf": 1.295,
+      "won": 42.9
+     },
+     {
+      "input": "buf",
+      "value": 0.05,
+      "trades": 18,
+      "average": 0.5214,
+      "sum": 9.38,
+      "pf": 2.335,
+      "won": 55.6
+     },
+     {
+      "input": "buf",
+      "value": 0.2,
+      "trades": 18,
+      "average": 0.6541,
+      "sum": 11.77,
+      "pf": 2.667,
+      "won": 55.6
+     },
+     {
+      "input": "buf",
+      "value": 0.3,
+      "trades": 18,
+      "average": 0.6279,
+      "sum": 11.3,
+      "pf": 2.598,
+      "won": 55.6
+     }
+    ]
+   }
+  },
+  {
+   "no": 2,
+   "main": {
+    "trades": 17,
+    "average": -0.2768,
+    "sum": -4.71,
+    "pf": 0.614,
+    "won": 29.4
+   },
+   "twice_the_costs_one_minute_late": {
+    "trades": 17,
+    "average": -0.2815,
+    "sum": -4.79,
+    "pf": 0.607,
+    "won": 29.4
+   },
+   "second_source": {
+    "trades": 17,
+    "average": -0.2768,
+    "sum": -4.71,
+    "pf": 0.614,
+    "won": 29.4
+   },
+   "neighbours": {
+    "changed": 30,
+    "without_effect": 20,
+    "with_profit": 5,
+    "share": 0.167,
+    "middle_sum": -3.17,
+    "pf_1_3": 3,
+    "better_than_the_preset": 23,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.0,
+      "trades": 16,
+      "average": -0.2455,
+      "sum": -3.93,
+      "pf": 0.612,
+      "won": 37.5
+     },
+     {
+      "input": "big_mult",
+      "value": 1.25,
+      "trades": 22,
+      "average": -0.1095,
+      "sum": -2.41,
+      "pf": 0.83,
+      "won": 36.4
+     },
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 24,
+      "average": -0.1297,
+      "sum": -3.11,
+      "pf": 0.78,
+      "won": 41.7
+     },
+     {
+      "input": "big_mult",
+      "value": 2.5,
+      "trades": 22,
+      "average": -0.0051,
+      "sum": -0.11,
+      "pf": 0.991,
+      "won": 45.5
+     },
+     {
+      "input": "big_mult",
+      "value": 3.0,
+      "trades": 25,
+      "average": 0.0161,
+      "sum": 0.4,
+      "pf": 1.03,
+      "won": 48.0
+     },
+     {
+      "input": "hist",
+      "value": 10,
+      "trades": 22,
+      "average": 0.1417,
+      "sum": 3.12,
+      "pf": 1.342,
+      "won": 59.1
+     },
+     {
+      "input": "hist",
+      "value": 40,
+      "trades": 22,
+      "average": -0.0126,
+      "sum": -0.28,
+      "pf": 0.977,
+      "won": 45.5
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 1,
+      "trades": 20,
+      "average": -0.2149,
+      "sum": -4.3,
+      "pf": 0.697,
+      "won": 30.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 20,
+      "average": -0.3011,
+      "sum": -6.02,
+      "pf": 0.575,
+      "won": 30.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 3,
+      "trades": 19,
+      "average": -0.3529,
+      "sum": -6.71,
+      "pf": 0.527,
+      "won": 26.3
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 4,
+      "trades": 18,
+      "average": -0.317,
+      "sum": -5.71,
+      "pf": 0.567,
+      "won": 27.8
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.25,
+      "trades": 11,
+      "average": -0.1818,
+      "sum": -2.0,
+      "pf": 0.754,
+      "won": 27.3
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.4,
+      "trades": 15,
+      "average": -0.179,
+      "sum": -2.69,
+      "pf": 0.736,
+      "won": 33.3
+     },
+     {
+      "input": "max_signals",
+      "value": 1,
+      "trades": 11,
+      "average": -0.5088,
+      "sum": -5.6,
+      "pf": 0.212,
+      "won": 36.4
+     },
+     {
+      "input": "max_signals",
+      "value": 2,
+      "trades": 15,
+      "average": -0.2145,
+      "sum": -3.22,
+      "pf": 0.683,
+      "won": 33.3
+     },
+     {
+      "input": "max_signals",
+      "value": 3,
+      "trades": 16,
+      "average": -0.2316,
+      "sum": -3.71,
+      "pf": 0.669,
+      "won": 31.2
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 40,
+      "trades": 11,
+      "average": -0.5088,
+      "sum": -5.6,
+      "pf": 0.212,
+      "won": 36.4
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 80,
+      "trades": 14,
+      "average": -0.1185,
+      "sum": -1.66,
+      "pf": 0.818,
+      "won": 35.7
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 120,
+      "trades": 14,
+      "average": -0.1185,
+      "sum": -1.66,
+      "pf": 0.818,
+      "won": 35.7
+     },
+     {
+      "input": "macd",
+      "value": [
+       12,
+       26
+      ],
+      "trades": 25,
+      "average": 0.2414,
+      "sum": 6.04,
+      "pf": 1.457,
+      "won": 44.0
+     },
+     {
+      "input": "macd",
+      "value": [
+       8,
+       17
+      ],
+      "trades": 47,
+      "average": 0.2501,
+      "sum": 11.75,
+      "pf": 1.528,
+      "won": 51.1
+     },
+     {
+      "input": "macd",
+      "value": [
+       10,
+       22
+      ],
+      "trades": 32,
+      "average": 0.1417,
+      "sum": 4.53,
+      "pf": 1.247,
+      "won": 43.8
+     },
+     {
+      "input": "htf_step",
+      "value": 0,
+      "trades": 35,
+      "average": -0.1023,
+      "sum": -3.58,
+      "pf": 0.84,
+      "won": 37.1
+     },
+     {
+      "input": "htf_step",
+      "value": 2,
+      "trades": 16,
+      "average": -0.0873,
+      "sum": -1.4,
+      "pf": 0.847,
+      "won": 43.8
+     },
+     {
+      "input": "htf_ema",
+      "value": 20,
+      "trades": 29,
+      "average": -0.1911,
+      "sum": -5.54,
+      "pf": 0.696,
+      "won": 37.9
+     },
+     {
+      "input": "htf_ema",
+      "value": 50,
+      "trades": 24,
+      "average": -0.0209,
+      "sum": -0.5,
+      "pf": 0.962,
+      "won": 45.8
+     },
+     {
+      "input": "htf_ema",
+      "value": 100,
+      "trades": 18,
+      "average": -0.1929,
+      "sum": -3.47,
+      "pf": 0.69,
+      "won": 38.9
+     },
+     {
+      "input": "buf",
+      "value": 0.05,
+      "trades": 17,
+      "average": -0.2658,
+      "sum": -4.52,
+      "pf": 0.629,
+      "won": 29.4
+     },
+     {
+      "input": "buf",
+      "value": 0.1,
+      "trades": 17,
+      "average": -0.2695,
+      "sum": -4.58,
+      "pf": 0.624,
+      "won": 29.4
+     },
+     {
+      "input": "buf",
+      "value": 0.3,
+      "trades": 17,
+      "average": -0.2839,
+      "sum": -4.83,
+      "pf": 0.604,
+      "won": 29.4
+     }
+    ]
+   }
+  },
+  {
+   "no": 3,
+   "main": {
+    "trades": 28,
+    "average": 0.0668,
+    "sum": 1.87,
+    "pf": 1.116,
+    "won": 42.9
+   },
+   "twice_the_costs_one_minute_late": {
+    "trades": 28,
+    "average": 0.0193,
+    "sum": 0.54,
+    "pf": 1.031,
+    "won": 39.3
+   },
+   "second_source": {
+    "trades": 28,
+    "average": 0.0668,
+    "sum": 1.87,
+    "pf": 1.116,
+    "won": 42.9
+   },
+   "neighbours": {
+    "changed": 34,
+    "without_effect": 16,
+    "with_profit": 21,
+    "share": 0.618,
+    "middle_sum": 1.33,
+    "pf_1_3": 3,
+    "better_than_the_preset": 15,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.25,
+      "trades": 30,
+      "average": 0.2252,
+      "sum": 6.76,
+      "pf": 1.479,
+      "won": 53.3
+     },
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 32,
+      "average": 0.0262,
+      "sum": 0.84,
+      "pf": 1.052,
+      "won": 50.0
+     },
+     {
+      "input": "big_mult",
+      "value": 2.0,
+      "trades": 35,
+      "average": -0.0483,
+      "sum": -1.69,
+      "pf": 0.907,
+      "won": 48.6
+     },
+     {
+      "input": "big_mult",
+      "value": 2.5,
+      "trades": 35,
+      "average": 0.0891,
+      "sum": 3.12,
+      "pf": 1.193,
+      "won": 54.3
+     },
+     {
+      "input": "big_mult",
+      "value": 3.0,
+      "trades": 29,
+      "average": 0.1889,
+      "sum": 5.48,
+      "pf": 1.451,
+      "won": 58.6
+     },
+     {
+      "input": "hist",
+      "value": 10,
+      "trades": 27,
+      "average": 0.0767,
+      "sum": 2.07,
+      "pf": 1.187,
+      "won": 59.3
+     },
+     {
+      "input": "hist",
+      "value": 20,
+      "trades": 27,
+      "average": -0.0106,
+      "sum": -0.29,
+      "pf": 0.978,
+      "won": 51.9
+     },
+     {
+      "input": "big_min_bars",
+      "value": 8,
+      "trades": 28,
+      "average": 0.107,
+      "sum": 3.0,
+      "pf": 1.198,
+      "won": 46.4
+     },
+     {
+      "input": "big_min_bars",
+      "value": 12,
+      "trades": 28,
+      "average": 0.107,
+      "sum": 3.0,
+      "pf": 1.198,
+      "won": 46.4
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 1,
+      "trades": 30,
+      "average": 0.113,
+      "sum": 3.39,
+      "pf": 1.198,
+      "won": 43.3
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 30,
+      "average": 0.0555,
+      "sum": 1.66,
+      "pf": 1.097,
+      "won": 43.3
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 4,
+      "trades": 26,
+      "average": 0.1489,
+      "sum": 3.87,
+      "pf": 1.274,
+      "won": 46.2
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 6,
+      "trades": 25,
+      "average": 0.1951,
+      "sum": 4.88,
+      "pf": 1.372,
+      "won": 48.0
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.25,
+      "trades": 19,
+      "average": -0.1192,
+      "sum": -2.26,
+      "pf": 0.813,
+      "won": 36.8
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.4,
+      "trades": 24,
+      "average": -0.0101,
+      "sum": -0.24,
+      "pf": 0.983,
+      "won": 41.7
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.6,
+      "trades": 27,
+      "average": 0.1063,
+      "sum": 2.87,
+      "pf": 1.19,
+      "won": 44.4
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.6,
+      "trades": 27,
+      "average": 0.1063,
+      "sum": 2.87,
+      "pf": 1.19,
+      "won": 44.4
+     },
+     {
+      "input": "max_signals",
+      "value": 1,
+      "trades": 26,
+      "average": -0.1764,
+      "sum": -4.59,
+      "pf": 0.715,
+      "won": 38.5
+     },
+     {
+      "input": "max_signals",
+      "value": 2,
+      "trades": 28,
+      "average": -0.1846,
+      "sum": -5.17,
+      "pf": 0.698,
+      "won": 39.3
+     },
+     {
+      "input": "max_signals",
+      "value": 3,
+      "trades": 29,
+      "average": 0.0117,
+      "sum": 0.34,
+      "pf": 1.02,
+      "won": 41.4
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 40,
+      "trades": 26,
+      "average": -0.31,
+      "sum": -8.06,
+      "pf": 0.5,
+      "won": 38.5
+     },
+     {
+      "input": "macd",
+      "value": [
+       12,
+       26
+      ],
+      "trades": 30,
+      "average": 0.1518,
+      "sum": 4.55,
+      "pf": 1.293,
+      "won": 43.3
+     },
+     {
+      "input": "macd",
+      "value": [
+       8,
+       17
+      ],
+      "trades": 50,
+      "average": -0.1556,
+      "sum": -7.78,
+      "pf": 0.759,
+      "won": 38.0
+     },
+     {
+      "input": "macd",
+      "value": [
+       10,
+       22
+      ],
+      "trades": 39,
+      "average": 0.0892,
+      "sum": 3.48,
+      "pf": 1.153,
+      "won": 43.6
+     },
+     {
+      "input": "stoch_lv",
+      "value": [
+       20,
+       80
+      ],
+      "trades": 29,
+      "average": 0.0784,
+      "sum": 2.27,
+      "pf": 1.141,
+      "won": 44.8
+     },
+     {
+      "input": "stoch_lv",
+      "value": [
+       15,
+       85
+      ],
+      "trades": 28,
+      "average": 0.037,
+      "sum": 1.04,
+      "pf": 1.064,
+      "won": 42.9
+     },
+     {
+      "input": "htf_step",
+      "value": 0,
+      "trades": 30,
+      "average": -0.0051,
+      "sum": -0.15,
+      "pf": 0.992,
+      "won": 40.0
+     },
+     {
+      "input": "htf_step",
+      "value": 2,
+      "trades": 22,
+      "average": -0.0213,
+      "sum": -0.47,
+      "pf": 0.964,
+      "won": 40.9
+     },
+     {
+      "input": "htf_ema",
+      "value": 50,
+      "trades": 27,
+      "average": 0.1063,
+      "sum": 2.87,
+      "pf": 1.19,
+      "won": 44.4
+     },
+     {
+      "input": "htf_ema",
+      "value": 100,
+      "trades": 24,
+      "average": -0.0533,
+      "sum": -1.28,
+      "pf": 0.909,
+      "won": 41.7
+     },
+     {
+      "input": "htf_ema",
+      "value": 200,
+      "trades": 23,
+      "average": -0.0642,
+      "sum": -1.48,
+      "pf": 0.896,
+      "won": 39.1
+     },
+     {
+      "input": "buf",
+      "value": 0.1,
+      "trades": 28,
+      "average": 0.0577,
+      "sum": 1.62,
+      "pf": 1.1,
+      "won": 42.9
+     },
+     {
+      "input": "buf",
+      "value": 0.2,
+      "trades": 28,
+      "average": 0.0043,
+      "sum": 0.12,
+      "pf": 1.007,
+      "won": 39.3
+     },
+     {
+      "input": "buf",
+      "value": 0.3,
+      "trades": 28,
+      "average": -0.0119,
+      "sum": -0.33,
+      "pf": 0.981,
+      "won": 39.3
+     }
+    ]
+   }
+  },
+  {
+   "no": 4,
+   "main": {
+    "trades": 21,
+    "average": 0.1626,
+    "sum": 3.41,
+    "pf": 1.281,
+    "won": 42.9
+   },
+   "twice_the_costs_one_minute_late": {
+    "trades": 21,
+    "average": 0.2342,
+    "sum": 4.92,
+    "pf": 1.406,
+    "won": 42.9
+   },
+   "second_source": {
+    "trades": 21,
+    "average": 0.1626,
+    "sum": 3.41,
+    "pf": 1.281,
+    "won": 42.9
+   },
+   "neighbours": {
+    "changed": 31,
+    "without_effect": 19,
+    "with_profit": 27,
+    "share": 0.871,
+    "middle_sum": 4.15,
+    "pf_1_3": 17,
+    "better_than_the_preset": 18,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.0,
+      "trades": 33,
+      "average": 0.3097,
+      "sum": 10.22,
+      "pf": 1.641,
+      "won": 48.5
+     },
+     {
+      "input": "big_mult",
+      "value": 1.25,
+      "trades": 33,
+      "average": 0.2554,
+      "sum": 8.43,
+      "pf": 1.497,
+      "won": 45.5
+     },
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 31,
+      "average": 0.2536,
+      "sum": 7.86,
+      "pf": 1.463,
+      "won": 41.9
+     },
+     {
+      "input": "big_mult",
+      "value": 2.0,
+      "trades": 29,
+      "average": 0.3172,
+      "sum": 9.2,
+      "pf": 1.648,
+      "won": 48.3
+     },
+     {
+      "input": "big_mult",
+      "value": 2.5,
+      "trades": 25,
+      "average": 0.1736,
+      "sum": 4.34,
+      "pf": 1.306,
+      "won": 44.0
+     },
+     {
+      "input": "hist",
+      "value": 20,
+      "trades": 21,
+      "average": 0.3503,
+      "sum": 7.36,
+      "pf": 1.675,
+      "won": 47.6
+     },
+     {
+      "input": "hist",
+      "value": 40,
+      "trades": 19,
+      "average": 0.3407,
+      "sum": 6.47,
+      "pf": 1.765,
+      "won": 52.6
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 1,
+      "trades": 23,
+      "average": 0.2157,
+      "sum": 4.96,
+      "pf": 1.41,
+      "won": 47.8
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 22,
+      "average": 0.1886,
+      "sum": 4.15,
+      "pf": 1.343,
+      "won": 45.5
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 3,
+      "trades": 22,
+      "average": 0.1886,
+      "sum": 4.15,
+      "pf": 1.343,
+      "won": 45.5
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 4,
+      "trades": 22,
+      "average": 0.1886,
+      "sum": 4.15,
+      "pf": 1.343,
+      "won": 45.5
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.25,
+      "trades": 14,
+      "average": 0.0972,
+      "sum": 1.36,
+      "pf": 1.169,
+      "won": 42.9
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.4,
+      "trades": 18,
+      "average": 0.0913,
+      "sum": 1.64,
+      "pf": 1.162,
+      "won": 38.9
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.6,
+      "trades": 21,
+      "average": 0.2306,
+      "sum": 4.84,
+      "pf": 1.399,
+      "won": 42.9
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 1.0,
+      "trades": 22,
+      "average": -0.0246,
+      "sum": -0.54,
+      "pf": 0.962,
+      "won": 36.4
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 1.5,
+      "trades": 22,
+      "average": -0.0246,
+      "sum": -0.54,
+      "pf": 0.962,
+      "won": 36.4
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.6,
+      "trades": 17,
+      "average": 0.0823,
+      "sum": 1.4,
+      "pf": 1.126,
+      "won": 35.3
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.8,
+      "trades": 19,
+      "average": 0.1311,
+      "sum": 2.49,
+      "pf": 1.224,
+      "won": 42.1
+     },
+     {
+      "input": "max_signals",
+      "value": 2,
+      "trades": 32,
+      "average": 0.0693,
+      "sum": 2.22,
+      "pf": 1.137,
+      "won": 46.9
+     },
+     {
+      "input": "max_signals",
+      "value": 3,
+      "trades": 35,
+      "average": 0.1618,
+      "sum": 5.66,
+      "pf": 1.349,
+      "won": 51.4
+     },
+     {
+      "input": "max_signals",
+      "value": 99,
+      "trades": 37,
+      "average": 0.087,
+      "sum": 3.22,
+      "pf": 1.173,
+      "won": 48.6
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 40,
+      "trades": 16,
+      "average": -0.1438,
+      "sum": -2.3,
+      "pf": 0.772,
+      "won": 37.5
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 80,
+      "trades": 20,
+      "average": 0.0741,
+      "sum": 1.48,
+      "pf": 1.122,
+      "won": 40.0
+     },
+     {
+      "input": "macd",
+      "value": [
+       8,
+       17
+      ],
+      "trades": 35,
+      "average": 0.0588,
+      "sum": 2.06,
+      "pf": 1.11,
+      "won": 48.6
+     },
+     {
+      "input": "macd",
+      "value": [
+       10,
+       22
+      ],
+      "trades": 28,
+      "average": 0.144,
+      "sum": 4.03,
+      "pf": 1.275,
+      "won": 50.0
+     },
+     {
+      "input": "macd",
+      "value": [
+       16,
+       35
+      ],
+      "trades": 19,
+      "average": -0.19,
+      "sum": -3.61,
+      "pf": 0.645,
+      "won": 47.4
+     },
+     {
+      "input": "htf_step",
+      "value": 1,
+      "trades": 14,
+      "average": 0.4113,
+      "sum": 5.76,
+      "pf": 1.813,
+      "won": 50.0
+     },
+     {
+      "input": "htf_step",
+      "value": 2,
+      "trades": 13,
+      "average": 0.4297,
+      "sum": 5.59,
+      "pf": 1.924,
+      "won": 53.8
+     },
+     {
+      "input": "buf",
+      "value": 0.05,
+      "trades": 21,
+      "average": 0.1329,
+      "sum": 2.79,
+      "pf": 1.23,
+      "won": 42.9
+     },
+     {
+      "input": "buf",
+      "value": 0.2,
+      "trades": 21,
+      "average": 0.2548,
+      "sum": 5.35,
+      "pf": 1.441,
+      "won": 42.9
+     },
+     {
+      "input": "buf",
+      "value": 0.3,
+      "trades": 21,
+      "average": 0.237,
+      "sum": 4.98,
+      "pf": 1.41,
+      "won": 42.9
+     }
+    ]
+   }
+  },
+  {
+   "no": 5,
+   "main": {
+    "trades": 16,
+    "average": 0.4134,
+    "sum": 6.61,
+    "pf": 2.082,
+    "won": 56.2
+   },
+   "twice_the_costs_one_minute_late": {
+    "trades": 16,
+    "average": 0.2866,
+    "sum": 4.59,
+    "pf": 1.565,
+    "won": 50.0
+   },
+   "second_source": {
+    "trades": 16,
+    "average": 0.4134,
+    "sum": 6.61,
+    "pf": 2.082,
+    "won": 56.2
+   },
+   "neighbours": {
+    "changed": 33,
+    "without_effect": 17,
+    "with_profit": 31,
+    "share": 0.939,
+    "middle_sum": 5.6,
+    "pf_1_3": 28,
+    "better_than_the_preset": 11,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.0,
+      "trades": 13,
+      "average": 0.6562,
+      "sum": 8.53,
+      "pf": 3.117,
+      "won": 61.5
+     },
+     {
+      "input": "big_mult",
+      "value": 1.25,
+      "trades": 14,
+      "average": 0.5339,
+      "sum": 7.47,
+      "pf": 2.469,
+      "won": 57.1
+     },
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 17,
+      "average": 0.3294,
+      "sum": 5.6,
+      "pf": 1.786,
+      "won": 52.9
+     },
+     {
+      "input": "big_mult",
+      "value": 2.5,
+      "trades": 15,
+      "average": 0.3608,
+      "sum": 5.41,
+      "pf": 1.887,
+      "won": 53.3
+     },
+     {
+      "input": "big_mult",
+      "value": 3.0,
+      "trades": 11,
+      "average": 0.3961,
+      "sum": 4.36,
+      "pf": 1.716,
+      "won": 45.5
+     },
+     {
+      "input": "hist",
+      "value": 10,
+      "trades": 12,
+      "average": 0.5074,
+      "sum": 6.09,
+      "pf": 2.2,
+      "won": 50.0
+     },
+     {
+      "input": "hist",
+      "value": 20,
+      "trades": 14,
+      "average": 0.3588,
+      "sum": 5.02,
+      "pf": 1.822,
+      "won": 50.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 1,
+      "trades": 19,
+      "average": 0.1456,
+      "sum": 2.77,
+      "pf": 1.273,
+      "won": 47.4
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 18,
+      "average": 0.2111,
+      "sum": 3.8,
+      "pf": 1.417,
+      "won": 50.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 3,
+      "trades": 17,
+      "average": 0.2832,
+      "sum": 4.81,
+      "pf": 1.594,
+      "won": 52.9
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 6,
+      "trades": 14,
+      "average": 0.4231,
+      "sum": 5.92,
+      "pf": 1.971,
+      "won": 57.1
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.4,
+      "trades": 19,
+      "average": 0.2303,
+      "sum": 4.38,
+      "pf": 1.48,
+      "won": 47.4
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.6,
+      "trades": 28,
+      "average": 0.3157,
+      "sum": 8.84,
+      "pf": 1.729,
+      "won": 53.6
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.8,
+      "trades": 28,
+      "average": 0.3159,
+      "sum": 8.85,
+      "pf": 1.73,
+      "won": 53.6
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 1.0,
+      "trades": 29,
+      "average": 0.2688,
+      "sum": 7.8,
+      "pf": 1.592,
+      "won": 51.7
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 1.5,
+      "trades": 29,
+      "average": 0.2688,
+      "sum": 7.8,
+      "pf": 1.592,
+      "won": 51.7
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.6,
+      "trades": 15,
+      "average": 0.5114,
+      "sum": 7.67,
+      "pf": 2.517,
+      "won": 60.0
+     },
+     {
+      "input": "max_signals",
+      "value": 1,
+      "trades": 15,
+      "average": 0.523,
+      "sum": 7.85,
+      "pf": 2.547,
+      "won": 60.0
+     },
+     {
+      "input": "max_signals",
+      "value": 2,
+      "trades": 16,
+      "average": 0.426,
+      "sum": 6.82,
+      "pf": 2.117,
+      "won": 56.2
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 40,
+      "trades": 11,
+      "average": 0.141,
+      "sum": 1.55,
+      "pf": 1.307,
+      "won": 54.5
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 80,
+      "trades": 14,
+      "average": 0.6182,
+      "sum": 8.65,
+      "pf": 3.125,
+      "won": 64.3
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 120,
+      "trades": 14,
+      "average": 0.6182,
+      "sum": 8.65,
+      "pf": 3.125,
+      "won": 64.3
+     },
+     {
+      "input": "macd",
+      "value": [
+       8,
+       17
+      ],
+      "trades": 33,
+      "average": -0.005,
+      "sum": -0.16,
+      "pf": 0.991,
+      "won": 42.4
+     },
+     {
+      "input": "macd",
+      "value": [
+       10,
+       22
+      ],
+      "trades": 20,
+      "average": 0.293,
+      "sum": 5.86,
+      "pf": 1.644,
+      "won": 50.0
+     },
+     {
+      "input": "macd",
+      "value": [
+       16,
+       35
+      ],
+      "trades": 14,
+      "average": -0.1503,
+      "sum": -2.1,
+      "pf": 0.769,
+      "won": 35.7
+     },
+     {
+      "input": "htf_step",
+      "value": 0,
+      "trades": 23,
+      "average": 0.0326,
+      "sum": 0.75,
+      "pf": 1.059,
+      "won": 43.5
+     },
+     {
+      "input": "htf_step",
+      "value": 1,
+      "trades": 21,
+      "average": 0.1313,
+      "sum": 2.76,
+      "pf": 1.26,
+      "won": 47.6
+     },
+     {
+      "input": "htf_ema",
+      "value": 20,
+      "trades": 19,
+      "average": 0.1892,
+      "sum": 3.6,
+      "pf": 1.394,
+      "won": 47.4
+     },
+     {
+      "input": "htf_ema",
+      "value": 100,
+      "trades": 18,
+      "average": 0.1983,
+      "sum": 3.57,
+      "pf": 1.417,
+      "won": 50.0
+     },
+     {
+      "input": "htf_ema",
+      "value": 200,
+      "trades": 15,
+      "average": 0.2502,
+      "sum": 3.75,
+      "pf": 1.5,
+      "won": 46.7
+     },
+     {
+      "input": "buf",
+      "value": 0.1,
+      "trades": 16,
+      "average": 0.3899,
+      "sum": 6.24,
+      "pf": 1.876,
+      "won": 56.2
+     },
+     {
+      "input": "buf",
+      "value": 0.2,
+      "trades": 16,
+      "average": 0.3689,
+      "sum": 5.9,
+      "pf": 1.828,
+      "won": 56.2
+     },
+     {
+      "input": "buf",
+      "value": 0.3,
+      "trades": 16,
+      "average": 0.2872,
+      "sum": 4.6,
+      "pf": 1.566,
+      "won": 50.0
+     }
+    ]
+   }
+  },
+  {
+   "no": 6,
+   "main": {
+    "trades": 28,
+    "average": 0.1455,
+    "sum": 4.07,
+    "pf": 1.28,
+    "won": 46.4
+   },
+   "twice_the_costs_one_minute_late": {
+    "trades": 28,
+    "average": 0.1565,
+    "sum": 4.38,
+    "pf": 1.282,
+    "won": 46.4
+   },
+   "second_source": {
+    "trades": 28,
+    "average": 0.1455,
+    "sum": 4.07,
+    "pf": 1.28,
+    "won": 46.4
+   },
+   "neighbours": {
+    "changed": 31,
+    "without_effect": 19,
+    "with_profit": 26,
+    "share": 0.839,
+    "middle_sum": 3.58,
+    "pf_1_3": 12,
+    "better_than_the_preset": 12,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.0,
+      "trades": 22,
+      "average": -0.0696,
+      "sum": -1.53,
+      "pf": 0.887,
+      "won": 36.4
+     },
+     {
+      "input": "big_mult",
+      "value": 1.25,
+      "trades": 26,
+      "average": 0.0461,
+      "sum": 1.2,
+      "pf": 1.082,
+      "won": 42.3
+     },
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 26,
+      "average": 0.0662,
+      "sum": 1.72,
+      "pf": 1.119,
+      "won": 42.3
+     },
+     {
+      "input": "big_mult",
+      "value": 2.5,
+      "trades": 25,
+      "average": 0.1237,
+      "sum": 3.09,
+      "pf": 1.213,
+      "won": 40.0
+     },
+     {
+      "input": "big_mult",
+      "value": 3.0,
+      "trades": 17,
+      "average": 0.3141,
+      "sum": 5.34,
+      "pf": 1.628,
+      "won": 52.9
+     },
+     {
+      "input": "hist",
+      "value": 10,
+      "trades": 21,
+      "average": 0.2773,
+      "sum": 5.82,
+      "pf": 1.525,
+      "won": 42.9
+     },
+     {
+      "input": "hist",
+      "value": 20,
+      "trades": 24,
+      "average": 0.0903,
+      "sum": 2.17,
+      "pf": 1.16,
+      "won": 41.7
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 1,
+      "trades": 30,
+      "average": 0.0675,
+      "sum": 2.02,
+      "pf": 1.122,
+      "won": 43.3
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 29,
+      "average": 0.1054,
+      "sum": 3.06,
+      "pf": 1.197,
+      "won": 44.8
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 6,
+      "trades": 25,
+      "average": 0.2259,
+      "sum": 5.65,
+      "pf": 1.45,
+      "won": 48.0
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.25,
+      "trades": 13,
+      "average": 0.4457,
+      "sum": 5.79,
+      "pf": 2.059,
+      "won": 53.8
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.4,
+      "trades": 19,
+      "average": 0.0846,
+      "sum": 1.61,
+      "pf": 1.153,
+      "won": 42.1
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.6,
+      "trades": 28,
+      "average": 0.1641,
+      "sum": 4.59,
+      "pf": 1.316,
+      "won": 46.4
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 1.0,
+      "trades": 29,
+      "average": 0.1043,
+      "sum": 3.02,
+      "pf": 1.194,
+      "won": 44.8
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 1.5,
+      "trades": 29,
+      "average": 0.1043,
+      "sum": 3.02,
+      "pf": 1.194,
+      "won": 44.8
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.6,
+      "trades": 27,
+      "average": 0.147,
+      "sum": 3.97,
+      "pf": 1.273,
+      "won": 44.4
+     },
+     {
+      "input": "max_signals",
+      "value": 1,
+      "trades": 22,
+      "average": 0.2273,
+      "sum": 5.0,
+      "pf": 1.435,
+      "won": 45.5
+     },
+     {
+      "input": "max_signals",
+      "value": 99,
+      "trades": 26,
+      "average": 0.1788,
+      "sum": 4.65,
+      "pf": 1.343,
+      "won": 46.2
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 40,
+      "trades": 20,
+      "average": -0.0442,
+      "sum": -0.88,
+      "pf": 0.923,
+      "won": 40.0
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 80,
+      "trades": 27,
+      "average": 0.1325,
+      "sum": 3.58,
+      "pf": 1.246,
+      "won": 44.4
+     },
+     {
+      "input": "macd",
+      "value": [
+       8,
+       17
+      ],
+      "trades": 39,
+      "average": -0.142,
+      "sum": -5.54,
+      "pf": 0.782,
+      "won": 35.9
+     },
+     {
+      "input": "macd",
+      "value": [
+       10,
+       22
+      ],
+      "trades": 34,
+      "average": -0.0524,
+      "sum": -1.78,
+      "pf": 0.914,
+      "won": 41.2
+     },
+     {
+      "input": "macd",
+      "value": [
+       16,
+       35
+      ],
+      "trades": 21,
+      "average": 0.067,
+      "sum": 1.41,
+      "pf": 1.14,
+      "won": 52.4
+     },
+     {
+      "input": "htf_step",
+      "value": 0,
+      "trades": 43,
+      "average": -0.0503,
+      "sum": -2.16,
+      "pf": 0.91,
+      "won": 41.9
+     },
+     {
+      "input": "htf_step",
+      "value": 1,
+      "trades": 30,
+      "average": 0.2276,
+      "sum": 6.83,
+      "pf": 1.483,
+      "won": 50.0
+     },
+     {
+      "input": "htf_ema",
+      "value": 20,
+      "trades": 32,
+      "average": 0.1843,
+      "sum": 5.9,
+      "pf": 1.389,
+      "won": 50.0
+     },
+     {
+      "input": "htf_ema",
+      "value": 50,
+      "trades": 27,
+      "average": 0.3658,
+      "sum": 9.88,
+      "pf": 1.891,
+      "won": 55.6
+     },
+     {
+      "input": "htf_ema",
+      "value": 100,
+      "trades": 30,
+      "average": 0.2128,
+      "sum": 6.38,
+      "pf": 1.471,
+      "won": 53.3
+     },
+     {
+      "input": "buf",
+      "value": 0.1,
+      "trades": 28,
+      "average": 0.136,
+      "sum": 3.81,
+      "pf": 1.262,
+      "won": 46.4
+     },
+     {
+      "input": "buf",
+      "value": 0.2,
+      "trades": 28,
+      "average": 0.1991,
+      "sum": 5.58,
+      "pf": 1.384,
+      "won": 46.4
+     },
+     {
+      "input": "buf",
+      "value": 0.3,
+      "trades": 28,
+      "average": 0.1448,
+      "sum": 4.05,
+      "pf": 1.261,
+      "won": 42.9
+     }
+    ]
+   }
+  },
+  {
+   "no": 7,
+   "main": {
+    "trades": 25,
+    "average": 0.2605,
+    "sum": 6.51,
+    "pf": 1.495,
+    "won": 44.0
+   },
+   "twice_the_costs_one_minute_late": {
+    "trades": 25,
+    "average": 0.3184,
+    "sum": 7.96,
+    "pf": 1.606,
+    "won": 48.0
+   },
+   "second_source": {
+    "trades": 25,
+    "average": 0.2605,
+    "sum": 6.51,
+    "pf": 1.495,
+    "won": 44.0
+   },
+   "neighbours": {
+    "changed": 33,
+    "without_effect": 17,
+    "with_profit": 31,
+    "share": 0.939,
+    "middle_sum": 5.92,
+    "pf_1_3": 24,
+    "better_than_the_preset": 14,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.0,
+      "trades": 22,
+      "average": 0.4403,
+      "sum": 9.69,
+      "pf": 2.067,
+      "won": 54.5
+     },
+     {
+      "input": "big_mult",
+      "value": 1.25,
+      "trades": 25,
+      "average": 0.3012,
+      "sum": 7.53,
+      "pf": 1.621,
+      "won": 48.0
+     },
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 24,
+      "average": 0.2941,
+      "sum": 7.06,
+      "pf": 1.582,
+      "won": 45.8
+     },
+     {
+      "input": "big_mult",
+      "value": 2.5,
+      "trades": 26,
+      "average": 0.0721,
+      "sum": 1.88,
+      "pf": 1.132,
+      "won": 42.3
+     },
+     {
+      "input": "big_mult",
+      "value": 3.0,
+      "trades": 24,
+      "average": 0.1822,
+      "sum": 4.37,
+      "pf": 1.392,
+      "won": 50.0
+     },
+     {
+      "input": "hist",
+      "value": 20,
+      "trades": 25,
+      "average": 0.2148,
+      "sum": 5.37,
+      "pf": 1.442,
+      "won": 48.0
+     },
+     {
+      "input": "hist",
+      "value": 40,
+      "trades": 29,
+      "average": 0.2158,
+      "sum": 6.26,
+      "pf": 1.442,
+      "won": 48.3
+     },
+     {
+      "input": "big_min_bars",
+      "value": 12,
+      "trades": 24,
+      "average": 0.3135,
+      "sum": 7.52,
+      "pf": 1.619,
+      "won": 45.8
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 1,
+      "trades": 30,
+      "average": 0.1173,
+      "sum": 3.52,
+      "pf": 1.205,
+      "won": 40.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 29,
+      "average": 0.157,
+      "sum": 4.55,
+      "pf": 1.281,
+      "won": 41.4
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 3,
+      "trades": 28,
+      "average": 0.1988,
+      "sum": 5.57,
+      "pf": 1.367,
+      "won": 42.9
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 4,
+      "trades": 28,
+      "average": 0.1988,
+      "sum": 5.57,
+      "pf": 1.367,
+      "won": 42.9
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.25,
+      "trades": 13,
+      "average": 0.335,
+      "sum": 4.35,
+      "pf": 1.616,
+      "won": 46.2
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.4,
+      "trades": 19,
+      "average": -0.0079,
+      "sum": -0.15,
+      "pf": 0.988,
+      "won": 31.6
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.6,
+      "trades": 23,
+      "average": 0.3134,
+      "sum": 7.21,
+      "pf": 1.593,
+      "won": 43.5
+     },
+     {
+      "input": "max_signals",
+      "value": 1,
+      "trades": 20,
+      "average": 0.4378,
+      "sum": 8.76,
+      "pf": 1.863,
+      "won": 45.0
+     },
+     {
+      "input": "max_signals",
+      "value": 2,
+      "trades": 23,
+      "average": 0.3701,
+      "sum": 8.51,
+      "pf": 1.763,
+      "won": 47.8
+     },
+     {
+      "input": "max_signals",
+      "value": 3,
+      "trades": 24,
+      "average": 0.313,
+      "sum": 7.51,
+      "pf": 1.618,
+      "won": 45.8
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 40,
+      "trades": 16,
+      "average": 0.1535,
+      "sum": 2.46,
+      "pf": 1.27,
+      "won": 37.5
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 80,
+      "trades": 21,
+      "average": 0.3684,
+      "sum": 7.74,
+      "pf": 1.693,
+      "won": 42.9
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 120,
+      "trades": 22,
+      "average": 0.3731,
+      "sum": 8.21,
+      "pf": 1.735,
+      "won": 45.5
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 100000,
+      "trades": 28,
+      "average": 0.3274,
+      "sum": 9.17,
+      "pf": 1.697,
+      "won": 50.0
+     },
+     {
+      "input": "macd",
+      "value": [
+       8,
+       17
+      ],
+      "trades": 52,
+      "average": -0.0356,
+      "sum": -1.85,
+      "pf": 0.94,
+      "won": 42.3
+     },
+     {
+      "input": "macd",
+      "value": [
+       10,
+       22
+      ],
+      "trades": 29,
+      "average": 0.1858,
+      "sum": 5.39,
+      "pf": 1.312,
+      "won": 41.4
+     },
+     {
+      "input": "macd",
+      "value": [
+       16,
+       35
+      ],
+      "trades": 19,
+      "average": 0.0603,
+      "sum": 1.15,
+      "pf": 1.141,
+      "won": 57.9
+     },
+     {
+      "input": "htf_step",
+      "value": 0,
+      "trades": 34,
+      "average": 0.0682,
+      "sum": 2.32,
+      "pf": 1.122,
+      "won": 41.2
+     },
+     {
+      "input": "htf_step",
+      "value": 1,
+      "trades": 32,
+      "average": 0.0805,
+      "sum": 2.58,
+      "pf": 1.143,
+      "won": 40.6
+     },
+     {
+      "input": "htf_ema",
+      "value": 50,
+      "trades": 19,
+      "average": 0.5937,
+      "sum": 11.28,
+      "pf": 2.395,
+      "won": 52.6
+     },
+     {
+      "input": "htf_ema",
+      "value": 100,
+      "trades": 22,
+      "average": 0.2693,
+      "sum": 5.92,
+      "pf": 1.512,
+      "won": 45.5
+     },
+     {
+      "input": "htf_ema",
+      "value": 200,
+      "trades": 23,
+      "average": 0.1843,
+      "sum": 4.24,
+      "pf": 1.338,
+      "won": 43.5
+     },
+     {
+      "input": "buf",
+      "value": 0.05,
+      "trades": 25,
+      "average": 0.2399,
+      "sum": 6.0,
+      "pf": 1.456,
+      "won": 44.0
+     },
+     {
+      "input": "buf",
+      "value": 0.2,
+      "trades": 25,
+      "average": 0.3296,
+      "sum": 8.24,
+      "pf": 1.625,
+      "won": 44.0
+     },
+     {
+      "input": "buf",
+      "value": 0.3,
+      "trades": 25,
+      "average": 0.3129,
+      "sum": 7.82,
+      "pf": 1.593,
+      "won": 44.0
+     }
+    ]
+   }
+  },
+  {
+   "no": 8,
+   "main": {
+    "trades": 23,
+    "average": -0.1375,
+    "sum": -3.16,
+    "pf": 0.787,
+    "won": 30.4
+   },
+   "twice_the_costs_one_minute_late": {
+    "trades": 23,
+    "average": -0.078,
+    "sum": -1.79,
+    "pf": 0.879,
+    "won": 34.8
+   },
+   "second_source": {
+    "trades": 23,
+    "average": -0.1375,
+    "sum": -3.16,
+    "pf": 0.787,
+    "won": 30.4
+   },
+   "neighbours": {
+    "changed": 33,
+    "without_effect": 17,
+    "with_profit": 8,
+    "share": 0.242,
+    "middle_sum": -2.44,
+    "pf_1_3": 1,
+    "better_than_the_preset": 18,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.0,
+      "trades": 24,
+      "average": -0.1673,
+      "sum": -4.02,
+      "pf": 0.724,
+      "won": 37.5
+     },
+     {
+      "input": "big_mult",
+      "value": 1.25,
+      "trades": 24,
+      "average": -0.1744,
+      "sum": -4.19,
+      "pf": 0.731,
+      "won": 33.3
+     },
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 23,
+      "average": -0.0856,
+      "sum": -1.97,
+      "pf": 0.858,
+      "won": 34.8
+     },
+     {
+      "input": "big_mult",
+      "value": 2.5,
+      "trades": 19,
+      "average": -0.0291,
+      "sum": -0.55,
+      "pf": 0.953,
+      "won": 36.8
+     },
+     {
+      "input": "big_mult",
+      "value": 3.0,
+      "trades": 13,
+      "average": -0.2462,
+      "sum": -3.2,
+      "pf": 0.638,
+      "won": 30.8
+     },
+     {
+      "input": "hist",
+      "value": 10,
+      "trades": 21,
+      "average": -0.0298,
+      "sum": -0.63,
+      "pf": 0.952,
+      "won": 33.3
+     },
+     {
+      "input": "hist",
+      "value": 40,
+      "trades": 25,
+      "average": -0.1682,
+      "sum": -4.2,
+      "pf": 0.746,
+      "won": 32.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 1,
+      "trades": 31,
+      "average": -0.1163,
+      "sum": -3.6,
+      "pf": 0.809,
+      "won": 35.5
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 29,
+      "average": -0.1525,
+      "sum": -4.42,
+      "pf": 0.766,
+      "won": 31.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 3,
+      "trades": 28,
+      "average": -0.1217,
+      "sum": -3.41,
+      "pf": 0.809,
+      "won": 32.1
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 4,
+      "trades": 27,
+      "average": -0.2032,
+      "sum": -5.49,
+      "pf": 0.693,
+      "won": 29.6
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.25,
+      "trades": 10,
+      "average": -0.2435,
+      "sum": -2.44,
+      "pf": 0.674,
+      "won": 30.0
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.4,
+      "trades": 16,
+      "average": -0.4599,
+      "sum": -7.36,
+      "pf": 0.412,
+      "won": 18.8
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.8,
+      "trades": 25,
+      "average": -0.1645,
+      "sum": -4.11,
+      "pf": 0.742,
+      "won": 32.0
+     },
+     {
+      "input": "break_ratio",
+      "value": 1.0,
+      "trades": 25,
+      "average": -0.1645,
+      "sum": -4.11,
+      "pf": 0.742,
+      "won": 32.0
+     },
+     {
+      "input": "break_ratio",
+      "value": 1.5,
+      "trades": 25,
+      "average": -0.1645,
+      "sum": -4.11,
+      "pf": 0.742,
+      "won": 32.0
+     },
+     {
+      "input": "break_ratio",
+      "value": 99.0,
+      "trades": 25,
+      "average": -0.1645,
+      "sum": -4.11,
+      "pf": 0.742,
+      "won": 32.0
+     },
+     {
+      "input": "max_signals",
+      "value": 1,
+      "trades": 22,
+      "average": -0.0983,
+      "sum": -2.16,
+      "pf": 0.844,
+      "won": 31.8
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 80,
+      "trades": 27,
+      "average": 0.0625,
+      "sum": 1.69,
+      "pf": 1.106,
+      "won": 37.0
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 120,
+      "trades": 27,
+      "average": 0.0625,
+      "sum": 1.69,
+      "pf": 1.106,
+      "won": 37.0
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 240,
+      "trades": 29,
+      "average": 0.0342,
+      "sum": 0.99,
+      "pf": 1.059,
+      "won": 37.9
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 100000,
+      "trades": 29,
+      "average": 0.0342,
+      "sum": 0.99,
+      "pf": 1.059,
+      "won": 37.9
+     },
+     {
+      "input": "macd",
+      "value": [
+       8,
+       17
+      ],
+      "trades": 33,
+      "average": 0.1193,
+      "sum": 3.94,
+      "pf": 1.237,
+      "won": 51.5
+     },
+     {
+      "input": "macd",
+      "value": [
+       10,
+       22
+      ],
+      "trades": 30,
+      "average": 0.0251,
+      "sum": 0.75,
+      "pf": 1.045,
+      "won": 46.7
+     },
+     {
+      "input": "macd",
+      "value": [
+       16,
+       35
+      ],
+      "trades": 18,
+      "average": -0.3764,
+      "sum": -6.77,
+      "pf": 0.332,
+      "won": 44.4
+     },
+     {
+      "input": "htf_step",
+      "value": 0,
+      "trades": 25,
+      "average": -0.0931,
+      "sum": -2.33,
+      "pf": 0.843,
+      "won": 36.0
+     },
+     {
+      "input": "htf_step",
+      "value": 2,
+      "trades": 17,
+      "average": 0.1088,
+      "sum": 1.85,
+      "pf": 1.204,
+      "won": 41.2
+     },
+     {
+      "input": "htf_ema",
+      "value": 50,
+      "trades": 21,
+      "average": -0.1475,
+      "sum": -3.1,
+      "pf": 0.777,
+      "won": 28.6
+     },
+     {
+      "input": "htf_ema",
+      "value": 100,
+      "trades": 19,
+      "average": -0.0926,
+      "sum": -1.76,
+      "pf": 0.859,
+      "won": 31.6
+     },
+     {
+      "input": "htf_ema",
+      "value": 200,
+      "trades": 15,
+      "average": 0.2584,
+      "sum": 3.88,
+      "pf": 1.551,
+      "won": 46.7
+     },
+     {
+      "input": "buf",
+      "value": 0.05,
+      "trades": 23,
+      "average": -0.1645,
+      "sum": -3.78,
+      "pf": 0.746,
+      "won": 30.4
+     },
+     {
+      "input": "buf",
+      "value": 0.2,
+      "trades": 23,
+      "average": -0.0536,
+      "sum": -1.23,
+      "pf": 0.917,
+      "won": 30.4
+     },
+     {
+      "input": "buf",
+      "value": 0.3,
+      "trades": 23,
+      "average": -0.0695,
+      "sum": -1.6,
+      "pf": 0.892,
+      "won": 30.4
+     }
+    ]
+   }
+  },
+  {
+   "no": 9,
+   "main": {
+    "trades": 25,
+    "average": 0.0105,
+    "sum": 0.26,
+    "pf": 1.017,
+    "won": 40.0
+   },
+   "twice_the_costs_one_minute_late": {
+    "trades": 25,
+    "average": 0.043,
+    "sum": 1.08,
+    "pf": 1.067,
+    "won": 36.0
+   },
+   "second_source": {
+    "trades": 25,
+    "average": 0.0105,
+    "sum": 0.26,
+    "pf": 1.017,
+    "won": 40.0
+   },
+   "neighbours": {
+    "changed": 32,
+    "without_effect": 18,
+    "with_profit": 22,
+    "share": 0.688,
+    "middle_sum": 0.96,
+    "pf_1_3": 8,
+    "better_than_the_preset": 18,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.0,
+      "trades": 24,
+      "average": 0.4684,
+      "sum": 11.24,
+      "pf": 2.034,
+      "won": 50.0
+     },
+     {
+      "input": "big_mult",
+      "value": 1.25,
+      "trades": 29,
+      "average": 0.2441,
+      "sum": 7.08,
+      "pf": 1.444,
+      "won": 41.4
+     },
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 27,
+      "average": 0.241,
+      "sum": 6.51,
+      "pf": 1.408,
+      "won": 37.0
+     },
+     {
+      "input": "big_mult",
+      "value": 2.0,
+      "trades": 26,
+      "average": 0.1488,
+      "sum": 3.87,
+      "pf": 1.255,
+      "won": 38.5
+     },
+     {
+      "input": "big_mult",
+      "value": 3.0,
+      "trades": 22,
+      "average": 0.0639,
+      "sum": 1.41,
+      "pf": 1.116,
+      "won": 45.5
+     },
+     {
+      "input": "hist",
+      "value": 20,
+      "trades": 26,
+      "average": 0.1624,
+      "sum": 4.22,
+      "pf": 1.326,
+      "won": 50.0
+     },
+     {
+      "input": "hist",
+      "value": 40,
+      "trades": 29,
+      "average": 0.1392,
+      "sum": 4.04,
+      "pf": 1.278,
+      "won": 44.8
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 1,
+      "trades": 29,
+      "average": -0.0094,
+      "sum": -0.27,
+      "pf": 0.984,
+      "won": 41.4
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 27,
+      "average": -0.0019,
+      "sum": -0.05,
+      "pf": 0.997,
+      "won": 40.7
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 3,
+      "trades": 27,
+      "average": -0.0019,
+      "sum": -0.05,
+      "pf": 0.997,
+      "won": 40.7
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 4,
+      "trades": 27,
+      "average": -0.0019,
+      "sum": -0.05,
+      "pf": 0.997,
+      "won": 40.7
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.25,
+      "trades": 11,
+      "average": 0.2747,
+      "sum": 3.02,
+      "pf": 1.427,
+      "won": 36.4
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.4,
+      "trades": 18,
+      "average": -0.2252,
+      "sum": -4.05,
+      "pf": 0.714,
+      "won": 22.2
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.6,
+      "trades": 24,
+      "average": 0.0048,
+      "sum": 0.11,
+      "pf": 1.008,
+      "won": 37.5
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.6,
+      "trades": 24,
+      "average": 0.0048,
+      "sum": 0.11,
+      "pf": 1.008,
+      "won": 37.5
+     },
+     {
+      "input": "max_signals",
+      "value": 1,
+      "trades": 21,
+      "average": 0.0824,
+      "sum": 1.73,
+      "pf": 1.132,
+      "won": 38.1
+     },
+     {
+      "input": "max_signals",
+      "value": 2,
+      "trades": 24,
+      "average": 0.0097,
+      "sum": 0.23,
+      "pf": 1.015,
+      "won": 37.5
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 40,
+      "trades": 18,
+      "average": -0.2887,
+      "sum": -5.2,
+      "pf": 0.603,
+      "won": 27.8
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 120,
+      "trades": 28,
+      "average": 0.0132,
+      "sum": 0.37,
+      "pf": 1.024,
+      "won": 39.3
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 240,
+      "trades": 32,
+      "average": -0.0936,
+      "sum": -3.0,
+      "pf": 0.842,
+      "won": 37.5
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 100000,
+      "trades": 37,
+      "average": 0.0049,
+      "sum": 0.18,
+      "pf": 1.009,
+      "won": 43.2
+     },
+     {
+      "input": "macd",
+      "value": [
+       8,
+       17
+      ],
+      "trades": 37,
+      "average": 0.0741,
+      "sum": 2.74,
+      "pf": 1.139,
+      "won": 48.6
+     },
+     {
+      "input": "macd",
+      "value": [
+       10,
+       22
+      ],
+      "trades": 34,
+      "average": -0.0503,
+      "sum": -1.71,
+      "pf": 0.921,
+      "won": 38.2
+     },
+     {
+      "input": "macd",
+      "value": [
+       16,
+       35
+      ],
+      "trades": 24,
+      "average": 0.3113,
+      "sum": 7.47,
+      "pf": 1.67,
+      "won": 54.2
+     },
+     {
+      "input": "htf_step",
+      "value": 0,
+      "trades": 30,
+      "average": -0.0367,
+      "sum": -1.1,
+      "pf": 0.94,
+      "won": 40.0
+     },
+     {
+      "input": "htf_step",
+      "value": 2,
+      "trades": 15,
+      "average": 0.614,
+      "sum": 9.21,
+      "pf": 2.517,
+      "won": 60.0
+     },
+     {
+      "input": "htf_ema",
+      "value": 20,
+      "trades": 26,
+      "average": 0.046,
+      "sum": 1.2,
+      "pf": 1.079,
+      "won": 42.3
+     },
+     {
+      "input": "htf_ema",
+      "value": 100,
+      "trades": 23,
+      "average": 0.0987,
+      "sum": 2.27,
+      "pf": 1.173,
+      "won": 43.5
+     },
+     {
+      "input": "htf_ema",
+      "value": 200,
+      "trades": 17,
+      "average": 0.4225,
+      "sum": 7.18,
+      "pf": 1.887,
+      "won": 52.9
+     },
+     {
+      "input": "buf",
+      "value": 0.05,
+      "trades": 25,
+      "average": -0.0133,
+      "sum": -0.33,
+      "pf": 0.978,
+      "won": 40.0
+     },
+     {
+      "input": "buf",
+      "value": 0.2,
+      "trades": 25,
+      "average": 0.0856,
+      "sum": 2.14,
+      "pf": 1.141,
+      "won": 40.0
+     },
+     {
+      "input": "buf",
+      "value": 0.3,
+      "trades": 25,
+      "average": 0.0291,
+      "sum": 0.73,
+      "pf": 1.045,
+      "won": 36.0
+     }
+    ]
+   }
+  },
+  {
+   "no": 10,
+   "main": {
+    "trades": 21,
+    "average": 0.2968,
+    "sum": 6.23,
+    "pf": 1.616,
+    "won": 52.4
+   },
+   "twice_the_costs_one_minute_late": {
+    "trades": 21,
+    "average": 0.1992,
+    "sum": 4.18,
+    "pf": 1.376,
+    "won": 47.6
+   },
+   "second_source": {
+    "trades": 21,
+    "average": 0.2968,
+    "sum": 6.23,
+    "pf": 1.616,
+    "won": 52.4
+   },
+   "neighbours": {
+    "changed": 35,
+    "without_effect": 15,
+    "with_profit": 35,
+    "share": 1.0,
+    "middle_sum": 6.07,
+    "pf_1_3": 31,
+    "better_than_the_preset": 17,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.0,
+      "trades": 25,
+      "average": 0.166,
+      "sum": 4.15,
+      "pf": 1.317,
+      "won": 44.0
+     },
+     {
+      "input": "big_mult",
+      "value": 1.25,
+      "trades": 25,
+      "average": 0.1624,
+      "sum": 4.06,
+      "pf": 1.31,
+      "won": 44.0
+     },
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 23,
+      "average": 0.2865,
+      "sum": 6.59,
+      "pf": 1.593,
+      "won": 47.8
+     },
+     {
+      "input": "big_mult",
+      "value": 2.0,
+      "trades": 25,
+      "average": 0.3091,
+      "sum": 7.73,
+      "pf": 1.636,
+      "won": 48.0
+     },
+     {
+      "input": "big_mult",
+      "value": 2.5,
+      "trades": 25,
+      "average": 0.3916,
+      "sum": 9.79,
+      "pf": 1.879,
+      "won": 52.0
+     },
+     {
+      "input": "hist",
+      "value": 10,
+      "trades": 28,
+      "average": 0.3294,
+      "sum": 9.22,
+      "pf": 1.759,
+      "won": 53.6
+     },
+     {
+      "input": "hist",
+      "value": 40,
+      "trades": 21,
+      "average": 0.4792,
+      "sum": 10.06,
+      "pf": 2.104,
+      "won": 57.1
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 1,
+      "trades": 22,
+      "average": 0.2372,
+      "sum": 5.22,
+      "pf": 1.469,
+      "won": 50.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 22,
+      "average": 0.2372,
+      "sum": 5.22,
+      "pf": 1.469,
+      "won": 50.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 4,
+      "trades": 20,
+      "average": 0.3616,
+      "sum": 7.23,
+      "pf": 1.793,
+      "won": 55.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 6,
+      "trades": 18,
+      "average": 0.4214,
+      "sum": 7.59,
+      "pf": 1.934,
+      "won": 55.6
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.25,
+      "trades": 15,
+      "average": 0.1631,
+      "sum": 2.45,
+      "pf": 1.301,
+      "won": 46.7
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.4,
+      "trades": 19,
+      "average": 0.2485,
+      "sum": 4.72,
+      "pf": 1.518,
+      "won": 52.6
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.6,
+      "trades": 20,
+      "average": 0.3033,
+      "sum": 6.07,
+      "pf": 1.667,
+      "won": 55.0
+     },
+     {
+      "input": "break_ratio",
+      "value": 1.0,
+      "trades": 30,
+      "average": 0.4292,
+      "sum": 12.88,
+      "pf": 1.977,
+      "won": 53.3
+     },
+     {
+      "input": "break_ratio",
+      "value": 1.5,
+      "trades": 30,
+      "average": 0.4292,
+      "sum": 12.88,
+      "pf": 1.977,
+      "won": 53.3
+     },
+     {
+      "input": "break_ratio",
+      "value": 99.0,
+      "trades": 30,
+      "average": 0.4292,
+      "sum": 12.88,
+      "pf": 1.977,
+      "won": 53.3
+     },
+     {
+      "input": "max_signals",
+      "value": 1,
+      "trades": 11,
+      "average": 0.7897,
+      "sum": 8.69,
+      "pf": 2.734,
+      "won": 54.5
+     },
+     {
+      "input": "max_signals",
+      "value": 2,
+      "trades": 15,
+      "average": 0.58,
+      "sum": 8.7,
+      "pf": 2.436,
+      "won": 60.0
+     },
+     {
+      "input": "max_signals",
+      "value": 3,
+      "trades": 17,
+      "average": 0.4536,
+      "sum": 7.71,
+      "pf": 2.092,
+      "won": 58.8
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 40,
+      "trades": 11,
+      "average": 0.4935,
+      "sum": 5.43,
+      "pf": 2.083,
+      "won": 54.5
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 80,
+      "trades": 15,
+      "average": 0.5524,
+      "sum": 8.29,
+      "pf": 2.368,
+      "won": 60.0
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 120,
+      "trades": 18,
+      "average": 0.4504,
+      "sum": 8.11,
+      "pf": 2.148,
+      "won": 61.1
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 240,
+      "trades": 21,
+      "average": 0.2413,
+      "sum": 5.07,
+      "pf": 1.502,
+      "won": 52.4
+     },
+     {
+      "input": "macd",
+      "value": [
+       8,
+       17
+      ],
+      "trades": 45,
+      "average": 0.1425,
+      "sum": 6.41,
+      "pf": 1.276,
+      "won": 46.7
+     },
+     {
+      "input": "macd",
+      "value": [
+       10,
+       22
+      ],
+      "trades": 30,
+      "average": 0.2129,
+      "sum": 6.39,
+      "pf": 1.394,
+      "won": 46.7
+     },
+     {
+      "input": "macd",
+      "value": [
+       16,
+       35
+      ],
+      "trades": 17,
+      "average": 0.1181,
+      "sum": 2.01,
+      "pf": 1.22,
+      "won": 47.1
+     },
+     {
+      "input": "htf_step",
+      "value": 0,
+      "trades": 35,
+      "average": 0.0769,
+      "sum": 2.69,
+      "pf": 1.158,
+      "won": 51.4
+     },
+     {
+      "input": "htf_step",
+      "value": 1,
+      "trades": 29,
+      "average": 0.1272,
+      "sum": 3.69,
+      "pf": 1.265,
+      "won": 51.7
+     },
+     {
+      "input": "htf_ema",
+      "value": 20,
+      "trades": 27,
+      "average": 0.1808,
+      "sum": 4.88,
+      "pf": 1.371,
+      "won": 51.9
+     },
+     {
+      "input": "htf_ema",
+      "value": 100,
+      "trades": 26,
+      "average": 0.1886,
+      "sum": 4.9,
+      "pf": 1.39,
+      "won": 53.8
+     },
+     {
+      "input": "htf_ema",
+      "value": 200,
+      "trades": 21,
+      "average": 0.2655,
+      "sum": 5.58,
+      "pf": 1.529,
+      "won": 52.4
+     },
+     {
+      "input": "buf",
+      "value": 0.05,
+      "trades": 21,
+      "average": 0.2149,
+      "sum": 4.51,
+      "pf": 1.446,
+      "won": 52.4
+     },
+     {
+      "input": "buf",
+      "value": 0.1,
+      "trades": 21,
+      "average": 0.2058,
+      "sum": 4.32,
+      "pf": 1.428,
+      "won": 52.4
+     },
+     {
+      "input": "buf",
+      "value": 0.3,
+      "trades": 21,
+      "average": 0.231,
+      "sum": 4.85,
+      "pf": 1.436,
+      "won": 47.6
+     }
+    ]
+   }
+  },
+  {
+   "no": 11,
+   "main": {
+    "trades": 26,
+    "average": 0.1799,
+    "sum": 4.68,
+    "pf": 1.392,
+    "won": 53.8
+   },
+   "twice_the_costs_one_minute_late": {
+    "trades": 26,
+    "average": 0.1033,
+    "sum": 2.69,
+    "pf": 1.208,
+    "won": 50.0
+   },
+   "second_source": {
+    "trades": 26,
+    "average": 0.1799,
+    "sum": 4.68,
+    "pf": 1.392,
+    "won": 53.8
+   },
+   "neighbours": {
+    "changed": 32,
+    "without_effect": 18,
+    "with_profit": 30,
+    "share": 0.938,
+    "middle_sum": 3.82,
+    "pf_1_3": 15,
+    "better_than_the_preset": 11,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.0,
+      "trades": 34,
+      "average": 0.0463,
+      "sum": 1.58,
+      "pf": 1.079,
+      "won": 38.2
+     },
+     {
+      "input": "big_mult",
+      "value": 1.25,
+      "trades": 34,
+      "average": 0.0484,
+      "sum": 1.65,
+      "pf": 1.082,
+      "won": 38.2
+     },
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 35,
+      "average": 0.1248,
+      "sum": 4.37,
+      "pf": 1.23,
+      "won": 42.9
+     },
+     {
+      "input": "big_mult",
+      "value": 2.0,
+      "trades": 37,
+      "average": 0.1046,
+      "sum": 3.87,
+      "pf": 1.204,
+      "won": 45.9
+     },
+     {
+      "input": "big_mult",
+      "value": 2.5,
+      "trades": 31,
+      "average": 0.2516,
+      "sum": 7.8,
+      "pf": 1.559,
+      "won": 51.6
+     },
+     {
+      "input": "hist",
+      "value": 10,
+      "trades": 28,
+      "average": 0.1267,
+      "sum": 3.55,
+      "pf": 1.249,
+      "won": 46.4
+     },
+     {
+      "input": "hist",
+      "value": 40,
+      "trades": 27,
+      "average": 0.2218,
+      "sum": 5.99,
+      "pf": 1.462,
+      "won": 51.9
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 1,
+      "trades": 30,
+      "average": 0.0871,
+      "sum": 2.61,
+      "pf": 1.175,
+      "won": 50.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 29,
+      "average": 0.066,
+      "sum": 1.92,
+      "pf": 1.128,
+      "won": 48.3
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 3,
+      "trades": 28,
+      "average": 0.1046,
+      "sum": 2.93,
+      "pf": 1.21,
+      "won": 50.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 4,
+      "trades": 28,
+      "average": 0.1046,
+      "sum": 2.93,
+      "pf": 1.21,
+      "won": 50.0
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.25,
+      "trades": 12,
+      "average": 0.0882,
+      "sum": 1.06,
+      "pf": 1.141,
+      "won": 41.7
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.4,
+      "trades": 19,
+      "average": 0.0714,
+      "sum": 1.36,
+      "pf": 1.129,
+      "won": 47.4
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.6,
+      "trades": 24,
+      "average": 0.1575,
+      "sum": 3.78,
+      "pf": 1.317,
+      "won": 50.0
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.6,
+      "trades": 24,
+      "average": 0.1575,
+      "sum": 3.78,
+      "pf": 1.317,
+      "won": 50.0
+     },
+     {
+      "input": "break_ratio",
+      "value": 1.0,
+      "trades": 30,
+      "average": 0.3307,
+      "sum": 9.92,
+      "pf": 1.767,
+      "won": 56.7
+     },
+     {
+      "input": "break_ratio",
+      "value": 1.5,
+      "trades": 30,
+      "average": 0.3307,
+      "sum": 9.92,
+      "pf": 1.767,
+      "won": 56.7
+     },
+     {
+      "input": "break_ratio",
+      "value": 99.0,
+      "trades": 30,
+      "average": 0.3307,
+      "sum": 9.92,
+      "pf": 1.767,
+      "won": 56.7
+     },
+     {
+      "input": "max_signals",
+      "value": 1,
+      "trades": 17,
+      "average": 0.2392,
+      "sum": 4.07,
+      "pf": 1.412,
+      "won": 41.2
+     },
+     {
+      "input": "max_signals",
+      "value": 2,
+      "trades": 24,
+      "average": 0.178,
+      "sum": 4.27,
+      "pf": 1.358,
+      "won": 50.0
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 40,
+      "trades": 14,
+      "average": -0.0199,
+      "sum": -0.28,
+      "pf": 0.968,
+      "won": 35.7
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 80,
+      "trades": 24,
+      "average": 0.1607,
+      "sum": 3.86,
+      "pf": 1.323,
+      "won": 50.0
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 240,
+      "trades": 27,
+      "average": 0.1766,
+      "sum": 4.77,
+      "pf": 1.4,
+      "won": 55.6
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 100000,
+      "trades": 27,
+      "average": 0.1766,
+      "sum": 4.77,
+      "pf": 1.4,
+      "won": 55.6
+     },
+     {
+      "input": "macd",
+      "value": [
+       8,
+       17
+      ],
+      "trades": 44,
+      "average": 0.1263,
+      "sum": 5.56,
+      "pf": 1.234,
+      "won": 45.5
+     },
+     {
+      "input": "macd",
+      "value": [
+       10,
+       22
+      ],
+      "trades": 34,
+      "average": -0.0361,
+      "sum": -1.23,
+      "pf": 0.937,
+      "won": 44.1
+     },
+     {
+      "input": "macd",
+      "value": [
+       16,
+       35
+      ],
+      "trades": 19,
+      "average": 0.4106,
+      "sum": 7.8,
+      "pf": 1.96,
+      "won": 57.9
+     },
+     {
+      "input": "htf_step",
+      "value": 1,
+      "trades": 16,
+      "average": 0.527,
+      "sum": 8.43,
+      "pf": 2.386,
+      "won": 62.5
+     },
+     {
+      "input": "htf_step",
+      "value": 2,
+      "trades": 15,
+      "average": 0.6248,
+      "sum": 9.37,
+      "pf": 2.717,
+      "won": 66.7
+     },
+     {
+      "input": "buf",
+      "value": 0.05,
+      "trades": 26,
+      "average": 0.1154,
+      "sum": 3.0,
+      "pf": 1.251,
+      "won": 53.8
+     },
+     {
+      "input": "buf",
+      "value": 0.1,
+      "trades": 26,
+      "average": 0.1075,
+      "sum": 2.8,
+      "pf": 1.234,
+      "won": 53.8
+     },
+     {
+      "input": "buf",
+      "value": 0.3,
+      "trades": 26,
+      "average": 0.1255,
+      "sum": 3.26,
+      "pf": 1.253,
+      "won": 50.0
+     }
+    ]
+   }
+  },
+  {
+   "no": 12,
+   "main": {
+    "trades": 27,
+    "average": 0.2883,
+    "sum": 7.78,
+    "pf": 1.62,
+    "won": 51.9
+   },
+   "twice_the_costs_one_minute_late": {
+    "trades": 27,
+    "average": 0.1978,
+    "sum": 5.34,
+    "pf": 1.394,
+    "won": 48.1
+   },
+   "second_source": {
+    "trades": 27,
+    "average": 0.2883,
+    "sum": 7.78,
+    "pf": 1.62,
+    "won": 51.9
+   },
+   "neighbours": {
+    "changed": 32,
+    "without_effect": 18,
+    "with_profit": 30,
+    "share": 0.938,
+    "middle_sum": 6.22,
+    "pf_1_3": 26,
+    "better_than_the_preset": 8,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.0,
+      "trades": 24,
+      "average": 0.3438,
+      "sum": 8.25,
+      "pf": 1.784,
+      "won": 54.2
+     },
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 25,
+      "average": 0.2885,
+      "sum": 7.21,
+      "pf": 1.574,
+      "won": 48.0
+     },
+     {
+      "input": "big_mult",
+      "value": 2.0,
+      "trades": 25,
+      "average": 0.3431,
+      "sum": 8.58,
+      "pf": 1.742,
+      "won": 52.0
+     },
+     {
+      "input": "big_mult",
+      "value": 2.5,
+      "trades": 28,
+      "average": 0.2634,
+      "sum": 7.38,
+      "pf": 1.586,
+      "won": 53.6
+     },
+     {
+      "input": "big_mult",
+      "value": 3.0,
+      "trades": 30,
+      "average": 0.1361,
+      "sum": 4.08,
+      "pf": 1.301,
+      "won": 53.3
+     },
+     {
+      "input": "hist",
+      "value": 20,
+      "trades": 23,
+      "average": 0.2603,
+      "sum": 5.99,
+      "pf": 1.519,
+      "won": 47.8
+     },
+     {
+      "input": "hist",
+      "value": 40,
+      "trades": 23,
+      "average": 0.2662,
+      "sum": 6.12,
+      "pf": 1.53,
+      "won": 47.8
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 1,
+      "trades": 32,
+      "average": 0.1382,
+      "sum": 4.42,
+      "pf": 1.266,
+      "won": 46.9
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 31,
+      "average": 0.1759,
+      "sum": 5.45,
+      "pf": 1.35,
+      "won": 48.4
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 3,
+      "trades": 30,
+      "average": 0.2156,
+      "sum": 6.47,
+      "pf": 1.444,
+      "won": 50.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 4,
+      "trades": 30,
+      "average": 0.2156,
+      "sum": 6.47,
+      "pf": 1.444,
+      "won": 50.0
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.25,
+      "trades": 13,
+      "average": 0.3278,
+      "sum": 4.26,
+      "pf": 1.653,
+      "won": 53.8
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.4,
+      "trades": 19,
+      "average": 0.1829,
+      "sum": 3.48,
+      "pf": 1.364,
+      "won": 47.4
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.6,
+      "trades": 26,
+      "average": 0.317,
+      "sum": 8.24,
+      "pf": 1.714,
+      "won": 53.8
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.6,
+      "trades": 21,
+      "average": 0.339,
+      "sum": 7.12,
+      "pf": 1.75,
+      "won": 52.4
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.8,
+      "trades": 25,
+      "average": 0.2088,
+      "sum": 5.22,
+      "pf": 1.416,
+      "won": 48.0
+     },
+     {
+      "input": "max_signals",
+      "value": 1,
+      "trades": 24,
+      "average": 0.2137,
+      "sum": 5.13,
+      "pf": 1.408,
+      "won": 45.8
+     },
+     {
+      "input": "max_signals",
+      "value": 2,
+      "trades": 26,
+      "average": 0.2394,
+      "sum": 6.22,
+      "pf": 1.496,
+      "won": 50.0
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 40,
+      "trades": 23,
+      "average": -0.0214,
+      "sum": -0.49,
+      "pf": 0.961,
+      "won": 43.5
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 80,
+      "trades": 25,
+      "average": 0.2088,
+      "sum": 5.22,
+      "pf": 1.416,
+      "won": 48.0
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 120,
+      "trades": 26,
+      "average": 0.2394,
+      "sum": 6.22,
+      "pf": 1.496,
+      "won": 50.0
+     },
+     {
+      "input": "macd",
+      "value": [
+       8,
+       17
+      ],
+      "trades": 28,
+      "average": -0.0518,
+      "sum": -1.45,
+      "pf": 0.92,
+      "won": 35.7
+     },
+     {
+      "input": "macd",
+      "value": [
+       10,
+       22
+      ],
+      "trades": 28,
+      "average": 0.0624,
+      "sum": 1.75,
+      "pf": 1.105,
+      "won": 42.9
+     },
+     {
+      "input": "macd",
+      "value": [
+       16,
+       35
+      ],
+      "trades": 19,
+      "average": 0.0756,
+      "sum": 1.44,
+      "pf": 1.203,
+      "won": 63.2
+     },
+     {
+      "input": "htf_step",
+      "value": 0,
+      "trades": 39,
+      "average": 0.2066,
+      "sum": 8.06,
+      "pf": 1.403,
+      "won": 46.2
+     },
+     {
+      "input": "htf_step",
+      "value": 1,
+      "trades": 29,
+      "average": 0.2236,
+      "sum": 6.48,
+      "pf": 1.416,
+      "won": 44.8
+     },
+     {
+      "input": "htf_ema",
+      "value": 20,
+      "trades": 27,
+      "average": 0.3738,
+      "sum": 10.09,
+      "pf": 1.832,
+      "won": 51.9
+     },
+     {
+      "input": "htf_ema",
+      "value": 50,
+      "trades": 24,
+      "average": 0.4168,
+      "sum": 10.0,
+      "pf": 1.899,
+      "won": 50.0
+     },
+     {
+      "input": "htf_ema",
+      "value": 200,
+      "trades": 26,
+      "average": 0.1249,
+      "sum": 3.25,
+      "pf": 1.24,
+      "won": 46.2
+     },
+     {
+      "input": "buf",
+      "value": 0.05,
+      "trades": 28,
+      "average": 0.2493,
+      "sum": 6.98,
+      "pf": 1.555,
+      "won": 50.0
+     },
+     {
+      "input": "buf",
+      "value": 0.2,
+      "trades": 27,
+      "average": 0.3513,
+      "sum": 9.48,
+      "pf": 1.755,
+      "won": 51.9
+     },
+     {
+      "input": "buf",
+      "value": 0.3,
+      "trades": 27,
+      "average": 0.292,
+      "sum": 7.88,
+      "pf": 1.582,
+      "won": 48.1
+     }
+    ]
+   }
+  },
+  {
+   "no": 13,
+   "main": {
+    "trades": 23,
+    "average": 0.1205,
+    "sum": 2.77,
+    "pf": 1.221,
+    "won": 43.5
+   },
+   "twice_the_costs_one_minute_late": {
+    "trades": 23,
+    "average": 0.0274,
+    "sum": 0.63,
+    "pf": 1.047,
+    "won": 43.5
+   },
+   "second_source": {
+    "trades": 23,
+    "average": 0.1205,
+    "sum": 2.77,
+    "pf": 1.221,
+    "won": 43.5
+   },
+   "neighbours": {
+    "changed": 29,
+    "without_effect": 21,
+    "with_profit": 24,
+    "share": 0.828,
+    "middle_sum": 2.92,
+    "pf_1_3": 12,
+    "better_than_the_preset": 15,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.0,
+      "trades": 20,
+      "average": 0.0163,
+      "sum": 0.33,
+      "pf": 1.028,
+      "won": 40.0
+     },
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 23,
+      "average": 0.1433,
+      "sum": 3.3,
+      "pf": 1.263,
+      "won": 43.5
+     },
+     {
+      "input": "big_mult",
+      "value": 2.0,
+      "trades": 26,
+      "average": 0.1768,
+      "sum": 4.6,
+      "pf": 1.338,
+      "won": 46.2
+     },
+     {
+      "input": "big_mult",
+      "value": 2.5,
+      "trades": 24,
+      "average": 0.2248,
+      "sum": 5.4,
+      "pf": 1.43,
+      "won": 45.8
+     },
+     {
+      "input": "big_mult",
+      "value": 3.0,
+      "trades": 16,
+      "average": 0.3962,
+      "sum": 6.34,
+      "pf": 1.844,
+      "won": 56.2
+     },
+     {
+      "input": "hist",
+      "value": 10,
+      "trades": 24,
+      "average": 0.1215,
+      "sum": 2.92,
+      "pf": 1.232,
+      "won": 45.8
+     },
+     {
+      "input": "hist",
+      "value": 20,
+      "trades": 24,
+      "average": -0.0812,
+      "sum": -1.95,
+      "pf": 0.875,
+      "won": 33.3
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 1,
+      "trades": 28,
+      "average": -0.0304,
+      "sum": -0.85,
+      "pf": 0.949,
+      "won": 39.3
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 27,
+      "average": 0.0068,
+      "sum": 0.18,
+      "pf": 1.012,
+      "won": 40.7
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 3,
+      "trades": 26,
+      "average": 0.0461,
+      "sum": 1.2,
+      "pf": 1.082,
+      "won": 42.3
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 4,
+      "trades": 26,
+      "average": 0.0461,
+      "sum": 1.2,
+      "pf": 1.082,
+      "won": 42.3
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.25,
+      "trades": 10,
+      "average": 0.6185,
+      "sum": 6.18,
+      "pf": 2.388,
+      "won": 60.0
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.4,
+      "trades": 16,
+      "average": 0.2018,
+      "sum": 3.23,
+      "pf": 1.38,
+      "won": 43.8
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.6,
+      "trades": 22,
+      "average": 0.1724,
+      "sum": 3.79,
+      "pf": 1.329,
+      "won": 45.5
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.6,
+      "trades": 21,
+      "average": 0.2282,
+      "sum": 4.79,
+      "pf": 1.455,
+      "won": 47.6
+     },
+     {
+      "input": "max_signals",
+      "value": 1,
+      "trades": 22,
+      "average": 0.1178,
+      "sum": 2.59,
+      "pf": 1.206,
+      "won": 40.9
+     },
+     {
+      "input": "max_signals",
+      "value": 2,
+      "trades": 24,
+      "average": 0.1333,
+      "sum": 3.2,
+      "pf": 1.255,
+      "won": 45.8
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 40,
+      "trades": 20,
+      "average": -0.1645,
+      "sum": -3.29,
+      "pf": 0.738,
+      "won": 35.0
+     },
+     {
+      "input": "macd",
+      "value": [
+       8,
+       17
+      ],
+      "trades": 33,
+      "average": -0.2119,
+      "sum": -6.99,
+      "pf": 0.705,
+      "won": 33.3
+     },
+     {
+      "input": "macd",
+      "value": [
+       10,
+       22
+      ],
+      "trades": 23,
+      "average": -0.1323,
+      "sum": -3.04,
+      "pf": 0.818,
+      "won": 30.4
+     },
+     {
+      "input": "macd",
+      "value": [
+       16,
+       35
+      ],
+      "trades": 17,
+      "average": 0.0298,
+      "sum": 0.51,
+      "pf": 1.056,
+      "won": 47.1
+     },
+     {
+      "input": "htf_step",
+      "value": 0,
+      "trades": 36,
+      "average": 0.1578,
+      "sum": 5.68,
+      "pf": 1.315,
+      "won": 44.4
+     },
+     {
+      "input": "htf_step",
+      "value": 1,
+      "trades": 25,
+      "average": 0.2308,
+      "sum": 5.77,
+      "pf": 1.474,
+      "won": 44.0
+     },
+     {
+      "input": "htf_ema",
+      "value": 20,
+      "trades": 27,
+      "average": 0.2292,
+      "sum": 6.19,
+      "pf": 1.509,
+      "won": 48.1
+     },
+     {
+      "input": "htf_ema",
+      "value": 50,
+      "trades": 24,
+      "average": 0.2829,
+      "sum": 6.79,
+      "pf": 1.609,
+      "won": 45.8
+     },
+     {
+      "input": "htf_ema",
+      "value": 100,
+      "trades": 24,
+      "average": 0.2181,
+      "sum": 5.24,
+      "pf": 1.452,
+      "won": 45.8
+     },
+     {
+      "input": "buf",
+      "value": 0.1,
+      "trades": 23,
+      "average": 0.1127,
+      "sum": 2.59,
+      "pf": 1.207,
+      "won": 43.5
+     },
+     {
+      "input": "buf",
+      "value": 0.2,
+      "trades": 23,
+      "average": 0.0968,
+      "sum": 2.23,
+      "pf": 1.178,
+      "won": 43.5
+     },
+     {
+      "input": "buf",
+      "value": 0.3,
+      "trades": 23,
+      "average": 0.0386,
+      "sum": 0.89,
+      "pf": 1.066,
+      "won": 39.1
+     }
+    ]
+   }
+  },
+  {
+   "no": 14,
+   "main": {
+    "trades": 26,
+    "average": 0.1182,
+    "sum": 3.07,
+    "pf": 1.253,
+    "won": 50.0
+   },
+   "twice_the_costs_one_minute_late": {
+    "trades": 26,
+    "average": 0.1305,
+    "sum": 3.39,
+    "pf": 1.259,
+    "won": 50.0
+   },
+   "second_source": {
+    "trades": 26,
+    "average": 0.1182,
+    "sum": 3.07,
+    "pf": 1.253,
+    "won": 50.0
+   },
+   "neighbours": {
+    "changed": 35,
+    "without_effect": 15,
+    "with_profit": 33,
+    "share": 0.943,
+    "middle_sum": 4.07,
+    "pf_1_3": 18,
+    "better_than_the_preset": 20,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.0,
+      "trades": 27,
+      "average": 0.3014,
+      "sum": 8.14,
+      "pf": 1.62,
+      "won": 48.1
+     },
+     {
+      "input": "big_mult",
+      "value": 1.25,
+      "trades": 29,
+      "average": 0.2992,
+      "sum": 8.68,
+      "pf": 1.613,
+      "won": 48.3
+     },
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 29,
+      "average": 0.2478,
+      "sum": 7.19,
+      "pf": 1.474,
+      "won": 44.8
+     },
+     {
+      "input": "big_mult",
+      "value": 2.0,
+      "trades": 22,
+      "average": 0.4522,
+      "sum": 9.95,
+      "pf": 1.984,
+      "won": 50.0
+     },
+     {
+      "input": "big_mult",
+      "value": 2.5,
+      "trades": 23,
+      "average": 0.2309,
+      "sum": 5.31,
+      "pf": 1.477,
+      "won": 47.8
+     },
+     {
+      "input": "hist",
+      "value": 20,
+      "trades": 23,
+      "average": 0.3781,
+      "sum": 8.7,
+      "pf": 1.86,
+      "won": 56.5
+     },
+     {
+      "input": "hist",
+      "value": 40,
+      "trades": 14,
+      "average": 0.5315,
+      "sum": 7.44,
+      "pf": 2.225,
+      "won": 57.1
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 1,
+      "trades": 27,
+      "average": 0.075,
+      "sum": 2.03,
+      "pf": 1.154,
+      "won": 48.1
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 26,
+      "average": 0.1176,
+      "sum": 3.06,
+      "pf": 1.252,
+      "won": 50.0
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 6,
+      "trades": 25,
+      "average": 0.312,
+      "sum": 7.8,
+      "pf": 1.77,
+      "won": 56.0
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.25,
+      "trades": 18,
+      "average": 0.0527,
+      "sum": 0.95,
+      "pf": 1.094,
+      "won": 44.4
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.4,
+      "trades": 23,
+      "average": 0.0126,
+      "sum": 0.29,
+      "pf": 1.022,
+      "won": 39.1
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.6,
+      "trades": 26,
+      "average": 0.2775,
+      "sum": 7.22,
+      "pf": 1.649,
+      "won": 53.8
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 1.0,
+      "trades": 26,
+      "average": 0.1125,
+      "sum": 2.92,
+      "pf": 1.241,
+      "won": 50.0
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 1.5,
+      "trades": 26,
+      "average": 0.1125,
+      "sum": 2.92,
+      "pf": 1.241,
+      "won": 50.0
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.6,
+      "trades": 21,
+      "average": 0.2518,
+      "sum": 5.29,
+      "pf": 1.581,
+      "won": 52.4
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.8,
+      "trades": 23,
+      "average": 0.1993,
+      "sum": 4.58,
+      "pf": 1.453,
+      "won": 52.2
+     },
+     {
+      "input": "max_signals",
+      "value": 1,
+      "trades": 15,
+      "average": 0.4329,
+      "sum": 6.49,
+      "pf": 1.923,
+      "won": 53.3
+     },
+     {
+      "input": "max_signals",
+      "value": 2,
+      "trades": 22,
+      "average": 0.2756,
+      "sum": 6.06,
+      "pf": 1.666,
+      "won": 54.5
+     },
+     {
+      "input": "max_signals",
+      "value": 99,
+      "trades": 35,
+      "average": 0.0557,
+      "sum": 1.95,
+      "pf": 1.107,
+      "won": 45.7
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 40,
+      "trades": 13,
+      "average": 0.1679,
+      "sum": 2.18,
+      "pf": 1.362,
+      "won": 53.8
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 80,
+      "trades": 20,
+      "average": 0.2567,
+      "sum": 5.13,
+      "pf": 1.564,
+      "won": 55.0
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 120,
+      "trades": 22,
+      "average": 0.2544,
+      "sum": 5.6,
+      "pf": 1.614,
+      "won": 54.5
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 240,
+      "trades": 25,
+      "average": 0.1629,
+      "sum": 4.07,
+      "pf": 1.366,
+      "won": 52.0
+     },
+     {
+      "input": "macd",
+      "value": [
+       8,
+       17
+      ],
+      "trades": 38,
+      "average": 0.136,
+      "sum": 5.17,
+      "pf": 1.257,
+      "won": 47.4
+     },
+     {
+      "input": "macd",
+      "value": [
+       10,
+       22
+      ],
+      "trades": 31,
+      "average": 0.0116,
+      "sum": 0.36,
+      "pf": 1.021,
+      "won": 45.2
+     },
+     {
+      "input": "macd",
+      "value": [
+       16,
+       35
+      ],
+      "trades": 22,
+      "average": -0.2632,
+      "sum": -5.79,
+      "pf": 0.561,
+      "won": 40.9
+     },
+     {
+      "input": "htf_step",
+      "value": 0,
+      "trades": 37,
+      "average": -0.0017,
+      "sum": -0.06,
+      "pf": 0.997,
+      "won": 45.9
+     },
+     {
+      "input": "htf_step",
+      "value": 2,
+      "trades": 25,
+      "average": 0.0457,
+      "sum": 1.14,
+      "pf": 1.094,
+      "won": 48.0
+     },
+     {
+      "input": "htf_ema",
+      "value": 20,
+      "trades": 31,
+      "average": 0.0878,
+      "sum": 2.72,
+      "pf": 1.168,
+      "won": 45.2
+     },
+     {
+      "input": "htf_ema",
+      "value": 50,
+      "trades": 30,
+      "average": 0.1238,
+      "sum": 3.71,
+      "pf": 1.245,
+      "won": 46.7
+     },
+     {
+      "input": "htf_ema",
+      "value": 100,
+      "trades": 27,
+      "average": 0.0198,
+      "sum": 0.53,
+      "pf": 1.038,
+      "won": 44.4
+     },
+     {
+      "input": "buf",
+      "value": 0.05,
+      "trades": 26,
+      "average": 0.097,
+      "sum": 2.52,
+      "pf": 1.208,
+      "won": 50.0
+     },
+     {
+      "input": "buf",
+      "value": 0.2,
+      "trades": 26,
+      "average": 0.1874,
+      "sum": 4.87,
+      "pf": 1.401,
+      "won": 50.0
+     },
+     {
+      "input": "buf",
+      "value": 0.3,
+      "trades": 26,
+      "average": 0.1298,
+      "sum": 3.38,
+      "pf": 1.256,
+      "won": 46.2
+     }
+    ]
+   }
+  },
+  {
+   "no": 15,
+   "main": {
+    "trades": 30,
+    "average": 0.0856,
+    "sum": 2.57,
+    "pf": 1.146,
+    "won": 36.7
+   },
+   "twice_the_costs_one_minute_late": {
+    "trades": 30,
+    "average": 0.0599,
+    "sum": 1.8,
+    "pf": 1.102,
+    "won": 40.0
+   },
+   "second_source": {
+    "trades": 30,
+    "average": 0.0856,
+    "sum": 2.57,
+    "pf": 1.146,
+    "won": 36.7
+   },
+   "neighbours": {
+    "changed": 32,
+    "without_effect": 18,
+    "with_profit": 28,
+    "share": 0.875,
+    "middle_sum": 2.29,
+    "pf_1_3": 6,
+    "better_than_the_preset": 15,
+    "all": [
+     {
+      "input": "big_mult",
+      "value": 1.0,
+      "trades": 24,
+      "average": 0.0937,
+      "sum": 2.25,
+      "pf": 1.167,
+      "won": 41.7
+     },
+     {
+      "input": "big_mult",
+      "value": 1.25,
+      "trades": 28,
+      "average": 0.1563,
+      "sum": 4.38,
+      "pf": 1.302,
+      "won": 46.4
+     },
+     {
+      "input": "big_mult",
+      "value": 1.5,
+      "trades": 31,
+      "average": 0.0481,
+      "sum": 1.49,
+      "pf": 1.085,
+      "won": 41.9
+     },
+     {
+      "input": "big_mult",
+      "value": 2.0,
+      "trades": 33,
+      "average": 0.1086,
+      "sum": 3.58,
+      "pf": 1.193,
+      "won": 42.4
+     },
+     {
+      "input": "big_mult",
+      "value": 3.0,
+      "trades": 19,
+      "average": 0.2825,
+      "sum": 5.37,
+      "pf": 1.512,
+      "won": 42.1
+     },
+     {
+      "input": "hist",
+      "value": 10,
+      "trades": 29,
+      "average": 0.0072,
+      "sum": 0.21,
+      "pf": 1.012,
+      "won": 34.5
+     },
+     {
+      "input": "hist",
+      "value": 20,
+      "trades": 28,
+      "average": 0.1436,
+      "sum": 4.02,
+      "pf": 1.27,
+      "won": 42.9
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 1,
+      "trades": 32,
+      "average": 0.0674,
+      "sum": 2.16,
+      "pf": 1.116,
+      "won": 37.5
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 2,
+      "trades": 31,
+      "average": 0.0502,
+      "sum": 1.55,
+      "pf": 1.084,
+      "won": 35.5
+     },
+     {
+      "input": "pb_min_bars",
+      "value": 6,
+      "trades": 30,
+      "average": 0.1197,
+      "sum": 3.59,
+      "pf": 1.217,
+      "won": 40.0
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.25,
+      "trades": 17,
+      "average": 0.0437,
+      "sum": 0.74,
+      "pf": 1.073,
+      "won": 41.2
+     },
+     {
+      "input": "pb_max_ratio",
+      "value": 0.4,
+      "trades": 24,
+      "average": -0.1824,
+      "sum": -4.38,
+      "pf": 0.73,
+      "won": 29.2
+     },
+     {
+      "input": "break_ratio",
+      "value": 0.8,
+      "trades": 32,
+      "average": 0.0547,
+      "sum": 1.75,
+      "pf": 1.092,
+      "won": 37.5
+     },
+     {
+      "input": "break_ratio",
+      "value": 1.0,
+      "trades": 32,
+      "average": 0.0547,
+      "sum": 1.75,
+      "pf": 1.092,
+      "won": 37.5
+     },
+     {
+      "input": "break_ratio",
+      "value": 1.5,
+      "trades": 32,
+      "average": 0.0547,
+      "sum": 1.75,
+      "pf": 1.092,
+      "won": 37.5
+     },
+     {
+      "input": "break_ratio",
+      "value": 99.0,
+      "trades": 32,
+      "average": 0.0547,
+      "sum": 1.75,
+      "pf": 1.092,
+      "won": 37.5
+     },
+     {
+      "input": "max_signals",
+      "value": 1,
+      "trades": 22,
+      "average": 0.2548,
+      "sum": 5.61,
+      "pf": 1.449,
+      "won": 36.4
+     },
+     {
+      "input": "max_signals",
+      "value": 2,
+      "trades": 28,
+      "average": 0.1632,
+      "sum": 4.57,
+      "pf": 1.294,
+      "won": 39.3
+     },
+     {
+      "input": "max_signals",
+      "value": 99,
+      "trades": 31,
+      "average": 0.1355,
+      "sum": 4.2,
+      "pf": 1.254,
+      "won": 41.9
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 40,
+      "trades": 23,
+      "average": -0.0189,
+      "sum": -0.43,
+      "pf": 0.968,
+      "won": 34.8
+     },
+     {
+      "input": "trend_max_bars",
+      "value": 80,
+      "trades": 29,
+      "average": 0.1231,
+      "sum": 3.57,
+      "pf": 1.216,
+      "won": 37.9
+     },
+     {
+      "input": "macd",
+      "value": [
+       8,
+       17
+      ],
+      "trades": 40,
+      "average": 0.0907,
+      "sum": 3.63,
+      "pf": 1.163,
+      "won": 45.0
+     },
+     {
+      "input": "macd",
+      "value": [
+       10,
+       22
+      ],
+      "trades": 35,
+      "average": -0.0133,
+      "sum": -0.47,
+      "pf": 0.977,
+      "won": 42.9
+     },
+     {
+      "input": "macd",
+      "value": [
+       16,
+       35
+      ],
+      "trades": 24,
+      "average": 0.1688,
+      "sum": 4.05,
+      "pf": 1.445,
+      "won": 62.5
+     },
+     {
+      "input": "htf_step",
+      "value": 0,
+      "trades": 36,
+      "average": -0.0438,
+      "sum": -1.58,
+      "pf": 0.93,
+      "won": 33.3
+     },
+     {
+      "input": "htf_step",
+      "value": 2,
+      "trades": 23,
+      "average": 0.3199,
+      "sum": 7.36,
+      "pf": 1.607,
+      "won": 43.5
+     },
+     {
+      "input": "htf_ema",
+      "value": 20,
+      "trades": 34,
+      "average": 0.0132,
+      "sum": 0.45,
+      "pf": 1.022,
+      "won": 35.3
+     },
+     {
+      "input": "htf_ema",
+      "value": 100,
+      "trades": 29,
+      "average": 0.0443,
+      "sum": 1.28,
+      "pf": 1.071,
+      "won": 34.5
+     },
+     {
+      "input": "htf_ema",
+      "value": 200,
+      "trades": 25,
+      "average": 0.2133,
+      "sum": 5.33,
+      "pf": 1.377,
+      "won": 40.0
+     },
+     {
+      "input": "buf",
+      "value": 0.05,
+      "trades": 30,
+      "average": 0.0864,
+      "sum": 2.59,
+      "pf": 1.157,
+      "won": 40.0
+     },
+     {
+      "input": "buf",
+      "value": 0.1,
+      "trades": 30,
+      "average": 0.0775,
+      "sum": 2.33,
+      "pf": 1.141,
+      "won": 40.0
+     },
+     {
+      "input": "buf",
+      "value": 0.2,
+      "trades": 30,
+      "average": 0.1363,
+      "sum": 4.09,
+      "pf": 1.247,
+      "won": 40.0
+     }
+    ]
+   }
+  }
+ ]
+}

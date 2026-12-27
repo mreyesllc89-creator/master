@@ -1,0 +1,345 @@
+{
+ "first": "2026-01-01 00:00:00",
+ "last": "2026-12-25 23:59:00",
+ "costs": "20 USD spread, 20% a year overnight",
+ "fifteen": {
+  "trades": 404,
+  "average": 0.0902,
+  "sum": 36.44,
+  "pf": 1.163,
+  "won": 46.0,
+  "interval": [
+   -0.3257,
+   0.5026
+  ],
+  "drop": 84.0,
+  "months": {
+   "2026-01": -23.8,
+   "2026-02": -9.3,
+   "2026-03": -18.9,
+   "2026-04": -29.6,
+   "2026-05": 9.8,
+   "2026-06": 41.3,
+   "2026-07": -7.1,
+   "2026-08": 20.3,
+   "2026-09": -7.8,
+   "2026-10": 4.6,
+   "2026-11": 60.7,
+   "2026-12": -3.7
+  },
+  "against_the_list": {
+   "listed": 564,
+   "found": 211,
+   "only_in_the_list": {
+    "trades": 353,
+    "sum": 116.2
+   },
+   "only_here": {
+    "trades": 193,
+    "sum": 0.7
+   }
+  }
+ },
+ "picks": [
+  {
+   "no": 1,
+   "ticks": {
+    "trades": 16,
+    "average": 0.0379,
+    "sum": 0.61,
+    "pf": 1.073,
+    "won": 50.0
+   },
+   "minutes": {
+    "trades": 16,
+    "average": 0.0557,
+    "sum": 0.89,
+    "pf": 1.108,
+    "won": 50.0
+   },
+   "same_entry": 16,
+   "mean_gap": -0.0178,
+   "widest_gap": 0.14
+  },
+  {
+   "no": 2,
+   "ticks": {
+    "trades": 13,
+    "average": -0.3429,
+    "sum": -4.46,
+    "pf": 0.464,
+    "won": 38.5
+   },
+   "minutes": {
+    "trades": 13,
+    "average": -0.3288,
+    "sum": -4.27,
+    "pf": 0.478,
+    "won": 38.5
+   },
+   "same_entry": 13,
+   "mean_gap": -0.0142,
+   "widest_gap": 0.057
+  },
+  {
+   "no": 3,
+   "ticks": {
+    "trades": 27,
+    "average": 0.0203,
+    "sum": 0.55,
+    "pf": 1.04,
+    "won": 44.4
+   },
+   "minutes": {
+    "trades": 27,
+    "average": 0.0506,
+    "sum": 1.37,
+    "pf": 1.101,
+    "won": 44.4
+   },
+   "same_entry": 27,
+   "mean_gap": -0.0304,
+   "widest_gap": 0.391
+  },
+  {
+   "no": 4,
+   "ticks": {
+    "trades": 32,
+    "average": 0.0459,
+    "sum": 1.47,
+    "pf": 1.073,
+    "won": 40.6
+   },
+   "minutes": {
+    "trades": 32,
+    "average": 0.0564,
+    "sum": 1.81,
+    "pf": 1.091,
+    "won": 40.6
+   },
+   "same_entry": 32,
+   "mean_gap": -0.0106,
+   "widest_gap": 0.042
+  },
+  {
+   "no": 5,
+   "ticks": {
+    "trades": 15,
+    "average": -0.1264,
+    "sum": -1.9,
+    "pf": 0.773,
+    "won": 46.7
+   },
+   "minutes": {
+    "trades": 15,
+    "average": -0.1137,
+    "sum": -1.71,
+    "pf": 0.792,
+    "won": 46.7
+   },
+   "same_entry": 15,
+   "mean_gap": -0.0127,
+   "widest_gap": 0.057
+  },
+  {
+   "no": 6,
+   "ticks": {
+    "trades": 21,
+    "average": 0.3655,
+    "sum": 7.68,
+    "pf": 1.643,
+    "won": 42.9
+   },
+   "minutes": {
+    "trades": 21,
+    "average": 0.3843,
+    "sum": 8.07,
+    "pf": 1.687,
+    "won": 42.9
+   },
+   "same_entry": 21,
+   "mean_gap": -0.0188,
+   "widest_gap": 0.195
+  },
+  {
+   "no": 7,
+   "ticks": {
+    "trades": 27,
+    "average": -0.028,
+    "sum": -0.75,
+    "pf": 0.953,
+    "won": 40.7
+   },
+   "minutes": {
+    "trades": 27,
+    "average": -0.0104,
+    "sum": -0.28,
+    "pf": 0.982,
+    "won": 40.7
+   },
+   "same_entry": 27,
+   "mean_gap": -0.0175,
+   "widest_gap": 0.14
+  },
+  {
+   "no": 8,
+   "ticks": {
+    "trades": 29,
+    "average": 0.0732,
+    "sum": 2.12,
+    "pf": 1.127,
+    "won": 44.8
+   },
+   "minutes": {
+    "trades": 29,
+    "average": 0.09,
+    "sum": 2.61,
+    "pf": 1.158,
+    "won": 44.8
+   },
+   "same_entry": 29,
+   "mean_gap": -0.0168,
+   "widest_gap": 0.195
+  },
+  {
+   "no": 9,
+   "ticks": {
+    "trades": 20,
+    "average": -0.1343,
+    "sum": -2.69,
+    "pf": 0.811,
+    "won": 30.0
+   },
+   "minutes": {
+    "trades": 20,
+    "average": -0.1016,
+    "sum": -2.03,
+    "pf": 0.853,
+    "won": 30.0
+   },
+   "same_entry": 20,
+   "mean_gap": -0.0326,
+   "widest_gap": 0.289
+  },
+  {
+   "no": 10,
+   "ticks": {
+    "trades": 40,
+    "average": 0.0788,
+    "sum": 3.15,
+    "pf": 1.156,
+    "won": 50.0
+   },
+   "minutes": {
+    "trades": 40,
+    "average": 0.0993,
+    "sum": 3.97,
+    "pf": 1.2,
+    "won": 50.0
+   },
+   "same_entry": 40,
+   "mean_gap": -0.0205,
+   "widest_gap": 0.256
+  },
+  {
+   "no": 11,
+   "ticks": {
+    "trades": 32,
+    "average": 0.0643,
+    "sum": 2.06,
+    "pf": 1.114,
+    "won": 50.0
+   },
+   "minutes": {
+    "trades": 32,
+    "average": 0.0794,
+    "sum": 2.54,
+    "pf": 1.142,
+    "won": 50.0
+   },
+   "same_entry": 32,
+   "mean_gap": -0.0151,
+   "widest_gap": 0.14
+  },
+  {
+   "no": 12,
+   "ticks": {
+    "trades": 23,
+    "average": 0.2946,
+    "sum": 6.78,
+    "pf": 1.503,
+    "won": 43.5
+   },
+   "minutes": {
+    "trades": 23,
+    "average": 0.3725,
+    "sum": 8.57,
+    "pf": 1.64,
+    "won": 43.5
+   },
+   "same_entry": 23,
+   "mean_gap": -0.0779,
+   "widest_gap": 1.439
+  },
+  {
+   "no": 13,
+   "ticks": {
+    "trades": 26,
+    "average": 0.2969,
+    "sum": 7.72,
+    "pf": 1.721,
+    "won": 57.7
+   },
+   "minutes": {
+    "trades": 26,
+    "average": 0.367,
+    "sum": 9.54,
+    "pf": 1.898,
+    "won": 57.7
+   },
+   "same_entry": 26,
+   "mean_gap": -0.07,
+   "widest_gap": 1.439
+  },
+  {
+   "no": 14,
+   "ticks": {
+    "trades": 31,
+    "average": 0.1952,
+    "sum": 6.05,
+    "pf": 1.376,
+    "won": 51.6
+   },
+   "minutes": {
+    "trades": 31,
+    "average": 0.2191,
+    "sum": 6.79,
+    "pf": 1.427,
+    "won": 51.6
+   },
+   "same_entry": 31,
+   "mean_gap": -0.0239,
+   "widest_gap": 0.391
+  },
+  {
+   "no": 15,
+   "ticks": {
+    "trades": 52,
+    "average": 0.155,
+    "sum": 8.06,
+    "pf": 1.303,
+    "won": 48.1
+   },
+   "minutes": {
+    "trades": 52,
+    "average": 0.1687,
+    "sum": 8.77,
+    "pf": 1.336,
+    "won": 50.0
+   },
+   "same_entry": 52,
+   "mean_gap": -0.0138,
+   "widest_gap": 0.063
+  }
+ ]
+}

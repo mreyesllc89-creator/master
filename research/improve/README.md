@@ -29,6 +29,9 @@ before 2026 (Bitcoin M30 about broke even). It is a ranking of time frames, not 
 *Which setup is the best:* `WHICH_BEST.md` compares the ten presets with all older ones, only on times they were not picked on, and puts the best through seven tests, with prices to 26 December 2026. Bitcoin 1 and Gold 1 came first and passed
 every test. It is close: Gold 5 is level with Gold 1, and a 30-minute Bitcoin preset from November passed every test too but made less than half as much in 2026. None of it is a proven edge.
 
+*The best 30:* `BEST30.md` makes the list of the ten longer, to fifteen settings per market. 25 of the 30 made money in 2026, about 18 of 30 random ones did too. The longer list is no improvement: the new settings mostly take the same trades,
+and at the same total risk thirty made less than ten and fell deeper.
+
 | Change | What it takes | Gain per trade, Bitcoin 2020 to 2026 | Gain, gold 2019 to 2026 | Gain, Bitcoin and Ethereum 2017 to 2019 | Gain, gold 2006 to 2018 | Confirmed? |
 |---|---|---|---|---|---|---|
 | Slower chart: H1 instead of M5 | Inputs | +0.082R [+0.025 +0.140] | +0.122R [+0.056 +0.190] | +0.153R [+0.060 +0.247] | +0.145R [+0.090 +0.200] | Yes |

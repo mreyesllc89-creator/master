@@ -1,0 +1,116 @@
+{
+ "all_thirty": {
+  "0.5%": {
+   "end": 19788.21,
+   "result_percent": 97.88,
+   "trades": 937,
+   "won_percent": 49.8,
+   "pf": 1.321,
+   "drop_percent": 43.94,
+   "drop_from": "2026-03-30",
+   "drop_to": "2026-06-01",
+   "worst_day_percent": -7.01,
+   "most_open": 25,
+   "skipped": 0
+  },
+  "0.25%": {
+   "end": 14792.59,
+   "result_percent": 47.93,
+   "trades": 945,
+   "won_percent": 50.1,
+   "pf": 1.38,
+   "drop_percent": 23.41,
+   "drop_from": "2026-03-30",
+   "drop_to": "2026-06-01",
+   "worst_day_percent": -3.38,
+   "most_open": 25,
+   "skipped": 2
+  },
+  "0.17%": {
+   "end": 12885.4,
+   "result_percent": 28.85,
+   "trades": 909,
+   "won_percent": 50.5,
+   "pf": 1.383,
+   "drop_percent": 15.93,
+   "drop_from": "2026-03-30",
+   "drop_to": "2026-06-01",
+   "worst_day_percent": -2.31,
+   "most_open": 25,
+   "skipped": 47
+  }
+ },
+ "the_ten": {
+  "0.5%": {
+   "end": 13487.95,
+   "result_percent": 34.88,
+   "trades": 257,
+   "won_percent": 51.4,
+   "pf": 1.504,
+   "drop_percent": 13.18,
+   "drop_from": "2026-03-30",
+   "drop_to": "2026-05-21",
+   "worst_day_percent": -2.42,
+   "most_open": 8,
+   "skipped": 0
+  }
+ },
+ "the_twenty_new": {
+  "0.5%": {
+   "end": 15315.89,
+   "result_percent": 53.16,
+   "trades": 680,
+   "won_percent": 49.3,
+   "pf": 1.273,
+   "drop_percent": 34.52,
+   "drop_from": "2026-03-30",
+   "drop_to": "2026-06-01",
+   "worst_day_percent": -5.64,
+   "most_open": 17,
+   "skipped": 0
+  },
+  "0.25%": {
+   "end": 13188.55,
+   "result_percent": 31.89,
+   "trades": 688,
+   "won_percent": 49.6,
+   "pf": 1.373,
+   "drop_percent": 17.91,
+   "drop_from": "2026-03-30",
+   "drop_to": "2026-06-01",
+   "worst_day_percent": -2.81,
+   "most_open": 17,
+   "skipped": 2
+  }
+ },
+ "all_thirty_with_at_most_ten_trades_at_once": {
+  "0.5%": {
+   "end": 20695.89,
+   "result_percent": 106.96,
+   "trades": 726,
+   "won_percent": 51.7,
+   "pf": 1.45,
+   "drop_percent": 39.55,
+   "drop_from": "2026-03-30",
+   "drop_to": "2026-06-01",
+   "worst_day_percent": -5.44,
+   "most_open": 10,
+   "skipped": 267
+  }
+ },
+ "the_ten_with_at_most_ten_trades_at_once": {
+  "0.5%": {
+   "end": 13487.95,
+   "result_percent": 34.88,
+   "trades": 257,
+   "won_percent": 51.4,
+   "pf": 1.504,
+   "drop_percent": 13.18,
+   "drop_from": "2026-03-30",
+   "drop_to": "2026-05-21",
+   "worst_day_percent": -2.42,
+   "most_open": 8,
+   "skipped": 0
+  }
+ }
+}

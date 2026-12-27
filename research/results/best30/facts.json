@@ -1,0 +1,790 @@
+{
+ "BTCUSD": {
+  "average_of_all_1600_one_minute": {
+   "trades": 64306,
+   "average": 0.1176,
+   "sum": 7562.56,
+   "pf": 1.232,
+   "won": 49.3,
+   "interval": [
+    -0.1446,
+    0.399
+   ],
+   "settings_above_zero": 76
+  },
+  "1 to 5": {
+   "trades": 150,
+   "average": 0.3161,
+   "sum": 47.41,
+   "pf": 1.66,
+   "won": 53.3,
+   "different_trades": 105,
+   "with_profit": "5 of 5",
+   "open_at_end": 1,
+   "months": {
+    "1": 7.2,
+    "2": 0.9,
+    "3": 4.9,
+    "4": -9.9,
+    "5": 16.4,
+    "6": 2.3,
+    "7": -5.1,
+    "8": -2.7,
+    "9": 4.6,
+    "10": -3.9,
+    "11": 30.7,
+    "12": 1.9
+   },
+   "opened_on_weekends": {
+    "trades": 48,
+    "average": 0.9332,
+    "sum": 44.79,
+    "pf": 3.578,
+    "won": 64.6
+   },
+   "opened_on_weekdays": {
+    "trades": 102,
+    "average": 0.0256,
+    "sum": 2.62,
+    "pf": 1.048,
+    "won": 48.0
+   },
+   "buys_of_19_August": {
+    "trades": 2,
+    "sum": 4.65
+   },
+   "all_others": {
+    "trades": 148,
+    "average": 0.2889,
+    "sum": 42.76,
+    "pf": 1.595,
+    "won": 52.7
+   },
+   "other_weekdays": {
+    "trades": 100,
+    "average": -0.0204,
+    "sum": -2.04,
+    "pf": 0.963,
+    "won": 47.0
+   }
+  },
+  "6 to 15": {
+   "trades": 414,
+   "average": 0.2311,
+   "sum": 95.69,
+   "pf": 1.467,
+   "won": 51.2,
+   "different_trades": 183,
+   "with_profit": "9 of 10",
+   "open_at_end": 3,
+   "months": {
+    "1": -1.8,
+    "2": -5.3,
+    "3": 18.7,
+    "4": -29.2,
+    "5": 26.7,
+    "6": 13.6,
+    "7": -16.4,
+    "8": 23.7,
+    "9": 3.9,
+    "10": 3.2,
+    "11": 58.4,
+    "12": -0.1
+   },
+   "opened_on_weekends": {
+    "trades": 108,
+    "average": 0.6922,
+    "sum": 74.76,
+    "pf": 2.993,
+    "won": 63.9
+   },
+   "opened_on_weekdays": {
+    "trades": 306,
+    "average": 0.0684,
+    "sum": 20.93,
+    "pf": 1.125,
+    "won": 46.7
+   },
+   "buys_of_19_August": {
+    "trades": 7,
+    "sum": 42.11
+   },
+   "all_others": {
+    "trades": 407,
+    "average": 0.1316,
+    "sum": 53.57,
+    "pf": 1.262,
+    "won": 50.4
+   },
+   "other_weekdays": {
+    "trades": 299,
+    "average": -0.0709,
+    "sum": -21.19,
+    "pf": 0.873,
+    "won": 45.5
+   }
+  },
+  "1 to 15": {
+   "trades": 564,
+   "average": 0.2537,
+   "sum": 143.1,
+   "pf": 1.517,
+   "won": 51.8,
+   "different_trades": 209,
+   "with_profit": "14 of 15",
+   "open_at_end": 4,
+   "months": {
+    "1": 5.4,
+    "2": -4.4,
+    "3": 23.7,
+    "4": -39.1,
+    "5": 43.1,
+    "6": 15.9,
+    "7": -21.4,
+    "8": 21.0,
+    "9": 8.6,
+    "10": -0.7,
+    "11": 89.1,
+    "12": 1.9
+   },
+   "opened_on_weekends": {
+    "trades": 156,
+    "average": 0.7664,
+    "sum": 119.55,
+    "pf": 3.179,
+    "won": 64.1
+   },
+   "opened_on_weekdays": {
+    "trades": 408,
+    "average": 0.0577,
+    "sum": 23.54,
+    "pf": 1.106,
+    "won": 47.1
+   },
+   "buys_of_19_August": {
+    "trades": 9,
+    "sum": 46.77
+   },
+   "all_others": {
+    "trades": 555,
+    "average": 0.1736,
+    "sum": 96.33,
+    "pf": 1.348,
+    "won": 51.0
+   },
+   "other_weekdays": {
+    "trades": 399,
+    "average": -0.0582,
+    "sum": -23.22,
+    "pf": 0.895,
+    "won": 45.9
+   }
+  },
+  "6 to 15, same signal as one of the first five": {
+   "trades": 254,
+   "average": 0.2936,
+   "sum": 74.56,
+   "pf": 1.621,
+   "won": 52.4
+  },
+  "6 to 15, own signals": {
+   "trades": 160,
+   "average": 0.132,
+   "sum": 21.12,
+   "pf": 1.249,
+   "won": 49.4,
+   "different_trades": 104
+  },
+  "6 to 15, own signals, how many were open beside a trade of the first five in the same direction": 60,
+  "6 to 15, own signals, begun while no such trade was open and none began within three hours": {
+   "trades": 112,
+   "average": 0.0117,
+   "sum": 1.31,
+   "pf": 1.021,
+   "won": 46.4
+  },
+  "all_1600_one_minute, PF 1.3 and a profit without the best trade": 609,
+  "no weekend prices, 1 to 5": {
+   "trades": 103,
+   "average": -0.0362,
+   "sum": -3.73,
+   "pf": 0.937,
+   "won": 43.7
+  },
+  "no weekend prices, 6 to 15": {
+   "trades": 301,
+   "average": 0.1335,
+   "sum": 40.18,
+   "pf": 1.245,
+   "won": 46.8
+  },
+  "no weekend prices, 6 to 15, without the buys of 19 August": {
+   "trades": 297,
+   "average": 0.0359,
+   "sum": 10.65,
+   "pf": 1.065,
+   "won": 46.1
+  },
+  "each_one_without_the_buys_of_19_August": {
+   "1": {
+    "sum": 15.93,
+    "pf": 2.884
+   },
+   "2": {
+    "sum": 11.35,
+    "pf": 2.085
+   },
+   "3": {
+    "sum": -0.02,
+    "pf": 0.999
+   },
+   "4": {
+    "sum": 8.15,
+    "pf": 1.389
+   },
+   "5": {
+    "sum": 7.34,
+    "pf": 1.619
+   },
+   "6": {
+    "sum": 0.21,
+    "pf": 1.016
+   },
+   "7": {
+    "sum": 1.21,
+    "pf": 1.061
+   },
+   "8": {
+    "sum": 16.09,
+    "pf": 2.169
+   },
+   "9": {
+    "sum": 2.63,
+    "pf": 1.146
+   },
+   "10": {
+    "sum": 9.18,
+    "pf": 1.414
+   },
+   "11": {
+    "sum": 20.15,
+    "pf": 2.587
+   },
+   "12": {
+    "sum": 8.72,
+    "pf": 1.45
+   },
+   "13": {
+    "sum": 0.78,
+    "pf": 1.042
+   },
+   "14": {
+    "sum": 1.39,
+    "pf": 1.063
+   },
+   "15": {
+    "sum": -6.78,
+    "pf": 0.849
+   }
+  },
+  "with_profit_without_the_buys_of_19_August": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "each_one_without_its_best_trade_pf": {
+   "1": 2.393,
+   "2": 1.42,
+   "3": 0.979,
+   "4": 1.18,
+   "5": 1.3,
+   "6": 1.016,
+   "7": 1.061,
+   "8": 1.839,
+   "9": 0.918,
+   "10": 1.261,
+   "11": 2.192,
+   "12": 1.45,
+   "13": 1.042,
+   "14": 1.045,
+   "15": 0.84
+  },
+  "still_open_on_26_December": {
+   "trades": 4,
+   "presets": [
+    5,
+    6,
+    12,
+    15
+   ],
+   "sum": -1.31
+  },
+  "average_profit_alone_usd": {
+   "1 to 5": 413.02,
+   "6 to 15": 437.67
+  },
+  "picked_before_each_year_1_to_15_sums": {
+   "2020": 187.4,
+   "2021": 49.4,
+   "2022": 42.9,
+   "2023": -181.9,
+   "2024": 47.6,
+   "2025": -18.2
+  },
+  "picked_before_each_year_1_to_15": {
+   "opened_on_weekends": {
+    "trades": 1331,
+    "average": -0.1092,
+    "sum": -145.37,
+    "pf": 0.799,
+    "won": 45.3
+   },
+   "opened_on_weekdays": {
+    "trades": 2553,
+    "average": 0.1067,
+    "sum": 272.52,
+    "pf": 1.224,
+    "won": 52.3
+   }
+  },
+  "picked_before_each_year": {
+   "2020": {
+    "1 to 5": {
+     "trades": 327,
+     "average": 0.2445,
+     "sum": 79.97,
+     "pf": 1.578,
+     "won": 56.0
+    },
+    "6 to 15": {
+     "trades": 481,
+     "average": 0.2234,
+     "sum": 107.44,
+     "pf": 1.524,
+     "won": 56.5
+    },
+    "1 to 15": {
+     "trades": 808,
+     "average": 0.2319,
+     "sum": 187.4,
+     "pf": 1.545,
+     "won": 56.3
+    }
+   },
+   "2021 to 2025": {
+    "1 to 5": {
+     "trades": 857,
+     "average": -0.024,
+     "sum": -20.54,
+     "pf": 0.954,
+     "won": 48.1
+    },
+    "6 to 15": {
+     "trades": 2219,
+     "average": -0.0179,
+     "sum": -39.72,
+     "pf": 0.966,
+     "won": 48.3
+    },
+    "1 to 15": {
+     "trades": 3076,
+     "average": -0.0196,
+     "sum": -60.26,
+     "pf": 0.962,
+     "won": 48.2
+    }
+   }
+  },
+  "average_of_all_1600_2020_to_2025": {
+   "trades": 403547,
+   "average": 0.0168,
+   "sum": 6763.71,
+   "pf": 1.034,
+   "won": 50.2
+  }
+ },
+ "XAUUSD": {
+  "average_of_all_1600_one_minute": {
+   "trades": 46312,
+   "average": -0.024,
+   "sum": -1112.99,
+   "pf": 0.959,
+   "won": 42.2,
+   "interval": [
+    -0.3553,
+    0.3948
+   ],
+   "settings_above_zero": 46
+  },
+  "1 to 5": {
+   "trades": 107,
+   "average": 0.1902,
+   "sum": 20.35,
+   "pf": 1.38,
+   "won": 48.6,
+   "different_trades": 73,
+   "with_profit": "4 of 5",
+   "open_at_end": 0,
+   "months": {
+    "1": 32.8,
+    "2": 1.4,
+    "3": -5.1,
+    "4": -2.7,
+    "5": -11.3,
+    "6": 1.7,
+    "7": 6.0,
+    "8": 6.0,
+    "9": -8.2,
+    "10": 1.5,
+    "11": -5.2,
+    "12": 3.5
+   },
+   "buys_of_19_January": {
+    "trades": 5,
+    "sum": 28.05
+   },
+   "all_others": {
+    "trades": 102,
+    "average": -0.0755,
+    "sum": -7.7,
+    "pf": 0.856,
+    "won": 46.1
+   }
+  },
+  "6 to 15": {
+   "trades": 266,
+   "average": 0.0794,
+   "sum": 21.11,
+   "pf": 1.143,
+   "won": 46.2,
+   "different_trades": 69,
+   "with_profit": "7 of 10",
+   "open_at_end": 0,
+   "months": {
+    "1": 62.8,
+    "2": 1.9,
+    "3": -10.0,
+    "4": -16.7,
+    "5": -27.0,
+    "6": 13.1,
+    "7": 0.8,
+    "8": 8.6,
+    "9": -9.0,
+    "10": 5.1,
+    "11": -9.9,
+    "12": 1.6
+   },
+   "buys_of_19_January": {
+    "trades": 9,
+    "sum": 50.83
+   },
+   "all_others": {
+    "trades": 257,
+    "average": -0.1156,
+    "sum": -29.72,
+    "pf": 0.798,
+    "won": 44.4
+   }
+  },
+  "1 to 15": {
+   "trades": 373,
+   "average": 0.1111,
+   "sum": 41.46,
+   "pf": 1.206,
+   "won": 46.9,
+   "different_trades": 103,
+   "with_profit": "11 of 15",
+   "open_at_end": 0,
+   "months": {
+    "1": 95.5,
+    "2": 3.3,
+    "3": -15.2,
+    "4": -19.4,
+    "5": -38.3,
+    "6": 14.8,
+    "7": 6.7,
+    "8": 14.6,
+    "9": -17.3,
+    "10": 6.6,
+    "11": -15.1,
+    "12": 5.1
+   },
+   "buys_of_19_January": {
+    "trades": 14,
+    "sum": 78.88
+   },
+   "all_others": {
+    "trades": 359,
+    "average": -0.1042,
+    "sum": -37.42,
+    "pf": 0.814,
+    "won": 44.8
+   }
+  },
+  "6 to 15, same signal as one of the first five": {
+   "trades": 188,
+   "average": 0.2772,
+   "sum": 52.12,
+   "pf": 1.546,
+   "won": 47.3
+  },
+  "6 to 15, own signals": {
+   "trades": 78,
+   "average": -0.3976,
+   "sum": -31.01,
+   "pf": 0.403,
+   "won": 43.6,
+   "different_trades": 30
+  },
+  "6 to 15, own signals, how many were open beside a trade of the first five in the same direction": 40,
+  "6 to 15, own signals, begun while no such trade was open and none began within three hours": {
+   "trades": 52,
+   "average": -0.165,
+   "sum": -8.58,
+   "pf": 0.67,
+   "won": 51.9
+  },
+  "all_1600_one_minute, PF 1.3 and a profit without the best trade": 210,
+  "each_one_without_the_buys_of_19_January": {
+   "1": {
+    "sum": 3.71,
+    "pf": 1.401
+   },
+   "2": {
+    "sum": -9.06,
+    "pf": 0.264
+   },
+   "3": {
+    "sum": -1.78,
+    "pf": 0.878
+   },
+   "4": {
+    "sum": -3.47,
+    "pf": 0.717
+   },
+   "5": {
+    "sum": 2.91,
+    "pf": 1.563
+   },
+   "6": {
+    "sum": -3.16,
+    "pf": 0.806
+   },
+   "7": {
+    "sum": 3.2,
+    "pf": 1.258
+   },
+   "8": {
+    "sum": -7.74,
+    "pf": 0.579
+   },
+   "9": {
+    "sum": -7.84,
+    "pf": 0.549
+   },
+   "10": {
+    "sum": -1.72,
+    "pf": 0.832
+   },
+   "11": {
+    "sum": -6.47,
+    "pf": 0.548
+   },
+   "12": {
+    "sum": 4.55,
+    "pf": 1.405
+   },
+   "13": {
+    "sum": -3.83,
+    "pf": 0.751
+   },
+   "14": {
+    "sum": -3.2,
+    "pf": 0.74
+   },
+   "15": {
+    "sum": -3.51,
+    "pf": 0.819
+   }
+  },
+  "with_profit_without_the_buys_of_19_January": [
+   1,
+   5,
+   7,
+   12
+  ],
+  "each_one_without_its_best_trade_pf": {
+   "1": 1.401,
+   "2": 0.264,
+   "3": 0.878,
+   "4": 0.717,
+   "5": 1.563,
+   "6": 0.806,
+   "7": 1.258,
+   "8": 0.426,
+   "9": 0.549,
+   "10": 0.832,
+   "11": 0.548,
+   "12": 1.405,
+   "13": 0.751,
+   "14": 0.74,
+   "15": 0.819
+  },
+  "still_open_on_26_December": {
+   "trades": 0,
+   "presets": [],
+   "sum": 0.0
+  },
+  "average_profit_alone_usd": {
+   "1 to 5": 196.97,
+   "6 to 15": 97.53
+  },
+  "picked_before_each_year_1_to_15_sums": {
+   "2020": 64.7,
+   "2021": -41.7,
+   "2022": 45.9,
+   "2023": 165.3,
+   "2024": -37.5,
+   "2025": 156.1
+  },
+  "picked_before_each_year": {
+   "2020": {
+    "1 to 5": {
+     "trades": 123,
+     "average": 0.2569,
+     "sum": 31.6,
+     "pf": 1.54,
+     "won": 49.6
+    },
+    "6 to 15": {
+     "trades": 263,
+     "average": 0.1259,
+     "sum": 33.12,
+     "pf": 1.219,
+     "won": 41.4
+    },
+    "1 to 15": {
+     "trades": 386,
+     "average": 0.1677,
+     "sum": 64.72,
+     "pf": 1.309,
+     "won": 44.0
+    }
+   },
+   "2021 to 2025": {
+    "1 to 5": {
+     "trades": 632,
+     "average": 0.1531,
+     "sum": 96.77,
+     "pf": 1.334,
+     "won": 53.2
+    },
+    "6 to 15": {
+     "trades": 1301,
+     "average": 0.1471,
+     "sum": 191.4,
+     "pf": 1.314,
+     "won": 52.3
+    },
+    "1 to 15": {
+     "trades": 1933,
+     "average": 0.1491,
+     "sum": 288.16,
+     "pf": 1.32,
+     "won": 52.6
+    }
+   }
+  },
+  "average_of_all_1600_2020_to_2025": {
+   "trades": 258695,
+   "average": 0.053,
+   "sum": 13720.21,
+   "pf": 1.104,
+   "won": 48.8
+  }
+ },
+ "picked_before_each_year_2020_to_2025": {
+  "ten_at_half_a_percent": {
+   "trades": 1939,
+   "result_percent": 127.6,
+   "biggest_drop_closed_percent": 26.9,
+   "top": "2021-06-21",
+   "low": "2022-02-17",
+   "back_at_the_top": "2024-04-20"
+  },
+  "thirty_at_a_sixth_of_a_percent": {
+   "trades": 6203,
+   "result_percent": 97.8,
+   "biggest_drop_closed_percent": 31.2,
+   "top": "2021-06-21",
+   "low": "2022-02-17",
+   "back_at_the_top": "2025-12-23"
+  },
+  "thirty_at_half_a_percent": {
+   "trades": 6203,
+   "result_percent": 302.3,
+   "biggest_drop_closed_percent": 72.5,
+   "top": "2021-06-21",
+   "low": "2023-11-13",
+   "back_at_the_top": null
+  },
+  "2021_to_2025": {
+   "ten_at_half_a_percent": {
+    "trades": 1489,
+    "result_percent": 34.8,
+    "biggest_drop_closed_percent": 26.9,
+    "top": "2021-06-21",
+    "low": "2022-02-17",
+    "back_at_the_top": "2024-04-20"
+   },
+   "thirty_at_a_sixth_of_a_percent": {
+    "trades": 5009,
+    "result_percent": 34.0,
+    "biggest_drop_closed_percent": 31.2,
+    "top": "2021-06-21",
+    "low": "2022-02-17",
+    "back_at_the_top": "2025-12-23"
+   }
+  },
+  "most_trades_open_at_once": {
+   "ten": 10,
+   "thirty": 30
+  },
+  "years": {
+   "2020": {
+    "ten_at_half_a_percent": 68.9,
+    "thirty_at_a_sixth_of_a_percent": 47.6
+   },
+   "2021": {
+    "ten_at_half_a_percent": -6.6,
+    "thirty_at_a_sixth_of_a_percent": -0.4
+   },
+   "2022": {
+    "ten_at_half_a_percent": 9.8,
+    "thirty_at_a_sixth_of_a_percent": 14.1
+   },
+   "2023": {
+    "ten_at_half_a_percent": 4.7,
+    "thirty_at_a_sixth_of_a_percent": -4.5
+   },
+   "2024": {
+    "ten_at_half_a_percent": 2.2,
+    "thirty_at_a_sixth_of_a_percent": -0.2
+   },
+   "2025": {
+    "ten_at_half_a_percent": 22.9,
+    "thirty_at_a_sixth_of_a_percent": 23.7
+   }
+  }
+ }
+}

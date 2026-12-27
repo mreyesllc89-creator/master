@@ -32,13 +32,14 @@ class Market:
     def price(self, at): return self.p[self.last(at)]
 
 
-def account(M, risk=0.5, start=FIRST, deposit=DEPOSIT, contract=CONTRACT, leverage=LEVERAGE, last=LAST):
-    """one run; M: {symbol: Market}; start, last: server time from which the EAs run and to which the account is valued"""
+def account(M, risk=0.5, start=FIRST, deposit=DEPOSIT, contract=CONTRACT, leverage=LEVERAGE, last=LAST, most_at_once=None):
+    """one run; M: {symbol: Market}; start, last: server time from which the EAs run and to which the account is valued; most_at_once: no new trade while that many are open"""
     S = pd.concat([m.sig for m in M.values()]); S = S[S.entry_ms >= ms(start)]
     busy, held, taken, skipped = {}, [], [], []; most = cut = 0
     for q in S.sort_values(["entry_ms", "sym", "no"]).itertuples():
         if q.entry_q < busy.get((q.sym, q.no), -1): continue                                       # the preset still holds its last trade
         held = [p for p in held if p["exit_ms"] > q.entry_ms]; m = M[q.sym]; c = contract[q.sym]
+        if most_at_once and len(held) >= most_at_once: skipped.append(dict(preset=f"{NAME[q.sym]} {q.no}", entry=ts(q.entry_ms), why="too many open trades")); continue
         equity = deposit + sum(p["usd"] for p in taken if p["exit_ms"] <= q.entry_ms) + sum(M[p["sym"]].value(p, q.entry_ms) for p in held); used = sum(p["units"] * M[p["sym"]].price(q.entry_ms) / leverage[p["sym"]] for p in held)
         lots = size = np.floor(equity * risk / 100.0 / ((q.risk + m.comm) * c) / 0.01 + 1e-9) * 0.01; margin = c * q.entry_px / leverage[q.sym]
         while lots >= 0.01 - 1e-9 and lots * margin > 0.95 * (equity - used): lots -= 0.01
