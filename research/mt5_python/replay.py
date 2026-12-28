@@ -100,7 +100,7 @@ class Driver:
             m = w.m[p["symbol"]]; _, bid, ask = m.quote(now); price = round((bid if p["side"] > 0 else ask) * 100); best = self.best.get(no)
             if s.hold: found += first(m, (opened + s.hold * 60) * 1000)
             hold = max(self.bot.pause.get(no, 0), self.bot.moved.get(no, 0) if s.x["TrailMode"] == L.RISK else 0)
-            if hold: found += [int((hold + 1.7e9) * 1000)]; best = price if best is None else best              # the program may not move this stop freely now: what it sees meanwhile does not count
+            if hold: found += [int((v + 1.7e9) * 1000) for v in {self.bot.pause.get(no, 0), hold} if v]; best = price if best is None else best              # the program may not move this stop freely now: what it sees meanwhile does not count
             else: best = self.best[no] = price if best is None or (price - best) * p["side"] > 0 else best
             i, j = m.seen(now), m.seen(end)
             if s.x["TrailMode"] in (L.RISK, L.STEP): q = F.first_better(m.c, m.sp, i, j, p["side"], best); found += [int(m.known[q])] if q < j else []
