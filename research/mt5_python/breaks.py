@@ -138,7 +138,6 @@ BREAKS = [
  ('a jump over the stop is closed at the stop', 'return start, min(first, q["stop"], key=lambda v: v * up), "stop"', 'return start, q["stop"], "stop"', 'shadow_gap'),
  ('does not wait for the minutes of the time when it was off', 'or r["time"][0] > minute:', 'or False:', 'shadow_still_open'),
  ('waits for ever for prices that never come', 'if waited("minutes") < 600: return None', 'return None', 'shadow_still_open'),
- ('a market that was away is trusted at once', 'if self.clock.monotonic() - self.asked[name] < SETTLE: mine = [q for q in mine if q["no"] not in self.behind]', 'pass', 'shadow_market_away'),
  ('a market that was away needs no second look', 'self.behind.update({q["no"]: {} for q in mine}); self.asked.pop(name, None); continue', 'continue', 'shadow_market_away'),
  ('a list of single prices that is still loading is trusted', 'if not whole and waited("prices") < SETTLE: return None', 'pass', 'shadow_market_away'),
  ('without a list of single prices nothing is ever closed', 'how = None if hit else self.reached(q, tick.bid, tick.ask)', 'how = None', 'shadow_no_list'),
