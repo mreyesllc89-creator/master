@@ -1121,7 +1121,7 @@ def past_the_new_stop():
 
 def signal_dies():
     """a signal that cannot be traded is over with its bar, also on a chart whose bars are shorter than the 120 seconds of a late order"""
-    key = next(k for k in of("btc_m2_atr") + of("btc_m2_sar") + of("btc_m2_stepped") + of("btc_m2_chandelier") + of("btc_m2_percent") if fast_signals(k)); x = World(key, at=-100); x.w.answer = {"all": 10004}; x.w.closed = lambda now, s: now < x.t + 121000; keep, L.LATE = L.LATE, 1000          # the bar's own end counts, not only the 120 seconds
+    key = next(k for k in of("btc_m2_atr") + of("btc_m2_sar") + of("btc_m2_stepped") + of("btc_m2_chandelier") + of("btc_m2_percent") if fast_signals(k)); x = World(key, at=-100); x.w.closed = lambda now, s: now < x.t + 121000; keep, L.LATE = L.LATE, 1000          # the bar's own end counts, not only the 120 seconds
     try: x.go(200)
     finally: L.LATE = keep
     assert not x.opened() and not x.bot.waiting; return x
