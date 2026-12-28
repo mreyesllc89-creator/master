@@ -13,56 +13,58 @@ The first version, of 27 December, was called "Loma in Python". It held eleven s
 
 ## The list
 
-| Market | TF | Trailing system | Word in `settings.txt` | Setups | PF on the list | Trades |
-|---|---|---|---|---|---|---|
-| Gold | M2 | Stepped | `gold_m2_stepped` | 2 | 1.06 | 105 |
-| Gold | M5 | Hump structure | `gold_m5_hump` | 4 | 1.27 | 141 |
-| Gold | M5 | Chandelier | `gold_m5_chandelier` | 4 | 1.19 | 157 |
-| Gold | M5 | Bollinger band | `gold_m5_bollinger` | 2 | 1.13 | 73 |
-| Gold | M5 | Higher-timeframe candle | `gold_m5_htf_candle` | 1 | 1.08 | 58 |
-| Gold | M5 | Profit lock | `gold_m5_profit_lock` | 2 | 1.07 | 102 |
-| Gold | M10 | ATR at entry | `gold_m10_atr` | 4 | 1.57 | 203 |
-| Gold | M10 | Percent of price | `gold_m10_percent` | 4 | 1.25 | 182 |
-| Gold | M10 | Bollinger band | `gold_m10_bollinger` | 5 | 1.15 | 180 |
-| Gold | M10 | Swing pivots | `gold_m10_pivots` | 3 | 1.08 | 150 |
-| Gold | M15 | Percent of price | `gold_m15_percent` | 1 | 1.41 | 25 |
-| Gold | M30 | Swing pivots | `gold_m30_pivots` | 2 | 1.06 | 68 |
-| BTC | M2 | ATR at entry | `btc_m2_atr` | 3 | 1.97 | 121 |
-| BTC | M2 | Percent of price | `btc_m2_percent` | 1 | 1.72 | 32 |
-| BTC | M2 | Stepped | `btc_m2_stepped` | 1 | 1.61 | 22 |
-| BTC | M2 | Parabolic SAR | `btc_m2_sar` | 3 | 1.37 | 109 |
-| BTC | M2 | Chandelier | `btc_m2_chandelier` | 1 | 1.22 | 36 |
-| BTC | M3 | Percent of price | `btc_m3_percent` | 1 | 2.59 | 23 |
-| BTC | M3 | Swing pivots | `btc_m3_pivots` | 3 | 2.25 | 90 |
-| BTC | M3 | SMA | `btc_m3_sma` | 3 | 2.11 | 83 |
-| BTC | M3 | Parabolic SAR | `btc_m3_sar` | 2 | 1.63 | 67 |
-| BTC | M3 | Candle lows / highs | `btc_m3_candles` | 3 | 1.41 | 140 |
-| BTC | M3 | Chandelier | `btc_m3_chandelier` | 2 | 1.36 | 43 |
-| BTC | M3 | Risk multiples | `btc_m3_risk` | 1 | 1.31 | 37 |
-| BTC | M3 | ATR at entry | `btc_m3_atr` | 1 | 1.30 | 64 |
-| BTC | M3 | Bollinger band | `btc_m3_bollinger` | 2 | 1.16 | 56 |
-| BTC | M5 | Chandelier | `btc_m5_chandelier` | 1 | 1.93 | 25 |
-| BTC | M5 | EMA | `btc_m5_ema` | 1 | 1.92 | 31 |
-| BTC | M5 | Risk multiples | `btc_m5_risk` | 2 | 1.86 | 52 |
-| BTC | M5 | Candle lows / highs | `btc_m5_candles` | 3 | 1.81 | 156 |
-| BTC | M5 | Higher-timeframe candle | `btc_m5_htf_candle` | 4 | 1.69 | 166 |
-| BTC | M5 | Percent of price | `btc_m5_percent` | 2 | 1.54 | 70 |
-| BTC | M5 | SMA | `btc_m5_sma` | 6 | 1.44 | 205 |
-| BTC | M5 | ATR at entry | `btc_m5_atr` | 1 | 1.41 | 30 |
-| BTC | M5 | Bollinger band | `btc_m5_bollinger` | 3 | 1.33 | 112 |
-| BTC | M5 | Hump structure | `btc_m5_hump` | 4 | 1.30 | 124 |
-| BTC | M5 | Profit lock | `btc_m5_profit_lock` | 4 | 1.28 | 214 |
-| BTC | M5 | Parabolic SAR | `btc_m5_sar` | 3 | 1.14 | 97 |
-| BTC | M5 | Stepped | `btc_m5_stepped` | 3 | 1.10 | 101 |
-| BTC | M10 | EMA | `btc_m10_ema` | 2 | 1.90 | 102 |
-| BTC | M10 | Swing pivots | `btc_m10_pivots` | 4 | 1.49 | 129 |
-| BTC | M10 | SMA | `btc_m10_sma` | 1 | 1.49 | 48 |
-| BTC | M10 | Hump structure | `btc_m10_hump` | 2 | 1.42 | 66 |
-| BTC | M10 | Stepped | `btc_m10_stepped` | 3 | 1.32 | 161 |
-| BTC | M10 | Higher-timeframe candle | `btc_m10_htf_candle` | 4 | 1.25 | 162 |
-| BTC | M10 | Risk multiples | `btc_m10_risk` | 4 | 1.08 | 192 |
-| BTC | M15 | EMA | `btc_m15_ema` | 1 | 1.34 | 34 |
-| BTC | M30 | ATR at entry | `btc_m30_atr` | 3 | 1.06 | 100 |
+| Market | TF | Trailing system | Word in `settings.txt` | Setups | PF on the list | Trades | PF of the program* | Same trades |
+|---|---|---|---|---|---|---|---|---|
+| Gold | M2 | Stepped (4) | `gold_m2_stepped` | 2 | 1.06 | 105 | 1.17 | 105 |
+| Gold | M5 | Hump structure (13) | `gold_m5_hump` | 4 | 1.27 | 141 | 1.40 | 141 |
+| Gold | M5 | Chandelier (5) | `gold_m5_chandelier` | 4 | 1.19 | 157 | 1.31 | 156 |
+| Gold | M5 | Bollinger band (10) | `gold_m5_bollinger` | 2 | 1.13 | 73 | 1.34 | 72 |
+| Gold | M5 | Higher-timeframe candle (11) | `gold_m5_htf_candle` | 1 | 1.08 | 58 | 1.19 | 56 |
+| Gold | M5 | Profit lock (3) | `gold_m5_profit_lock` | 2 | 1.07 | 102 | 1.21 | 100 |
+| Gold | M10 | ATR at entry (1) | `gold_m10_atr` | 4 | 1.57 | 203 | 1.58 | 198 |
+| Gold | M10 | Percent of price (2) | `gold_m10_percent` | 4 | 1.25 | 182 | 1.39 | 180 |
+| Gold | M10 | Bollinger band (10) | `gold_m10_bollinger` | 5 | 1.15 | 180 | 1.21 | 175 |
+| Gold | M10 | Swing pivots (12) | `gold_m10_pivots` | 3 | 1.08 | 150 | 1.26 | 146 |
+| Gold | M15 | Percent of price (2) | `gold_m15_percent` | 1 | 1.41 | 25 | 1.53 | 25 |
+| Gold | M30 | Swing pivots (12) | `gold_m30_pivots` | 2 | 1.06 | 68 | 1.11 | 67 |
+| BTC | M2 | ATR at entry (1) | `btc_m2_atr` | 3 | 1.97 | 121 | 1.96 | 121 |
+| BTC | M2 | Percent of price (2) | `btc_m2_percent` | 1 | 1.72 | 32 | 1.71 | 32 |
+| BTC | M2 | Stepped (4) | `btc_m2_stepped` | 1 | 1.61 | 22 | 1.60 | 22 |
+| BTC | M2 | Parabolic SAR (9) | `btc_m2_sar` | 3 | 1.37 | 109 | 1.37 | 109 |
+| BTC | M2 | Chandelier (5) | `btc_m2_chandelier` | 1 | 1.22 | 36 | 1.32 | 36 |
+| BTC | M3 | Percent of price (2) | `btc_m3_percent` | 1 | 2.59 | 23 | 2.59 | 23 |
+| BTC | M3 | Swing pivots (12) | `btc_m3_pivots` | 3 | 2.25 | 90 | 2.23 | 90 |
+| BTC | M3 | SMA (8) | `btc_m3_sma` | 3 | 2.11 | 83 | 2.10 | 83 |
+| BTC | M3 | Parabolic SAR (9) | `btc_m3_sar` | 2 | 1.63 | 67 | 1.56 | 67 |
+| BTC | M3 | Candle lows / highs (6) | `btc_m3_candles` | 3 | 1.41 | 140 | 1.41 | 140 |
+| BTC | M3 | Chandelier (5) | `btc_m3_chandelier` | 2 | 1.36 | 43 | 1.48 | 43 |
+| BTC | M3 | Risk multiples (0) | `btc_m3_risk` | 1 | 1.31 | 37 | 1.32 | 37 |
+| BTC | M3 | ATR at entry (1) | `btc_m3_atr` | 1 | 1.30 | 64 | 1.29 | 64 |
+| BTC | M3 | Bollinger band (10) | `btc_m3_bollinger` | 2 | 1.16 | 56 | 1.16 | 56 |
+| BTC | M5 | Chandelier (5) | `btc_m5_chandelier` | 1 | 1.93 | 25 | 1.94 | 25 |
+| BTC | M5 | EMA (7) | `btc_m5_ema` | 1 | 1.92 | 31 | 1.91 | 31 |
+| BTC | M5 | Risk multiples (0) | `btc_m5_risk` | 2 | 1.86 | 52 | 1.74 | 52 |
+| BTC | M5 | Candle lows / highs (6) | `btc_m5_candles` | 3 | 1.81 | 156 | 1.84 | 156 |
+| BTC | M5 | Higher-timeframe candle (11) | `btc_m5_htf_candle` | 4 | 1.69 | 166 | 1.67 | 166 |
+| BTC | M5 | Percent of price (2) | `btc_m5_percent` | 2 | 1.54 | 70 | 1.68 | 70 |
+| BTC | M5 | SMA (8) | `btc_m5_sma` | 6 | 1.44 | 205 | 1.45 | 205 |
+| BTC | M5 | ATR at entry (1) | `btc_m5_atr` | 1 | 1.41 | 30 | 1.39 | 30 |
+| BTC | M5 | Bollinger band (10) | `btc_m5_bollinger` | 3 | 1.33 | 112 | 1.32 | 112 |
+| BTC | M5 | Hump structure (13) | `btc_m5_hump` | 4 | 1.30 | 124 | 1.30 | 124 |
+| BTC | M5 | Profit lock (3) | `btc_m5_profit_lock` | 4 | 1.28 | 214 | 1.33 | 214 |
+| BTC | M5 | Parabolic SAR (9) | `btc_m5_sar` | 3 | 1.14 | 97 | 1.14 | 97 |
+| BTC | M5 | Stepped (4) | `btc_m5_stepped` | 3 | 1.10 | 101 | 1.10 | 101 |
+| BTC | M10 | EMA (7) | `btc_m10_ema` | 2 | 1.90 | 102 | 1.88 | 102 |
+| BTC | M10 | Swing pivots (12) | `btc_m10_pivots` | 4 | 1.49 | 129 | 1.47 | 129 |
+| BTC | M10 | SMA (8) | `btc_m10_sma` | 1 | 1.49 | 48 | 1.46 | 48 |
+| BTC | M10 | Hump structure (13) | `btc_m10_hump` | 2 | 1.42 | 66 | 1.30 | 66 |
+| BTC | M10 | Stepped (4) | `btc_m10_stepped` | 3 | 1.32 | 161 | 1.31 | 161 |
+| BTC | M10 | Higher-timeframe candle (11) | `btc_m10_htf_candle` | 4 | 1.25 | 162 | 1.25 | 162 |
+| BTC | M10 | Risk multiples (0) | `btc_m10_risk` | 4 | 1.08 | 192 | 1.09 | 192 |
+| BTC | M15 | EMA (7) | `btc_m15_ema` | 1 | 1.34 | 34 | 1.35 | 34 |
+| BTC | M30 | ATR at entry (1) | `btc_m30_atr` | 3 | 1.06 | 100 | 1.09 | 100 |
+
+\* Shadow mode of this program, played on the stored prices of the same months. Its PF is before commission, the one on the list after it (gold). "Same trades" are those that the backtest behind the list made too.
 
 **What the PF on the list is worth.**
 
@@ -98,13 +100,14 @@ It never asks for a password, never starts MT5 and never logs in. It writes no a
 ## What was tested, and how it came out
 
 1. **The 48 rows.** All of them were rebuilt from the presets and gave the PF and the number of trades of the list, 4,744 trades in all. The 7,581 input values in the program equal those in the preset files (`build.py check`).
-2. **The months of the list through the whole program:** shadow mode ran with a stand-in for MT5 that played back Bitcoin second by second and gold tick by tick. The version just before this one made 4,740 trades, the backtest 4,744, and 4,721 are the same. In total 637R in the program and
-   647R in the backtest, before commission (R is the amount a trade risks). **Small repairs followed, and this replay is being repeated on the version in the zip.**
-3. **When something goes wrong** (`tests.py`): all 75 tests pass on the version in the zip.
-4. **With the real MetaTrader5 package (5.0.6231) and a real MT5 (build 6411)** under Wine on Linux: the installer and the start files work, and the program never opened MT5 by itself. That MT5 had no account, so no real price ever went through it. Wine lacks `certutil`, the tool of Windows that checks the fingerprints; a stand-in took its place.
-5. **Reviews by other Claude agents.** Three looked at the part with the 48 rows and three others checked their findings. What was confirmed is repaired or stated in the guide.
-
-Still running on 28 December: the repeated replay, the check with deliberate mistakes (`breaks.py`) and the longer runs with random faults. Their results will be added here.
+2. **The months of the list through the whole program** (`replay.py run ... shadow`, `replay.py list`): shadow mode ran with a stand-in for MT5 that played back Bitcoin second by second and gold tick by tick. It made 4,740 trades, the backtest 4,744, and **4,721 are the same**. 4,653 of them ended within 0.1R of the
+   backtest and 24 differ by more than 0.5R, where a stop was just missed or just reached. In total: 637.5R in the program, 647.0R in the backtest, before commission (R is the amount a trade risks). Per row: [`../results/mt5_python/list48_2026.csv`](../results/mt5_python/list48_2026.csv).
+3. **The eleven slower strategies, all of 2026.** Trading mode made 288 trades, 284 of them the same as the backtest's 286. Shadow mode made the same 288, each at the same second and the same price. No order left the program.
+   To save time a replay lets the program look only at moments when it could do something. In 23 short periods the same days were also played with a look every half second (`replay.py same`): every request was the same, at the same moment.
+4. **When something goes wrong** (`tests.py` and `tests_more.py`, 111 tests on invented prices): the 14 trailing systems against a second calculation with another method, trading hours, the longest time of a trade, the weekend, a lost connection, prices that are still loading, a restart, a sleeping PC, a stop reached while the program was off,
+   a changed account, damaged notes, slips in `settings.txt`, and more. `breaks.py` breaks the program in 235 places, one at a time: the tests noticed every one. `random_faults.py` lets random faults happen at random moments: 80 runs with 5,788 faults, 7,432 trades and 46,743 changes of a stop. No rule was broken. On paper 3,134 ends could be judged, and all were the ones that a broker would have made.
+5. **With the real MetaTrader5 package (5.0.6231) and a real MT5 (build 6411)** under Wine on Linux: the installer, the start files and the messages work, and the program never opened MT5 by itself. That MT5 had no account, so no real price ever went through it. Wine lacks `certutil`, the tool of Windows that checks the fingerprints; a stand-in took its place.
+6. **Reviews by other Claude agents.** Seven reviews of the shadow mode and of the part with the 48 rows; for each a further agent checked the findings. The trailing systems were compared with the EA's code line by line, and 5,400 levels came out the same in a second program. What was confirmed is repaired, or stated here and in the guide. The last review was about the tests themselves: it found rules without a test, and 36 tests were added (`tests_more.py`). The program in the zip passes them unchanged.
 
 ## What was not tested
 
@@ -133,6 +136,6 @@ Still running on 28 December: the repeated replay, the check with deliberate mis
 | `build.py` | Writes the strategies into the program from the preset files, checks them, packs the zip. |
 | `fake_mt5.py` | The stand-in for MT5: the functions of the MetaTrader5 package, and a broker behind them. |
 | `replay.py` | Stored prices through the program, and the comparison with the backtest. It needs the price files, which are not in the repository. |
-| `tests.py`, `breaks.py`, `random_faults.py` | The tests, the check that they notice mistakes, and the test with random faults. They need numpy, pandas and numba. |
+| `tests.py`, `tests_more.py`, `breaks.py`, `random_faults.py` | The tests, the check that they notice mistakes, and the test with random faults. They need numpy, pandas and numba. |
 
 The installer takes Python 3.13.17 from nuget.org and two packages from pypi.org into its own folder. It checks the fingerprint of each file and installs nothing else on the PC.

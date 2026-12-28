@@ -39,4 +39,4 @@ R is what one trade risks, so 0.05R is 5 cents for every $1 risked. One row make
 
 ## Where the numbers come from
 
-[`list48.csv`](list48.csv): the 48 rows made 4,744 trades in the 26 weeks from 16 May to 13 November 2026, about 180 a week, between 22 and 214 per row.
+[`list48.csv`](list48.csv) and [`../results/mt5_python/list48_2026.csv`](../results/mt5_python/list48_2026.csv): the 48 rows made 4,744 trades in the 26 weeks from 16 May to 13 November 2026, about 180 a week, between 22 and 214 per row.
