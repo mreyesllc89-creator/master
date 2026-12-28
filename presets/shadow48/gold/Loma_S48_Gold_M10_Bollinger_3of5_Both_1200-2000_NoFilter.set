@@ -1,0 +1,74 @@
+; XAUUSD_Loma_TrendPullback v1.35 on XAUUSD: M10, TrailMode 10 (Bollinger band), setup 3 of 5. DO NOT LOAD ON BTC.
+; Picked on Jan 2025 - May 15 2026 (score 1.33: 92 trades, PF 1.60).
+; The 5 setups of this row together, May 16 - Nov 13 2026, tick by tick at VT Markets costs: 180 trades, PF 1.15.
+; The row was chosen because of those months, so that figure is no test. UNPROVEN: shadow mode, demo and Strategy Tester only.
+; Points are 0.01 USD. Times are BROKER SERVER TIME (New York + 7 h: GMT+2 in the US winter, GMT+3 in the US summer).
+; UseNewsFilter was not in the backtest.
+MagicNumber=26122808
+TradeComment=LOMA_SM10Boll3
+TradeDirection=0
+AutoScalePoints=true
+VerboseLog=true
+ShowLevels=true
+ShowStatusPanel=true
+MarkSignals=true
+ShowHumpLabels=true
+TriggerTimeframe=10
+MACD_Fast=8
+MACD_Slow=17
+MACD_Signal=9
+Stoch_K=7
+Stoch_Slowing=1
+Stoch_D=7
+HumpWarmupBars=3000
+BigHumpHistory=20
+BigHumpMultiplier=2.0
+BigHumpMinBars=12
+RequireStochLevel=false
+StochLow=20.0
+StochHigh=80.0
+TrendBreakRatio=1.5
+MaxSignalsPerBigHump=99
+TrendMaxBars=40
+PullbackMinBars=2
+PullbackMaxRatio=0.25
+SkipBigPullback=true
+SL_Buffer_Points=30
+TP_Mode=1
+TP_Anticipation=0.35
+TP_RR=1.5
+MinRewardRisk=0.6
+MinSL_Points=100
+MaxSL_Points=0
+ScaleWithPrice=false
+ReferencePrice=0.0
+UseHTFFilter=false
+HTF_Timeframe=16388
+HTF_EMA_Period=100
+UseStochTurnFilter=false
+StochTurnBars=5
+StochTurnHigh=80.0
+StochTurnLow=20.0
+RiskPercent=0.5
+MaxLotSize=0.0
+SkipIfBelowMinLot=true
+CommissionPerLot=0.0
+MaxSpread_Points=60
+MaxSlippage_Points=20
+MaxEntryDelaySeconds=0
+TrailStartR=0.5
+TrailDistanceR=0.5
+TrailStep_Points=10
+TrailMode=10
+TrailParam=1
+UseTradingHours=true
+TradingHoursStart=12:00
+TradingHoursEnd=20:00
+CloseBeforeWeekend=true
+WeekendCloseTime=23:00
+UseNewsFilter=true
+NewsCurrency=USD
+NewsWindowMinutes=30
+MaxHoldMinutes=240
+CloseAtEndOfDay=false
+EndOfDayTime=22:00
