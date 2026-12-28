@@ -180,7 +180,7 @@ class FakeMT5:
         assert isinstance(path, str) and set(k) <= {"timeout", "portable", "login", "password", "server"}, k; assert not {"login", "password", "server"} & set(k), "the program must never log in"
         if not self.pipe(self.now): self.starts += 1                            # the real one starts terminal64.exe here
         self.linked = not self.no_ipc(self.now); self.error = OK if self.linked else (-10005, "IPC timeout")
-        if self.linked and self.lost is not None: self.hole = (self.lost, self.now); self.lost = None
+        if self.linked and self.terminal["connected"] and self.lost is not None: self.hole = (self.lost, self.now); self.lost = None
         return self.linked
 
     def failing(self, what):

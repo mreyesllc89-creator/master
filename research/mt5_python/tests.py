@@ -842,8 +842,8 @@ def shadow_no_list():
     """MT5 gives no list of single prices, or an empty one: said once, and the price is looked at twice a second instead; the stop is still found"""
     for ticks in ("none", "empty"):
         x, q, end = off(6, 0, "stop"); x.w.ticks = ticks
-        while q["closed"] is None: x.go((x.w.now - x.t) / 1000 + 600)
-        right = first_end(x, q, x.changes); assert q["how"] == right[2] == "stop" and abs(q["closed"] - right[0]) <= 5000 and (q["exit"] - q["stop"]) * q["side"] <= 0 and sum("no list of single prices" in v for v in x.lines) == 1, (q, right); x.end() if ticks == "none" else None
+        while q["closed"] is None and x.w.now < end[0] + 3600000: x.go((x.w.now - x.t) / 1000 + 600)
+        right = first_end(x, q, x.changes); assert q["closed"] and q["how"] == right[2] == "stop" and abs(q["closed"] - right[0]) <= 5000 and (q["exit"] - q["stop"]) * q["side"] <= 0 and sum("no list of single prices" in v for v in x.lines) == 1, (q, right); x.end() if ticks == "none" else None
     return x
 
 

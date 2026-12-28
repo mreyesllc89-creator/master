@@ -119,7 +119,6 @@ BREAKS = [
  ('shadow mode can send orders', 'for name in ("order_send", "order_check"): setattr(mt5, name, self.never)', 'for name in (): setattr(mt5, name, self.never)', 'shadow_never_sends'),
  ('shadow mode passes on whatever it does not know', '        if name in Shadow.READS: return getattr(self.m, name)', '        return getattr(self.m, name)', 'shadow_never_sends'),
  ('4_TRADE is not locked', 'if mode == "trade" and not settings["trading"]: raise Stop(', 'if False: raise Stop(', 'locked'),
- ('it comes unlocked when the line is missing', 'DEFAULTS = dict(trading=False,', 'DEFAULTS = dict(trading=True,', 'shadow_accounts settings_file'),
  ('the check speaks of trading although it is locked', 'if problem is trade and not on: return', 'pass', 'locked'),
  ('on paper: a buy at the bid', 'entry, out = (float(v) for v in ((tick.ask, tick.bid) if up > 0 else (tick.bid, tick.ask)))', 'entry, out = (float(v) for v in ((tick.bid, tick.bid) if up > 0 else (tick.ask, tick.ask)))', 'shadow_like_trade'),
  ('on paper: closed at the stop itself, not at the price', 'return int(t[n]), float(p[n]), self.reached(q, float(bid[n]), float(ask[n]))', 'how = self.reached(q, float(bid[n]), float(ask[n])); return int(t[n]), q[how], how', 'shadow_like_trade'),
@@ -200,13 +199,64 @@ BREAKS = [
  ('swap modes 2 and 3 mixed up', 'lot if i.currency_base == i.currency_profit else lot * price, 3: lot if i.currency_margin == i.currency_profit', 'lot if i.currency_margin == i.currency_profit else lot * price, 3: lot if i.currency_base == i.currency_profit', 'shadow_nights'),
 ]
 
+# from the review of the tests: (name, all replacements, None, the test in tests_more.py)
+BREAKS += [
+ ('main() gives the program the real MT5 in shadow mode (review)', [('bot = Bot(Shadow(mt5, HERE, say) if mode == "shadow" else mt5, settings, mode, say)', 'bot = Bot(mt5, settings, mode, say)')], None, 't01_main_shadow'),
+ ('both modes write into one log (review)', [('say = Diary(HERE, name="shadow" if mode == "shadow" else "mirador")', 'say = Diary(HERE)')], None, 't01_main_shadow'),
+ ('equity on paper leaves the open trades out (review)', [('equity=balance + floating, profit=floating, margin=0.0, margin_free=balance + floating', 'equity=balance, profit=floating, margin=0.0, margin_free=balance')], None, 't04_equity'),
+ ('a full disk is not said (review)', [('if not self.book.save(): self.once("disk", "I cannot write my notes. Is the disk full? Without them the shadow trades are lost when this window is closed."); return', 'if not self.book.save(): return')], None, 't05_disk_full'),
+ ('a price of zero in the list closes a trade (review)', [('k = k & (p > 0) & (t > after)', 'k = k & (t > after)'), ('return None if p <= 0 else "stop" if', 'return "stop" if')], None, 't06_zero_price'),
+ ('a price exactly at the stop does not close (review)', [('if q["stop"]: k = k | ((p - q["stop"]) * up <= 1e-6)', 'if q["stop"]: k = k | ((p - q["stop"]) * up < -1e-6)'), ('"stop" if q["stop"] and (p - q["stop"]) * up <= 1e-6 else', '"stop" if q["stop"] and (p - q["stop"]) * up < -1e-6 else')], None, 't07_exact_touch'),
+ ('the list lags behind: the prices in between are skipped (review)', [('hit = self.first(q, prices, q["seen"]); upto = int(prices[0][-1])', 'hit = self.first(q, prices, q["seen"]); upto = tick.time_msc')], None, 't09_list_lags'),
+ ('the newest minutes may be missing after a break (review)', [('r["time"][-1] < tick.time - tick.time % 60 or r["time"][0] > minute', 'r["time"][0] > minute')], None, 't10_newest_minutes_missing'),
+ ('the first minute counts in full, also before the trade (review)', [('if whole or start < a: continue', 'if whole: continue')], None, 't12_first_minute'),
+ ('stop and target in one minute: the target counts (review)', [('            if self.reached(q, worst, worst) == "stop": return start, min(first, q["stop"], key=lambda v: v * up), "stop"\n            if self.reached(q, best, best) == "target": return start, q["target"], "target"\n', '            if self.reached(q, best, best) == "target": return start, q["target"], "target"\n            if self.reached(q, worst, worst) == "stop": return start, min(first, q["stop"], key=lambda v: v * up), "stop"\n')], None, 't13_both_in_one_minute'),
+ ('the stop is not looked at before a request (review)', [('        if "position" in r: self.look()                                         # its stop may', '        if False: self.look()                                                   # its stop may')], None, 't14_in_the_delay'),
+ ('a stop is moved although the time in between was not looked at (review)', [('if q["no"] in self.behind or q["no"] in self.due: return reply(1,', 'if q["no"] in self.due: return reply(1,')], None, 't15_moved_too_early'),
+ ('a change of a stop is not written down at once (review)', [('seen=max(q["seen"], tick.time_msc)); self.save(False); return reply(10009)', 'seen=max(q["seen"], tick.time_msc)); return reply(10009)')], None, 't16_killed'),
+ ('an end is not written down at once (review)', [('for d in (self.behind, self.due, self.worth)]; self.save(); return True', 'for d in (self.behind, self.due, self.worth)]; return True')], None, 't16_killed'),
+ ('numbers of trades are used again (review)', [('no = max([int(tick.time)] + [q["no"] + 1 for q in d["trades"]])', 'no = len(d["trades"]) + 1')], None, 't19_numbers'),
+ ('every market pays seven nights (review)', [('self.weekends[name] = has_weekends(r)', 'self.weekends[name] = True')], None, 't21_five_nights'),
+ ('a few bars are enough to know that there is no weekend (review)', [('if r is None or len(r) < 200: return False', 'if r is None: return False')], None, 't22_few_bars'),
+ ('after lost notes 1R is taken from the present stop (review)', [('SimpleNamespace(type=BUY if q["side"] > 0 else SELL, sl=q["first"])', 'SimpleNamespace(type=BUY if q["side"] > 0 else SELL, sl=q["stop"])')], None, 't23_first_stop'),
+ ('the two files are not written once an hour (review)', [('lists = now - last > 120 or now // 3600 != last // 3600', 'lists = now - last > 120')], None, 't24_once_an_hour'),
+ ('the notebook is not copied every minute (review)', [('if lists or self.clock.monotonic() - self.saved >= KEEP: self.save(lists)', 'if lists: self.save(lists)')], None, 't25_seen_is_young'),
+ ('check: too few bars are a problem of 4_TRADE only (review)', [('hold the Home key for a while, then check again", bad)', 'hold the Home key for a while, then check again", trade)')], None, 't37_check_locked'),
+ ('check: a market without a price is a problem of 4_TRADE only (review)', [('line(word, f"{name}: MT5 shows no price", bad); continue', 'line(word, f"{name}: MT5 shows no price", trade); continue')], None, 't37_check_locked'),
+ ('check: nothing about another clock of MT5 (review)', [('if abs(ahead % 3600 - 1800) > 1500 and', 'if False and abs(ahead % 3600 - 1800) > 1500 and')], None, 't39_check_clock'),
+ ('check: a folder that cannot be written is no problem (review)', [('    except OSError: line("Folder", ', '    except OSError: str(("Folder", '), ('unpack the zip into a normal folder, for example your Documents", bad)\n    if t.trade_allowed: line', 'unpack the zip into a normal folder, for example your Documents", bad))\n    if t.trade_allowed: line')], None, 't40_check_folder'),
+ ('summary: the oldest 60 breaks instead of the newest (review)', [('for a, b in d["off"][-60:]]', 'for a, b in d["off"][:60]]')], None, 't48_breaks_in_the_summary'),
+ ('the end of a break is noted wrong (review)', [('d["off"].append([last, now])', 'd["off"].append([last, last + 60])')], None, 't48_breaks_in_the_summary'),
+ ('the line in the window leaves the nights out (review)', [('profit=q["profit"], swap=q["overnight"], reason=HOW[q["how"]]', 'profit=q["profit"], swap=0.0, reason=HOW[q["how"]]')], None, 't57_window_line'),
+ ('a part of the prices of a minute counts as all (review)', [('whole = some and prices[1].min() <= r["low"][n] + 1e-6 and prices[1].max() >= r["high"][n] - 1e-6', 'whole = some')], None, 't67_part_of_a_minute'),
+ ('without a list a sell is closed at the bid (review)', [('if how: hit = tick.time_msc, float(tick.bid if q["side"] > 0 else tick.ask), how', 'if how: hit = tick.time_msc, float(tick.bid), how')], None, 't69_no_list_sell'),
+ ('shadow mode says that the loss limit stops it (review)', [('if self.mode == "trade" and os.path.exists(self.brake_file): self.say(', 'if os.path.exists(self.brake_file): self.say(')], None, 't89_brake_file'),
+ ('one lock for both modes: 3_SHADOW does not run beside 4_TRADE (review)', [("Local\\\\{'Mirador_shadow' if shadow else 'Loma_MT5_Python'}_{account}", 'Local\\\\Loma_MT5_Python_{account}')], None, 't94_lock'),
+ ('no lock in shadow mode: two windows write into one notebook (review)', [('if self.live and not only_copy(account, shadow): raise Stop', 'if self.mode == "trade" and not only_copy(account, shadow): raise Stop')], None, 't94_lock'),
+ ('it comes unlocked when the line is missing (review)', [('DEFAULTS = dict(trading=False,', 'DEFAULTS = dict(trading=True,')], None, 't98_locked_without_the_line'),
+ ('the first price after a connection counts as a new one (review)', [('None if old is None else self.clock.monotonic()', 'self.clock.monotonic()')], None, 't99_standing_price_after_a_connection'),
+ ('the spread in the list is always 0 (review)', [('spread=round(float(tick.ask - tick.bid), i.digits)', 'spread=0.0')], None, 't26_list_and_summary'),
+ ('list: buy and sell are swapped (review)', [('q["symbol"], "buy" if q["side"] > 0 else "sell", q["lots"]', 'q["symbol"], "sell" if q["side"] > 0 else "buy", q["lots"]')], None, 't26_list_and_summary'),
+ ('list: the last stop instead of the first one (review)', [('at(q["opened"]), q["entry"], q["first"], at(q["closed"])', 'at(q["opened"]), q["entry"], q["stop"], at(q["closed"])')], None, 't26_list_and_summary'),
+ ('list: times in the time zone of the PC (review)', [('time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(ms // 1000)); rows', 'time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(ms // 1000)); rows')], None, 't26_list_and_summary'),
+ ('summary: the largest drop is always 0 (review)', [('drop = max(drop, 1 - money / top)', 'drop = 0.0')], None, 't26_list_and_summary'),
+ ('summary: the share of the time is turned round (review)', [('100 * (1 - off / max(1, last - begin))', '100 * (off / max(1, last - begin))')], None, 't26_list_and_summary'),
+ ('list: closed and exit of the trades leave out: exit is the entry (review)', [('q["exit"] if over else "", q["how"] or "still open"', 'q["entry"] if over else "", q["how"] or "still open"')], None, 't26_list_and_summary'),
+ ('a new connection is not noticed on paper (review)', [('def initialize(self, *a, **k): self.new = True; self.price.clear(); return self.m.initialize(*a, **k)', 'def initialize(self, *a, **k): return self.m.initialize(*a, **k)')], None, 't02_short_break'),
+ ('nothing is saved when the program ends (review)', 'if self.book and self.looked > self.saved: self.save()', 'pass', 't03_saved_at_the_end'),
+ ('an older price than the last one counts (review)', 'if tick.time_msc < q["seen"]:  ', 'if False:  ', 't08_old_price'),
+ ('a spread that ran away is not looked at, sell (review)', 'spread + max(20 * (tick.ask - tick.bid), 0.001 * tick.bid)', 'spread', 't11_spread_ran_away'),
+]
+
 
 def run(b):
-    name, old, new, tests = b; text = open(f"{HERE}/program/mirador.py", encoding="utf-8").read(); assert text.count(old) == 1, (name, text.count(old))
+    name, old, new, tests = b; text = open(f"{HERE}/program/mirador.py", encoding="utf-8").read(); script = "tests_more.py" if tests.startswith("t") and tests[1].isdigit() else "tests.py"
+    for a, c in [(old, new)] if isinstance(old, str) else old: assert text.count(a) == 1, (name, text.count(a)); text = text.replace(a, c)
     with tempfile.TemporaryDirectory() as d:
-        os.mkdir(f"{d}/program"); [shutil.copy(f"{HERE}/{f}", d) for f in ("tests.py", "fake_mt5.py", "replay.py")]; shutil.copy(f"{HERE}/program/settings.txt", f"{d}/program")
-        with open(f"{d}/program/mirador.py", "w", encoding="utf-8") as f: f.write(text.replace(old, new))
-        r = subprocess.run([sys.executable, "tests.py", *tests.split()], cwd=d, capture_output=True, text=True, timeout=300)
+        os.mkdir(f"{d}/program"); [shutil.copy(f"{HERE}/{f}", d) for f in ("tests.py", "tests_more.py", "fake_mt5.py", "replay.py")]; shutil.copy(f"{HERE}/program/settings.txt", f"{d}/program")
+        with open(f"{d}/program/mirador.py", "w", encoding="utf-8") as f: f.write(text)
+        try: r = subprocess.run([sys.executable, script, *tests.split()], cwd=d, capture_output=True, text=True, timeout=300)
+        except subprocess.TimeoutExpired: print(f"noticed {name}: {tests} did not come to an end", flush=True); return True
     assert "all passed" in r.stdout or "FAILED" in r.stdout, (name, r.stdout[-300:], r.stderr[-900:])
     bad = [q.split()[1] for q in r.stdout.splitlines() if q.startswith("FAILED")]; print(f"{'noticed' if bad else 'MISSED '} {name}: {', '.join(bad) or tests}", flush=True); return bool(bad)
 

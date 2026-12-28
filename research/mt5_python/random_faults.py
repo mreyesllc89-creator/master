@@ -249,7 +249,7 @@ class Paper(Run):
         if signal is None or signal[0] != q["side"]: self.wrong("false signal", f"{q['key']}: {seconds:.0f} seconds after the bar of {L.hhmm(bar)} began, the finished bars show {signal}")
         now, bid, ask = m.quote(self.w.now)
         if (now, ask if q["side"] > 0 else bid) != (q["opened"], q["entry"]): self.wrong("price", f"{q['key']}: {q['entry']} is not the price now")
-        if q["money"] > (self.x.paper.book.d["start"] + 1e9 * 0) * 2 * self.risk / 100 or q["money"] / q["lots"] <= 0: self.wrong("risk", f"{q['money']}")
+        if q["money"] > (self.x.paper.book.d["start"]) * 2 * self.risk / 100 or q["money"] / q["lots"] <= 0: self.wrong("risk", f"{q['money']}")
 
     def trades(self): d = self.x.paper.book; return [dict(ticket=q["no"], identifier=q["no"], symbol=q["symbol"], side=q["side"], volume=q["lots"], price=q["entry"], sl=q["stop"], tp=q["target"], magic=q["magic"], t=q["opened"], first=q["first"]) for q in (d.d["trades"] if d else ()) if q["closed"] is None]
     def first_stop(self, p): return p["first"]
@@ -298,7 +298,13 @@ class Paper(Run):
             if os.path.isfile(f"{x.folder}/{n}") and n != "settings.txt" and "12345678" in open(f"{x.folder}/{n}", errors="replace").read() + n: self.wrong("account number", n)
         d = x.paper.book.d if x.paper.book else None
         self.count["still open"] += len(self.trades())
-        if d: r = [L.result_R(q) for q in d["trades"] if q["closed"]]; line = next(q for q in L.shadow_summary(d).splitlines() if q.startswith("All together")).split()[1:]; self.count["runs with a list that adds up"] += int(line[2]) == len(r) and abs(float(line[4][:-1]) - sum(r)) < 0.006
+        if not self.todo and not any(b > self.w.now - 120000 for _, b in self.dim):          # no fault is running: a trade that is still open must not have reached its stop or target more than 90 seconds ago
+            for q in [q for q in d["trades"] if q["closed"] is None and q["seen"] > self.w.now - 60000] if d else ():
+                c = self.changes(q); m = self.w.m[q["symbol"]]; end = self.w.now - 90000
+                for n, (at, stop, target) in enumerate(c):
+                    i, j = (int(np.searchsorted(m.t, v, side="right")) for v in (at, min(end, c[n + 1][0]) if n + 1 < len(c) else end))
+                    if j > i and F.first_hit(m.o, m.h, m.l, m.c, m.sp, i, j, q["side"], round(stop * 100), round(target * 100))[0] >= 0: self.wrong("still open", f"{q['key']} of {stamp(q['opened'])}"); break
+        if d: r = [L.result_R(q) for q in d["trades"] if q["closed"]]; line = next(q for q in L.shadow_summary(d).splitlines() if q.startswith("All together")).split()[1:]; adds = int(line[2]) == len(r) and abs(float(line[4][:-1]) - sum(r)) < 0.006; self.count["runs with a list that adds up"] += adds; None if adds else self.wrong("the list", "it does not add up")
 
 
 def many_signals(share=0.35):

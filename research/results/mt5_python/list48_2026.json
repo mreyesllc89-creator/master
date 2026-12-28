@@ -1,0 +1,14 @@
+{
+ "period": "2026-05-16 to 2026-11-13",
+ "program": "2.0",
+ "trades": 4740,
+ "backtest": 4744,
+ "same": 4721,
+ "only_program": 19,
+ "only_backtest": 23,
+ "result_within_0_05R": 4516,
+ "result_within_0_1R": 4653,
+ "more_than_0_5R_apart": 24,
+ "program_R": 637.5,
+ "backtest_R": 647.0
+}

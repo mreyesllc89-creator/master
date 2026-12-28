@@ -1,0 +1,19 @@
+{
+ "period": "2026-01-01 to 2026-12-27",
+ "program": "2.0",
+ "shadow_trades": 288,
+ "trades": 288,
+ "same": 288,
+ "only_shadow": 0,
+ "only_trade": 0,
+ "entry_to_the_second": 288,
+ "exit_to_the_second": 288,
+ "all_alike": 288,
+ "widest_R": 0.0,
+ "shadow_R": 82.12,
+ "shadow_R_before_night": 90.53,
+ "trade_R_before_costs": 90.53,
+ "trade_R": 80.84,
+ "orders_that_left_the_program": 0,
+ "looks": 758453
+}
