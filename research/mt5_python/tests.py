@@ -834,6 +834,7 @@ def shadow_market_closed():
         x.end()
     x = shadow(); q = open_trade(x); m = x.w.m[q["symbol"]]; stop = q["stop"]; hand(x); m.known = np.where(m.known > x.w.now, np.maximum(m.known, x.w.now + 7200000), m.known); order = dict(action=6, symbol=q["symbol"], position=q["no"], sl=round(stop + q["side"] * 1.0, 2), tp=q["target"], magic=q["magic"])
     x.paper.positions_get(); x.w.advance(x.w.now + 30000); assert x.paper.order_send(order).retcode == 10009 and q["stop"] == order["sl"]; x.w.advance(x.w.now + 40000); r = x.paper.order_send(dict(order, sl=round(stop + q["side"] * 2.0, 2))); assert r.retcode == L.CLOSED and q["stop"] == order["sl"], r          # the last price is half a minute old: still open; more than a minute: closed
+    x.paper.price.clear(); assert x.paper.moving(q["symbol"]) is None          # after a new connection the first price can be an old one: nobody knows yet whether the market is open
     until_closed(x); return x
 
 
