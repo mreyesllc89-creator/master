@@ -1,9 +1,9 @@
 @echo off
 setlocal
-title Loma - install
+title Mirador - install
 cd /d "%~dp0"
 set "PATH=%SystemRoot%\System32;%PATH%"
-if not exist "loma_mt5.py" goto :zipped
+if not exist "mirador.py" goto :zipped
 if not exist "requirements.txt" goto :zipped
 set "PY=python\tools\python.exe"
 set "URL=https://api.nuget.org/v3-flatcontainer/python/3.13.17/python.3.13.17.nupkg"
@@ -37,7 +37,7 @@ if errorlevel 1 goto :nopackages
 "%PY%" -I -c "import MetaTrader5, numpy; print('MetaTrader 5 package', MetaTrader5.__version__)"
 if errorlevel 1 goto :nopackages
 echo.
-echo DONE. Next: open MT5, log in, then double-click 2_CHECK.bat
+echo DONE. Next: open MT5 and log in to your account, then double-click 2_CHECK.bat
 echo.
 pause
 exit /b 0
@@ -48,12 +48,12 @@ echo Then start 1_INSTALL.bat from the new folder.
 goto :end
 :nodownload
 echo The download did not work. Check the internet connection and start this file again.
-echo If the internet works, show Claude the lines above.
+echo If the internet works, please report the lines above.
 goto :end
 :wrongfile
 del python.zip
 echo The downloaded file is not the expected one, so I deleted it. Start this file again.
-echo If it happens twice, tell Claude.
+echo If it happens twice, please report it.
 goto :end
 :nounpack
 echo Unpacking did not work. Is another window of this program still open? Close it and start this file again.
@@ -62,7 +62,7 @@ goto :end
 echo Adding the packages did not work. Check the internet connection and start this file again.
 echo If it happens twice, delete the folder "python" next to this file and start again.
 echo If the lines above speak of an "Application Control policy", Windows 11 blocks the files:
-echo that is its Smart App Control, not the internet. Then ask Claude what to do.
+echo that is its Smart App Control, not the internet. Please report it then.
 echo It needs a normal 64-bit Windows 10 or 11.
 :end
 echo.

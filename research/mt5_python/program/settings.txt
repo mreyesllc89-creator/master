@@ -1,31 +1,100 @@
-; SETTINGS. Change only what is on the right of an "=" sign, then save with Ctrl+S.
+; SETTINGS. 3_SHADOW needs no change here.
+; Change only what is on the right of an "=" sign, then save with Ctrl+S.
 ; (Notepad on Windows 11 does not ask when you close it.) Lines that begin with ; are remarks.
+
+; 4_TRADE sends real orders to your broker. It stays locked until you write yes here.
+trading = no
 
 ; How much one trade may lose, in percent of the account (0.01 to 2).
 risk_percent = 0.5
 
-; The number of your real cent account. Leave it empty to trade on a demo account.
-; The program never trades on any other real account. The number stays on this PC.
+; Only for 4_TRADE: the number of your real cent account. Leave it empty to trade on a demo
+; account. The program never trades on any other real account. The number stays on this PC.
 real_cent_account =
 
-; Which strategies trade: yes or no.
-bitcoin_1 = yes
-bitcoin_2 = yes
-bitcoin_3 = yes
-bitcoin_4 = yes
-bitcoin_5 = yes
-bitcoin_30min = yes
-gold_1 = yes
-gold_2 = no          ; it lost money in 2026
-gold_3 = yes
-gold_4 = yes
-gold_5 = yes
-
-; No new trades once the program's own trades have lost this much from their best point,
-; in percent of the account. 0 = never stop.
+; Only for 4_TRADE: no new trades once the program's own trades have lost this much from
+; their best point, in percent of the account. 0 = never stop.
 stop_after_loss_percent = 20
 
 ; Leave these on auto, unless the program asks you to change one of them.
 gold_symbol = auto
 bitcoin_symbol = auto
 mt5_path = auto
+
+; THE LIST: market, time frame, trailing system. Behind each = one of three words:
+;    no       off
+;    shadow   only on paper, in 3_SHADOW
+;    trade    on paper in 3_SHADOW, and with real orders in 4_TRADE
+; A line stands for one to six strategies (the number behind ;). Each has one trade at a time.
+
+gold_m2_stepped = shadow        ; 2
+
+gold_m5_hump = shadow           ; 4
+gold_m5_chandelier = shadow     ; 4
+gold_m5_bollinger = shadow      ; 2
+gold_m5_htf_candle = shadow     ; 1
+gold_m5_profit_lock = shadow    ; 2
+
+gold_m10_atr = shadow           ; 4
+gold_m10_percent = shadow       ; 4
+gold_m10_bollinger = shadow     ; 5
+gold_m10_pivots = shadow        ; 3
+
+gold_m15_percent = shadow       ; 1
+
+gold_m30_pivots = shadow        ; 2
+
+btc_m2_atr = shadow             ; 3
+btc_m2_percent = shadow         ; 1
+btc_m2_stepped = shadow         ; 1
+btc_m2_sar = shadow             ; 3
+btc_m2_chandelier = shadow      ; 1
+
+btc_m3_percent = shadow         ; 1
+btc_m3_pivots = shadow          ; 3
+btc_m3_sma = shadow             ; 3
+btc_m3_sar = shadow             ; 2
+btc_m3_candles = shadow         ; 3
+btc_m3_chandelier = shadow      ; 2
+btc_m3_risk = shadow            ; 1
+btc_m3_atr = shadow             ; 1
+btc_m3_bollinger = shadow       ; 2
+
+btc_m5_chandelier = shadow      ; 1
+btc_m5_ema = shadow             ; 1
+btc_m5_risk = shadow            ; 2
+btc_m5_candles = shadow         ; 3
+btc_m5_htf_candle = shadow      ; 4
+btc_m5_percent = shadow         ; 2
+btc_m5_sma = shadow             ; 6
+btc_m5_atr = shadow             ; 1
+btc_m5_bollinger = shadow       ; 3
+btc_m5_hump = shadow            ; 4
+btc_m5_profit_lock = shadow     ; 4
+btc_m5_sar = shadow             ; 3
+btc_m5_stepped = shadow         ; 3
+
+btc_m10_ema = shadow            ; 2
+btc_m10_pivots = shadow         ; 4
+btc_m10_sma = shadow            ; 1
+btc_m10_hump = shadow           ; 2
+btc_m10_stepped = shadow        ; 3
+btc_m10_htf_candle = shadow     ; 4
+btc_m10_risk = shadow           ; 4
+
+btc_m15_ema = shadow            ; 1
+
+btc_m30_atr = shadow            ; 3
+
+; Eleven slower strategies that are not on the list (1-hour and 30-minute charts).
+bitcoin_1 = no
+bitcoin_2 = no
+bitcoin_3 = no
+bitcoin_4 = no
+bitcoin_5 = no
+bitcoin_30min = no
+gold_1 = no
+gold_2 = no
+gold_3 = no
+gold_4 = no
+gold_5 = no

@@ -1,4 +1,4 @@
-"""A stand-in for the MetaTrader5 package, for the tests of loma_mt5.py: MT5's functions on one side, a broker on the other.
+"""A stand-in for the MetaTrader5 package, for the tests of mirador.py: MT5's functions on one side, a broker on the other.
 
 The names of the fields and the odd rules of the calls were read off the real package 5.0.6231 (Windows, under Wine): volume must be a
 float, numpy numbers are refused, a comment has at most 29 characters, every call answers None when there is no connection. What the
@@ -11,7 +11,7 @@ The broker checks stop and target of every open trade on every price, before the
 Bad moments that a test can switch on (all off at first): pipe: MT5 is open but has no link for Python (the real initialize() would START MT5, here it is counted
 in starts); no_ipc: no connection; slow: for so many seconds after a connection bars have a hole and the lists of deals are empty (lazy: bars so many seconds after the
 first question for them); gone: markets that MT5 knows nothing of (when they come back, their bars have a hole of their own); fail: the next calls of a function answer nothing; takes: the only filling type the broker accepts,
-whatever it announces; and the odd answers to an order in order_send."""
+whatever it announces; ticks: "none" or "empty" when MT5 gives no list of single prices, or a time (ms): it has none from before; and the odd answers to an order in order_send."""
 import math
 from collections import namedtuple
 import numpy as np, numba as nb
@@ -40,7 +40,8 @@ tp price_current price_stoplimit symbol comment external_id""",
 )
 T = {k: namedtuple(k, v.split()) for k, v in FIELDS.items()}
 RATES = np.dtype([("time", "<i8"), ("open", "<f8"), ("high", "<f8"), ("low", "<f8"), ("close", "<f8"), ("tick_volume", "<u8"), ("spread", "<i4"), ("real_volume", "<u8")])
-SECONDS = {1: 60, 30: 1800, 16385: 3600, 16388: 14400, 16408: 86400}
+TICKS = np.dtype([("time", "<i8"), ("bid", "<f8"), ("ask", "<f8"), ("last", "<f8"), ("volume", "<u8"), ("time_msc", "<i8"), ("flags", "<u4"), ("volume_real", "<f8")])
+SECONDS = {1: 60, 2: 120, 3: 180, 5: 300, 10: 600, 15: 900, 30: 1800, 16385: 3600, 16388: 14400, 16408: 86400}
 OK, NO_IPC, BAD = (1, "Success"), (-10004, "No IPC connection"), (-2, "Invalid arguments")
 
 
@@ -77,9 +78,9 @@ class Market:
         """t: server ms of each element, known: server ms from which on it can be seen; old: one-minute BID bars (DataFrame, server time) before the first element"""
         self.name, self.t, self.known, self.o, self.h, self.l, self.c, self.sp = name, t, known, o, h, l, c, sp; self.selected = False; self.bars = {}; self.start = {}
         self.spec = dict(digits=2, point=0.01, trade_tick_size=0.01, trade_contract_size=1.0, volume_min=0.01, volume_max=1000.0, volume_step=0.01, trade_stops_level=0, trade_freeze_level=0,
-                         trade_mode=4, trade_exemode=2, filling_mode=2, currency_profit="USD", currency_base=name[:3], commission=0.0, yearly=0.0, leverage=100.0); self.spec.update(spec)
+                         trade_mode=4, trade_exemode=2, filling_mode=2, currency_profit="USD", currency_base=name[:3], currency_margin="USD", swap_mode=6, swap_rollover3days=3, commission=0.0, yearly=0.0, leverage=100.0); self.spec.update(spec)
         for chart, sec in SECONDS.items():
-            b = t // (sec * 1000); s = np.r_[0, np.flatnonzero(np.diff(b)) + 1]; e = np.r_[s[1:], len(t)]; new = np.zeros(len(s), RATES); new["time"] = b[s] * sec
+            b = t // (sec * 1000); s = np.r_[0, np.flatnonzero(np.diff(b)) + 1]; e = np.r_[s[1:], len(t)]; new = np.zeros(len(s), RATES); new["time"] = b[s] * sec; new["spread"] = np.minimum.reduceat(sp, s)
             new["open"] = o[s] / 100; new["high"] = np.maximum.reduceat(h, s) / 100; new["low"] = np.minimum.reduceat(l, s) / 100; new["close"] = c[e - 1] / 100
             x = old[old.index.values.astype("datetime64[s]").astype(np.int64) < new["time"][0]]; q = x.index.values.astype("datetime64[s]").astype(np.int64) // sec; g = np.r_[0, np.flatnonzero(np.diff(q)) + 1] if len(q) else np.zeros(0, int)
             was = np.zeros(len(g), RATES)
@@ -93,6 +94,12 @@ class Market:
     def quote(self, now):
         i = self.seen(now) - 1
         return None if i < 0 else (int(self.t[i]), int(self.c[i]) / 100, int(self.c[i] + self.sp[i]) / 100)
+
+    def ticks(self, a, b, now):
+        """Every single price from a to b (ms) that is known now, in the order in which the broker goes through them (see first_hit)."""
+        i, j = int(np.searchsorted(self.t, a)), min(int(np.searchsorted(self.t, b, side="right")), self.seen(now)); j = max(i, j); one = self.h is self.o
+        o, h, l, c, sp, t = (v[i:j].astype(np.int64) for v in (self.o, self.h, self.l, self.c, self.sp, self.t)); near = o - l <= h - o; p = o[:, None] if one else np.stack([o, np.where(near, l, h), np.where(near, h, l), c], 1); n = p.shape[1]
+        r = np.zeros(p.size, TICKS); r["time_msc"] = np.repeat(t, n); r["time"] = r["time_msc"] // 1000; r["bid"] = p.ravel() / 100; r["ask"] = (p + sp[:, None]).ravel() / 100; r["flags"] = 6; return r
 
     def rates(self, chart, now, count):
         """The newest bars as they are at this moment: the running bar holds only what is known already."""
@@ -115,6 +122,12 @@ class Clock:
         return time.gmtime(self.time())
 
 
+class Package:
+    """What one Python process sees of MT5. Every process has a package of its own: what a program changes in it concerns no other program."""
+    def __init__(self, world): self.world = world
+    def __getattr__(self, name): return getattr(self.world, name)
+
+
 class FakeMT5:
     """MT5 and the broker. Money is in the account's currency (cents of a dollar on a USC account)."""
 
@@ -124,7 +137,7 @@ class FakeMT5:
         self.terminal = dict(connected=True, trade_allowed=True, tradeapi_disabled=False, community_account=False, name="MetaTrader 5", company="Stand-in", build=6411); self.account = dict(trade_allowed=True, trade_expert=True, server="Stand-in-Live", company="Stand-in")
         self.sent = []; self.answer = {}; self.no_ipc = lambda now: False; self.closed = lambda now, symbol: False; self.none_when_empty = False; self.drop_order_sl = False; self.worth = {}; self.by_position = {}; self.later = None
         self.credit = 0.0; self.deals.append(make("TradeDeal", ticket=1, order=0, time=self.now // 1000 - 30 * 86400, time_msc=self.now - 30 * 86400000, type=2, entry=0, magic=0, position_id=0, reason=0, volume=0.0, price=0.0, commission=0.0, swap=0.0, profit=self.balance, fee=0.0, symbol="", comment="Deposit"))
-        self.pipe = lambda now: True; self.starts = 0; self.slow = 0; self.lost = None; self.hole = (0, 0); self.fail = {}; self.takes = None; self.gone = set(); self.lazy = False; self.asked = {}; self.left = {}; self.gaps = {}
+        self.pipe = lambda now: True; self.starts = 0; self.slow = 0; self.lost = None; self.hole = (0, 0); self.fail = {}; self.takes = None; self.gone = set(); self.lazy = False; self.asked = {}; self.left = {}; self.gaps = {}; self.ticks = 0
 
     # ---- the broker
     def value(self, m, side, lots, a, b): return round(side * (b - a) * m.spec["trade_contract_size"] * lots * self.money, 2)
@@ -196,7 +209,7 @@ class FakeMT5:
     def info(self, m):
         _, bid, ask = m.quote(self.now) or (0, 0.0, 0.0); s = m.spec; v = self.worth.get(m.name, 1.0) * s["trade_tick_size"] * s["trade_contract_size"] * self.money
         return make("SymbolInfo", name=m.name, visible=m.selected, select=m.selected, bid=bid, ask=ask, spread=int(round((ask - bid) / s["point"])), trade_tick_value=v, trade_tick_value_loss=v, trade_tick_value_profit=v,
-                    **{k: v for k, v in s.items() if k not in ("commission", "yearly", "leverage")})
+                    **dict(dict(swap_long=-s["yearly"] * 36000 / 365, swap_short=-s["yearly"] * 36000 / 365), **{k: v for k, v in s.items() if k not in ("commission", "yearly", "leverage")}))
 
     def symbols_get(self, group=None):
         if not self.up() or self.failing("symbols_get"): return None
@@ -222,6 +235,14 @@ class FakeMT5:
             a, b = hole[0] // 1000, hole[1] // 1000; sec = SECONDS[chart]; x = x[(x["time"] <= a) | (x["time"] + sec > b)]; old = (x["time"] <= a) & (x["time"] + sec > a)
             if old.any() and a < b: y = self.m[name].rates(chart, hole[0], 1); x[np.flatnonzero(old)[-1]] = y[-1] if len(y) and y["time"][-1] == x["time"][old][-1] else x[np.flatnonzero(old)[-1]]
         return x
+
+    def copy_ticks_range(self, name, a, b, flags):
+        assert type(a) is int and type(b) is int and a < b and flags == -1, (a, b, flags)
+        if not self.up() or name not in self.m or name in self.gone or self.ticks == "none": return None
+        x = self.m[name].ticks(max(a * 1000, 0 if self.ticks == "empty" else self.ticks), b * 1000, self.now)
+        for hole in (self.hole, self.gaps.get(name, (0, 0))):
+            if self.loading(hole, name, "ticks"): x = x[(x["time_msc"] <= hole[0]) | (x["time_msc"] >= hole[1])]
+        return x[:0] if self.ticks == "empty" else x
 
     def positions_get(self, **k):
         if not self.up(): return None

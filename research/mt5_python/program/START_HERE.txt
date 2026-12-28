@@ -1,63 +1,127 @@
-LOMA IN PYTHON FOR METATRADER 5
-================================
+MIRADOR FOR METATRADER 5
+========================
 
-One program with eleven strategies. It works with the MT5 on your Windows PC:
-it reads the prices there, finds the signals and sends the orders to MT5.
-You see the trades in MT5 as usual, with names such as "Loma PY Gold 1" in the column
-Comment. (Column not there? Right-click the list of trades, Columns, Comment.)
+One program with 48 rows of gold and Bitcoin strategies (122 in all), on charts from 2 to
+30 minutes. It reads the prices of the MT5 that is open on your Windows PC and finds the
+signals. It has two modes:
 
-Real money can be lost with it. The strategies are not proven, and nobody
-has run this program on a broker account yet. I do not recommend live
-trading. Try it on a demo account first.
+  3_SHADOW   Shadow mode. It sends no orders. It trades on paper only, at the live prices
+             of your broker, and keeps the score. Begin with this one.
+  4_TRADE    Sends real orders to MT5. It is locked. Real money can be lost with it.
+
+The strategies are not proven, and this program has never sent an order to a broker.
+I do not recommend live trading.
 
 
-HOW TO START
-------------
+SHADOW MODE, STEP BY STEP
+-------------------------
 1. Right-click the zip, Properties, tick "Unblock" at the bottom (if it is there), OK.
    Right-click the zip again, "Extract All...", and take the folder that Windows offers.
    Keep that folder: the program keeps its notes in it.
 2. Double-click 1_INSTALL.bat (once, it downloads about 30 MB). Do not use "Run as
    administrator". If Windows shows a blue warning window: "More info", then "Run anyway".
-3. Open MT5 and log in to the account. The button "Algo Trading" is for everything in MT5:
-   every other EA on your charts can trade then too. So first remove the ones that should
-   not trade from their charts. Then press the button, it must be green.
-4. Double-click 2_CHECK.bat. It trades nothing. It tells you what is right and what is
-   not, and how big the usual trade of each strategy is on your account.
-5. Double-click 3_WATCH.bat to see what it would do, without orders,
-   or 4_TRADE.bat to trade.
-6. 5_RESULTS.bat shows what each strategy has made so far.
+3. Open MT5 and log in to your account. A demo account is enough. Leave the button
+   "Algo Trading" off: shadow mode does not need it. (If another EA of yours needs it,
+   leave it as it is.)
+4. Double-click 2_CHECK.bat. Near the end it must say "3_SHADOW: READY."
+5. Double-click 3_SHADOW.bat. Leave its window and MT5 open, and the PC on, also on
+   weekends. The program keeps the PC awake, but a closed laptop lid puts it to sleep.
+6. The score is in two files in this folder:
+      shadow_summary.txt   what each row has made so far, beside its result on the list
+      shadow_trades.csv    every trade, for Excel
+   They are written again after every trade and once an hour. 5_RESULTS.bat shows the
+   summary in a window.
+
+Did somebody ask you for your results? Send these two files. After a change of the account
+there can be more, with _2 or _3 in the name: send every file whose name begins with
+shadow_trades or shadow_summary. There is no account number, no name and no password in
+them. The summary names your broker.
 
 
-YOUR REAL CENT ACCOUNT
-----------------------
-Without a change the program trades on demo accounts only. For your real cent account:
-open settings.txt, type the account number after "real_cent_account =" and save with
-Ctrl+S. (Notepad on Windows 11 does not ask when you close it.) Now remove every EA that
-should not trade real money from its chart: EAs stay there when the account changes. Then
-log in to that account in MT5, look at the button "Algo Trading" again (MT5 may switch it
-off when the account changes) and start with 2_CHECK.bat.
-It trades on this one real account and on no other, and only if it is a cent account
-(MT5 shows the balance in USC). It never asks for your password.
+WHAT YOU SHOULD KNOW ABOUT SHADOW MODE
+--------------------------------------
+- You see nothing of it in MT5. The trades are only in the window and in the two files.
+- About 180 trades a week are normal, often several at the same moment. The window writes a
+  line for every trade and every signal, and at least one an hour, so you see that it is
+  working. If it has written nothing for more than two hours while Bitcoin is trading, close
+  the window and MT5, then open both again.
+- Each strategy has one trade at a time, with a stop and a target. It buys and sells with
+  play money, so the size of your account does not matter. Each trade risks 0.5% of it.
+- Strategies of one market often take the same move at the same time. 100 trades are then
+  far fewer than 100 separate proofs.
+- Do not read the play money as what an account would have earned: a real account might not
+  have had the margin for all these trades at once.
+- In the "Risk multiples" rows the stop is moved every few seconds, not at every price as
+  the EA does. Their exits can differ a little from the EA's.
+- A signal is missed when the spread is over the limit of its strategy. The summary counts
+  such signals.
+- "R" is the amount that a trade risked: -1.00R lost it, +2.00R won twice as much.
+- In the results are the real spread and the overnight cost that MT5 states. The broker's
+  commission is not in them, because MT5 does not tell it before a real trade.
+- After a restart of the PC (Windows updates!) open MT5 and 3_SHADOW again. It goes on
+  where it stopped and works out what the prices have done to its open trades meanwhile.
+  It cannot make up for signals of the time when it was off. The summary lists those times.
+- It runs beside your other EAs and beside 4_TRADE, and touches none of their trades. It
+  never opens or closes MT5 and never asks for a password.
+- The strategies were tested on an MT5 clock of UTC+2 in winter and UTC+3 in summer. Many
+  brokers have it. With another clock the daily and the 4-hour bars are different, and
+  so are some of the trades. 2_CHECK.bat usually says so if yours is different.
+- On the night in autumn when MT5's clock goes back one hour, open Bitcoin trades are for
+  that hour checked against the present price only.
+- If Excel shows everything in one column, that is no error. Close it without saving.
+- Each line begins with the time of your PC. The other times in it are MT5 time, the time
+  on the charts of MT5.
+- To stop: close the window or press Ctrl+C.
 
 
-WHAT YOU SHOULD KNOW
+THE 48 ROWS (switch them in settings.txt)
+-----------------------------------------
+Each row is one line in settings.txt: market, time frame, and the way the stop follows the
+price. Behind the = sign stands one of three words:
+
+   no       off
+   shadow   only on paper, in 3_SHADOW. All 48 rows begin like this.
+   trade    on paper in 3_SHADOW, and with real orders in 4_TRADE
+
+Below them are eleven older, slower strategies. They are off.
+
+The summary shows for each row its PF (what was won for every 1.00 lost) on the list and in
+shadow mode. What to know about the PF on the list:
+- It is from 16 May to 13 November 2026, and the rows were chosen because of those months.
+  So it is no test. Shadow mode is the test.
+- No row made money in all of the earlier periods that were checked. In July to December
+  2024 none of the 12 gold rows did, and 16 of the 36 Bitcoin rows did in 2024. Expect many
+  rows to do worse than on the list.
+- It counts other costs than shadow mode. For gold it includes a commission of 0.60 USD per
+  ounce, so the same trades show a PF that is 0.05 to 0.23 higher in shadow mode. For
+  Bitcoin it assumed a spread of 10 USD and no overnight cost.
+- With 48 rows some will look very good by luck alone. A row with fewer than 30 trades says
+  very little.
+
+
+4_TRADE: REAL ORDERS
 --------------------
+It is locked. To unlock it, open settings.txt, write "trading = yes", write "trade" behind
+the rows that it should trade, and save with Ctrl+S. (Notepad on Windows 11 does not ask
+when you close it.) Then:
+
+- It trades on demo accounts, and on one real account: the one whose number you type after
+  "real_cent_account =" in settings.txt, and only if it is a cent account (MT5 shows the
+  balance in USC). It trades on no other real account.
+- The button "Algo Trading" in MT5 must be on. It is for everything in MT5: every other EA
+  on your charts can trade then too, and EAs stay on the charts when the account changes.
+  So first remove the ones that should not trade. Then press the button, it must be green.
+- Start 2_CHECK.bat. It trades nothing. It tells you what is right and what is not, and how
+  big the usual trade of each strategy would be. Then start 4_TRADE.bat.
+- You see the trades in MT5 as usual, with names that begin with "Mirador" in the
+  column Comment. (Column not there? Right-click the list of trades, Columns, Comment.)
 - The PC must stay on, with MT5 and the window of 4_TRADE open. If one of them is closed,
   open trades keep their stop at the broker, but the stop no longer follows the price and
-  no new trades are made. After a restart of the PC (Windows updates!) open MT5 and
-  4_TRADE again: it goes on where it stopped. It never opens MT5 by itself.
+  no new trades are made. After a restart open MT5 and 4_TRADE again.
 - Run it on ONE PC only. Two PCs on the same account can make a trade twice.
-- About five trades a week are normal, and most days have none. The window writes a line
-  for every new bar, so you see that it is working. If it has written nothing for more than
-  an hour while Bitcoin is trading (with gold alone: for more than three hours on a weekday,
-  gold rests around midnight MT5 time), close the window and MT5, then open both again.
-- Each strategy has one trade at a time, with a stop from the first second. One trade
-  risks 0.5% of the account. With ten strategies up to ten trades can be open: if all of
-  them lose, that is about 5%. It can be more when the price jumps past the stops, for
-  example from Friday to Monday: open gold trades stay open over the weekend.
-- Each line begins with the time of your PC. The other times in it are MT5 time, the time
-  on the charts of MT5: it can be some hours different. "R" is the amount that a trade
-  risked: -1.00R lost it, +2.00R won twice as much.
+- One trade risks 0.5% of the account, and one row can be up to six strategies: up to six
+  trades at the same time, 3%. All 48 rows together could put 61% at risk. So begin with
+  one or two rows. The loss can be bigger when the price jumps past the stops.
 - To stop: close the window or press Ctrl+C. Open trades stay open. You can close them in
   MT5 yourself at any time. If you take away only the stop of a trade, the program puts it
   back.
@@ -65,45 +129,27 @@ WHAT YOU SHOULD KNOW
   Its first lines show the risk and the strategies that are on.
 - Loss limit: when its own trades have lost 20% from their best point, the program opens no
   new trades. It says so and writes a file whose name begins with LOSS_LIMIT_REACHED.
-  Delete that file if you want it to go on.
+  Delete that file if you want it to go on. Shadow mode has no such limit.
 - If you log in to another account in the same MT5, the program waits until you are back.
   Until then the stops do not follow the price.
 - Do not run the Loma EA with the same strategies on the same account:
   every trade would be made twice.
-- It does not know the economic news. The EA can pause at news for the 30-minute strategy,
-  this program cannot.
+- It does not know the economic news. The presets of the 48 rows let the EA pause at news,
+  this program cannot. The results on the list are without that pause too.
 - Small account: the smallest lot can be too big for 0.5%. Then the strategy skips the
   trade. 2_CHECK.bat shows this, and how much money the strategy would need.
-- 3_WATCH shows more trades than 4_TRADE would make (about 30% more), because nothing is
-  really open while it only watches.
 - A new version of the program: unpack it into a new folder and set settings.txt there
-  again. It finds its open trades and its earlier results in MT5. If you had deleted a file
-  LOSS_LIMIT_REACHED before, the new folder does not know that and may write it again:
-  delete it there once more.
-
-
-THE STRATEGIES (switch them yes or no in settings.txt)
-------------------------------------------------------
-bitcoin_1 to bitcoin_5    Bitcoin, 1-hour chart     on
-bitcoin_30min             Bitcoin, 30-minute chart  on, closes at 21:00 MT5 time
-gold_1, 3, 4, 5           Gold, 1-hour chart        on
-gold_2                    Gold, 1-hour chart        OFF, it lost money in the test of 2026
-
-They are on because they made money in the test of 2026. So 2026 is no proof for them,
-and that year was a good one:
-- Most of the Bitcoin profit came from trades opened on weekends, and nearly all of the gold
-  profit from one night (19 January).
-- The test assumed for Bitcoin a spread of 20 USD, no commission and 20% a year for holding
-  it overnight. If your broker takes more, the result is worse: right-click BTCUSD in
-  Market Watch, Specification. Above a spread of 30 USD the Bitcoin strategies do not trade.
-- In earlier years it went worse. Ten strategies picked the same way before each year, on
-  one account with 0.5% per trade, made between -7% and +69% a year from 2020 to 2025, and
-  about 6% a year without the best year. Once they fell 27% from the top (June 2021 to
-  February 2022), and it took until April 2024 to make that good.
+  again. It finds its open trades and its earlier results in MT5, also those of the first
+  version, which was called Loma in Python. If you had deleted a file LOSS_LIMIT_REACHED
+  before, the new folder does not know that and may write it again: delete it there once
+  more. The shadow trades stay in the old folder. To go on with them, copy every file that
+  begins with "shadow_" or "memory_shadow_" into the new folder.
 
 
 IF SOMETHING IS WRONG
 ---------------------
 The window says in plain words what is missing. The folder "logs" keeps a text file for
-every day. The program writes no account number and no password into it, so you can show
-it to Claude.
+every day: "shadow_..." for 3_SHADOW, "mirador_..." for everything else. The program writes
+no account number and no password into them, so you can show them to the person who gave
+you this program, or to an AI such as Claude. They can show the name of your broker and,
+once 4_TRADE is unlocked, amounts of money.

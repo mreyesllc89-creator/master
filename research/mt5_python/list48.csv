@@ -1,0 +1,123 @@
+row,market,tf,trail_mode,system,short,list_pf,list_trades,setup,preset,replay_key,usual_stop
+gold_m2_stepped,Gold,M2,4,Stepped,Stepped,1.06,105,1,presets/best_trailing/gold/Loma_BT_Gold_M2_Step_1of2_Sell_0700-2000_M30.set,M2:step:1,0.24
+gold_m2_stepped,Gold,M2,4,Stepped,Stepped,1.06,105,2,presets/best_trailing/gold/Loma_BT_Gold_M2_Step_2of2_Sell_1200-2000_M30.set,M2:step:2,0.25
+gold_m5_hump,Gold,M5,13,Hump structure,Hump,1.27,141,1,presets/trailing15/gold/Loma_T15_Gold_M5_Hump_1of4_Both_0700-1200_NoFilter.set,M5:hump:1,0.3
+gold_m5_hump,Gold,M5,13,Hump structure,Hump,1.27,141,2,presets/trailing15/gold/Loma_T15_Gold_M5_Hump_2of4_Sell_0700-1200_NoFilter.set,M5:hump:2,0.33
+gold_m5_hump,Gold,M5,13,Hump structure,Hump,1.27,141,3,presets/trailing15/gold/Loma_T15_Gold_M5_Hump_3of4_Both_1200-2000_H4.set,M5:hump:3,0.31
+gold_m5_hump,Gold,M5,13,Hump structure,Hump,1.27,141,4,presets/trailing15/gold/Loma_T15_Gold_M5_Hump_4of4_Sell_0700-2000_M15.set,M5:hump:4,0.26
+gold_m5_chandelier,Gold,M5,5,Chandelier,Chandelier,1.19,157,1,presets/trailing15/gold/Loma_T15_Gold_M5_Chandelier_1of4_Sell_1200-2000_M15.set,M5:chandelier:1,0.31
+gold_m5_chandelier,Gold,M5,5,Chandelier,Chandelier,1.19,157,2,presets/trailing15/gold/Loma_T15_Gold_M5_Chandelier_2of4_Sell_1200-2000_M30.set,M5:chandelier:2,0.33
+gold_m5_chandelier,Gold,M5,5,Chandelier,Chandelier,1.19,157,3,presets/trailing15/gold/Loma_T15_Gold_M5_Chandelier_3of4_Sell_0700-2000_NoFilter.set,M5:chandelier:3,0.34
+gold_m5_chandelier,Gold,M5,5,Chandelier,Chandelier,1.19,157,4,presets/trailing15/gold/Loma_T15_Gold_M5_Chandelier_4of4_Both_0700-1200_NoFilter.set,M5:chandelier:4,0.31
+gold_m5_bollinger,Gold,M5,10,Bollinger band,Bollinger,1.13,73,1,presets/shadow48/gold/Loma_S48_Gold_M5_Bollinger_1of2_Sell_0700-1200_M30.set,M5:bollinger:1,0.32
+gold_m5_bollinger,Gold,M5,10,Bollinger band,Bollinger,1.13,73,2,presets/shadow48/gold/Loma_S48_Gold_M5_Bollinger_2of2_Sell_AllDay_M15.set,M5:bollinger:2,0.19
+gold_m5_htf_candle,Gold,M5,11,Higher-timeframe candle,HTF candle,1.08,58,1,presets/shadow48/gold/Loma_S48_Gold_M5_HTFcandle_1of1_Sell_0700-2000_M30.set,M5:htfcandle:1,0.29
+gold_m5_profit_lock,Gold,M5,3,Profit lock,Profit lock,1.07,102,1,presets/shadow48/gold/Loma_S48_Gold_M5_ProfitLock_1of2_Sell_0700-2000_M30.set,M5:profitlock:1,0.28
+gold_m5_profit_lock,Gold,M5,3,Profit lock,Profit lock,1.07,102,2,presets/shadow48/gold/Loma_S48_Gold_M5_ProfitLock_2of2_Both_0700-1200_NoFilter.set,M5:profitlock:2,0.25
+gold_m10_atr,Gold,M10,1,ATR at entry,ATR,1.57,203,1,presets/trailing15/gold/Loma_T15_Gold_M10_ATRentry_1of4_Both_1200-2000_M30.set,M10:atr:1,0.4
+gold_m10_atr,Gold,M10,1,ATR at entry,ATR,1.57,203,2,presets/trailing15/gold/Loma_T15_Gold_M10_ATRentry_2of4_Both_0700-2000_M30.set,M10:atr:2,0.44
+gold_m10_atr,Gold,M10,1,ATR at entry,ATR,1.57,203,3,presets/trailing15/gold/Loma_T15_Gold_M10_ATRentry_3of4_Sell_AllDay_H4.set,M10:atr:3,0.32
+gold_m10_atr,Gold,M10,1,ATR at entry,ATR,1.57,203,4,presets/trailing15/gold/Loma_T15_Gold_M10_ATRentry_4of4_Sell_AllDay_H1.set,M10:atr:4,0.39
+gold_m10_percent,Gold,M10,2,Percent of price,Percent,1.25,182,1,presets/trailing15/gold/Loma_T15_Gold_M10_Percent_1of4_Both_1200-2000_M30.set,M10:percent:1,0.48
+gold_m10_percent,Gold,M10,2,Percent of price,Percent,1.25,182,2,presets/trailing15/gold/Loma_T15_Gold_M10_Percent_2of4_Buy_1200-1630_NoFilter.set,M10:percent:2,0.4
+gold_m10_percent,Gold,M10,2,Percent of price,Percent,1.25,182,3,presets/trailing15/gold/Loma_T15_Gold_M10_Percent_3of4_Both_0700-2000_H1.set,M10:percent:3,0.38
+gold_m10_percent,Gold,M10,2,Percent of price,Percent,1.25,182,4,presets/trailing15/gold/Loma_T15_Gold_M10_Percent_4of4_Sell_AllDay_H1.set,M10:percent:4,0.34
+gold_m10_bollinger,Gold,M10,10,Bollinger band,Bollinger,1.15,180,1,presets/shadow48/gold/Loma_S48_Gold_M10_Bollinger_1of5_Both_0700-2000_H4.set,M10:bollinger:1,0.53
+gold_m10_bollinger,Gold,M10,10,Bollinger band,Bollinger,1.15,180,2,presets/shadow48/gold/Loma_S48_Gold_M10_Bollinger_2of5_Buy_AllDay_H4.set,M10:bollinger:2,0.49
+gold_m10_bollinger,Gold,M10,10,Bollinger band,Bollinger,1.15,180,3,presets/shadow48/gold/Loma_S48_Gold_M10_Bollinger_3of5_Both_1200-2000_NoFilter.set,M10:bollinger:3,0.33
+gold_m10_bollinger,Gold,M10,10,Bollinger band,Bollinger,1.15,180,4,presets/shadow48/gold/Loma_S48_Gold_M10_Bollinger_4of5_Both_1200-1630_M30.set,M10:bollinger:4,0.49
+gold_m10_bollinger,Gold,M10,10,Bollinger band,Bollinger,1.15,180,5,presets/shadow48/gold/Loma_S48_Gold_M10_Bollinger_5of5_Both_0700-2000_D1.set,M10:bollinger:5,0.48
+gold_m10_pivots,Gold,M10,12,Swing pivots,Pivots,1.08,150,1,presets/shadow48/gold/Loma_S48_Gold_M10_Pivots_1of3_Both_0700-1200_NoFilter.set,M10:pivots:1,0.35
+gold_m10_pivots,Gold,M10,12,Swing pivots,Pivots,1.08,150,2,presets/shadow48/gold/Loma_S48_Gold_M10_Pivots_2of3_Both_0700-2000_H1.set,M10:pivots:2,0.48
+gold_m10_pivots,Gold,M10,12,Swing pivots,Pivots,1.08,150,3,presets/shadow48/gold/Loma_S48_Gold_M10_Pivots_3of3_Both_AllDay_NoFilter.set,M10:pivots:3,0.31
+gold_m15_percent,Gold,M15,2,Percent of price,Percent,1.41,25,1,presets/shadow48/gold/Loma_S48_Gold_M15_Percent_1of1_Both_1200-2000_H1.set,M15:percent:1,0.47
+gold_m30_pivots,Gold,M30,12,Swing pivots,Pivots,1.06,68,1,presets/best_trailing/gold/Loma_BT_Gold_M30_Pivots_1of2_Buy_0700-2000_NoFilter.set,M30:pivots:1,0.74
+gold_m30_pivots,Gold,M30,12,Swing pivots,Pivots,1.06,68,2,presets/best_trailing/gold/Loma_BT_Gold_M30_Pivots_2of2_Both_AllDay_H4.set,M30:pivots:2,0.62
+btc_m2_atr,BTC,M2,1,ATR at entry,ATR,1.97,121,1,presets/trailing15/btc/Loma_T15_BTC_M2_ATRentry_1of3_Both_1200-1630_D1.set,M2:atr:1,0.35
+btc_m2_atr,BTC,M2,1,ATR at entry,ATR,1.97,121,2,presets/trailing15/btc/Loma_T15_BTC_M2_ATRentry_2of3_Sell_1200-1630_H4.set,M2:atr:2,0.32
+btc_m2_atr,BTC,M2,1,ATR at entry,ATR,1.97,121,3,presets/trailing15/btc/Loma_T15_BTC_M2_ATRentry_3of3_Sell_1200-1630_D1.set,M2:atr:3,0.36
+btc_m2_percent,BTC,M2,2,Percent of price,Percent,1.72,32,1,presets/shadow48/btc/Loma_S48_BTC_M2_Percent_1of1_Buy_0700-1200_H1.set,M2:percent:1,0.19
+btc_m2_stepped,BTC,M2,4,Stepped,Stepped,1.61,22,1,presets/shadow48/btc/Loma_S48_BTC_M2_Step_1of1_Buy_0700-1200_H4.set,M2:step:1,0.25
+btc_m2_sar,BTC,M2,9,Parabolic SAR,SAR,1.37,109,1,presets/trailing15/btc/Loma_T15_BTC_M2_PSAR_1of3_Both_1200-1630_H4.set,M2:psar:1,0.26
+btc_m2_sar,BTC,M2,9,Parabolic SAR,SAR,1.37,109,2,presets/trailing15/btc/Loma_T15_BTC_M2_PSAR_2of3_Buy_0700-1200_M30.set,M2:psar:2,0.2
+btc_m2_sar,BTC,M2,9,Parabolic SAR,SAR,1.37,109,3,presets/trailing15/btc/Loma_T15_BTC_M2_PSAR_3of3_Sell_1200-1630_H1.set,M2:psar:3,0.27
+btc_m2_chandelier,BTC,M2,5,Chandelier,Chandelier,1.22,36,1,presets/shadow48/btc/Loma_S48_BTC_M2_Chandelier_1of1_Buy_0700-1200_M30.set,M2:chandelier:1,0.18
+btc_m3_percent,BTC,M3,2,Percent of price,Percent,2.59,23,1,presets/shadow48/btc/Loma_S48_BTC_M3_Percent_1of1_Buy_0700-1200_M30.set,M3:percent:1,0.35
+btc_m3_pivots,BTC,M3,12,Swing pivots,Pivots,2.25,90,1,presets/shadow48/btc/Loma_S48_BTC_M3_Pivots_1of3_Buy_0700-1200_M30.set,M3:pivots:1,0.29
+btc_m3_pivots,BTC,M3,12,Swing pivots,Pivots,2.25,90,2,presets/shadow48/btc/Loma_S48_BTC_M3_Pivots_2of3_Buy_0700-1200_NoFilter.set,M3:pivots:2,0.47
+btc_m3_pivots,BTC,M3,12,Swing pivots,Pivots,2.25,90,3,presets/shadow48/btc/Loma_S48_BTC_M3_Pivots_3of3_Buy_0700-1200_H4.set,M3:pivots:3,0.35
+btc_m3_sma,BTC,M3,8,SMA,SMA,2.11,83,1,presets/shadow48/btc/Loma_S48_BTC_M3_SMA_1of3_Buy_0700-1200_M15.set,M3:sma:1,0.29
+btc_m3_sma,BTC,M3,8,SMA,SMA,2.11,83,2,presets/shadow48/btc/Loma_S48_BTC_M3_SMA_2of3_Buy_0700-1200_M30.set,M3:sma:2,0.39
+btc_m3_sma,BTC,M3,8,SMA,SMA,2.11,83,3,presets/shadow48/btc/Loma_S48_BTC_M3_SMA_3of3_Buy_0700-1200_H4.set,M3:sma:3,0.32
+btc_m3_sar,BTC,M3,9,Parabolic SAR,SAR,1.63,67,1,presets/shadow48/btc/Loma_S48_BTC_M3_PSAR_1of2_Sell_1200-1630_H1.set,M3:psar:1,0.37
+btc_m3_sar,BTC,M3,9,Parabolic SAR,SAR,1.63,67,2,presets/shadow48/btc/Loma_S48_BTC_M3_PSAR_2of2_Buy_0700-1200_NoFilter.set,M3:psar:2,0.32
+btc_m3_candles,BTC,M3,6,Candle lows / highs,Candles,1.41,140,1,presets/trailing15/btc/Loma_T15_BTC_M3_Candles_1of3_Sell_1200-2000_H1.set,M3:candles:1,0.36
+btc_m3_candles,BTC,M3,6,Candle lows / highs,Candles,1.41,140,2,presets/trailing15/btc/Loma_T15_BTC_M3_Candles_2of3_Buy_0700-1200_M15.set,M3:candles:2,0.24
+btc_m3_candles,BTC,M3,6,Candle lows / highs,Candles,1.41,140,3,presets/trailing15/btc/Loma_T15_BTC_M3_Candles_3of3_Buy_0700-1200_NoFilter.set,M3:candles:3,0.29
+btc_m3_chandelier,BTC,M3,5,Chandelier,Chandelier,1.36,43,1,presets/shadow48/btc/Loma_S48_BTC_M3_Chandelier_1of2_Buy_0700-1200_M15.set,M3:chandelier:1,0.31
+btc_m3_chandelier,BTC,M3,5,Chandelier,Chandelier,1.36,43,2,presets/shadow48/btc/Loma_S48_BTC_M3_Chandelier_2of2_Both_0700-1200_D1.set,M3:chandelier:2,0.31
+btc_m3_risk,BTC,M3,0,Risk multiples,Risk,1.31,37,1,presets/shadow48/btc/Loma_S48_BTC_M3_Risk_1of1_Buy_0700-1200_M30.set,M3:R:1,0.28
+btc_m3_atr,BTC,M3,1,ATR at entry,ATR,1.30,64,1,presets/shadow48/btc/Loma_S48_BTC_M3_ATRentry_1of1_Buy_0700-2000_H4.set,M3:atr:1,0.37
+btc_m3_bollinger,BTC,M3,10,Bollinger band,Bollinger,1.16,56,1,presets/shadow48/btc/Loma_S48_BTC_M3_Bollinger_1of2_Buy_0700-1200_M30.set,M3:bollinger:1,0.34
+btc_m3_bollinger,BTC,M3,10,Bollinger band,Bollinger,1.16,56,2,presets/shadow48/btc/Loma_S48_BTC_M3_Bollinger_2of2_Both_0700-1200_H1.set,M3:bollinger:2,0.38
+btc_m5_chandelier,BTC,M5,5,Chandelier,Chandelier,1.93,25,1,presets/shadow48/btc/Loma_S48_BTC_M5_Chandelier_1of1_Buy_0700-1200_H4.set,M5:chandelier:1,0.35
+btc_m5_ema,BTC,M5,7,EMA,EMA,1.92,31,1,presets/shadow48/btc/Loma_S48_BTC_M5_EMA_1of1_Sell_1200-2000_M15.set,M5:ema:1,0.58
+btc_m5_risk,BTC,M5,0,Risk multiples,Risk,1.86,52,1,presets/shadow48/btc/Loma_S48_BTC_M5_Risk_1of2_Both_0700-1200_NoFilter.set,M5:R:1,0.32
+btc_m5_risk,BTC,M5,0,Risk multiples,Risk,1.86,52,2,presets/shadow48/btc/Loma_S48_BTC_M5_Risk_2of2_Buy_0700-1200_H1.set,M5:R:2,0.32
+btc_m5_candles,BTC,M5,6,Candle lows / highs,Candles,1.81,156,1,presets/trailing15/btc/Loma_T15_BTC_M5_Candles_1of3_Sell_0700-2000_H1.set,M5:candles:1,0.41
+btc_m5_candles,BTC,M5,6,Candle lows / highs,Candles,1.81,156,2,presets/trailing15/btc/Loma_T15_BTC_M5_Candles_2of3_Both_0700-2000_D1.set,M5:candles:2,0.63
+btc_m5_candles,BTC,M5,6,Candle lows / highs,Candles,1.81,156,3,presets/trailing15/btc/Loma_T15_BTC_M5_Candles_3of3_Both_0700-1200_M15.set,M5:candles:3,0.34
+btc_m5_htf_candle,BTC,M5,11,Higher-timeframe candle,HTF candle,1.69,166,1,presets/trailing15/btc/Loma_T15_BTC_M5_HTFcandle_1of4_Both_1200-2000_H1.set,M5:htfcandle:1,0.59
+btc_m5_htf_candle,BTC,M5,11,Higher-timeframe candle,HTF candle,1.69,166,2,presets/trailing15/btc/Loma_T15_BTC_M5_HTFcandle_2of4_Sell_0700-2000_M15.set,M5:htfcandle:2,0.37
+btc_m5_htf_candle,BTC,M5,11,Higher-timeframe candle,HTF candle,1.69,166,3,presets/trailing15/btc/Loma_T15_BTC_M5_HTFcandle_3of4_Sell_0700-2000_NoFilter.set,M5:htfcandle:3,0.47
+btc_m5_htf_candle,BTC,M5,11,Higher-timeframe candle,HTF candle,1.69,166,4,presets/trailing15/btc/Loma_T15_BTC_M5_HTFcandle_4of4_Buy_0700-1200_M15.set,M5:htfcandle:4,0.36
+btc_m5_percent,BTC,M5,2,Percent of price,Percent,1.54,70,1,presets/shadow48/btc/Loma_S48_BTC_M5_Percent_1of2_Both_0700-1200_H4.set,M5:percent:1,0.32
+btc_m5_percent,BTC,M5,2,Percent of price,Percent,1.54,70,2,presets/shadow48/btc/Loma_S48_BTC_M5_Percent_2of2_Both_0700-1200_M30.set,M5:percent:2,0.44
+btc_m5_sma,BTC,M5,8,SMA,SMA,1.44,205,1,presets/trailing15/btc/Loma_T15_BTC_M5_SMA_1of6_Sell_1200-2000_M30.set,M5:sma:1,0.62
+btc_m5_sma,BTC,M5,8,SMA,SMA,1.44,205,2,presets/trailing15/btc/Loma_T15_BTC_M5_SMA_2of6_Buy_0700-1200_M30.set,M5:sma:2,0.34
+btc_m5_sma,BTC,M5,8,SMA,SMA,1.44,205,3,presets/trailing15/btc/Loma_T15_BTC_M5_SMA_3of6_Buy_0700-1200_M15.set,M5:sma:3,0.37
+btc_m5_sma,BTC,M5,8,SMA,SMA,1.44,205,4,presets/trailing15/btc/Loma_T15_BTC_M5_SMA_4of6_Both_0700-1200_M30.set,M5:sma:4,0.3
+btc_m5_sma,BTC,M5,8,SMA,SMA,1.44,205,5,presets/trailing15/btc/Loma_T15_BTC_M5_SMA_5of6_Sell_1200-2000_H4.set,M5:sma:5,0.51
+btc_m5_sma,BTC,M5,8,SMA,SMA,1.44,205,6,presets/trailing15/btc/Loma_T15_BTC_M5_SMA_6of6_Both_1200-2000_D1.set,M5:sma:6,0.29
+btc_m5_atr,BTC,M5,1,ATR at entry,ATR,1.41,30,1,presets/shadow48/btc/Loma_S48_BTC_M5_ATRentry_1of1_Both_0700-1200_D1.set,M5:atr:1,0.4
+btc_m5_bollinger,BTC,M5,10,Bollinger band,Bollinger,1.33,112,1,presets/trailing15/btc/Loma_T15_BTC_M5_Bollinger_1of3_Buy_0700-1200_M15.set,M5:bollinger:1,0.39
+btc_m5_bollinger,BTC,M5,10,Bollinger band,Bollinger,1.33,112,2,presets/trailing15/btc/Loma_T15_BTC_M5_Bollinger_2of3_Sell_0700-1200_NoFilter.set,M5:bollinger:2,0.33
+btc_m5_bollinger,BTC,M5,10,Bollinger band,Bollinger,1.33,112,3,presets/trailing15/btc/Loma_T15_BTC_M5_Bollinger_3of3_Sell_0700-2000_M30.set,M5:bollinger:3,0.48
+btc_m5_hump,BTC,M5,13,Hump structure,Hump,1.30,124,1,presets/shadow48/btc/Loma_S48_BTC_M5_Hump_1of4_Sell_0700-2000_NoFilter.set,M5:hump:1,0.5
+btc_m5_hump,BTC,M5,13,Hump structure,Hump,1.30,124,2,presets/shadow48/btc/Loma_S48_BTC_M5_Hump_2of4_Both_0700-1200_H4.set,M5:hump:2,0.32
+btc_m5_hump,BTC,M5,13,Hump structure,Hump,1.30,124,3,presets/shadow48/btc/Loma_S48_BTC_M5_Hump_3of4_Buy_0700-1200_NoFilter.set,M5:hump:3,0.39
+btc_m5_hump,BTC,M5,13,Hump structure,Hump,1.30,124,4,presets/shadow48/btc/Loma_S48_BTC_M5_Hump_4of4_Buy_0700-1200_M15.set,M5:hump:4,0.38
+btc_m5_profit_lock,BTC,M5,3,Profit lock,Profit lock,1.28,214,1,presets/trailing15/btc/Loma_T15_BTC_M5_ProfitLock_1of4_Sell_0700-2000_M15.set,M5:profitlock:1,0.29
+btc_m5_profit_lock,BTC,M5,3,Profit lock,Profit lock,1.28,214,2,presets/trailing15/btc/Loma_T15_BTC_M5_ProfitLock_2of4_Sell_1200-1630_M15.set,M5:profitlock:2,0.34
+btc_m5_profit_lock,BTC,M5,3,Profit lock,Profit lock,1.28,214,3,presets/trailing15/btc/Loma_T15_BTC_M5_ProfitLock_3of4_Both_0700-1200_M30.set,M5:profitlock:3,0.38
+btc_m5_profit_lock,BTC,M5,3,Profit lock,Profit lock,1.28,214,4,presets/trailing15/btc/Loma_T15_BTC_M5_ProfitLock_4of4_Both_0700-1200_H4.set,M5:profitlock:4,0.33
+btc_m5_sar,BTC,M5,9,Parabolic SAR,SAR,1.14,97,1,presets/shadow48/btc/Loma_S48_BTC_M5_PSAR_1of3_Buy_0700-1200_M15.set,M5:psar:1,0.3
+btc_m5_sar,BTC,M5,9,Parabolic SAR,SAR,1.14,97,2,presets/shadow48/btc/Loma_S48_BTC_M5_PSAR_2of3_Both_0700-1200_M30.set,M5:psar:2,0.33
+btc_m5_sar,BTC,M5,9,Parabolic SAR,SAR,1.14,97,3,presets/shadow48/btc/Loma_S48_BTC_M5_PSAR_3of3_Sell_0700-1200_NoFilter.set,M5:psar:3,0.38
+btc_m5_stepped,BTC,M5,4,Stepped,Stepped,1.10,101,1,presets/shadow48/btc/Loma_S48_BTC_M5_Step_1of3_Sell_0700-2000_H1.set,M5:step:1,0.53
+btc_m5_stepped,BTC,M5,4,Stepped,Stepped,1.10,101,2,presets/shadow48/btc/Loma_S48_BTC_M5_Step_2of3_Buy_1200-1630_M15.set,M5:step:2,0.29
+btc_m5_stepped,BTC,M5,4,Stepped,Stepped,1.10,101,3,presets/shadow48/btc/Loma_S48_BTC_M5_Step_3of3_Both_0700-1200_H4.set,M5:step:3,0.39
+btc_m10_ema,BTC,M10,7,EMA,EMA,1.90,102,1,presets/trailing15/btc/Loma_T15_BTC_M10_EMA_1of2_Sell_AllDay_H4.set,M10:ema:1,0.58
+btc_m10_ema,BTC,M10,7,EMA,EMA,1.90,102,2,presets/trailing15/btc/Loma_T15_BTC_M10_EMA_2of2_Sell_AllDay_NoFilter.set,M10:ema:2,0.53
+btc_m10_pivots,BTC,M10,12,Swing pivots,Pivots,1.49,129,1,presets/trailing15/btc/Loma_T15_BTC_M10_Pivots_1of4_Both_0700-1200_D1.set,M10:pivots:1,0.45
+btc_m10_pivots,BTC,M10,12,Swing pivots,Pivots,1.49,129,2,presets/trailing15/btc/Loma_T15_BTC_M10_Pivots_2of4_Sell_1200-2000_NoFilter.set,M10:pivots:2,0.61
+btc_m10_pivots,BTC,M10,12,Swing pivots,Pivots,1.49,129,3,presets/trailing15/btc/Loma_T15_BTC_M10_Pivots_3of4_Sell_0700-2000_H4.set,M10:pivots:3,0.48
+btc_m10_pivots,BTC,M10,12,Swing pivots,Pivots,1.49,129,4,presets/trailing15/btc/Loma_T15_BTC_M10_Pivots_4of4_Sell_AllDay_D1.set,M10:pivots:4,0.51
+btc_m10_sma,BTC,M10,8,SMA,SMA,1.49,48,1,presets/shadow48/btc/Loma_S48_BTC_M10_SMA_1of1_Sell_0700-2000_NoFilter.set,M10:sma:1,0.49
+btc_m10_hump,BTC,M10,13,Hump structure,Hump,1.42,66,1,presets/shadow48/btc/Loma_S48_BTC_M10_Hump_1of2_Both_0700-2000_D1.set,M10:hump:1,0.73
+btc_m10_hump,BTC,M10,13,Hump structure,Hump,1.42,66,2,presets/shadow48/btc/Loma_S48_BTC_M10_Hump_2of2_Both_0700-2000_H4.set,M10:hump:2,0.63
+btc_m10_stepped,BTC,M10,4,Stepped,Stepped,1.32,161,1,presets/trailing15/btc/Loma_T15_BTC_M10_Step_1of3_Sell_AllDay_H4.set,M10:step:1,0.51
+btc_m10_stepped,BTC,M10,4,Stepped,Stepped,1.32,161,2,presets/trailing15/btc/Loma_T15_BTC_M10_Step_2of3_Sell_0700-2000_D1.set,M10:step:2,0.5
+btc_m10_stepped,BTC,M10,4,Stepped,Stepped,1.32,161,3,presets/trailing15/btc/Loma_T15_BTC_M10_Step_3of3_Both_0700-2000_H4.set,M10:step:3,0.52
+btc_m10_htf_candle,BTC,M10,11,Higher-timeframe candle,HTF candle,1.25,162,1,presets/shadow48/btc/Loma_S48_BTC_M10_HTFcandle_1of4_Sell_1200-2000_NoFilter.set,M10:htfcandle:1,0.58
+btc_m10_htf_candle,BTC,M10,11,Higher-timeframe candle,HTF candle,1.25,162,2,presets/shadow48/btc/Loma_S48_BTC_M10_HTFcandle_2of4_Sell_0700-2000_NoFilter.set,M10:htfcandle:2,0.54
+btc_m10_htf_candle,BTC,M10,11,Higher-timeframe candle,HTF candle,1.25,162,3,presets/shadow48/btc/Loma_S48_BTC_M10_HTFcandle_3of4_Sell_0700-2000_M30.set,M10:htfcandle:3,0.52
+btc_m10_htf_candle,BTC,M10,11,Higher-timeframe candle,HTF candle,1.25,162,4,presets/shadow48/btc/Loma_S48_BTC_M10_HTFcandle_4of4_Both_1200-2000_H4.set,M10:htfcandle:4,0.64
+btc_m10_risk,BTC,M10,0,Risk multiples,Risk,1.08,192,1,presets/shadow48/btc/Loma_S48_BTC_M10_Risk_1of4_Both_AllDay_D1.set,M10:R:1,0.67
+btc_m10_risk,BTC,M10,0,Risk multiples,Risk,1.08,192,2,presets/shadow48/btc/Loma_S48_BTC_M10_Risk_2of4_Sell_0700-2000_M30.set,M10:R:2,0.49
+btc_m10_risk,BTC,M10,0,Risk multiples,Risk,1.08,192,3,presets/shadow48/btc/Loma_S48_BTC_M10_Risk_3of4_Both_0700-1200_NoFilter.set,M10:R:3,0.46
+btc_m10_risk,BTC,M10,0,Risk multiples,Risk,1.08,192,4,presets/shadow48/btc/Loma_S48_BTC_M10_Risk_4of4_Sell_0700-2000_NoFilter.set,M10:R:4,0.53
+btc_m15_ema,BTC,M15,7,EMA,EMA,1.34,34,1,presets/shadow48/btc/Loma_S48_BTC_M15_EMA_1of1_Sell_1200-2000_M30.set,M15:ema:1,0.55
+btc_m30_atr,BTC,M30,1,ATR at entry,ATR,1.06,100,1,presets/best_trailing/btc/Loma_BT_BTC_M30_ATRentry_1of3_Buy_AllDay_NoFilter.set,M30:atr:1,0.94
+btc_m30_atr,BTC,M30,1,ATR at entry,ATR,1.06,100,2,presets/best_trailing/btc/Loma_BT_BTC_M30_ATRentry_2of3_Both_0700-2000_H4.set,M30:atr:2,0.91
+btc_m30_atr,BTC,M30,1,ATR at entry,ATR,1.06,100,3,presets/best_trailing/btc/Loma_BT_BTC_M30_ATRentry_3of3_Both_0700-2000_NoFilter.set,M30:atr:3,0.8
