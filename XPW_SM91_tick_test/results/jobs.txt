@@ -1,0 +1,67 @@
+btc_apr_sep|0|tv|
+btc_apr_sep|0|real|
+btc_apr_sep|0|real realfill=1|
+btc_apr_sep|0|real realfill=1 InpCommissionPct=0|
+btc_apr_sep|0|real realfill=1 spread=10|
+xau_apr_sep|0|tv|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+xau_apr_sep|0|real|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+xau_apr_sep|0|real realfill=1|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+xau_apr_sep|0|real realfill=1 InpCommissionPct=0|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+xau_apr_sep|0|real realfill=1 spread=0.15|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+btc_apr_sep|1|tv|
+btc_apr_sep|1|real|
+btc_apr_sep|1|real realfill=1|
+btc_apr_sep|1|real realfill=1 InpCommissionPct=0|
+btc_apr_sep|1|real realfill=1 spread=10|
+xau_apr_sep|1|tv|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+xau_apr_sep|1|real|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+xau_apr_sep|1|real realfill=1|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+xau_apr_sep|1|real realfill=1 InpCommissionPct=0|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+xau_apr_sep|1|real realfill=1 spread=0.15|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+btc_apr_sep|2|tv|
+btc_apr_sep|2|real|
+btc_apr_sep|2|real realfill=1|
+btc_apr_sep|2|real realfill=1 InpCommissionPct=0|
+btc_apr_sep|2|real realfill=1 spread=10|
+xau_apr_sep|2|tv|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+xau_apr_sep|2|real|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+xau_apr_sep|2|real realfill=1|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+xau_apr_sep|2|real realfill=1 InpCommissionPct=0|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+xau_apr_sep|2|real realfill=1 spread=0.15|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+btc_apr_sep|3|tv|
+btc_apr_sep|3|real|
+btc_apr_sep|3|real realfill=1|
+btc_apr_sep|3|real realfill=1 InpCommissionPct=0|
+btc_apr_sep|3|real realfill=1 spread=10|
+xau_apr_sep|3|tv|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+xau_apr_sep|3|real|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+xau_apr_sep|3|real realfill=1|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+xau_apr_sep|3|real realfill=1 InpCommissionPct=0|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+xau_apr_sep|3|real realfill=1 spread=0.15|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02
+btc_oct_nov|1|tv|
+btc_oct_nov|1|real|
+btc_oct_nov|1|real realfill=1|
+btc_apr_sep|1|tv|rw=1
+btc_apr_sep|0|tv|random=1
+xau_apr_sep|1|tv|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02 rw=1
+btc_apr_sep|1|real realfill=1|rw=1
+btc_apr_sep|0|real realfill=1|random=1
+xau_apr_sep|1|real realfill=1|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02 rw=1
+btc_apr_sep|1|tv|rw=2
+btc_apr_sep|0|tv|random=2
+xau_apr_sep|1|tv|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02 rw=2
+btc_apr_sep|1|real realfill=1|rw=2
+btc_apr_sep|0|real realfill=1|random=2
+xau_apr_sep|1|real realfill=1|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02 rw=2
+btc_apr_sep|1|tv|rw=3
+btc_apr_sep|0|tv|random=3
+xau_apr_sep|1|tv|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02 rw=3
+btc_apr_sep|1|real realfill=1|rw=3
+btc_apr_sep|0|real realfill=1|random=3
+xau_apr_sep|1|real realfill=1|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02 rw=3
+btc_apr_sep|1|tv|InpTrActPts=500 InpTrDisPts=50
+btc_apr_sep|1|real realfill=1|InpTrActPts=500 InpTrDisPts=50
+btc_apr_sep|1|tv|InpArmMode=1
+btc_apr_sep|1|real realfill=1|InpArmMode=1
+xau_apr_sep|1|tv|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02 InpArmMode=1
+xau_apr_sep|1|real realfill=1|InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02 InpArmMode=1

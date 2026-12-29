@@ -1,0 +1,67 @@
+btc_apr_sep sig=0 [tv] [] :: bars=52704 trades=3930 net=2532307 gross/unit=31.998 win=70.4% PF=1.91 DD=69678 trail=2889 SL=860 TP=8 rev=173 finalEq=2542307
+btc_apr_sep sig=0 [real realfill=1 InpCommissionPct=0] [] :: bars=52704 trades=4200 net=569158 gross/unit=7.255 win=76.0% PF=1.42 DD=54013 trail=3118 SL=993 TP=2 rev=87 finalEq=579158
+btc_apr_sep sig=0 [real realfill=1] [] :: bars=52704 trades=4213 net=-9877 gross/unit=7.227 win=57.8% PF=0.61 DD=9877 trail=3128 SL=997 TP=2 rev=86 finalEq=123
+btc_apr_sep sig=0 [real] [] :: bars=52704 trades=4186 net=-9823 gross/unit=7.799 win=59.5% PF=0.63 DD=9865 trail=3111 SL=987 TP=2 rev=86 finalEq=177
+xau_apr_sep sig=0 [tv] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=3282 net=46604 gross/unit=1.519 win=66.3% PF=1.47 DD=4496 trail=2900 SL=291 TP=7 rev=84 finalEq=56604
+xau_apr_sep sig=0 [real] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=3264 net=-9636 gross/unit=0.059 win=28.0% PF=0.33 DD=9747 trail=2936 SL=297 TP=1 rev=30 finalEq=364
+xau_apr_sep sig=0 [real realfill=1] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=3264 net=-9728 gross/unit=-0.011 win=26.3% PF=0.30 DD=9830 trail=2936 SL=297 TP=1 rev=30 finalEq=272
+xau_apr_sep sig=0 [real realfill=1 InpCommissionPct=0] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=3264 net=-600 gross/unit=-0.011 win=83.0% PF=0.98 DD=2886 trail=2936 SL=297 TP=1 rev=30 finalEq=9400
+btc_apr_sep sig=0 [real realfill=1 spread=10] [] :: bars=52704 trades=3382 net=-9993 gross/unit=7.837 win=38.1% PF=0.35 DD=9993 trail=2506 SL=803 TP=1 rev=72 finalEq=7
+xau_apr_sep sig=0 [real realfill=1 spread=0.15] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=3264 net=-9852 gross/unit=-0.011 win=22.5% PF=0.25 DD=9932 trail=2936 SL=297 TP=1 rev=30 finalEq=148
+btc_apr_sep sig=1 [tv] [] :: bars=52704 trades=6578 net=6740301 gross/unit=36.826 win=67.8% PF=2.33 DD=47942 trail=4901 SL=1000 TP=14 rev=663 finalEq=6749883
+btc_apr_sep sig=1 [real] [] :: bars=52704 trades=7297 net=-9944 gross/unit=9.753 win=55.1% PF=0.72 DD=10772 trail=5119 SL=1123 TP=1 rev=1054 finalEq=56
+btc_apr_sep sig=1 [real realfill=1] [] :: bars=52704 trades=7390 net=-9976 gross/unit=8.942 win=52.8% PF=0.67 DD=10500 trail=5135 SL=1144 TP=1 rev=1110 finalEq=24
+btc_apr_sep sig=1 [real realfill=1 InpCommissionPct=0] [] :: bars=52704 trades=7352 net=2419592 gross/unit=8.860 win=69.5% PF=1.63 DD=45274 trail=5120 SL=1143 TP=1 rev=1088 finalEq=2429592
+btc_apr_sep sig=1 [real realfill=1 spread=10] [] :: bars=52704 trades=2971 net=-9993 gross/unit=7.797 win=32.2% PF=0.36 DD=9993 trail=1930 SL=468 TP=0 rev=573 finalEq=7
+xau_apr_sep sig=1 [tv] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=5562 net=54125 gross/unit=1.379 win=54.8% PF=1.41 DD=3275 trail=4218 SL=290 TP=15 rev=1039 finalEq=64125
+xau_apr_sep sig=1 [real] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=5689 net=-9973 gross/unit=0.098 win=18.7% PF=0.20 DD=9973 trail=4286 SL=291 TP=2 rev=1110 finalEq=27
+xau_apr_sep sig=1 [real realfill=1] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=5677 net=-9983 gross/unit=0.033 win=17.3% PF=0.18 DD=9983 trail=4276 SL=291 TP=2 rev=1108 finalEq=17
+xau_apr_sep sig=1 [real realfill=1 InpCommissionPct=0] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=5677 net=295 gross/unit=0.033 win=68.5% PF=1.01 DD=2220 trail=4276 SL=291 TP=2 rev=1108 finalEq=10295
+xau_apr_sep sig=1 [real realfill=1 spread=0.15] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=5677 net=-9994 gross/unit=0.033 win=14.9% PF=0.14 DD=9994 trail=4276 SL=291 TP=2 rev=1108 finalEq=6
+btc_apr_sep sig=2 [tv] [] :: bars=52704 trades=2078 net=1257019 gross/unit=35.470 win=68.9% PF=1.84 DD=44428 trail=1574 SL=479 TP=7 rev=18 finalEq=1267019
+btc_apr_sep sig=2 [real] [] :: bars=52704 trades=2261 net=-8571 gross/unit=8.627 win=59.6% PF=0.78 DD=8886 trail=1683 SL=548 TP=2 rev=28 finalEq=1429
+btc_apr_sep sig=2 [real realfill=1] [] :: bars=52704 trades=2285 net=-8891 gross/unit=7.916 win=57.8% PF=0.75 DD=9167 trail=1698 SL=556 TP=2 rev=29 finalEq=1109
+xau_apr_sep sig=2 [tv] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=1602 net=43032 gross/unit=2.097 win=71.3% PF=2.05 DD=2251 trail=1437 SL=130 TP=8 rev=27 finalEq=53032
+btc_apr_sep sig=2 [real realfill=1 InpCommissionPct=0] [] :: bars=52704 trades=2272 net=115003 gross/unit=8.102 win=74.9% PF=1.37 DD=11828 trail=1693 SL=549 TP=2 rev=28 finalEq=125003
+xau_apr_sep sig=2 [real] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=1616 net=-7287 gross/unit=0.180 win=30.2% PF=0.43 DD=7334 trail=1446 SL=139 TP=2 rev=29 finalEq=2713
+xau_apr_sep sig=2 [real realfill=1] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=1616 net=-7669 gross/unit=0.102 win=28.0% PF=0.39 DD=7715 trail=1446 SL=139 TP=2 rev=29 finalEq=2331
+btc_apr_sep sig=2 [real realfill=1 spread=10] [] :: bars=52704 trades=2579 net=-9963 gross/unit=9.215 win=39.9% PF=0.52 DD=10053 trail=1904 SL=627 TP=2 rev=46 finalEq=37
+xau_apr_sep sig=2 [real realfill=1 InpCommissionPct=0] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=1616 net=2682 gross/unit=0.102 win=84.2% PF=1.16 DD=1078 trail=1446 SL=139 TP=2 rev=29 finalEq=12682
+xau_apr_sep sig=2 [real realfill=1 spread=0.15] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=1616 net=-8255 gross/unit=0.102 win=24.7% PF=0.33 DD=8300 trail=1446 SL=139 TP=2 rev=29 finalEq=1745
+btc_apr_sep sig=3 [tv] [] :: bars=52704 trades=3277 net=2216497 gross/unit=33.533 win=71.1% PF=2.05 DD=49827 trail=2587 SL=660 TP=9 rev=21 finalEq=2226497
+btc_apr_sep sig=3 [real] [] :: bars=52704 trades=3587 net=-8714 gross/unit=10.517 win=61.8% PF=0.80 DD=8966 trail=2805 SL=761 TP=0 rev=21 finalEq=1286
+btc_apr_sep sig=3 [real realfill=1] [] :: bars=52704 trades=3626 net=-9007 gross/unit=10.060 win=60.1% PF=0.78 DD=9246 trail=2835 SL=770 TP=0 rev=21 finalEq=993
+btc_apr_sep sig=3 [real realfill=1 InpCommissionPct=0] [] :: bars=52704 trades=3602 net=841516 gross/unit=9.861 win=78.2% PF=1.54 DD=40006 trail=2815 SL=766 TP=0 rev=21 finalEq=851516
+xau_apr_sep sig=3 [tv] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=2896 net=45058 gross/unit=1.612 win=68.0% PF=1.56 DD=2609 trail=2639 SL=242 TP=5 rev=10 finalEq=55058
+xau_apr_sep sig=3 [real] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=2903 net=-9191 gross/unit=0.208 win=30.2% PF=0.39 DD=9425 trail=2656 SL=238 TP=1 rev=8 finalEq=809
+xau_apr_sep sig=3 [real realfill=1] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=2903 net=-9371 gross/unit=0.137 win=28.6% PF=0.36 DD=9590 trail=2656 SL=238 TP=1 rev=8 finalEq=629
+btc_apr_sep sig=3 [real realfill=1 spread=10] [] :: bars=52704 trades=3906 net=-9993 gross/unit=10.317 win=40.2% PF=0.40 DD=9993 trail=3021 SL=865 TP=0 rev=20 finalEq=7
+xau_apr_sep sig=3 [real realfill=1 InpCommissionPct=0] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=2903 net=3718 gross/unit=0.137 win=85.6% PF=1.12 DD=2481 trail=2656 SL=238 TP=1 rev=8 finalEq=13718
+xau_apr_sep sig=3 [real realfill=1 spread=0.15] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02] :: bars=36156 trades=2903 net=-9629 gross/unit=0.137 win=25.3% PF=0.30 DD=9818 trail=2656 SL=238 TP=1 rev=8 finalEq=371
+btc_oct_nov sig=1 [tv] [] :: bars=17568 trades=2368 net=2101374 gross/unit=40.175 win=66.6% PF=2.83 DD=37618 trail=1727 SL=392 TP=10 rev=239 finalEq=2111374
+btc_oct_nov sig=1 [real] [] :: bars=17568 trades=2664 net=-9275 gross/unit=8.805 win=52.3% PF=0.66 DD=9381 trail=1849 SL=424 TP=1 rev=390 finalEq=725
+btc_oct_nov sig=1 [real realfill=1] [] :: bars=17568 trades=2704 net=-9416 gross/unit=8.363 win=50.4% PF=0.64 DD=9519 trail=1866 SL=432 TP=2 rev=404 finalEq=584
+xau_apr_sep sig=1 [tv] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02 rw=1] :: bars=36156 trades=4829 net=25225 gross/unit=1.402 win=46.0% PF=1.29 DD=3461 trail=3800 SL=203 TP=59 rev=767 finalEq=35225
+btc_apr_sep sig=0 [tv] [random=1] :: bars=52704 trades=3655 net=2447560 gross/unit=32.856 win=70.3% PF=1.93 DD=56837 trail=2774 SL=740 TP=8 rev=133 finalEq=2457560
+btc_apr_sep sig=1 [tv] [rw=1] :: bars=52704 trades=4618 net=-8867 gross/unit=10.887 win=48.9% PF=0.79 DD=9777 trail=3383 SL=438 TP=5 rev=792 finalEq=1132
+xau_apr_sep sig=1 [real realfill=1] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02 rw=1] :: bars=36156 trades=4884 net=-9996 gross/unit=0.004 win=11.9% PF=0.14 DD=9996 trail=3848 SL=220 TP=6 rev=810 finalEq=4
+btc_apr_sep sig=0 [real realfill=1] [random=1] :: bars=52704 trades=4055 net=-9752 gross/unit=8.173 win=58.1% PF=0.72 DD=9757 trail=3045 SL=870 TP=2 rev=138 finalEq=248
+btc_apr_sep sig=1 [real realfill=1] [rw=1] :: bars=52704 trades=3627 net=-9993 gross/unit=-0.531 win=13.0% PF=0.09 DD=9993 trail=2475 SL=357 TP=0 rev=795 finalEq=7
+xau_apr_sep sig=1 [tv] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02 rw=2] :: bars=36156 trades=4803 net=20208 gross/unit=1.346 win=46.2% PF=1.26 DD=3225 trail=3747 SL=203 TP=62 rev=791 finalEq=30188
+btc_apr_sep sig=0 [tv] [random=2] :: bars=52704 trades=3682 net=2436816 gross/unit=32.642 win=70.7% PF=1.82 DD=63364 trail=2785 SL=753 TP=7 rev=137 finalEq=2446816
+btc_apr_sep sig=1 [tv] [rw=2] :: bars=52704 trades=4682 net=-8872 gross/unit=11.576 win=47.0% PF=0.76 DD=9184 trail=3431 SL=398 TP=3 rev=850 finalEq=1127
+xau_apr_sep sig=1 [real realfill=1] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02 rw=2] :: bars=36156 trades=4862 net=-9996 gross/unit=0.015 win=12.5% PF=0.13 DD=10015 trail=3804 SL=227 TP=9 rev=822 finalEq=4
+btc_apr_sep sig=0 [real realfill=1] [random=2] :: bars=52704 trades=4077 net=-9835 gross/unit=7.487 win=58.4% PF=0.66 DD=9835 trail=3041 SL=879 TP=2 rev=155 finalEq=165
+btc_apr_sep sig=1 [real realfill=1] [rw=2] :: bars=52704 trades=3601 net=-9993 gross/unit=-0.291 win=11.5% PF=0.11 DD=9993 trail=2428 SL=347 TP=0 rev=826 finalEq=7
+btc_apr_sep sig=0 [tv] [random=3] :: bars=52704 trades=3644 net=2891245 gross/unit=35.305 win=71.5% PF=2.14 DD=68462 trail=2800 SL=693 TP=9 rev=142 finalEq=2901245
+xau_apr_sep sig=1 [tv] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02 rw=3] :: bars=36156 trades=4858 net=10637 gross/unit=1.714 win=44.8% PF=1.13 DD=4054 trail=3715 SL=228 TP=58 rev=857 finalEq=20607
+btc_apr_sep sig=1 [tv] [rw=3] :: bars=52704 trades=4585 net=-9041 gross/unit=11.425 win=45.5% PF=0.78 DD=10198 trail=3355 SL=412 TP=1 rev=817 finalEq=959
+xau_apr_sep sig=1 [real realfill=1] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02 rw=3] :: bars=36156 trades=4892 net=-9995 gross/unit=-0.036 win=12.9% PF=0.16 DD=9995 trail=3757 SL=249 TP=9 rev=877 finalEq=5
+btc_apr_sep sig=0 [real realfill=1] [random=3] :: bars=52704 trades=4069 net=-9667 gross/unit=8.706 win=59.2% PF=0.65 DD=9937 trail=3085 SL=808 TP=2 rev=174 finalEq=333
+btc_apr_sep sig=1 [tv] [InpTrActPts=500 InpTrDisPts=50] :: bars=52704 trades=6855 net=7361073 gross/unit=37.783 win=64.6% PF=2.63 DD=42530 trail=5292 SL=796 TP=14 rev=753 finalEq=7370655
+btc_apr_sep sig=1 [real realfill=1] [rw=3] :: bars=52704 trades=3751 net=-9993 gross/unit=0.470 win=12.1% PF=0.10 DD=9993 trail=2521 SL=357 TP=0 rev=873 finalEq=7
+xau_apr_sep sig=1 [tv] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02 InpArmMode=1] :: bars=36156 trades=16363 net=502225 gross/unit=1.632 win=55.1% PF=2.05 DD=4731 trail=12548 SL=297 TP=36 rev=3482 finalEq=512225
+btc_apr_sep sig=1 [real realfill=1] [InpTrActPts=500 InpTrDisPts=50] :: bars=52704 trades=7942 net=-9988 gross/unit=8.704 win=43.0% PF=0.68 DD=9988 trail=5645 SL=970 TP=2 rev=1325 finalEq=12
+btc_apr_sep sig=1 [tv] [InpArmMode=1] :: bars=52704 trades=20007 net=22041109 gross/unit=36.400 win=66.8% PF=2.47 DD=55163 trail=14781 SL=2496 TP=42 rev=2688 finalEq=22050691
+xau_apr_sep sig=1 [real realfill=1] [InpExitUnit=1 InpTrActAtr=0.03 InpTrDisAtr=0.02 InpArmMode=1] :: bars=36156 trades=10234 net=-10000 gross/unit=0.100 win=13.0% PF=0.09 DD=10000 trail=7772 SL=167 TP=0 rev=2295 finalEq=0
+btc_apr_sep sig=1 [real realfill=1] [InpArmMode=1] :: bars=52704 trades=9841 net=-9993 gross/unit=9.566 win=52.4% PF=0.67 DD=9993 trail=6962 SL=1218 TP=0 rev=1661 finalEq=7
