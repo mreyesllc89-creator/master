@@ -29,7 +29,9 @@ off, no loss reversal follows it. Use one chart per symbol, or a different `InpM
 delay, up to 30% rejected orders, a minimum stop distance and restarts every few hours. In every run: at most one open
 position, never a position without a stop, profit equal to the broker's.
 
-Not tested: MetaEditor compile, MT5's own Strategy Tester, Vantage's prices.
+`XPW_SM91_RealTick.ex5` was compiled with MetaEditor: 0 errors, 0 warnings.
+
+Not tested: MT5's own Strategy Tester, Vantage's prices.
 
 ## Calibration
 
@@ -40,7 +42,7 @@ on 2025 to Nov 2026.
 - `all_80000_combinations_2021_23.csv.gz`: 40,000 random combinations per market, 8 timeframes (5m to 1D).
 - `best_1000_checked_on_later_years.csv`: the best 1,000 per market on the later years.
 
-| | BTC | Gold |
+| | BTC | Gold token |
 |---|---|---|
 | Best 1,000 of 2021-23 | 1,000 | 1,000 |
 | Also made money in 2024 | 520 | 650 |
@@ -50,6 +52,10 @@ on 2025 to Nov 2026.
 Gold prices before 2026 are from PAXG, a gold token. In 2021-24 it traded thinly and its price bounced, which made fast
 "square" settings look excellent (profit factor 1.3 over thousands of trades). On the liquid gold contract in 2026 none of the
 top 20 made money in April to September and one did in October and November.
+
+So the same 40,000 combinations were run again on the liquid gold contract: chosen on January-July 2026, checked on
+August-November. Of the best 1,000, 443 still made money, with a median profit factor of 0.95
+(`gold_contract_best_1000_checked_later.csv`).
 
 Not every possible combination was run; there are far too many. Sizing inputs were not calibrated: they scale a result up
 or down but do not create an edge.
