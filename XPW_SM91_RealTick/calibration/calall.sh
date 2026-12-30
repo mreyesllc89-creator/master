@@ -1,0 +1,1 @@
+for m in btc pax; do ./cal ../data/${m}_train.bin 4 < one_$m.txt > one_$m.out; ./cal ../data/${m}_train.bin 4 < rnd_$m.txt > rnd_$m.out; ./cal ../data/${m}_null.bin 4 < null_$m.txt > null_$m.out; date; done; echo ALLDONE
