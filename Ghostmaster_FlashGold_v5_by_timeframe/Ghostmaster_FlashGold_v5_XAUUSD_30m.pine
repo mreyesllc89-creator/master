@@ -1,0 +1,593 @@
+// This Pine Script® code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// Strategy conversion of "FlashGold Continuation v5 - TDI Trade Zone Filter" (© ghostsmartfire, indicator),
+// merged with "Ghostmaster Direction Permission v2.4 Auto Research" (© ghostsmartfire / GM Auto).
+//
+// GHOSTMASTER FLASHGOLD v5 STRATEGY
+// ---------------------------------------------------------------------------
+// FlashGold v5 runs UNCHANGED on the chart timeframe (e.g. 5m): burst, entry
+// distance, entry hold, stop orders, exits, sizing and costs are identical to
+// "FlashGold v5 Strategy (XAUUSD, no zone filter)". Switching the GM filter off
+// reproduces that baseline exactly.
+//
+// The optional Ghostmaster Direction Permission engine is evaluated on its OWN
+// selectable filter timeframe (GM.0 -> e.g. "240" = 4H on a 5m chart). It uses
+// the full MTF engine: TDI fast/vote, compression ratio, L1/L2 divergence,
+// parent and child higher-timeframe votes, gates, and permission memory.
+//
+// Non-repainting MTF mapping:
+//   request.security(syminfo.tickerid, filterTf, gmEngine()[1], lookahead_on)
+// The filter state becomes available on the first chart bar AFTER a filter-TF
+// candle closes, and never changes retroactively. In "Auto (chart TF)" mode this
+// adds one chart-bar lag versus the standalone indicator's closed-bar zone, so
+// orders never use a candle that is still forming. FlashGold's own performance
+// is still measured on the chart timeframe; the filter only permits or blocks
+// FlashGold BUY/SELL candidates before the entry-hold / stop-order logic.
+//
+// CALIBRATION: XAUUSD, 30-MINUTE CHART ONLY.
+//   Four defaults differ from Ghostmaster_FlashGold_v5_Strategy.pine: exit unit ATR,
+//   stop 1.5 ATR, target 5R, opposite signal may not reverse. Nothing else changed.
+//   Python replica, Dukascopy ticks 2025-2026, 10 oz: 615 trades, PF 1.51, but this is
+//   the best of 768 neighbours. With the candles shifted by 5 to 25 minutes PF is 1.03
+//   to 1.29. Expect about 1.1 to 1.2, not 1.5. Details: README.md in this folder.
+//   Never compiled or run in TradingView. Paper trade first.
+//
+// Data notes:
+//  - Signals are evaluated on bar close (calc_on_every_tick = false).
+//  - "Points" everywhere = syminfo.mintick units. Gold: mintick 0.01,
+//    so 25 pts = $0.25 = 2.5 pips.
+//@version=6
+strategy("Ghostmaster FlashGold v5 Strategy (XAUUSD 30m)", "GM FG v5 30m", overlay = true, max_labels_count = 500, max_lines_count = 500,
+     pyramiding = 0, initial_capital = 100000, currency = currency.NONE,
+     default_qty_type = strategy.fixed, default_qty_value = 10,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 0.13,  // USD per oz per side: half of a 2.5 pip ($0.25) spread + $0.6/lot commission (VT Markets)
+     slippage = 5,                                                                      // ticks per side. mintick 0.01 -> $0.05/oz
+     calc_on_every_tick = false, process_orders_on_close = false, calc_on_order_fills = false,
+     max_bars_back = 500, dynamic_requests = true)
+
+// ============================== INPUTS (FlashGold, unchanged) ==============================
+gCore = "FlashGold Core"
+spreadPoints          = input.float(25.0, "Spread pts", minval = 0.0, step = 0.1, group = gCore, tooltip = "Full spread in points (mintick units). Half of it offsets bid and ask; the header commission should equal half the spread in price units so the cost is charged.")
+entryDistPoints       = input.float(50.0, "Entry distance pts (Points unit)", minval = 0.0, step = 0.1, group = gCore)
+entryHoldBars         = input.int(0, "Entry hold bars", minval = 0, group = gCore)
+entryHoldMinFavPoints = input.float(5.0, "Hold min favorable pts (Points unit)", minval = 0.0, step = 0.1, group = gCore)
+oneEntryPerBar        = input.bool(true, "One entry per bar", group = gCore)
+
+gBurst = "Burst / Direction"
+DistUnit         = input.string("ATR", "Burst / entry distance / hold unit", options = ["ATR", "Points"], group = gBurst, tooltip = "ATR: thresholds are multiples of ATR(14) of the chart (the calibrated form, portable across symbols and timeframes). Points: the Core point inputs are used.")
+burstAtrMult     = input.float(0.5, "Burst threshold, ATR mult (ATR unit)", minval = 0.0, step = 0.05, group = gBurst)
+entryDistAtrMult = input.float(0.25, "Entry distance, ATR mult (ATR unit)", minval = 0.0, step = 0.05, group = gBurst)
+holdFavAtrMult   = input.float(0.1, "Hold min favorable, ATR mult (ATR unit)", minval = 0.0, step = 0.05, group = gBurst)
+burstPointsInput = input.float(172.0, "Burst threshold pts (Points unit)", minval = 0.0, step = 0.1, group = gBurst)
+priorDriftBars   = input.int(60, "Prior drift bars", minval = 1, group = gBurst)
+usePriorFilter   = input.bool(false, "Use prior drift filter", group = gBurst)
+
+gVisual = "Visuals"
+showTable       = input.bool(true, "Show info table", group = gVisual)
+showEntryLabels = input.bool(false, "Show entry labels", group = gVisual)
+showEntryLines  = input.bool(true, "Show entry price lines", group = gVisual)
+showSideTags    = input.bool(false, "Show right-side price tags", group = gVisual)
+priceTagOffsetBars = input.int(5, "Right tag offset bars", minval = 1, maxval = 50, group = gVisual)
+entryLineBars   = input.int(20, "Entry line length bars", minval = 1, maxval = 200, group = gVisual)
+labelTimeZone   = input.string("America/New_York", "Label time zone", group = gVisual)
+
+// ============================== INPUTS (FlashGold strategy additions) ==============================
+gS1 = "S1. Entry order"
+Direction       = input.string("Both", "Direction", options = ["Both", "Long", "Short"], group = gS1)
+entryValidBars  = input.int(3, "Cancel unfilled entry after N bars (0 = keep until filled)", minval = 0, group = gS1, tooltip = "The indicator only prints the entry price. The strategy places a stop order there and cancels it if price has not reached it after this many bars.")
+allowReverse    = input.bool(false, "Opposite signal may reverse an open position", group = gS1)
+exitOnOpposite  = input.bool(false, "Close at market on the opposite signal", group = gS1)
+
+gS2 = "S2. Exits"
+ExitMode        = input.string("ATR", "SL / TP / trail unit", options = ["Pips", "ATR", "Points"], group = gS2)
+pipSize         = input.float(0.1, "Pip size, price units (Pips mode)", minval = 0.000001, group = gS2)
+slPips          = input.float(15, "Stop loss, pips (Pips mode)", minval = 0.0, step = 1.0, group = gS2)
+tpRPips         = input.float(3, "Take profit, R multiple of SL (Pips mode)", minval = 0.0, step = 0.25, group = gS2)
+runTrailPips    = input.float(160, "Runner: trail distance, pips (Pips mode)", minval = 1.0, step = 1.0, group = gS2)
+trailActPips    = input.float(45, "Trail activation, pips of profit (Pips mode, Fixed style)", minval = 0.0, step = 1.0, group = gS2)
+trailPips       = input.float(160, "Trail distance, pips (Pips mode, Fixed style)", minval = 1.0, step = 1.0, group = gS2)
+slPoints        = input.float(150, "Stop loss, pts (Points mode)", minval = 0.0, step = 1.0, group = gS2)
+tpPoints        = input.float(300, "Take profit, pts (Points mode)", minval = 0.0, step = 1.0, group = gS2)
+atrLen          = input.int(14, "ATR length (ATR mode)", minval = 1, group = gS2)
+slAtrMult       = input.float(1.5, "Stop loss, ATR mult (ATR mode)", minval = 0.01, step = 0.01, group = gS2)
+tpR             = input.float(5.0, "Take profit, R multiple of SL (ATR mode)", minval = 0.0, step = 0.25, group = gS2)
+useTrail        = input.bool(false, "Trailing stop", group = gS2, tooltip = "Fixed style only. Off in the calibration.")
+trailActPoints  = input.float(150, "Trail activation, pts of profit (Points mode)", minval = 0.0, step = 1.0, group = gS2)
+trailPoints     = input.float(100, "Trail distance, pts (Points mode)", minval = 1.0, step = 1.0, group = gS2)
+trailActAtr     = input.float(1.0, "Trail activation, ATR mult (ATR mode)", minval = 0.0, step = 0.05, group = gS2)
+trailDstAtr     = input.float(0.75, "Trail distance, ATR mult (ATR mode)", minval = 0.05, step = 0.05, group = gS2)
+maxBarsHeld     = input.int(0, "Time stop, bars (0 = off)", minval = 0, group = gS2)
+TpStyle         = input.string("Partial + runner", "Take profit style", options = ["Fixed", "Partial + runner"], group = gS2)
+partPct         = input.float(30, "Partial: % closed at the take profit", minval = 0.0, maxval = 100.0, step = 5.0, group = gS2)
+runBE           = input.bool(true, "Runner: stop to breakeven after the take profit", group = gS2)
+runTrailAtr     = input.float(1.5, "Runner: trail distance, ATR mult (ATR mode)", minval = 0.05, step = 0.05, group = gS2)
+runTrailPts     = input.float(2400, "Runner: trail distance, pts (Points mode)", minval = 1.0, step = 1.0, group = gS2)
+
+gS3 = "S3. Sizing"
+QtyMode         = input.string("Fixed", "Quantity", options = ["Fixed", "Risk %"], group = gS3)
+fixedQty        = input.float(10, "Fixed quantity (contracts = oz, 100 = 1 lot)", minval = 0.0, group = gS3)
+riskPct         = input.float(1.0, "Risk % of equity per trade (Risk mode)", minval = 0.0, step = 0.25, group = gS3)
+maxQty          = input.float(50, "Max quantity", minval = 0.0, group = gS3)
+qtyStep         = input.float(1, "Quantity step (rounds down)", minval = 0.000001, group = gS3)
+
+// ============================== INPUTS (Ghostmaster Direction Permission MTF) ==============================
+gGM0 = "GM.0 Enable / timeframe / gate"
+gmEnable  = input.bool(false, "Enable Ghostmaster direction filter", group = gGM0,
+     tooltip = "Off = original FlashGold v5 Strategy performance unchanged. On = FlashGold BUY/SELL candidates are gated by the GM filter evaluated on GM filter timeframe.")
+gmTfMode  = input.string("Manual", "Filter timeframe mode", options = ["Manual", "Auto (chart TF)"], group = gGM0,
+     tooltip = "Manual: pick the filter timeframe below (e.g. 240 = 4H on a 5m chart). Auto (chart TF): filter evaluates on the chart interval, as in GM Auto v2.4.")
+gmFilterTf = input.timeframe("240", "Filter timeframe (e.g. 240 = 4H, 60 = 1H)", group = gGM0)
+gmGate    = input.string("Zone permission", "How the filter gates FlashGold", group = gGM0,
+     options = ["Zone permission", "Zone or pulse", "Pulse only", "Parent vote", "Child vote",
+             "Parent and child agree", "Parent or child agree", "No gate (monitor only)"],
+     tooltip = "Zone permission: BUY only when GM zone = +1, SELL only when -1. Pulse only: trade on the filter period immediately after a fresh GM activation. Parent/Child: TDI vote on the derived higher timeframes.")
+gmPanel   = input.bool(true, "Show GM dashboard rows", group = gGM0)
+gmShade   = input.bool(false, "Shade chart by GM permission", group = gGM0)
+
+gGM1 = "GM.1 Timeframes / side / gates"
+gmAutoTf       = input.bool(true, "Auto parent / child / legs / compression from filter TF", group = gGM1,
+     tooltip = "On: parent = 3x filter TF, child = 2x filter TF, legs = filter TF, compression = child TF (the GM Auto research structure). Off: use the four manual timeframe inputs.")
+gmSide         = input.string("Both", "GM permission side", options = ["Both", "Buy only", "Sell only"], group = gGM1)
+gmParentManual = input.timeframe("720", "Parent TF (manual)", group = gGM1)
+gmChildManual  = input.timeframe("480", "Child TF (manual)", group = gGM1)
+gmLegsManual   = input.timeframe("240", "L1 / L2 divergence TF (manual)", group = gGM1)
+gmCompManual   = input.timeframe("480", "Compression TF (manual)", group = gGM1)
+gmGateP        = input.bool(false, "Require parent vote on activation", group = gGM1)
+gmGateC        = input.bool(false, "Require child vote on activation", group = gGM1)
+
+gGM2 = "GM.2 Detection / permission"
+gmUseComp       = input.bool(false, "Require compression", group = gGM2)
+gmShortN        = input.int(5, "Recent true ranges", minval = 1, maxval = 200, group = gGM2)
+gmLongN         = input.int(20, "Baseline true ranges", minval = 2, maxval = 300, group = gGM2)
+gmLimit         = input.float(0.75, "Maximum compression ratio", minval = 0.01, step = 0.05, group = gGM2)
+gmGap           = input.int(24, "Maximum bars between swings", minval = 3, maxval = 200, group = gGM2)
+gmLife          = input.int(5, "L2 validity in divergence bars", minval = 1, group = gGM2)
+gmRLen          = input.int(14, "TDI RSI length", minval = 2, maxval = 200, group = gGM2)
+gmSmooth        = input.int(2, "TDI fast line SMA", minval = 1, maxval = 100, group = gGM2)
+gmAtrLen        = input.int(14, "Activation ATR length", minval = 1, maxval = 200, group = gGM2)
+gmBurst         = input.float(0.50, "Minimum burst in ATR", minval = 0.01, step = 0.05, group = gGM2)
+gmMode          = input.string("Level polarity (research)",
+     "Permission mode", options = ["Signal bar only", "Hold above or below burst close", "Level polarity (research)"], group = gGM2)
+gmCap           = input.int(0, "Optional hold limit in minutes (0 = off)", minval = 0, group = gGM2)
+gmBand          = input.float(0.50, "Hold band in activation ATR", minval = 0, step = 0.05, group = gGM2)
+gmRespectL2     = input.bool(false, "Polarity: expire with original L2", group = gGM2)
+
+// ============================== FLASHGOLD PRICE MODEL (CHART TF) ==============================
+pt = syminfo.mintick
+halfSpread = spreadPoints * pt * 0.5
+bid = close - halfSpread
+ask = close + halfSpread
+midPrice = (bid + ask) * 0.5
+
+// ============================== FLASHGOLD DIRECTION (CHART TF) ==============================
+atrChart = ta.atr(14)
+atrPts = atrChart / pt
+burstThrPts   = DistUnit == "ATR" ? burstAtrMult * atrPts : burstPointsInput
+entryDistPts  = DistUnit == "ATR" ? entryDistAtrMult * atrPts : entryDistPoints
+holdFavPts    = DistUnit == "ATR" ? holdFavAtrMult * atrPts : entryHoldMinFavPoints
+
+burstPts = (midPrice - midPrice[1]) / pt
+priorDriftPts = (midPrice - midPrice[priorDriftBars]) / pt
+
+burstBuy = burstPts >= burstThrPts
+burstSell = burstPts <= -burstThrPts
+
+priorBuyOk = not usePriorFilter or priorDriftPts > 0
+priorSellOk = not usePriorFilter or priorDriftPts < 0
+
+buyCandidate = burstBuy and priorBuyOk
+sellCandidate = burstSell and priorSellOk
+
+// ============================== GHOSTMASTER MTF ENGINE (FILTER TF) ==============================
+// Calendar / seconds / minutes mapping, preserving the calendar unit and capping at
+// Pine's valid maximum. Never maps to an interval below the filter timeframe.
+higherTf(simple string tf, simple int s, simple int mult) =>
+    str.endswith(tf, "M") ? str.tostring(math.min(12, int(nz(str.tonumber(str.replace_all(tf, "M", "")), 1)) * mult)) + "M" :
+     str.endswith(tf, "W") ? str.tostring(math.min(52, int(nz(str.tonumber(str.replace_all(tf, "W", "")), 1)) * mult)) + "W" :
+     str.endswith(tf, "D") ? str.tostring(math.min(365, int(nz(str.tonumber(str.replace_all(tf, "D", "")), 1)) * mult)) + "D" :
+     s > 0 ? timeframe.from_seconds(s * mult) : tf
+
+simple string chartTf = timeframe.main_period
+simple bool tickChart = str.endswith(chartTf, "T")
+simple int chartSec   = tickChart ? 0 : timeframe.in_seconds(chartTf)
+
+simple string gmBaseTf  = gmTfMode == "Manual" ? gmFilterTf : chartTf
+simple bool gmTickChart = str.endswith(gmBaseTf, "T")
+simple int gmBaseSec    = gmTickChart ? 0 : timeframe.in_seconds(gmBaseTf)
+
+simple string autoParent = gmTickChart ? gmBaseTf : higherTf(gmBaseTf, gmBaseSec, 3)
+simple string autoChild  = gmTickChart ? gmBaseTf : higherTf(gmBaseTf, gmBaseSec, 2)
+simple string autoLegs   = gmBaseTf
+simple string autoComp   = autoChild
+
+simple string gmParentTf = gmAutoTf ? autoParent : gmParentManual
+simple string gmChildTf  = gmAutoTf ? autoChild  : gmChildManual
+simple string gmLegsTf   = gmAutoTf ? autoLegs   : gmLegsManual
+simple string gmCompTf   = gmAutoTf ? autoComp   : gmCompManual
+simple string gmSideS    = gmSide
+
+if barstate.isfirst and tickChart
+    runtime.error("Use time-based standard candles, not tick charts.")
+if barstate.isfirst and gmEnable and gmTickChart
+    runtime.error("GM filter: use a time-based filter timeframe, not a tick interval.")
+if barstate.isfirst and gmEnable and chart.is_standard and gmBaseSec < chartSec
+    runtime.error("GM filter timeframe must be >= the chart timeframe (e.g. 240 = 4H on a 5m chart).")
+if barstate.isfirst and gmEnable and (gmBaseSec > timeframe.in_seconds(gmCompTf) or gmBaseSec > timeframe.in_seconds(gmLegsTf) or gmShortN > gmLongN)
+    runtime.error("GM filter: filter TF cannot exceed compression or divergence TF; recent length must be <= baseline.")
+
+// --- GM engines (global scope: Pine forbids nested function definitions) ---
+gmFast() =>
+    ta.sma(ta.rsi(close, gmRLen), gmSmooth)
+
+gmVote() =>
+    float d = ta.change(gmFast())
+    math.sign(d)
+
+gmPriorVote() =>
+    float v = gmVote()
+    v[1]
+
+gmRatio() =>
+    float tr = ta.tr(true)
+    float q = ta.sma(tr, gmShortN) / ta.sma(tr, gmLongN)
+    q[1]
+
+gmDivergence(float x, float y) =>
+    bool pivot = x[2] < math.min(x, x[1], x[3], x[4])
+    int k = y[3] <= y[2] and y[3] <= y[1] ? 3 : y[2] <= y[1] ? 2 : 1
+    bool trough = y[k] < y[k+1] and y[k] < y[k-1]
+    float oldX = ta.valuewhen(pivot, x[2], 1)
+    float oldY = ta.valuewhen(pivot, trough ? y[k] : na, 1)
+    int prior = ta.valuewhen(pivot, bar_index, 1)
+    bool valid = pivot and trough and x[2] < oldX and y[k] > oldY and bar_index - prior <= gmGap
+    int id = ta.valuewhen(pivot, valid ? time_close : 0, 0)
+    int live = ta.barssince(pivot) < gmLife ? id : 0
+    live[1]
+
+gmBothLegs() =>
+    float y = gmFast()
+    [gmDivergence(low, y), gmDivergence(-high, -y)]
+
+gmEngine() =>
+    // Previous completed compression and divergence candles.
+    qG = request.security(syminfo.tickerid, gmCompTf, gmRatio(), lookahead = barmerge.lookahead_on)
+    [upId, dnId] = request.security(syminfo.tickerid, gmLegsTf, gmBothLegs(), lookahead = barmerge.lookahead_on)
+
+    // Parent / child votes, relative to the filter timeframe.
+    pOpen = request.security(syminfo.tickerid, gmParentTf, gmPriorVote(), lookahead = barmerge.lookahead_on)
+    pEnd  = request.security(syminfo.tickerid, gmParentTf, gmVote(),      lookahead = barmerge.lookahead_off)
+    cOpen = request.security(syminfo.tickerid, gmChildTf,  gmPriorVote(), lookahead = barmerge.lookahead_on)
+    cEnd  = request.security(syminfo.tickerid, gmChildTf,  gmVote(),      lookahead = barmerge.lookahead_off)
+
+    p = timeframe.in_seconds(gmParentTf) <= gmBaseSec or time_close(gmParentTf) == time_close ? pEnd : pOpen
+    c = timeframe.in_seconds(gmChildTf) > gmBaseSec ? cOpen : cEnd
+
+    float a = ta.atr(gmAtrLen)
+    float forceATR = ta.change(close) / a
+    bool ready = not gmUseComp or qG <= gmLimit
+
+    var int seenUp = 0
+    var int seenDn = 0
+    var int last = 0
+    var int stamp = na
+    var float anchor = na
+    var float unit = na
+    var int zone = 0
+    var int count = 0
+
+    int pulse = 0
+    float fgParentVote = p
+    float fgChildVote = c
+    float fgDivergenceVote = na(upId) or na(dnId) ? na : (upId > 0) == (dnId > 0) ? 0.0 : upId > 0 ? 1.0 : -1.0
+    float fgBurstVote = na(forceATR) ? na : math.abs(forceATR) >= gmBurst ? math.sign(forceATR) : 0.0
+    int fgEligible = (na(fgParentVote) ? 0 : 1) + (na(fgChildVote) ? 0 : 1) + (na(fgDivergenceVote) ? 0 : 1) + (na(fgBurstVote) ? 0 : 1)
+    int fgBuys = (fgParentVote == 1 ? 1 : 0) + (fgChildVote == 1 ? 1 : 0) + (fgDivergenceVote == 1 ? 1 : 0) + (fgBurstVote == 1 ? 1 : 0)
+    int fgSells = (fgParentVote == -1 ? 1 : 0) + (fgChildVote == -1 ? 1 : 0) + (fgDivergenceVote == -1 ? 1 : 0) + (fgBurstVote == -1 ? 1 : 0)
+    float fgBuyPct = fgEligible > 0 ? 100.0 * fgBuys / fgEligible : na
+    float fgSellPct = fgEligible > 0 ? 100.0 * fgSells / fgEligible : na
+    float fgNeutralPct = fgEligible > 0 ? 100.0 * (fgEligible - fgBuys - fgSells) / fgEligible : na
+    float fgNetConsensus = fgEligible > 0 ? 100.0 * (fgBuys - fgSells) / fgEligible : na
+
+    if barstate.isconfirmed
+        bool buy = ready and gmSideS != "Sell only" and upId > seenUp and forceATR >= gmBurst and
+             (not gmGateP or p == 1) and (not gmGateC or c == 1)
+        bool sell = ready and gmSideS != "Buy only" and dnId > seenDn and forceATR <= -gmBurst and
+             (not gmGateP or p == -1) and (not gmGateC or c == -1)
+
+        if buy
+            seenUp := upId
+        if sell
+            seenDn := dnId
+
+        pulse := buy ? 1 : sell ? -1 : 0
+        if pulse != 0
+            last := pulse
+            stamp := time_close
+            anchor := close
+            unit := a
+            count += 1
+
+        bool held = (last == 1 and upId == seenUp) or (last == -1 and dnId == seenDn)
+        bool timely = gmCap == 0 or time_close - stamp < gmCap * 60000
+        bool levelValid = last != 0 and not na(anchor) and not na(unit) and timely and (not gmRespectL2 or held)
+        int polarityZone = levelValid ? close > anchor + gmBand * unit ? 1 : close < anchor - gmBand * unit ? -1 : 0 : 0
+        zone := gmMode == "Level polarity (research)" ? polarityZone :
+             gmMode == "Signal bar only" ? pulse :
+             held and timely and last * (close - anchor) > gmBand * unit ? last : 0
+
+    // [1] offset + lookahead_on on the outer request = last CLOSED filter-TF bar only.
+    // Non-repainting: values appear at the start of the next filter period and stay fixed.
+    [zone[1], pulse[1], p[1], c[1], qG[1], upId[1], dnId[1], forceATR[1],
+     last[1], stamp[1], anchor[1], unit[1], count[1],
+     fgBuyPct[1], fgSellPct[1], fgNeutralPct[1], fgNetConsensus[1], fgEligible[1]]
+
+[gmZone, gmPulse, gmP, gmC, gmQ, gmUpId, gmDnId, gmForceAtr, gmLast, gmStamp, gmAnchor, gmUnit, gmCount, gmBuyPct, gmSellPct, gmNeutralPct, gmNetConsensus, gmEligible] = request.security(
+     syminfo.tickerid, gmBaseTf, gmEngine(), lookahead = barmerge.lookahead_on)
+
+// Translate the GM filter state into BUY / SELL permission for FlashGold.
+bool gmBuyOk = true
+bool gmSellOk = true
+if gmEnable
+    switch gmGate
+        "Zone permission" =>
+            gmBuyOk := gmZone == 1
+            gmSellOk := gmZone == -1
+        "Zone or pulse" =>
+            gmBuyOk := gmZone == 1 or gmPulse == 1
+            gmSellOk := gmZone == -1 or gmPulse == -1
+        "Pulse only" =>
+            gmBuyOk := gmPulse == 1
+            gmSellOk := gmPulse == -1
+        "Parent vote" =>
+            gmBuyOk := gmP == 1
+            gmSellOk := gmP == -1
+        "Child vote" =>
+            gmBuyOk := gmC == 1
+            gmSellOk := gmC == -1
+        "Parent and child agree" =>
+            gmBuyOk := gmP == 1 and gmC == 1
+            gmSellOk := gmP == -1 and gmC == -1
+        "Parent or child agree" =>
+            gmBuyOk := gmP == 1 or gmC == 1
+            gmSellOk := gmP == -1 or gmC == -1
+
+buyCandidate  := buyCandidate and gmBuyOk
+sellCandidate := sellCandidate and gmSellOk
+
+// ============================== FLASHGOLD ENTRY HOLD / VIRTUAL STOP (CHART TF) ==============================
+var bool holdActive = false
+var bool holdIsBuy = false
+var int holdSignalBar = na
+var float holdSignalMid = na
+var int lastEntryBar = na
+
+float buyEntryPrice = na
+float sellEntryPrice = na
+bool buySignal = false
+bool sellSignal = false
+
+canFire = not oneEntryPerBar or na(lastEntryBar) or lastEntryBar != bar_index
+
+if buyCandidate and canFire
+    if entryHoldBars == 0
+        buyEntryPrice := ask + entryDistPts * pt
+        buySignal := true
+        lastEntryBar := bar_index
+    else if not holdActive
+        holdActive := true
+        holdIsBuy := true
+        holdSignalBar := bar_index
+        holdSignalMid := midPrice
+    else if holdIsBuy
+        elapsedBars = bar_index - holdSignalBar
+        holdMovePoints = (midPrice - holdSignalMid) / pt
+        if elapsedBars >= entryHoldBars and holdMovePoints >= holdFavPts
+            buyEntryPrice := ask + entryDistPts * pt
+            buySignal := true
+            lastEntryBar := bar_index
+            holdActive := false
+
+if sellCandidate and canFire
+    if entryHoldBars == 0
+        sellEntryPrice := bid - entryDistPts * pt
+        sellSignal := true
+        lastEntryBar := bar_index
+    else if not holdActive
+        holdActive := true
+        holdIsBuy := false
+        holdSignalBar := bar_index
+        holdSignalMid := midPrice
+    else if not holdIsBuy
+        elapsedBars = bar_index - holdSignalBar
+        holdMovePoints = (holdSignalMid - midPrice) / pt
+        if elapsedBars >= entryHoldBars and holdMovePoints >= holdFavPts
+            sellEntryPrice := bid - entryDistPts * pt
+            sellSignal := true
+            lastEntryBar := bar_index
+            holdActive := false
+
+// ============================== STRATEGY: EXIT GEOMETRY ==============================
+atrV = ta.atr(atrLen)
+pipTicks = pipSize / pt
+slTicksNow = ExitMode == "Points" ? slPoints : ExitMode == "Pips" ? slPips * pipTicks : (na(atrV) ? na : slAtrMult * atrV / pt)
+tpTicksNow = ExitMode == "Points" ? tpPoints : na(slTicksNow) ? na : slTicksNow * (ExitMode == "Pips" ? tpRPips : tpR)
+
+var float lockSlL = na
+var float lockTpL = na
+var float lockSlS = na
+var float lockTpS = na
+var float lockActL = na
+var float lockDstL = na
+var float lockActS = na
+var float lockDstS = na
+trailActNow = ExitMode == "Points" ? trailActPoints : ExitMode == "Pips" ? trailActPips * pipTicks : trailActAtr * atrPts
+trailDstNow = ExitMode == "Points" ? trailPoints : ExitMode == "Pips" ? math.max(trailPips * pipTicks, 1.0) : math.max(trailDstAtr * atrPts, 1.0)
+runDstNow   = ExitMode == "Points" ? runTrailPts : ExitMode == "Pips" ? math.max(runTrailPips * pipTicks, 1.0) : math.max(runTrailAtr * atrV / pt, 1.0)
+var float lockRunL = na
+var float lockRunS = na
+
+calcQty(float slTicks) =>
+    float q = fixedQty
+    if QtyMode == "Risk %"
+        riskCash = strategy.equity * riskPct / 100.0
+        stopCash = slTicks * pt * syminfo.pointvalue
+        q := stopCash > 0 ? riskCash / stopCash : 0.0
+    q := math.min(q, maxQty)
+    q := math.floor(q / qtyStep + 1e-9) * qtyStep
+    q
+
+// ============================== STRATEGY: ORDERS ==============================
+allowL = Direction != "Short"
+allowS = Direction != "Long"
+inLong  = strategy.position_size > 0
+inShort = strategy.position_size < 0
+flat    = strategy.position_size == 0
+
+var int placedBarL = na
+var int placedBarS = na
+
+if exitOnOpposite and sellSignal and inLong
+    strategy.close("Long", comment = "opp signal")
+if exitOnOpposite and buySignal and inShort
+    strategy.close("Short", comment = "opp signal")
+
+if buySignal and allowL and not inLong and (flat or allowReverse or exitOnOpposite)
+    qL = calcQty(slTicksNow)
+    if qL > 0 and not na(buyEntryPrice)
+        lockSlL := slTicksNow
+        lockTpL := tpTicksNow
+        lockActL := trailActNow
+        lockDstL := trailDstNow
+        lockRunL := runDstNow
+        strategy.entry("Long", strategy.long, qty = qL, stop = buyEntryPrice, oca_name = "FG", oca_type = strategy.oca.cancel, comment = "FG buy stop")
+        placedBarL := bar_index
+
+if sellSignal and allowS and not inShort and (flat or allowReverse or exitOnOpposite)
+    qS = calcQty(slTicksNow)
+    if qS > 0 and not na(sellEntryPrice)
+        lockSlS := slTicksNow
+        lockTpS := tpTicksNow
+        lockActS := trailActNow
+        lockDstS := trailDstNow
+        lockRunS := runDstNow
+        strategy.entry("Short", strategy.short, qty = qS, stop = sellEntryPrice, oca_name = "FG", oca_type = strategy.oca.cancel, comment = "FG sell stop")
+        placedBarS := bar_index
+
+if entryValidBars > 0
+    if not na(placedBarL) and not inLong and bar_index - placedBarL >= entryValidBars
+        strategy.cancel("Long")
+        placedBarL := na
+    if not na(placedBarS) and not inShort and bar_index - placedBarS >= entryValidBars
+        strategy.cancel("Short")
+        placedBarS := na
+
+slL = na(lockSlL) or lockSlL <= 0 ? na : lockSlL
+tpL = na(lockTpL) or lockTpL <= 0 ? na : lockTpL
+slS = na(lockSlS) or lockSlS <= 0 ? na : lockSlS
+tpS = na(lockTpS) or lockTpS <= 0 ? na : lockTpS
+
+var float tradeIdL = na
+var float tradeIdS = na
+var bool tpHitL = false
+var bool tpHitS = false
+curEntryTime = strategy.opentrades > 0 ? float(strategy.opentrades.entry_time(strategy.opentrades - 1)) : na
+if not inLong or na(tradeIdL) or curEntryTime != tradeIdL
+    tpHitL := false
+    tradeIdL := inLong ? curEntryTime : na
+if not inShort or na(tradeIdS) or curEntryTime != tradeIdS
+    tpHitS := false
+    tradeIdS := inShort ? curEntryTime : na
+if inLong and not na(tpL) and high >= strategy.position_avg_price + tpL * pt
+    tpHitL := true
+if inShort and not na(tpS) and low <= strategy.position_avg_price - tpS * pt
+    tpHitS := true
+
+if TpStyle == "Partial + runner" and partPct < 100
+    if partPct > 0
+        strategy.exit("XL1", "Long",  qty_percent = partPct, loss = slL, profit = tpL, comment_loss = "SL", comment_profit = "TP part")
+        strategy.exit("XS1", "Short", qty_percent = partPct, loss = slS, profit = tpS, comment_loss = "SL", comment_profit = "TP part")
+    if runBE and tpHitL
+        strategy.exit("XL2", "Long",  qty_percent = 100, stop = strategy.position_avg_price, trail_points = tpL, trail_offset = lockRunL, comment_loss = "BE", comment_trailing = "runner")
+    else
+        strategy.exit("XL2", "Long",  qty_percent = 100, loss = slL, trail_points = tpL, trail_offset = lockRunL, comment_loss = "SL", comment_trailing = "runner")
+    if runBE and tpHitS
+        strategy.exit("XS2", "Short", qty_percent = 100, stop = strategy.position_avg_price, trail_points = tpS, trail_offset = lockRunS, comment_loss = "BE", comment_trailing = "runner")
+    else
+        strategy.exit("XS2", "Short", qty_percent = 100, loss = slS, trail_points = tpS, trail_offset = lockRunS, comment_loss = "SL", comment_trailing = "runner")
+else
+    if useTrail
+        strategy.exit("XL", "Long",  loss = slL, profit = tpL, trail_points = lockActL, trail_offset = lockDstL, comment_loss = "SL", comment_profit = "TP", comment_trailing = "trail")
+        strategy.exit("XS", "Short", loss = slS, profit = tpS, trail_points = lockActS, trail_offset = lockDstS, comment_loss = "SL", comment_profit = "TP", comment_trailing = "trail")
+    else
+        strategy.exit("XL", "Long",  loss = slL, profit = tpL, comment_loss = "SL", comment_profit = "TP")
+        strategy.exit("XS", "Short", loss = slS, profit = tpS, comment_loss = "SL", comment_profit = "TP")
+
+if maxBarsHeld > 0 and not flat and strategy.opentrades > 0
+    heldBars = bar_index - strategy.opentrades.entry_bar_index(strategy.opentrades - 1)
+    if heldBars >= maxBarsHeld
+        strategy.close_all(comment = "time stop")
+
+// ============================== VISUALS ==============================
+bgcolor(gmEnable and gmShade and barstate.isconfirmed and gmZone != 0 ? color.new(gmZone == 1 ? color.green : color.red, 88) : na, title = "GM permission shade")
+
+plotshape(buySignal, title = "BUY", style = shape.triangleup, location = location.belowbar, color = color.lime, size = size.small, text = "BUY")
+plotshape(sellSignal, title = "SELL", style = shape.triangledown, location = location.abovebar, color = color.red, size = size.small, text = "SELL")
+
+plot(showEntryLines and buySignal ? buyEntryPrice : na, "Buy entry price", color = color.lime, linewidth = 2, style = plot.style_linebr)
+plot(showEntryLines and sellSignal ? sellEntryPrice : na, "Sell entry price", color = color.red, linewidth = 2, style = plot.style_linebr)
+
+makeTimeText() =>
+    str.format("{0,date,yyyy-MM-dd HH:mm:ss}", time)
+
+if showEntryLabels and buySignal
+    txt = str.format("BUY\nEntry: {0}\nTime: {1}", str.tostring(buyEntryPrice, format.mintick), makeTimeText())
+    label.new(bar_index, low, txt, style = label.style_label_up, color = color.new(color.lime, 0), textcolor = color.black, size = size.small)
+
+if showEntryLabels and sellSignal
+    txt = str.format("SELL\nEntry: {0}\nTime: {1}", str.tostring(sellEntryPrice, format.mintick), makeTimeText())
+    label.new(bar_index, high, txt, style = label.style_label_down, color = color.new(color.red, 0), textcolor = color.white, size = size.small)
+
+if showSideTags and buySignal
+    label.new(bar_index + priceTagOffsetBars, buyEntryPrice, "BUY @ " + str.tostring(buyEntryPrice, format.mintick), style = label.style_label_left, color = color.new(color.lime, 0), textcolor = color.black, size = size.small)
+
+if showSideTags and sellSignal
+    label.new(bar_index + priceTagOffsetBars, sellEntryPrice, "SELL @ " + str.tostring(sellEntryPrice, format.mintick), style = label.style_label_left, color = color.new(color.red, 0), textcolor = color.white, size = size.small)
+
+plot(gmEnable and not na(gmAnchor) ? gmAnchor : na, "GM reference anchor", color = #E9C46A, linewidth = 2, style = plot.style_stepline)
+
+// ============================== TABLE ==============================
+var table tb = table.new(position.bottom_right, 2, 10, border_width = 1)
+
+if showTable and barstate.islast
+    table.cell(tb, 0, 0, "Ghostmaster FlashGold v5", text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, 0, gmEnable ? "FILTER ON · " + gmBaseTf : "NO GM FILTER", text_color = gmEnable ? color.lime : color.white, text_size = size.small)
+    atrPtsTxt = na(atrV) ? "n/a" : str.tostring(atrV / pt, "#")
+    table.cell(tb, 0, 1, "ATR / burst / dist / SL pts", text_color = color.gray, text_size = size.tiny)
+    table.cell(tb, 1, 1, atrPtsTxt + " / " + str.tostring(burstThrPts, "#") + " / " + str.tostring(entryDistPts, "#") + " / " + str.tostring(slTicksNow, "#"), text_color = color.white, text_size = size.tiny)
+    hdrSlip = spreadPoints * 0.5
+    table.cell(tb, 0, 2, "Header comm should be", text_color = color.gray, text_size = size.tiny)
+    table.cell(tb, 1, 2, str.tostring(hdrSlip * pt, "#.####") + " cash/contract (half spread)", text_color = color.white, text_size = size.tiny)
+    table.cell(tb, 0, 3, "Position", text_color = color.gray, text_size = size.tiny)
+    table.cell(tb, 1, 3, inLong ? "LONG " + str.tostring(strategy.position_size) : inShort ? "SHORT " + str.tostring(-strategy.position_size) : "flat", text_color = inLong ? color.lime : inShort ? color.red : color.gray, text_size = size.tiny)
+    wr = strategy.closedtrades > 0 ? strategy.wintrades * 100.0 / strategy.closedtrades : na
+    table.cell(tb, 0, 4, "Trades / win% / net", text_color = color.gray, text_size = size.tiny)
+    table.cell(tb, 1, 4, str.tostring(strategy.closedtrades) + " / " + str.tostring(wr, "#") + "% / " + str.tostring(strategy.netprofit, "#.##"), text_color = strategy.netprofit >= 0 ? color.lime : color.red, text_size = size.tiny)
+    gmTone = gmZone > 0 ? color.lime : gmZone < 0 ? color.red : color.gray
+    table.cell(tb, 0, 5, "GM zone / gate", text_color = color.gray, text_size = size.tiny)
+    table.cell(tb, 1, 5, not gmEnable ? "OFF" : (gmZone == 1 ? "BUY ALLOWED" : gmZone == -1 ? "SELL ALLOWED" : "NEUTRAL") + " · " + gmGate, text_color = gmEnable ? gmTone : color.gray, text_size = size.tiny)
+    table.cell(tb, 0, 6, "GM TF / parent / child", text_color = color.gray, text_size = size.tiny)
+    table.cell(tb, 1, 6, gmBaseTf + " / " + gmParentTf + " / " + gmChildTf, text_color = color.white, text_size = size.tiny)
+    table.cell(tb, 0, 7, "GM parent / child vote", text_color = color.gray, text_size = size.tiny)
+    table.cell(tb, 1, 7, (gmP > 0 ? "Rising" : gmP < 0 ? "Falling" : "Flat") + " / " + (gmC > 0 ? "Rising" : gmC < 0 ? "Falling" : "Flat"), text_color = color.white, text_size = size.tiny)
+    table.cell(tb, 0, 8, "GM consensus buy/sell %", text_color = color.gray, text_size = size.tiny)
+    table.cell(tb, 1, 8, str.tostring(gmBuyPct, "#") + "% / " + str.tostring(gmSellPct, "#") + "% (" + str.tostring(gmEligible) + "/4)", text_color = color.white, text_size = size.tiny)
+    table.cell(tb, 0, 9, "GM updates / compression", text_color = color.gray, text_size = size.tiny)
+    table.cell(tb, 1, 9, str.tostring(gmCount) + " / " + str.tostring(gmQ, "#.00"), text_color = color.white, text_size = size.tiny)
+
+// ============================== AUDIT PLOTS (DATA WINDOW / OPTIMIZER METRICS) ==============================
+plot(gmEnable ? gmZone : 0, "GM zone (audit)", display = display.data_window)
+plot(gmEnable ? gmPulse : 0, "GM pulse (audit)", display = display.data_window)
+plot(gmEnable ? gmP : na, "GM parent vote (audit)", display = display.data_window)
+plot(gmEnable ? gmC : na, "GM child vote (audit)", display = display.data_window)
+plot(gmEnable ? gmQ : na, "GM compression ratio (audit)", display = display.data_window)
+plot(gmEnable ? gmForceAtr : na, "GM burst ATR (audit)", display = display.data_window)
+plot(gmEnable ? gmNetConsensus : na, "GM signed consensus % (audit)", display = display.data_window)
