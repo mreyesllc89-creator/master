@@ -33,7 +33,20 @@ position, never a position without a stop, profit equal to the broker's.
 
 Not tested: MT5's own Strategy Tester, Vantage's prices.
 
+## Trailing presets
+
+`presets/` has four `.set` files. Load them in MT5 with Inputs > Load, on the chart and timeframe named in the file. Each sets
+all 87 inputs and lists its results and the balance it needs. They were checked against the simulated broker, not loaded in
+MT5. **Demo only**: only 3 of 28 finalists passed the later check, and `BTC_H8...FAILED` did not.
+
+`calibration/trailing/`: about 111,000 trailing settings (ATR and dollar trails), run with the v2.00 EA's own rules.
+`RULE.md` is the selection rule, written before the results; `finalists.txt` lists every finalist, failures included.
+
 ## Calibration
+
+The numbers below come from an earlier version of the calibrator that filled stops at the worst price of each minute, which
+made results look worse than they were. Corrected runs are in progress.
+
 
 Costs: BTC $10 spread, gold $0.15 spread, 0.01% commission per side, 0.25% risk. Chosen on 2021-23, checked on 2024, then
 on 2025 to Nov 2026.

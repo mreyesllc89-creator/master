@@ -47,7 +47,8 @@ template<class A> long SymbolInfoInteger(A,int k){return k==SYMBOL_TRADE_STOPS_L
 bool SymbolInfoTick(const string&,MqlTick&x){x.bid=B.bid();x.ask=B.ask();return true;}
 int PositionsTotal(){return B.P.size();} ulong PositionGetTicket(int k){B.sel=k;return B.P[k].id;}
 string PositionGetString(int k){return k==POSITION_SYMBOL?_Symbol:B.P[B.sel].comment;}
-long PositionGetInteger(int k){auto&p=B.P[B.sel];return k==POSITION_MAGIC?20261228:k==POSITION_TYPE?(p.side>0?0:1):k==POSITION_TIME?p.time:p.id;}
+long g_magic=0;
+long PositionGetInteger(int k){auto&p=B.P[B.sel];return k==POSITION_MAGIC?g_magic:k==POSITION_TYPE?(p.side>0?0:1):k==POSITION_TIME?p.time:p.id;}
 double PositionGetDouble(int k){auto&p=B.P[B.sel];return k==POSITION_VOLUME?p.lots:k==POSITION_PRICE_OPEN?p.open:k==POSITION_SL?p.sl:p.tp;}
 bool HistorySelectByPosition(long id){B.hist=id;return true;} int HistoryDealsTotal(){return B.byPos[B.hist].size();} ulong HistoryDealGetTicket(int k){return B.byPos[B.hist][k]+1;}
 double HistoryDealGetDouble(ulong d,int k){auto&x=B.D[d-1];return k==DEAL_PROFIT?x.profit:k==DEAL_COMMISSION?x.comm:k==DEAL_VOLUME?x.vol:k==DEAL_PRICE?x.price:0;}
@@ -61,7 +62,7 @@ datetime iTime(string,int,int s){int k=(int)B.bars.size()-1-s;return k<0?0:B.bar
 int iBarShift(string,int,datetime x){int k=B.bars.size()-1;while(k>0&&B.bars[k].time>x)k--;return B.bars.size()-1-k;}
 int CopyRates(string,int,int st,int c,Arr<MqlRates>&o){int e=(int)B.bars.size()-st;int b=std::max(0,e-c);if(e<=b)return -1;o.v.assign(B.bars.begin()+b,B.bars.begin()+e);return e-b;}
 struct CTrade{uint rc=0; uint ResultRetcode(){return rc;}
-  void SetExpertMagicNumber(long){}void SetDeviationInPoints(int){}void SetTypeFillingBySymbol(string){}void LogLevel(int){}
+  void SetExpertMagicNumber(long m){g_magic=m;}void SetDeviationInPoints(int){}void SetTypeFillingBySymbol(string){}void LogLevel(int){}
   bool rej(){B.sent++;B.travel();if(B.rejectP>0&&std::uniform_real_distribution<>()(B.rng)<B.rejectP){B.nRej++;rc=TRADE_RETCODE_REJECT;return true;}rc=TRADE_RETCODE_DONE;return false;}
   bool open(int s,double l,double sl,double tp,string c){if(rej())return false;double px=s>0?B.ask():B.bid(),x=s>0?B.bid():B.ask(),m=B.stops*_Point;
     if(l<B.vmin-1e-9||(sl>0&&s*(x-sl)<=m)||(tp>0&&s*(tp-x)<=m)){B.nInv++;rc=TRADE_RETCODE_INVALID_STOPS;return false;}

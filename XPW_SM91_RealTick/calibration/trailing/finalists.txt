@@ -1,0 +1,44 @@
+
+## wide btc {'cells': 44352, 'profit': 14414, 'enough': 36704, 'enough_profit': 9291, 'ok': 2613, 'setups': 99}
+2.58 28800|SigMode=3 ExitUnit=1 SlAtrM=3 TpR=5 TrActAtr=1.5 TrDisAtr=3 | choose ret5.7 n106 PF1.89 dd0.9 t2.1 (off 5.9 PF1.90) | 2024 ret0.4 n37 PF1.14 (off -0.8) | 2025-26 ret-0.7 n69 PF0.88 (off 0.2) FAIL
+2.58 28800|SigMode=3 ExitUnit=1 SlAtrM=3 TpR=0 TrActAtr=1.5 TrDisAtr=3 | choose ret5.4 n106 PF1.84 dd0.9 t2.1 (off 6.8 PF1.97) | 2024 ret0.4 n37 PF1.14 (off -0.8) | 2025-26 ret-0.7 n69 PF0.88 (off -1.1) FAIL
+2.54 28800|SigMode=3 ExitUnit=1 SlAtrM=3 TpR=2 TrActAtr=1.5 TrDisAtr=0.1 | choose ret4.3 n134 PF1.61 dd0.8 t2.5 (off 5.4 PF1.75) | 2024 ret-1.1 n47 PF0.72 (off -1.3) | 2025-26 ret-1.0 n87 PF0.86 (off -1.2) FAIL
+2.48 14400|SigMode=3 ExitUnit=1 SlAtrM=5 TpR=2 TrActAtr=1.5 TrDisAtr=0.5 | choose ret3.7 n213 PF1.52 dd0.6 t2.5 (off 2.9 PF1.33) | 2024 ret0.2 n80 PF1.05 (off 0.3) | 2025-26 ret-1.7 n154 PF0.78 (off 0.1) FAIL
+2.48 14400|SigMode=3 ExitUnit=1 SlAtrM=5 TpR=5 TrActAtr=1.5 TrDisAtr=0.5 | choose ret3.7 n213 PF1.52 dd0.6 t2.5 (off 3.4 PF1.36) | 2024 ret0.2 n80 PF1.05 (off 1.0) | 2025-26 ret-1.7 n154 PF0.78 (off 0.6) FAIL
+
+## tight btc {'cells': 6720, 'profit': 1861, 'enough': 4571, 'enough_profit': 763, 'ok': 240, 'setups': 15}
+1.88 7200|SigMode=0 ExitUnit=1 SlAtrM=5 TpR=5 TrActAtr=0.1 TrDisAtr=0.02 | choose ret0.4 n142 PF2.59 dd0.1 t2.2 (off 0.9 PF1.19) | Oct-Nov 26 ticks ret0.1 n32 PF7.29 (off 0.4) FAIL
+1.49 1800|SigMode=2 ExitUnit=1 SlAtrM=1.5 TpR=5 TrActAtr=2 TrDisAtr=0.2 | choose ret5.5 n283 PF1.15 dd5.3 t1.1 (off -0.1 PF1.00) | Oct-Nov 26 ticks ret-2.7 n127 PF0.86 (off -3.4) FAIL
+1.48 3600|SigMode=1 ExitUnit=1 SlAtrM=5 TpR=5 TrActAtr=0.75 TrDisAtr=0.1 | choose ret0.9 n297 PF1.14 dd1.2 t0.8 (off -0.4 PF0.96) | Oct-Nov 26 ticks ret-0.8 n100 PF0.75 (off -2.0) FAIL
+1.42 3600|SigMode=1 ExitUnit=1 SlAtrM=1.5 TpR=5 TrActAtr=2 TrDisAtr=0.05 | choose ret5.8 n382 PF1.15 dd3.3 t1.2 (off 2.4 PF1.05) | Oct-Nov 26 ticks ret-4.8 n148 PF0.71 (off -5.6) FAIL
+1.33 3600|SigMode=3 ExitUnit=1 SlAtrM=5 TpR=5 TrActAtr=1.5 TrDisAtr=0.1 | choose ret1.7 n163 PF1.27 dd0.8 t1.3 (off 1.7 PF1.26) | Oct-Nov 26 ticks ret-0.3 n48 PF0.87 (off -0.6) FAIL
+
+## dollar btc {'cells': 6336, 'profit': 1029, 'enough': 5062, 'enough_profit': 541, 'ok': 130, 'setups': 11}
+10.42 14400|SigMode=1 ExitUnit=0 SlPts=200000 TpPts=0 TrActPts=2000 TrDisPts=50 | choose ret0.2 n106 PF17.84 dd0.0 t10.5 (off 1.9 PF1.40) | Oct-Nov 26 ticks ret-0.2 n38 PF0.30 (off 1.6) FAIL
+1.40 3600|SigMode=3 ExitUnit=0 SlPts=100000 TpPts=0 TrActPts=200000 TrDisPts=1000 | choose ret6.1 n161 PF1.32 dd3.4 t1.5 (off 4.9 PF1.32) | Oct-Nov 26 ticks ret-1.3 n50 PF0.83 (off -3.0) FAIL
+1.34 3600|SigMode=3 ExitUnit=0 SlPts=200000 TpPts=0 TrActPts=50000 TrDisPts=1000 | choose ret2.4 n163 PF1.48 dd1.1 t2.0 (off 3.0 PF1.45) | Oct-Nov 26 ticks ret0.2 n51 PF1.11 (off -0.7) PASS
+1.31 14400|SigMode=1 ExitUnit=0 SlPts=100000 TpPts=0 TrActPts=5000 TrDisPts=1000 | choose ret0.9 n104 PF2.64 dd0.2 t2.2 (off 4.0 PF1.40) | Oct-Nov 26 ticks ret-0.1 n38 PF0.84 (off 1.9) FAIL
+1.28 3600|SigMode=2 ExitUnit=0 SlPts=200000 TpPts=0 TrActPts=20000 TrDisPts=2000 | choose ret1.3 n128 PF1.69 dd0.7 t1.8 (off 4.6 PF2.45) | Oct-Nov 26 ticks ret-0.4 n41 PF0.69 (off -2.6) FAIL
+
+## wide xau {'cells': 44352, 'profit': 20766, 'enough': 24693, 'enough_profit': 10227, 'ok': 3009, 'setups': 127}
+2.21 1800|SigMode=0 ExitUnit=1 SlAtrM=5 TpR=2 TrActAtr=1.5 TrDisAtr=7 | choose ret6.7 n313 PF1.45 dd1.0 t2.2 (off 5.8 PF1.38) | Aug-Nov 26 ret0.3 n190 PF1.02 (off -0.5) PASS
+2.06 3600|SigMode=1 ExitUnit=1 SlAtrM=1.5 TpR=5 TrActAtr=0.75 TrDisAtr=3 | choose ret13.2 n289 PF1.44 dd3.1 t2.1 (off 12.5 PF1.37) | Aug-Nov 26 ret1.0 n183 PF1.05 (off -1.0) PASS
+1.88 14400|SigMode=1 ExitUnit=1 SlAtrM=5 TpR=2 TrActAtr=0.1 TrDisAtr=1.5 | choose ret1.5 n61 PF2.29 dd0.3 t2.3 (off 0.1 PF1.06) | Aug-Nov 26 ret0.4 n49 PF1.30 (off 0.8) FAIL
+1.88 14400|SigMode=1 ExitUnit=1 SlAtrM=5 TpR=5 TrActAtr=0.1 TrDisAtr=1.5 | choose ret1.5 n61 PF2.29 dd0.3 t2.3 (off -0.9 PF0.65) | Aug-Nov 26 ret0.4 n49 PF1.30 (off 0.8) FAIL
+1.88 14400|SigMode=1 ExitUnit=1 SlAtrM=5 TpR=0 TrActAtr=0.1 TrDisAtr=1.5 | choose ret1.5 n61 PF2.29 dd0.3 t2.3 (off -0.9 PF0.65) | Aug-Nov 26 ret0.4 n49 PF1.30 (off 0.8) FAIL
+
+## tight xau {'cells': 6720, 'profit': 1044, 'enough': 4856, 'enough_profit': 375, 'ok': 88, 'setups': 10}
+1.23 7200|SigMode=2 ExitUnit=1 SlAtrM=5 TpR=5 TrActAtr=0.1 TrDisAtr=0.75 | choose ret0.8 n64 PF2.05 dd0.1 t1.9 (off -2.3 PF0.32) | Oct-Nov 26 ticks ret0.1 n17 PF1.74 (off -0.3) too few trades
+1.07 7200|SigMode=1 ExitUnit=1 SlAtrM=3 TpR=5 TrActAtr=1 TrDisAtr=0.75 | choose ret0.4 n82 PF1.08 dd1.3 t0.3 (off -1.1 PF0.83) | Oct-Nov 26 ticks ret-0.0 n44 PF0.98 (off -0.1) FAIL
+1.02 7200|SigMode=1 ExitUnit=1 SlAtrM=5 TpR=5 TrActAtr=0.5 TrDisAtr=0.75 | choose ret0.6 n89 PF1.43 dd0.7 t0.9 (off 0.1 PF1.04) | Oct-Nov 26 ticks ret-1.4 n46 PF0.39 (off -0.6) FAIL
+1.01 3600|SigMode=1 ExitUnit=1 SlAtrM=3 TpR=5 TrActAtr=1 TrDisAtr=0.1 | choose ret1.6 n202 PF1.19 dd0.9 t1.0 (off 1.0 PF1.08) | Oct-Nov 26 ticks ret0.1 n96 PF1.02 (off 2.0) FAIL
+0.99 7200|SigMode=1 ExitUnit=1 SlAtrM=1.5 TpR=5 TrActAtr=3 TrDisAtr=0.5 | choose ret3.6 n89 PF1.34 dd1.9 t1.2 (off -1.5 PF0.88) | Oct-Nov 26 ticks ret0.5 n52 PF1.07 (off 1.9) FAIL
+
+## dollar xau {'cells': 2352, 'profit': 239, 'enough': 1980, 'enough_profit': 99, 'ok': 20, 'setups': 3}
+1.02 3600|SigMode=3 ExitUnit=0 SlPts=2000 TpPts=0 TrActPts=5000 TrDisPts=1000 | choose ret5.4 n170 PF1.20 dd3.2 t1.0 (off -6.1 PF0.76) | Oct-Nov 26 ticks ret-3.2 n67 PF0.75 (off -0.8) FAIL
+0.48 14400|SigMode=1 ExitUnit=0 SlPts=2000 TpPts=0 TrActPts=5000 TrDisPts=100 | choose ret2.4 n86 PF1.19 dd2.6 t0.7 (off -1.0 PF0.93) | Oct-Nov 26 ticks ret1.0 n34 PF1.20 (off 5.8) FAIL
+0.29 900|SigMode=0 ExitUnit=0 SlPts=5000 TpPts=0 TrActPts=5000 TrDisPts=500 | choose ret1.0 n536 PF1.04 dd3.0 t0.3 (off 1.0 PF1.04) | Oct-Nov 26 ticks ret-1.9 n168 PF0.79 (off -1.9) FAIL
+
+NULL xau real best t 1.94, best score 1.32, 53% profitable | scrambled beat real: best t 14/20, score 16/20, share 4/20 | medians [ 2.26  1.8  39.88]
+
+NULL btc real best t 3.54, best score 2.51, 45% profitable | scrambled beat real: best t 2/20, score 3/20, share 1/20 | medians [ 2.26  1.64 22.34]

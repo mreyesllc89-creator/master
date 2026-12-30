@@ -1,0 +1,2 @@
+#include <bits/stdc++.h>
+struct T{int64_t ms;double p;};int main(int c,char**a){std::vector<T>t;T x;while(fread(&x,16,1,stdin))t.push_back(x);std::mt19937_64 g(atoi(a[1]));double q=t[0].p,pv=q,sc=q<50000&&q>10000?100:1000;for(size_t i=0;i+3<t.size();i+=4){bool f=g()&1;for(int k=0;k<4;k++){double d=t[i+k].p/pv;pv=t[i+k].p;if(f)d=1/d;q*=d;t[i+k].p=round(q*sc)/sc;}}fwrite(t.data(),16,t.size(),stdout);}
