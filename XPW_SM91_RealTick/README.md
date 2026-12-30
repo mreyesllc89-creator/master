@@ -44,31 +44,23 @@ MT5. **Demo only**: only 3 of 28 finalists passed the later check, and `BTC_H8..
 
 ## Calibration
 
-The numbers below come from an earlier version of the calibrator that filled stops at the worst price of each minute, which
-made results look worse than they were. Corrected runs are in progress.
+Costs: BTC $10 spread, gold $0.15 spread, 0.01% commission per side, 0.25% risk. Engine: `trailing/cal3.cpp`, with this EA's
+own rules. BTC was chosen on 2021-23 and checked on 2024 and 2025 to Nov 2026; gold (liquid contract) was chosen on Jan-Jul 2026 and
+checked on Aug-Nov 2026.
 
-
-Costs: BTC $10 spread, gold $0.15 spread, 0.01% commission per side, 0.25% risk. Chosen on 2021-23, checked on 2024, then
-on 2025 to Nov 2026.
-
-- `single_input_sweep.csv`: every signal, entry and exit input changed on its own (2,244 runs per market).
-- `all_80000_combinations_2021_23.csv.gz`: 40,000 random combinations per market, 8 timeframes (5m to 1D).
-- `best_1000_checked_on_later_years.csv`: the best 1,000 per market on the later years.
-
-| | BTC | Gold token |
+| Best 1,000 of 40,000 random combinations | BTC | Gold |
 |---|---|---|
-| Best 1,000 of 2021-23 | 1,000 | 1,000 |
-| Also made money in 2024 | 520 | 650 |
-| Of those with 15+ trades in 2024, still made money in 2025-26 | 205 of 507 | 197 of 635 |
-| Their median profit factor in 2025-26 | 0.95 | 0.90 |
+| Still made money in the last period | 468 | 503 |
+| Median profit factor when chosen | 1.37 | 1.48 |
+| Median profit factor in the last period | 0.98 | 1.01 |
 
-Gold prices before 2026 are from PAXG, a gold token. In 2021-24 it traded thinly and its price bounced, which made fast
-"square" settings look excellent (profit factor 1.3 over thousands of trades). On the liquid gold contract in 2026 none of the
-top 20 made money in April to September and one did in October and November.
+- `all_80000_combinations.csv.gz`, `btc_best_1000_checked_later.csv`, `gold_contract_best_1000_checked_later.csv`
+- `single_input_sweep.csv`: BTC, each input changed on its own. 164 of 1,479 ATR-exit settings with 30+ trades per period made
+  money in all three periods, many of them near copies.
+- `trailing/`: every trailing setting. In most setups a trail under 2 ATR did worse than no trailing.
 
-So the same 40,000 combinations were run again on the liquid gold contract: chosen on January-July 2026, checked on
-August-November. Of the best 1,000, 443 still made money, with a median profit factor of 0.95
-(`gold_contract_best_1000_checked_later.csv`).
+These replace earlier files made with `cal.cpp`, which filled stops at the worst price of each minute and so showed worse results.
+An earlier gold run on the PAXG token was dropped: its thin, bouncing price made fast settings look excellent when they were not.
 
-Not every possible combination was run; there are far too many. Sizing inputs were not calibrated: they scale a result up
-or down but do not create an edge.
+The later periods had already been looked at once, so only data after November 2026, or a demo account, is a clean test. Not every
+possible combination was run. Sizing inputs were not calibrated: they scale a result but do not create an edge.
