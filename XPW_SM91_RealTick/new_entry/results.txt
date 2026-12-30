@@ -43,9 +43,9 @@ donch   15m  med t 0.45 PF 1.09 profitable 75% n 267 best t 1.57 ok
   FROZEN 1h ('squeeze', (100, 1.5), 0, 3.0, 'trail3') {'n': 103, 'ret': np.float64(6.13), 'pf': 1.8, 't': 2.03, 'avg': 0.23, 'dd': 0.78}
 sec 10.825559377670288
 
-# scrambled prices (run before the end-of-data fix)
-btc real [top group median t, groups ok, best t] [1.44 9.   2.98] | scrambled median [0.89 2.5  1.99] max [ 1.22 11.    3.36] | scrambled >= real [0 2 1] of 20
-xau real [top group median t, groups ok, best t] [1.48 8.   2.71] | scrambled median [0.37 1.   2.12] max [ 1.33 13.    3.63] | scrambled >= real [0 2 2] of 20
+# scrambled prices
+btc real [top group median t, groups ok, best t] [ 1.54 11.    2.98] | scrambled median [0.94 2.5  2.01] max [ 1.33 13.    3.36] | scrambled >= real [0 3 1] of 20
+xau real [top group median t, groups ok, best t] [1.48 8.   2.79] | scrambled median [0.37 1.   2.12] max [ 1.46 14.    3.63] | scrambled >= real [0 2 1] of 20
 
 # checks
 
