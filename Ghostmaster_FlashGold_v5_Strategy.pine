@@ -117,7 +117,7 @@ gmTfMode  = input.string("Manual", "Filter timeframe mode", options = ["Manual",
 gmFilterTf = input.timeframe("240", "Filter timeframe (e.g. 240 = 4H, 60 = 1H)", group = gGM0)
 gmGate    = input.string("Zone permission", "How the filter gates FlashGold", group = gGM0,
      options = ["Zone permission", "Zone or pulse", "Pulse only", "Parent vote", "Child vote",
-                "Parent and child agree", "Parent or child agree", "No gate (monitor only)"],
+             "Parent and child agree", "Parent or child agree", "No gate (monitor only)"],
      tooltip = "Zone permission: BUY only when GM zone = +1, SELL only when -1. Pulse only: trade on the filter period immediately after a fresh GM activation. Parent/Child: TDI vote on the derived higher timeframes.")
 gmPanel   = input.bool(true, "Show GM dashboard rows", group = gGM0)
 gmShade   = input.bool(false, "Shade chart by GM permission", group = gGM0)
