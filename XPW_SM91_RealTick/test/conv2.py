@@ -1,5 +1,5 @@
 import re
-s=open('../XPW_SM91_RealTick.mq5').read()
+s=open('XPW_SM91_RealTick.mq5').read()
 s=re.sub(r'^#(property|include).*$','',s,flags=re.M); s=re.sub(r'^input group.*$','',s,flags=re.M)
 n=re.findall(r'^input\s+(\w+)\s+(\w+)\s*=',s,flags=re.M); s=re.sub(r'^input\s+','',s,flags=re.M)
 s=re.sub(r'^(\s*)(\w+)(\s+)(\w+)\[\];',r'\1Arr<\2>\3\4;',s,flags=re.M)

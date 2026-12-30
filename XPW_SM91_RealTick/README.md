@@ -1,9 +1,26 @@
-# XPW_SM91 real tick EA (v2.00)
+# XPW_SM91 real tick EA (v2.10)
 
 Same signals as `XPW_SM91_Strategy.mq5` v1.10, with the TradingView broker model removed. Entries, exits, trailing, size
 and profit all come from the real MT5 account.
 
-**It trades correctly. It is not profitable: no settings tested below made money reliably.** Use a demo account.
+**The original signals trade correctly but made no reliable profit.** v2.10 adds a new entry, the impulse candle
+(`InpSigMode` = 4), which held up on BTC data that was not used to choose it. Use a demo account first.
+
+## Impulse entry (new in v2.10)
+
+When a closed candle's body is larger than `InpImpBody` (2.0) x the ATR of the candle before, trade in its direction.
+`InpImpTrend` limits it to the side of the `InpImpSmaLen` (200) average.
+
+| 0.25% risk | BTC 2021-23 (chosen on) | BTC 2017-20 | BTC 2024 | BTC Jan 2025-Nov 2026 | ETH 2017-26 |
+|---|---|---|---|---|---|
+| `BTC_H1_Impulse.set` | +25.4% | +14.1% | +15.6% | +2.3% | profit in all three periods |
+| `BTC_H4_Impulse.set` | +10.0% | +9.6% | +0.2% | +5.1% | profit in all three periods |
+
+- Nine ideas were tested with a rule written first (`new_entry/RULE.md`); all results are in `new_entry/results.txt`.
+- 1h loses most of its profit with double spread plus late fills. 4h depends on the server's time zone: on UTC+2 / +3 candles BTC
+  made about -0.5% in 2024-26.
+- Three gold finalists failed, so there is no gold impulse preset.
+- Overnight financing is assumed (10% a year). Vantage prices and MT5's Strategy Tester are not tested.
 
 ## What changed from v1.10
 
@@ -35,9 +52,9 @@ Not tested: MT5's own Strategy Tester, Vantage's prices.
 
 ## Trailing presets
 
-`presets/` has four `.set` files. Load them in MT5 with Inputs > Load, on the chart and timeframe named in the file. Each sets
-all 87 inputs and lists its results and the balance it needs. They were checked against the simulated broker, not loaded in
-MT5. **Demo only**: only 3 of 28 finalists passed the later check, and `BTC_H8...FAILED` did not.
+`presets/` has six `.set` files: two for the impulse entry and four trailing ones. Load them in MT5 with Inputs > Load, on the chart and timeframe named in the file. Each sets
+all 90 inputs and lists its results and the balance it needs. They were checked against the simulated broker, not loaded in
+MT5. **Demo only**: of the trailing finalists, only 3 of 28 passed the later check, and `BTC_H8...FAILED` did not.
 
 `calibration/trailing/`: about 111,000 trailing settings (ATR and dollar trails), run with the v2.00 EA's own rules.
 `RULE.md` is the selection rule, written before the results; `finalists.txt` lists every finalist, failures included.

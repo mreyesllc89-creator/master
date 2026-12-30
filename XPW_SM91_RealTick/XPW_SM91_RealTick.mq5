@@ -14,7 +14,7 @@
 //|  Test with "Every tick based on real ticks".                     |
 //+------------------------------------------------------------------+
 #property copyright "XPW Shape Map v0.9.1 Strategy - MT5 EA, real tick execution"
-#property version   "2.00"
+#property version   "2.10"
 #property description "XPW Shape Map v0.9.1 signals with real order execution. Not proven profitable: see the README."
 
 #include <Trade/Trade.mqh>
@@ -27,7 +27,8 @@ enum ENUM_SIG_MODE
    SIG_SQUARE = 0,   // BOT/TOP square
    SIG_TURN   = 1,   // Turn up/down
    SIG_TICK   = 2,   // BOT/TOP tick
-   SIG_CONT   = 3    // CONT up/down
+   SIG_CONT   = 3,   // CONT up/down
+   SIG_IMPULSE = 4   // Impulse candle (large body, follow it)
 };
 
 enum ENUM_TRADE_DIR
@@ -194,6 +195,11 @@ input double            InpContPinch    = 1.0;            // Pinch: max |fast-sl
 input int               InpContAfter    = 6;              // Max bars after the flip for the green candle
 input int               InpContSep      = 5;              // Min bars between CONT marks
 input bool              InpContMirror   = true;           // Also detect the mirror (short) version: CONT down
+
+input group "IMPULSE candle (signal 4)"
+input double            InpImpBody       = 2.0;            // Min candle body, multiple of the ATR one candle earlier
+input bool              InpImpTrend      = false;          // Only trade on the side of the average below
+input int               InpImpSmaLen     = 200;            // Length of that average (closes)
 
 input group "EA: execution"
 input long              InpMagic         = 20261228;      // Magic number (one per chart)
@@ -404,6 +410,7 @@ string SigModeText()
       case SIG_TURN:   return "Turn";
       case SIG_TICK:   return "BOT/TOP tick";
       case SIG_CONT:   return "CONT";
+      case SIG_IMPULSE: return "Impulse";
    }
    return "sig";
 }
@@ -1216,6 +1223,33 @@ double CalcQty(double equity, double slTk, double close)
 //====================================================================
 // Pine script logic for one confirmed bar
 //====================================================================
+// Impulse: the body of closed bar i is larger than InpImpBody x the ATR known before that bar opened.
+void ImpulseSignal(int i, bool &up, bool &dn)
+{
+   up = false;
+   dn = false;
+   if(i < 1 || IsNa(g_atr[i - 1]) || g_atr[i - 1] <= 0)
+      return;
+   double body = g_rates[i].close - g_rates[i].open;
+   double need = InpImpBody * g_atr[i - 1];
+   up = (body > need);
+   dn = (-body > need);
+   if(!InpImpTrend || (!up && !dn))
+      return;
+   if(InpImpSmaLen < 1 || i + 1 < InpImpSmaLen)
+   {
+      up = false;
+      dn = false;
+      return;
+   }
+   double sum = 0.0;
+   for(int k = i - InpImpSmaLen + 1; k <= i; k++)
+      sum += g_rates[k].close;
+   double avg = sum / InpImpSmaLen;
+   up = up && g_rates[i].close > avg;
+   dn = dn && g_rates[i].close < avg;
+}
+
 void RunScript(int i, bool logIt)
 {
    double close = g_rates[i].close, open = g_rates[i].open, high = g_rates[i].high, low = g_rates[i].low;
@@ -1340,6 +1374,8 @@ void RunScript(int i, bool logIt)
       else             { longSig = botTurn;    shortSig = topTurn; }
    }
    else if(isCont) { longSig = contUp; shortSig = contDn; }
+   else if(InpSigMode == SIG_IMPULSE)
+      ImpulseSignal(i, longSig, shortSig);
    else             { longSig = botTick; shortSig = topTick; }
 
    if(turnPredict || contStop)
@@ -1559,6 +1595,8 @@ bool DoWarmup()
 {
    MqlRates rates[];
    int need = MathMax(InpRsiLen, MathMax(InpAtrLen, InpExAtrLen)) + InpSlowLen + InpAreaLook + 5;
+   if(InpSigMode == SIG_IMPULSE && InpImpTrend)
+      need = MathMax(need, InpImpSmaLen + 5);
    int got = CopyRates(_Symbol, _Period, 1, MathMax(InpWarmupBars, need), rates);
    if(got < need)
       return false;                       // history still loading
