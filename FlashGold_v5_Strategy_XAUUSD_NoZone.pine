@@ -1,0 +1,349 @@
+// This Pine Script® code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// Strategy conversion of "FlashGold Continuation v5 - TDI Trade Zone Filter" (© ghostsmartfire, indicator),
+// with the TDI trade-zone filter REMOVED.
+//
+// FlashGold v5 STRATEGY (XAUUSD build, no zone filter)
+// ---------------------------------------------------------------------------
+// Removed: the TDI direction, the parent and six child zones, their timeframe
+// inputs and request.security calls, and the zone rows of the table. "Allow any
+// combo" and "Require burst gate" are gone too: they only mattered together with
+// the TDI parent. Trades match the filtered version with "Use TDI trade-zone
+// filter" switched off (and "Allow any combo" off, its default).
+//
+// A signal is now the burst alone: the close moved at least the burst threshold
+// from the previous close (up = BUY, down = SELL), plus the optional prior-drift
+// filter and entry hold. The entry is a STOP order at ask + entry distance for a
+// buy, bid - entry distance for a sell. Exits and sizing are unchanged.
+//
+// CALIBRATION: every default below was chosen WITH the zone filter on (OANDA:XAUUSD
+// 60m, 2026-09-21 to 2026-10-08, 300 bars). Those results do not apply to this
+// version, which takes more trades. Re-test before using it.
+// The Pips stop (15 pips = $1.50) is about a tenth of a 60m candle's range (ATR $15.7
+// in that window), so fills inside the candle decide most trades: test with Bar Magnifier.
+//
+// Data notes:
+//  - Signals are evaluated on bar close (calc_on_every_tick = false).
+//  - "Points" everywhere = syminfo.mintick units, as in the indicator.
+//    Gold: mintick 0.01, so 25 pts = $0.25 = 2.5 pips.
+//@version=5
+strategy("FlashGold v5 Strategy (XAUUSD, no zone filter)", "FlashGold v5 S NZ (XAUUSD)", overlay = true, max_labels_count = 500, max_lines_count = 500,
+     pyramiding = 0, initial_capital = 100000, currency = currency.NONE,
+     default_qty_type = strategy.fixed, default_qty_value = 10,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 0.13,  // USD per oz per side: half of a 2.5 pip ($0.25) spread + $0.6/lot commission (VT Markets)
+     slippage = 5,                                                                      // ticks per side. mintick 0.01 -> $0.05/oz
+     calc_on_every_tick = false, process_orders_on_close = false, calc_on_order_fills = false, max_bars_back = 500)
+
+// ============================== INPUTS (indicator, unchanged) ==============================
+gCore = "FlashGold Core"
+spreadPoints          = input.float(25.0, "Spread pts", minval = 0.0, step = 0.1, group = gCore, tooltip = "Full spread in points (mintick units). Half of it offsets bid and ask; the header commission should equal half the spread in price units so the cost is charged.")
+entryDistPoints       = input.float(50.0, "Entry distance pts (Points unit)", minval = 0.0, step = 0.1, group = gCore)
+entryHoldBars         = input.int(0, "Entry hold bars", minval = 0, group = gCore)
+entryHoldMinFavPoints = input.float(5.0, "Hold min favorable pts (Points unit)", minval = 0.0, step = 0.1, group = gCore)
+oneEntryPerBar        = input.bool(true, "One entry per bar", group = gCore)
+
+gBurst = "Burst / Direction"
+DistUnit         = input.string("ATR", "Burst / entry distance / hold unit", options = ["ATR", "Points"], group = gBurst, tooltip = "STRATEGY ADDITION. ATR: the three thresholds below are read as multiples of ATR(14) of the chart (the calibrated form, portable across symbols and timeframes). Points: the indicator's original point inputs in the Core group are used.")
+burstAtrMult     = input.float(0.5, "Burst threshold, ATR mult (ATR unit)", minval = 0.0, step = 0.05, group = gBurst)
+entryDistAtrMult = input.float(0.25, "Entry distance, ATR mult (ATR unit)", minval = 0.0, step = 0.05, group = gBurst)
+holdFavAtrMult   = input.float(0.1, "Hold min favorable, ATR mult (ATR unit)", minval = 0.0, step = 0.05, group = gBurst)
+burstPointsInput = input.float(172.0, "Burst threshold pts (Points unit)", minval = 0.0, step = 0.1, group = gBurst)
+priorDriftBars   = input.int(60, "Prior drift bars", minval = 1, group = gBurst)
+usePriorFilter   = input.bool(false, "Use prior drift filter", group = gBurst)
+
+gVisual = "Visuals"
+showTable       = input.bool(true, "Show info table", group = gVisual)
+showEntryLabels = input.bool(false, "Show entry labels", group = gVisual)
+showEntryLines  = input.bool(true, "Show entry price lines", group = gVisual)
+showSideTags    = input.bool(false, "Show right-side price tags", group = gVisual)
+priceTagOffsetBars = input.int(5, "Right tag offset bars", minval = 1, maxval = 50, group = gVisual)
+entryLineBars   = input.int(20, "Entry line length bars", minval = 1, maxval = 200, group = gVisual)
+labelTimeZone   = input.string("America/New_York", "Label time zone", group = gVisual)
+
+// ============================== INPUTS (strategy additions) ==============================
+gS1 = "S1. Entry order"
+Direction       = input.string("Both", "Direction", options = ["Both", "Long", "Short"], group = gS1)
+entryValidBars  = input.int(3, "Cancel unfilled entry after N bars (0 = keep until filled)", minval = 0, group = gS1, tooltip = "The indicator only prints the entry price. The strategy places a stop order there and cancels it if price has not reached it after this many bars.")
+allowReverse    = input.bool(true, "Opposite signal may reverse an open position", group = gS1, tooltip = "On: a SELL signal while long places the sell stop; when it fills the long is closed and a short opened. Off: opposite signals are ignored while in a position.")
+exitOnOpposite  = input.bool(false, "Close at market on the opposite signal", group = gS1, tooltip = "On: the open position is closed at the close of the bar that prints the opposite signal, before any reversal order.")
+
+gS2 = "S2. Exits"
+ExitMode        = input.string("Pips", "SL / TP / trail unit", options = ["Pips", "ATR", "Points"], group = gS2, tooltip = "Pips: fixed distances in pips (calibrated, see the Pips inputs). ATR: distances scale with volatility (more robust when volatility changes a lot). Points: mintick units.")
+pipSize         = input.float(0.1, "Pip size, price units (Pips mode)", minval = 0.000001, group = gS2, tooltip = "Gold: 1 pip = $0.10 per oz (MT4/MT5 standard). Set to your broker's pip if different.")
+slPips          = input.float(15, "Stop loss, pips (Pips mode)", minval = 0.0, step = 1.0, group = gS2, tooltip = "Calibrated: 15 pips. 0 = no stop loss (not recommended).")
+tpRPips         = input.float(3, "Take profit, R multiple of SL (Pips mode)", minval = 0.0, step = 0.25, group = gS2, tooltip = "Calibrated: 3 (with Partial + runner, 30% here).")
+runTrailPips    = input.float(160, "Runner: trail distance, pips (Pips mode)", minval = 1.0, step = 1.0, group = gS2, tooltip = "Calibrated: 160 pips. The trail starts at the take profit level.")
+trailActPips    = input.float(45, "Trail activation, pips of profit (Pips mode, Fixed style)", minval = 0.0, step = 1.0, group = gS2)
+trailPips       = input.float(160, "Trail distance, pips (Pips mode, Fixed style)", minval = 1.0, step = 1.0, group = gS2)
+slPoints        = input.float(150, "Stop loss, pts (Points mode)", minval = 0.0, step = 1.0, group = gS2, tooltip = "0 = no stop loss (not recommended).")
+tpPoints        = input.float(300, "Take profit, pts (Points mode)", minval = 0.0, step = 1.0, group = gS2, tooltip = "0 = no target.")
+atrLen          = input.int(14, "ATR length (ATR mode)", minval = 1, group = gS2)
+slAtrMult       = input.float(0.1, "Stop loss, ATR mult (ATR mode)", minval = 0.01, step = 0.01, group = gS2, tooltip = "Calibrated (OANDA 60m, Sep-Oct 2026): 0.1. Wide stops (1-3 ATR) lost.")
+tpR             = input.float(1.5, "Take profit, R multiple of SL (ATR mode)", minval = 0.0, step = 0.25, group = gS2, tooltip = "Calibrated: 1.5 with Partial + runner (30% here, rest trailed). With the Fixed style use 1.5 to 3.")
+useTrail        = input.bool(false, "Trailing stop", group = gS2, tooltip = "Fixed style only. Off in the calibration.")
+trailActPoints  = input.float(150, "Trail activation, pts of profit (Points mode)", minval = 0.0, step = 1.0, group = gS2)
+trailPoints     = input.float(100, "Trail distance, pts (Points mode)", minval = 1.0, step = 1.0, group = gS2)
+trailActAtr     = input.float(1.0, "Trail activation, ATR mult (ATR mode)", minval = 0.0, step = 0.05, group = gS2)
+trailDstAtr     = input.float(0.75, "Trail distance, ATR mult (ATR mode)", minval = 0.05, step = 0.05, group = gS2)
+maxBarsHeld     = input.int(0, "Time stop, bars (0 = off)", minval = 0, group = gS2)
+TpStyle         = input.string("Partial + runner", "Take profit style", options = ["Fixed", "Partial + runner"], group = gS2, tooltip = "Fixed: the whole position closes at the take profit (uses the trailing stop inputs above if on). Partial + runner: part of the position closes at the take profit, the rest (runner) moves its stop to breakeven and follows price with an ATR trail, so long moves are not cut at the target. The trailing stop inputs above are ignored in this mode.")
+partPct         = input.float(30, "Partial: % closed at the take profit", minval = 0.0, maxval = 100.0, step = 5.0, group = gS2, tooltip = "Calibrated: 30. 0 = no partial, the whole position becomes a runner once the take profit level is reached. 100 = same as Fixed.")
+runBE           = input.bool(true, "Runner: stop to breakeven after the take profit", group = gS2, tooltip = "Applied from the close of the bar that reached the take profit level.")
+runTrailAtr     = input.float(1.5, "Runner: trail distance, ATR mult (ATR mode)", minval = 0.05, step = 0.05, group = gS2, tooltip = "Calibrated: 1.5 (1.5 to 2 tested best). The trail starts at the take profit level.")
+runTrailPts     = input.float(2400, "Runner: trail distance, pts (Points mode)", minval = 1.0, step = 1.0, group = gS2)
+
+gS3 = "S3. Sizing"
+QtyMode         = input.string("Fixed", "Quantity", options = ["Fixed", "Risk %"], group = gS3)
+fixedQty        = input.float(10, "Fixed quantity (contracts = oz, 100 = 1 lot)", minval = 0.0, group = gS3)
+riskPct         = input.float(1.0, "Risk % of equity per trade (Risk mode)", minval = 0.0, step = 0.25, group = gS3, tooltip = "Quantity = equity x risk% / (stop distance x point value). Needs a stop loss > 0.")
+maxQty          = input.float(50, "Max quantity", minval = 0.0, group = gS3)
+qtyStep         = input.float(1, "Quantity step (rounds down)", minval = 0.000001, group = gS3)
+
+// ============================== PRICE MODEL (indicator) ==============================
+pt = syminfo.mintick
+halfSpread = spreadPoints * pt * 0.5
+bid = close - halfSpread
+ask = close + halfSpread
+midPrice = (bid + ask) * 0.5
+
+// ============================== FLASHGOLD-LIKE DIRECTION (indicator) ==============================
+atrChart = ta.atr(14)
+atrPts = atrChart / pt
+burstThrPts   = DistUnit == "ATR" ? burstAtrMult * atrPts : burstPointsInput
+entryDistPts  = DistUnit == "ATR" ? entryDistAtrMult * atrPts : entryDistPoints
+holdFavPts    = DistUnit == "ATR" ? holdFavAtrMult * atrPts : entryHoldMinFavPoints
+
+burstPts = (midPrice - midPrice[1]) / pt
+priorDriftPts = (midPrice - midPrice[priorDriftBars]) / pt
+
+burstBuy = burstPts >= burstThrPts
+burstSell = burstPts <= -burstThrPts
+
+priorBuyOk = not usePriorFilter or priorDriftPts > 0
+priorSellOk = not usePriorFilter or priorDriftPts < 0
+
+buyCandidate = burstBuy and priorBuyOk
+sellCandidate = burstSell and priorSellOk
+
+// ============================== ENTRY HOLD / VIRTUAL STOP (indicator) ==============================
+var bool holdActive = false
+var bool holdIsBuy = false
+var int holdSignalBar = na
+var float holdSignalMid = na
+var int lastEntryBar = na
+
+float buyEntryPrice = na
+float sellEntryPrice = na
+bool buySignal = false
+bool sellSignal = false
+
+canFire = not oneEntryPerBar or na(lastEntryBar) or lastEntryBar != bar_index
+
+if buyCandidate and canFire
+    if entryHoldBars == 0
+        buyEntryPrice := ask + entryDistPts * pt
+        buySignal := true
+        lastEntryBar := bar_index
+    else if not holdActive
+        holdActive := true
+        holdIsBuy := true
+        holdSignalBar := bar_index
+        holdSignalMid := midPrice
+    else if holdIsBuy
+        elapsedBars = bar_index - holdSignalBar
+        holdMovePoints = (midPrice - holdSignalMid) / pt
+        if elapsedBars >= entryHoldBars and holdMovePoints >= holdFavPts
+            buyEntryPrice := ask + entryDistPts * pt
+            buySignal := true
+            lastEntryBar := bar_index
+            holdActive := false
+
+if sellCandidate and canFire
+    if entryHoldBars == 0
+        sellEntryPrice := bid - entryDistPts * pt
+        sellSignal := true
+        lastEntryBar := bar_index
+    else if not holdActive
+        holdActive := true
+        holdIsBuy := false
+        holdSignalBar := bar_index
+        holdSignalMid := midPrice
+    else if not holdIsBuy
+        elapsedBars = bar_index - holdSignalBar
+        holdMovePoints = (holdSignalMid - midPrice) / pt
+        if elapsedBars >= entryHoldBars and holdMovePoints >= holdFavPts
+            sellEntryPrice := bid - entryDistPts * pt
+            sellSignal := true
+            lastEntryBar := bar_index
+            holdActive := false
+
+// ============================== STRATEGY: EXIT GEOMETRY ==============================
+atrV = ta.atr(atrLen)
+// distances in ticks (points) for strategy.exit
+pipTicks = pipSize / pt
+slTicksNow = ExitMode == "Points" ? slPoints : ExitMode == "Pips" ? slPips * pipTicks : (na(atrV) ? na : slAtrMult * atrV / pt)
+tpTicksNow = ExitMode == "Points" ? tpPoints : na(slTicksNow) ? na : slTicksNow * (ExitMode == "Pips" ? tpRPips : tpR)
+
+var float lockSlL = na   // locked per pending / open trade, so the ATR at signal time is used for the whole trade
+var float lockTpL = na
+var float lockSlS = na
+var float lockTpS = na
+var float lockActL = na
+var float lockDstL = na
+var float lockActS = na
+var float lockDstS = na
+trailActNow = ExitMode == "Points" ? trailActPoints : ExitMode == "Pips" ? trailActPips * pipTicks : trailActAtr * atrPts
+trailDstNow = ExitMode == "Points" ? trailPoints : ExitMode == "Pips" ? math.max(trailPips * pipTicks, 1.0) : math.max(trailDstAtr * atrPts, 1.0)
+runDstNow   = ExitMode == "Points" ? runTrailPts : ExitMode == "Pips" ? math.max(runTrailPips * pipTicks, 1.0) : math.max(runTrailAtr * atrV / pt, 1.0)
+var float lockRunL = na
+var float lockRunS = na
+
+calcQty(float slTicks) =>
+    float q = fixedQty
+    if QtyMode == "Risk %"
+        riskCash = strategy.equity * riskPct / 100.0
+        stopCash = slTicks * pt * syminfo.pointvalue
+        q := stopCash > 0 ? riskCash / stopCash : 0.0
+    q := math.min(q, maxQty)
+    q := math.floor(q / qtyStep + 1e-9) * qtyStep
+    q
+
+// ============================== STRATEGY: ORDERS ==============================
+allowL = Direction != "Short"
+allowS = Direction != "Long"
+inLong  = strategy.position_size > 0
+inShort = strategy.position_size < 0
+flat    = strategy.position_size == 0
+
+var int placedBarL = na
+var int placedBarS = na
+
+// opposite-signal handling on an open position
+if exitOnOpposite and sellSignal and inLong
+    strategy.close("Long", comment = "opp signal")
+if exitOnOpposite and buySignal and inShort
+    strategy.close("Short", comment = "opp signal")
+
+// long entry: stop order at the indicator's entry price
+if buySignal and allowL and not inLong and (flat or allowReverse or exitOnOpposite)
+    qL = calcQty(slTicksNow)
+    if qL > 0 and not na(buyEntryPrice)
+        lockSlL := slTicksNow
+        lockTpL := tpTicksNow
+        lockActL := trailActNow
+        lockDstL := trailDstNow
+        lockRunL := runDstNow
+        strategy.entry("Long", strategy.long, qty = qL, stop = buyEntryPrice, oca_name = "FG", oca_type = strategy.oca.cancel, comment = "FG buy stop")
+        placedBarL := bar_index
+
+// short entry
+if sellSignal and allowS and not inShort and (flat or allowReverse or exitOnOpposite)
+    qS = calcQty(slTicksNow)
+    if qS > 0 and not na(sellEntryPrice)
+        lockSlS := slTicksNow
+        lockTpS := tpTicksNow
+        lockActS := trailActNow
+        lockDstS := trailDstNow
+        lockRunS := runDstNow
+        strategy.entry("Short", strategy.short, qty = qS, stop = sellEntryPrice, oca_name = "FG", oca_type = strategy.oca.cancel, comment = "FG sell stop")
+        placedBarS := bar_index
+
+// cancel a stale unfilled entry
+if entryValidBars > 0
+    if not na(placedBarL) and not inLong and bar_index - placedBarL >= entryValidBars
+        strategy.cancel("Long")
+        placedBarL := na
+    if not na(placedBarS) and not inShort and bar_index - placedBarS >= entryValidBars
+        strategy.cancel("Short")
+        placedBarS := na
+
+// protective exits, attached to the entry (also cover a fill on the same bar)
+slL = na(lockSlL) or lockSlL <= 0 ? na : lockSlL
+tpL = na(lockTpL) or lockTpL <= 0 ? na : lockTpL
+slS = na(lockSlS) or lockSlS <= 0 ? na : lockSlS
+tpS = na(lockTpS) or lockTpS <= 0 ? na : lockTpS
+// breakeven flag for the runner: set at the close of the bar that reached the take profit level, reset on each new trade
+var float tradeIdL = na
+var float tradeIdS = na
+var bool tpHitL = false
+var bool tpHitS = false
+curEntryTime = strategy.opentrades > 0 ? float(strategy.opentrades.entry_time(strategy.opentrades - 1)) : na
+if not inLong or na(tradeIdL) or curEntryTime != tradeIdL
+    tpHitL := false
+    tradeIdL := inLong ? curEntryTime : na
+if not inShort or na(tradeIdS) or curEntryTime != tradeIdS
+    tpHitS := false
+    tradeIdS := inShort ? curEntryTime : na
+if inLong and not na(tpL) and high >= strategy.position_avg_price + tpL * pt
+    tpHitL := true
+if inShort and not na(tpS) and low <= strategy.position_avg_price - tpS * pt
+    tpHitS := true
+
+if TpStyle == "Partial + runner" and partPct < 100
+    // part 1: partial at the take profit (with the normal stop)
+    if partPct > 0
+        strategy.exit("XL1", "Long",  qty_percent = partPct, loss = slL, profit = tpL, comment_loss = "SL", comment_profit = "TP part")
+        strategy.exit("XS1", "Short", qty_percent = partPct, loss = slS, profit = tpS, comment_loss = "SL", comment_profit = "TP part")
+    // part 2: the runner. Stop = SL, then breakeven once the TP level was reached; ATR trail starts at the TP level
+    if runBE and tpHitL
+        strategy.exit("XL2", "Long",  qty_percent = 100, stop = strategy.position_avg_price, trail_points = tpL, trail_offset = lockRunL, comment_loss = "BE", comment_trailing = "runner")
+    else
+        strategy.exit("XL2", "Long",  qty_percent = 100, loss = slL, trail_points = tpL, trail_offset = lockRunL, comment_loss = "SL", comment_trailing = "runner")
+    if runBE and tpHitS
+        strategy.exit("XS2", "Short", qty_percent = 100, stop = strategy.position_avg_price, trail_points = tpS, trail_offset = lockRunS, comment_loss = "BE", comment_trailing = "runner")
+    else
+        strategy.exit("XS2", "Short", qty_percent = 100, loss = slS, trail_points = tpS, trail_offset = lockRunS, comment_loss = "SL", comment_trailing = "runner")
+else
+    if useTrail
+        strategy.exit("XL", "Long",  loss = slL, profit = tpL, trail_points = lockActL, trail_offset = lockDstL, comment_loss = "SL", comment_profit = "TP", comment_trailing = "trail")
+        strategy.exit("XS", "Short", loss = slS, profit = tpS, trail_points = lockActS, trail_offset = lockDstS, comment_loss = "SL", comment_profit = "TP", comment_trailing = "trail")
+    else
+        strategy.exit("XL", "Long",  loss = slL, profit = tpL, comment_loss = "SL", comment_profit = "TP")
+        strategy.exit("XS", "Short", loss = slS, profit = tpS, comment_loss = "SL", comment_profit = "TP")
+
+// time stop
+if maxBarsHeld > 0 and not flat and strategy.opentrades > 0
+    heldBars = bar_index - strategy.opentrades.entry_bar_index(strategy.opentrades - 1)
+    if heldBars >= maxBarsHeld
+        strategy.close_all(comment = "time stop")
+
+// ============================== VISUALS (indicator) ==============================
+plotshape(buySignal, title = "BUY", style = shape.triangleup, location = location.belowbar, color = color.lime, size = size.small, text = "BUY")
+plotshape(sellSignal, title = "SELL", style = shape.triangledown, location = location.abovebar, color = color.red, size = size.small, text = "SELL")
+
+plot(showEntryLines and buySignal ? buyEntryPrice : na, "Buy entry price", color = color.lime, linewidth = 2, style = plot.style_linebr)
+plot(showEntryLines and sellSignal ? sellEntryPrice : na, "Sell entry price", color = color.red, linewidth = 2, style = plot.style_linebr)
+
+makeTimeText() =>
+    str.format("{0,date,yyyy-MM-dd HH:mm:ss}", time)
+
+if showEntryLabels and buySignal
+    txt = str.format("BUY\nEntry: {0}\nTime: {1}", str.tostring(buyEntryPrice, format.mintick), makeTimeText())
+    label.new(bar_index, low, txt, style = label.style_label_up, color = color.new(color.lime, 0), textcolor = color.black, size = size.small)
+
+if showEntryLabels and sellSignal
+    txt = str.format("SELL\nEntry: {0}\nTime: {1}", str.tostring(sellEntryPrice, format.mintick), makeTimeText())
+    label.new(bar_index, high, txt, style = label.style_label_down, color = color.new(color.red, 0), textcolor = color.white, size = size.small)
+
+if showSideTags and buySignal
+    label.new(bar_index + priceTagOffsetBars, buyEntryPrice, "BUY @ " + str.tostring(buyEntryPrice, format.mintick), style = label.style_label_left, color = color.new(color.lime, 0), textcolor = color.black, size = size.small)
+
+if showSideTags and sellSignal
+    label.new(bar_index + priceTagOffsetBars, sellEntryPrice, "SELL @ " + str.tostring(sellEntryPrice, format.mintick), style = label.style_label_left, color = color.new(color.red, 0), textcolor = color.white, size = size.small)
+
+// ============================== TABLE (strategy rows) ==============================
+var table tb = table.new(position.bottom_right, 2, 5, border_width = 1)
+
+if showTable and barstate.islast
+    table.cell(tb, 0, 0, "FlashGold v5 S", text_color = color.white, text_size = size.small)
+    table.cell(tb, 1, 0, "NO ZONE FILTER", text_color = color.white, text_size = size.small)
+    atrPtsTxt = na(atrV) ? "n/a" : str.tostring(atrV / pt, "#")
+    table.cell(tb, 0, 1, "ATR / burst / dist / SL pts", text_color = color.gray, text_size = size.tiny)
+    table.cell(tb, 1, 1, atrPtsTxt + " / " + str.tostring(burstThrPts, "#") + " / " + str.tostring(entryDistPts, "#") + " / " + str.tostring(slTicksNow, "#"), text_color = color.white, text_size = size.tiny)
+    hdrSlip = spreadPoints * 0.5
+    table.cell(tb, 0, 2, "Header comm should be", text_color = color.gray, text_size = size.tiny)
+    table.cell(tb, 1, 2, str.tostring(hdrSlip * pt, "#.####") + " cash/contract (half spread)", text_color = color.white, text_size = size.tiny)
+    table.cell(tb, 0, 3, "Position", text_color = color.gray, text_size = size.tiny)
+    table.cell(tb, 1, 3, inLong ? "LONG " + str.tostring(strategy.position_size) : inShort ? "SHORT " + str.tostring(-strategy.position_size) : "flat", text_color = inLong ? color.lime : inShort ? color.red : color.gray, text_size = size.tiny)
+    wr = strategy.closedtrades > 0 ? strategy.wintrades * 100.0 / strategy.closedtrades : na
+    table.cell(tb, 0, 4, "Trades / win% / net", text_color = color.gray, text_size = size.tiny)
+    table.cell(tb, 1, 4, str.tostring(strategy.closedtrades) + " / " + str.tostring(wr, "#") + "% / " + str.tostring(strategy.netprofit, "#.##"), text_color = strategy.netprofit >= 0 ? color.lime : color.red, text_size = size.tiny)
