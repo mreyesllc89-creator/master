@@ -1,0 +1,194 @@
+15m file (USABLE)
+   exits, search window (2023-11-01 to 2026-11-01): 282 trades second by second (+27.14R before costs), 282 on chart candles (+26.54R); trades that differ: 1
+      short entered 2025-10-10 21:15: second by second target at 105033.9 (2025-10-10 21:19:20, +0.750R before costs); on chart candles time stop at 110731.3 (candle 2025-10-11 21:30, +0.148R)
+   exits, untouched period (2021-01-01 to 2023-11-01): 225 trades second by second (+19.73R before costs), 225 on chart candles (+18.57R); trades that differ: 4
+      short entered 2021-04-18 03:30: second by second target at 51320.5 (2021-04-18 03:35:10, +0.750R before costs); on chart candles time stop at 57098.0 (candle 2021-04-19 03:45, -0.104R)
+      short entered 2021-09-07 14:45: second by second target at 47915.0 (2021-09-07 14:59:46, +0.750R before costs); on chart candles target at 47367.3 (candle 2021-09-07 15:00, +0.960R)
+      short entered 2021-12-04 05:15: second by second target at 43693.2 (2021-12-04 05:27:20, +0.750R before costs); on chart candles time stop at 49070.1 (candle 2021-12-05 05:30, -0.030R)
+      long entered 2023-10-23 22:30: second by second target at 33545.0 (2023-10-23 22:41:13, +0.750R before costs); on chart candles target at 34021.5 (candle 2023-10-23 22:45, +1.012R)
+   longest trade of the list: 1.0 days
+   Deep Backtesting, every request from the start of the tester's period, entries from the date range's start, checked 2026-12-22:
+      search list, period from 2023-05-01, date range 2023-11-01 to 2026-11-01: list trades 282; missing in the tester 0 (-); in the tester only 0 (-); other side 0; last difference none; list trades after it 282
+      search list, period from 2023-11-01, date range 2023-11-01 to 2026-11-01: list trades 282; missing in the tester 4 (2023-11-01 21:00, 2023-11-09 02:45, 2023-11-09 14:30, 2023-11-15 18:45); in the tester only 0 (-); other side 0; last difference 14.8 days after 2023-11-01 00:00; list trades after it 278
+      untouched list, period from 2020-07-01, date range 2021-01-01 to 2023-11-01: list trades 225; missing in the tester 0 (-); in the tester only 0 (-); other side 0; last difference none; list trades after it 225
+      untouched list, period from 2021-01-01, date range 2021-01-01 to 2023-11-01: list trades 225; missing in the tester 7 (2021-01-02 13:15, 2021-01-02 20:30, 2021-01-04 10:00, 2021-01-07 19:00, 2021-01-08 03:30, 2021-01-10 20:45, ...); in the tester only 0 (-); other side 0; last difference 10.6 days after 2021-01-01 00:00; list trades after it 218
+   ordinary chart, strategy flat at the chart's first candle, checks every 12 hours from 2026-12-22 for 35 days:
+      5,000 15m candles (Basic) reach back to 2026-10-30 22:00 on 2026-12-22: 0 list trades after that
+      10,000 15m candles (Essential, Plus) reach back to 2026-09-08 20:00 on 2026-12-22: 12 list trades after that
+         B1: 71 checks; last difference later than 7 / 14 / 21 / 28 / 42 days: 0 / 0 / 0 / 0 / 0; latest 4.4 days; checks with a trade only in the tester 1, with a trade on the other side 0
+            checked 2027-01-21 00:00: list trades 3; missing in the tester 2 (2026-10-12 23:30, 2026-10-13 04:00); in the tester only 1 (2026-10-13 05:45); other side 0; last difference 4.4 days after 2026-10-08 20:00; list trades after it 1
+            checked 2027-01-06 12:00: list trades 7; missing in the tester 1 (2026-09-28 15:15); in the tester only 0 (-); other side 0; last difference 4.3 days after 2026-09-24 08:00; list trades after it 6
+            checked 2027-01-01 12:00: list trades 9; missing in the tester 2 (2026-09-21 09:00, 2026-09-23 15:00); in the tester only 0 (-); other side 0; last difference 4.3 days after 2026-09-19 08:00; list trades after it 7
+         B2: 71 checks; last difference later than 7 / 14 / 21 / 28 / 42 days: 57 / 45 / 20 / 1 / 0; latest 28.3 days; checks with a trade only in the tester 24, with a trade on the other side 0
+            checked 2027-01-04 12:00: list trades 8; missing in the tester 5 (2026-09-23 15:00, 2026-09-28 15:15, 2026-09-30 13:00, 2026-10-07 02:30, 2026-10-08 14:00); in the tester only 1 (2026-10-20 14:30); other side 0; last difference 28.3 days after 2026-09-22 08:00; list trades after it 1
+            checked 2027-01-05 00:00: list trades 8; missing in the tester 5 (2026-09-23 15:00, 2026-09-28 15:15, 2026-09-30 13:00, 2026-10-07 02:30, 2026-10-08 14:00); in the tester only 1 (2026-10-20 14:30); other side 0; last difference 27.8 days after 2026-09-22 20:00; list trades after it 1
+            checked 2027-01-05 12:00: list trades 8; missing in the tester 5 (2026-09-23 15:00, 2026-09-28 15:15, 2026-09-30 13:00, 2026-10-07 02:30, 2026-10-08 14:00); in the tester only 1 (2026-10-20 14:30); other side 0; last difference 27.3 days after 2026-09-23 08:00; list trades after it 1
+      20,000 15m candles (Premium) reach back to 2026-05-27 16:00 on 2026-12-22: 32 list trades after that
+         B1: 71 checks; last difference later than 7 / 14 / 21 / 28 / 42 days: 0 / 0 / 0 / 0 / 0; latest 4.7 days; checks with a trade only in the tester 1, with a trade on the other side 0
+            checked 2026-12-26 12:00: list trades 31; missing in the tester 5 (2026-06-01 14:00, 2026-06-02 14:45, 2026-06-03 22:30, 2026-06-05 06:45, 2026-06-05 20:30); in the tester only 1 (2026-06-05 14:45); other side 0; last difference 4.7 days after 2026-06-01 04:00; list trades after it 26
+            checked 2026-12-29 00:00: list trades 29; missing in the tester 4 (2026-06-03 22:30, 2026-06-05 06:45, 2026-06-05 20:30, 2026-06-07 22:45); in the tester only 0 (-); other side 0; last difference 4.3 days after 2026-06-03 16:00; list trades after it 25
+            checked 2026-12-25 00:00: list trades 31; missing in the tester 3 (2026-06-01 14:00, 2026-06-02 14:45, 2026-06-03 22:30); in the tester only 0 (-); other side 0; last difference 4.3 days after 2026-05-30 16:00; list trades after it 28
+         B2: 71 checks; last difference later than 7 / 14 / 21 / 28 / 42 days: 68 / 42 / 12 / 0 / 0; latest 26.7 days; checks with a trade only in the tester 19, with a trade on the other side 0
+            checked 2026-12-22 00:00: list trades 32; missing in the tester 8 (2026-05-28 04:30, 2026-06-01 14:00, 2026-06-02 14:45, 2026-06-03 22:30, 2026-06-05 06:45, 2026-06-05 20:30, ...); in the tester only 1 (2026-06-23 08:45); other side 0; last difference 26.7 days after 2026-05-27 16:00; list trades after it 23
+            checked 2026-12-22 12:00: list trades 32; missing in the tester 8 (2026-05-28 04:30, 2026-06-01 14:00, 2026-06-02 14:45, 2026-06-03 22:30, 2026-06-05 06:45, 2026-06-05 20:30, ...); in the tester only 1 (2026-06-23 08:45); other side 0; last difference 26.2 days after 2026-05-28 04:00; list trades after it 23
+            checked 2026-12-23 00:00: list trades 31; missing in the tester 7 (2026-06-01 14:00, 2026-06-02 14:45, 2026-06-03 22:30, 2026-06-05 06:45, 2026-06-05 20:30, 2026-06-07 22:45, ...); in the tester only 1 (2026-06-23 08:45); other side 0; last difference 25.7 days after 2026-05-28 16:00; list trades after it 23
+      25,000 15m candles (Expert) reach back to 2026-04-05 14:00 on 2026-12-22: 44 list trades after that
+         B1: 71 checks; last difference later than 7 / 14 / 21 / 28 / 42 days: 0 / 0 / 0 / 0 / 0; latest 4.6 days; checks with a trade only in the tester 1, with a trade on the other side 0
+            checked 2027-01-15 12:00: list trades 39; missing in the tester 2 (2026-05-01 14:15, 2026-05-04 02:15); in the tester only 1 (2026-05-04 15:15); other side 0; last difference 4.6 days after 2026-04-30 02:00; list trades after it 37
+            checked 2026-12-26 00:00: list trades 44; missing in the tester 2 (2026-04-13 15:00, 2026-04-13 22:30); in the tester only 0 (-); other side 0; last difference 4.4 days after 2026-04-09 14:00; list trades after it 42
+            checked 2027-01-11 00:00: list trades 41; missing in the tester 2 (2026-04-27 15:45, 2026-04-29 18:30); in the tester only 0 (-); other side 0; last difference 4.2 days after 2026-04-25 14:00; list trades after it 39
+         B2: 71 checks; last difference later than 7 / 14 / 21 / 28 / 42 days: 70 / 60 / 22 / 4 / 0; latest 30.6 days; checks with a trade only in the tester 26, with a trade on the other side 0
+            checked 2027-01-03 12:00: list trades 41; missing in the tester 5 (2026-04-27 15:45, 2026-04-29 18:30, 2026-05-01 14:15, 2026-05-04 02:15, 2026-05-18 16:30); in the tester only 1 (2026-05-18 15:00); other side 0; last difference 30.6 days after 2026-04-18 02:00; list trades after it 34
+            checked 2027-01-04 00:00: list trades 41; missing in the tester 5 (2026-04-27 15:45, 2026-04-29 18:30, 2026-05-01 14:15, 2026-05-04 02:15, 2026-05-18 16:30); in the tester only 1 (2026-05-18 15:00); other side 0; last difference 30.1 days after 2026-04-18 14:00; list trades after it 34
+            checked 2027-01-05 12:00: list trades 41; missing in the tester 5 (2026-04-27 15:45, 2026-04-29 18:30, 2026-05-01 14:15, 2026-05-04 02:15, 2026-05-18 16:30); in the tester only 1 (2026-05-18 15:00); other side 0; last difference 28.6 days after 2026-04-20 02:00; list trades after it 34
+      40,000 15m candles (Ultimate) reach back to 2025-10-31 08:00 on 2026-12-22: 81 list trades after that
+         B1: 71 checks; last difference later than 7 / 14 / 21 / 28 / 42 days: 0 / 0 / 0 / 0 / 0; latest 4.4 days; checks with a trade only in the tester 2, with a trade on the other side 0
+            checked 2027-01-08 00:00: list trades 77; missing in the tester 2 (2025-11-20 16:15, 2025-11-21 08:00); in the tester only 1 (2025-11-21 18:30); other side 0; last difference 4.4 days after 2025-11-17 08:00; list trades after it 75
+            checked 2026-12-22 00:00: list trades 81; missing in the tester 2 (2025-11-03 15:45, 2025-11-04 16:45); in the tester only 1 (2025-11-04 17:15); other side 0; last difference 4.4 days after 2025-10-31 08:00; list trades after it 79
+            checked 2026-12-24 00:00: list trades 81; missing in the tester 3 (2025-11-03 15:45, 2025-11-04 16:45, 2025-11-06 17:00); in the tester only 0 (-); other side 0; last difference 4.4 days after 2025-11-02 08:00; list trades after it 78
+         B2: 71 checks; last difference later than 7 / 14 / 21 / 28 / 42 days: 71 / 42 / 11 / 0 / 0; latest 26.5 days; checks with a trade only in the tester 12, with a trade on the other side 0
+            checked 2027-01-13 00:00: list trades 75; missing in the tester 5 (2025-11-26 18:00, 2025-12-01 00:30, 2025-12-01 16:00, 2025-12-02 15:30, 2025-12-05 16:30); in the tester only 1 (2025-12-18 20:00); other side 0; last difference 26.5 days after 2025-11-22 08:00; list trades after it 67
+            checked 2027-01-13 12:00: list trades 75; missing in the tester 5 (2025-11-26 18:00, 2025-12-01 00:30, 2025-12-01 16:00, 2025-12-02 15:30, 2025-12-05 16:30); in the tester only 1 (2025-12-18 20:00); other side 0; last difference 26.0 days after 2025-11-22 20:00; list trades after it 67
+            checked 2027-01-14 00:00: list trades 75; missing in the tester 6 (2025-11-26 18:00, 2025-12-01 00:30, 2025-12-01 16:00, 2025-12-02 15:30, 2025-12-05 16:30, 2025-12-09 16:15); in the tester only 1 (2025-12-18 20:00); other side 0; last difference 25.5 days after 2025-11-23 08:00; list trades after it 67
+
+30m file (USABLE)
+   exits, search window (2023-11-01 to 2026-11-01): 172 trades second by second (+56.66R before costs), 172 on chart candles (+68.22R); trades that differ: 36
+      long entered 2023-11-01 13:30: second by second stop at 34522.0 (2023-11-01 13:31:04, -1.000R before costs); on chart candles stop at 34522.0 (candle 2023-11-01 14:30, -1.000R)
+      long entered 2023-11-01 21:00: second by second stop at 35124.3 (2023-11-01 21:09:20, -1.000R before costs); on chart candles target at 35986.1 (candle 2023-11-02 02:30, +1.333R)
+      long entered 2023-11-07 18:30: second by second target at 35504.8 (2023-11-07 18:50:12, +1.333R before costs); on chart candles target at 35504.8 (candle 2023-11-07 19:00, +1.333R)
+      long entered 2023-12-05 17:30: second by second stop at 43286.8 (2023-12-05 17:43:47, -1.000R before costs); on chart candles target at 44416.5 (candle 2023-12-05 22:00, +1.333R)
+      long entered 2024-01-02 00:30: second by second target at 45182.1 (2024-01-02 00:57:57, +1.333R before costs); on chart candles target at 45182.1 (candle 2024-01-02 01:00, +1.333R)
+      short entered 2024-01-03 12:00: second by second target at 43080.5 (2024-01-03 12:01:26, +1.333R before costs); on chart candles target at 42323.6 (candle 2024-01-03 12:30, +2.890R)
+      long entered 2024-02-12 16:00: second by second stop at 49464.1 (2024-02-12 16:16:18, -1.000R before costs); on chart candles stop at 49464.1 (candle 2024-02-12 16:30, -1.000R)
+      long entered 2024-02-28 14:30: second by second target at 61285.5 (2024-02-28 14:58:45, +1.333R before costs); on chart candles target at 61285.5 (candle 2024-02-28 15:00, +1.333R)
+      short entered 2024-03-12 17:30: second by second stop at 70508.9 (2024-03-12 17:48:53, -1.000R before costs); on chart candles stop at 71161.3 (candle 2024-03-12 18:00, -1.539R)
+      short entered 2024-04-30 20:00: second by second stop at 60029.2 (2024-04-30 20:07:18, -1.000R before costs); on chart candles stop at 60029.2 (candle 2024-04-30 20:30, -1.000R)
+      short entered 2024-07-04 02:00: second by second target at 57750.9 (2024-07-04 02:00:55, +1.333R before costs); on chart candles target at 57750.9 (candle 2024-07-04 08:30, +1.333R)
+      short entered 2024-07-27 20:30: second by second stop at 68045.5 (2024-07-27 20:45:38, -1.000R before costs); on chart candles stop at 68045.5 (candle 2024-07-27 21:00, -1.000R)
+      short entered 2024-08-05 01:00: second by second target at 54847.1 (2024-08-05 01:08:17, +1.333R before costs); on chart candles target at 54229.3 (candle 2024-08-05 01:30, +1.969R)
+      short entered 2024-08-05 06:30: second by second stop at 51772.4 (2024-08-05 06:50:26, -1.000R before costs); on chart candles stop at 51772.4 (candle 2024-08-05 07:00, -1.000R)
+      short entered 2024-08-27 22:00: second by second target at 59522.6 (2024-08-27 22:09:44, +1.333R before costs); on chart candles target at 58893.4 (candle 2024-08-27 22:30, +2.312R)
+      long entered 2024-09-17 15:00: second by second target at 60983.6 (2024-09-17 15:07:06, +1.333R before costs); on chart candles target at 61132.4 (candle 2024-09-17 15:30, +1.603R)
+      long entered 2024-10-15 14:00: second by second stop at 67062.7 (2024-10-15 14:17:05, -1.000R before costs); on chart candles stop at 66775.0 (candle 2024-10-15 14:30, -1.493R)
+      long entered 2024-12-05 03:00: second by second target at 103255.2 (2024-12-05 03:06:32, +1.333R before costs); on chart candles target at 103255.2 (candle 2024-12-05 03:30, +1.333R)
+      short entered 2024-12-05 22:30: second by second stop at 96318.9 (2024-12-05 22:37:10, -1.000R before costs); on chart candles stop at 96616.7 (candle 2024-12-05 23:00, -1.134R)
+      long entered 2025-03-02 16:30: second by second target at 90420.9 (2025-03-02 16:36:50, +1.333R before costs); on chart candles target at 91165.5 (candle 2025-03-02 17:00, +1.998R)
+      long entered 2025-04-07 14:00: second by second target at 80289.6 (2025-04-07 14:16:10, +1.333R before costs); on chart candles target at 80289.6 (candle 2025-04-07 14:30, +1.333R)
+      short entered 2025-04-16 18:00: second by second stop at 84090.8 (2025-04-16 18:10:23, -1.000R before costs); on chart candles stop at 84347.1 (candle 2025-04-16 18:30, -1.301R)
+      short entered 2025-04-30 14:00: second by second stop at 93565.2 (2025-04-30 14:21:39, -1.000R before costs); on chart candles stop at 94074.7 (candle 2025-04-30 14:30, -1.868R)
+      long entered 2025-07-09 19:30: second by second target at 111006.1 (2025-07-09 19:37:17, +1.333R before costs); on chart candles target at 111718.8 (candle 2025-07-09 20:00, +2.709R)
+      long entered 2025-07-30 15:00: second by second stop at 118061.2 (2025-07-30 15:27:44, -1.000R before costs); on chart candles stop at 118061.2 (candle 2025-07-30 15:30, -1.000R)
+      short entered 2025-09-25 17:30: second by second target at 108767.5 (2025-09-25 17:57:19, +1.333R before costs); on chart candles target at 108767.5 (candle 2025-09-25 18:00, +1.333R)
+      long entered 2025-10-03 16:30: second by second stop at 122809.0 (2025-10-03 16:56:32, -1.000R before costs); on chart candles stop at 122526.9 (candle 2025-10-03 17:00, -1.343R)
+      short entered 2025-10-10 21:00: second by second target at 112257.7 (2025-10-10 21:13:07, +1.333R before costs); on chart candles target at 109183.0 (candle 2025-10-10 21:30, +3.446R)
+      long entered 2026-05-04 15:00: second by second stop at 79410.8 (2026-05-04 15:19:59, -1.000R before costs); on chart candles target at 81159.1 (candle 2026-05-05 05:00, +1.333R)
+      long entered 2026-05-23 21:00: second by second stop at 76786.7 (2026-05-23 21:29:55, -1.000R before costs); on chart candles stop at 76715.1 (candle 2026-05-23 21:30, -1.156R)
+      short entered 2026-06-25 14:00: second by second stop at 59010.5 (2026-06-25 14:02:15, -1.000R before costs); on chart candles stop at 59293.0 (candle 2026-06-25 14:30, -1.371R)
+      long entered 2026-07-20 15:30: second by second target at 65559.9 (2026-07-20 15:54:12, +1.333R before costs); on chart candles target at 65570.1 (candle 2026-07-20 16:00, +1.355R)
+      long entered 2026-08-18 14:30: second by second stop at 64686.4 (2026-08-18 14:52:57, -1.000R before costs); on chart candles stop at 64683.4 (candle 2026-08-18 15:00, -1.011R)
+      long entered 2026-08-19 14:30: second by second target at 65742.1 (2026-08-19 14:55:00, +1.333R before costs); on chart candles target at 65895.5 (candle 2026-08-19 15:00, +1.896R)
+      long entered 2026-08-21 09:00: second by second stop at 78151.7 (2026-08-21 09:03:08, -1.000R before costs); on chart candles stop at 77709.5 (candle 2026-08-21 09:30, -1.396R)
+      short entered 2026-10-29 21:00: second by second stop at 79547.2 (2026-10-29 21:18:13, -1.000R before costs); on chart candles stop at 79547.2 (candle 2026-10-29 21:30, -1.000R)
+   exits, untouched period (2021-01-01 to 2023-11-01): 171 trades second by second (+45.98R before costs), 171 on chart candles (+44.19R); trades that differ: 50
+      long entered 2021-01-02 14:00: second by second stop at 31133.2 (2021-01-02 14:29:51, -1.000R before costs); on chart candles target at 32260.7 (candle 2021-01-02 16:00, +1.333R)
+      long entered 2021-01-02 16:30: second by second target at 33075.3 (2021-01-02 16:40:02, +1.333R before costs); on chart candles target at 33075.3 (candle 2021-01-02 18:30, +1.333R)
+      short entered 2021-01-04 10:30: second by second stop at 30360.0 (2021-01-04 10:52:25, -1.000R before costs); on chart candles stop at 30360.0 (candle 2021-01-04 11:00, -1.000R)
+      long entered 2021-01-29 09:00: second by second stop at 35244.6 (2021-01-29 09:06:21, -1.000R before costs); on chart candles target at 37935.2 (candle 2021-01-29 09:30, +1.333R)
+      long entered 2021-02-08 13:00: second by second stop at 42551.0 (2021-02-08 13:11:01, -1.000R before costs); on chart candles target at 44779.5 (candle 2021-02-08 21:30, +1.333R)
+      short entered 2021-04-18 03:30: second by second target at 54486.1 (2021-04-18 03:33:59, +1.333R before costs); on chart candles target at 54486.1 (candle 2021-04-18 04:00, +1.333R)
+      short entered 2021-05-19 13:00: second by second target at 32274.4 (2021-05-19 13:03:16, +1.333R before costs); on chart candles stop at 37150.0 (candle 2021-05-19 14:30, -1.000R)
+      short entered 2021-06-21 06:30: second by second target at 32227.9 (2021-06-21 06:45:03, +1.333R before costs); on chart candles target at 32227.9 (candle 2021-06-21 09:00, +1.333R)
+      short entered 2021-06-21 11:30: second by second stop at 32696.5 (2021-06-21 11:48:31, -1.000R before costs); on chart candles stop at 32696.5 (candle 2021-06-21 12:00, -1.000R)
+      long entered 2021-07-26 01:00: second by second target at 37403.8 (2021-07-26 01:00:46, +1.333R before costs); on chart candles target at 37974.0 (candle 2021-07-26 01:30, +2.472R)
+      short entered 2021-09-07 15:00: second by second target at 46054.1 (2021-09-07 15:07:16, +1.333R before costs); on chart candles target at 46054.1 (candle 2021-09-07 18:00, +1.333R)
+      long entered 2021-09-13 14:00: second by second stop at 45465.9 (2021-09-13 14:02:56, -1.000R before costs); on chart candles stop at 44149.9 (candle 2021-09-13 14:30, -2.872R)
+      short entered 2021-09-20 03:00: second by second target at 45251.3 (2021-09-20 03:03:38, +1.333R before costs); on chart candles target at 45251.3 (candle 2021-09-20 07:30, +1.333R)
+      long entered 2021-10-01 10:30: second by second target at 47468.7 (2021-10-01 10:41:38, +1.333R before costs); on chart candles target at 47468.7 (candle 2021-10-01 11:30, +1.333R)
+      short entered 2021-11-10 21:00: second by second target at 64557.8 (2021-11-10 21:20:41, +1.333R before costs); on chart candles target at 64557.8 (candle 2021-11-10 21:30, +1.333R)
+      short entered 2021-11-16 10:30: second by second stop at 60301.0 (2021-11-16 10:59:24, -1.000R before costs); on chart candles stop at 60301.0 (candle 2021-11-16 11:00, -1.000R)
+      short entered 2021-12-04 05:00: second by second target at 48640.2 (2021-12-04 05:03:48, +1.333R before costs); on chart candles target at 45523.6 (candle 2021-12-04 05:30, +3.869R)
+      short entered 2022-01-05 20:00: second by second target at 43748.5 (2022-01-05 20:08:12, +1.333R before costs); on chart candles target at 43748.5 (candle 2022-01-05 21:30, +1.333R)
+      short entered 2022-02-10 14:30: second by second stop at 44061.6 (2022-02-10 14:59:10, -1.000R before costs); on chart candles stop at 44367.9 (candle 2022-02-10 15:00, -1.533R)
+      short entered 2022-02-18 16:00: second by second stop at 40324.4 (2022-02-18 16:25:46, -1.000R before costs); on chart candles stop at 40324.4 (candle 2022-02-18 16:30, -1.000R)
+      short entered 2022-05-10 00:30: second by second stop at 30828.4 (2022-05-10 00:46:34, -1.000R before costs); on chart candles stop at 30828.4 (candle 2022-05-10 01:00, -1.000R)
+      short entered 2022-05-26 13:30: second by second stop at 28626.3 (2022-05-26 13:48:09, -1.000R before costs); on chart candles stop at 28787.1 (candle 2022-05-26 14:00, -1.409R)
+      long entered 2022-07-01 00:00: second by second target at 20391.4 (2022-07-01 00:29:17, +1.333R before costs); on chart candles target at 20479.4 (candle 2022-07-01 00:30, +1.584R)
+      long entered 2022-07-07 20:00: second by second stop at 21522.6 (2022-07-07 20:25:45, -1.000R before costs); on chart candles target at 22164.6 (candle 2022-07-08 01:00, +1.333R)
+      long entered 2022-07-08 01:30: second by second stop at 22098.6 (2022-07-08 01:41:23, -1.000R before costs); on chart candles stop at 22098.6 (candle 2022-07-08 02:00, -1.000R)
+      short entered 2022-09-27 16:30: second by second target at 19124.5 (2022-09-27 16:47:38, +1.333R before costs); on chart candles target at 19102.1 (candle 2022-09-27 17:00, +1.417R)
+      short entered 2022-10-06 14:30: second by second stop at 20057.0 (2022-10-06 14:43:52, -1.001R before costs); on chart candles stop at 20096.2 (candle 2022-10-06 15:00, -1.213R)
+      long entered 2022-11-02 18:30: second by second stop at 20562.4 (2022-11-02 18:37:36, -1.001R before costs); on chart candles stop at 20444.9 (candle 2022-11-02 19:00, -1.727R)
+      long entered 2022-11-08 16:30: second by second target at 20552.8 (2022-11-08 16:32:43, +1.333R before costs); on chart candles stop at 19851.7 (candle 2022-11-08 17:00, -1.000R)
+      long entered 2022-11-30 19:30: second by second target at 17293.0 (2022-12-01 13:30:34, +1.333R before costs); on chart candles stop at 16965.3 (candle 2022-12-01 13:30, -1.001R)
+      long entered 2022-12-13 13:30: second by second target at 17768.1 (2022-12-13 13:30:01, +1.333R before costs); on chart candles target at 17895.9 (candle 2022-12-13 14:00, +2.346R)
+      long entered 2023-01-04 03:30: second by second target at 16868.0 (2023-01-04 03:57:55, +1.333R before costs); on chart candles target at 16868.0 (candle 2023-01-04 04:00, +1.333R)
+      long entered 2023-01-14 00:30: second by second target at 20746.2 (2023-01-14 00:38:20, +1.333R before costs); on chart candles target at 20901.8 (candle 2023-01-14 01:00, +1.891R)
+      short entered 2023-01-18 16:30: second by second stop at 20936.9 (2023-01-18 16:59:39, -1.000R before costs); on chart candles stop at 20936.9 (candle 2023-01-18 17:00, -1.000R)
+      long entered 2023-01-25 22:00: second by second stop at 23336.8 (2023-01-25 22:10:10, -1.000R before costs); on chart candles stop at 23336.8 (candle 2023-01-25 22:30, -1.000R)
+      long entered 2023-02-15 20:30: second by second target at 24137.9 (2023-02-15 20:32:35, +1.333R before costs); on chart candles target at 24144.8 (candle 2023-02-15 21:00, +1.361R)
+      short entered 2023-03-03 02:00: second by second stop at 22415.5 (2023-03-03 02:21:08, -1.000R before costs); on chart candles stop at 22415.5 (candle 2023-03-03 08:30, -1.000R)
+      short entered 2023-03-07 15:30: second by second stop at 22337.9 (2023-03-07 15:36:43, -1.001R before costs); on chart candles stop at 22337.9 (candle 2023-03-07 16:00, -1.001R)
+      short entered 2023-03-22 19:00: second by second target at 27502.2 (2023-03-22 19:06:14, +1.333R before costs); on chart candles target at 27502.2 (candle 2023-03-22 19:30, +1.333R)
+      short entered 2023-04-03 21:00: second by second target at 27184.5 (2023-04-03 21:01:26, +1.333R before costs); on chart candles stop at 27858.0 (candle 2023-04-03 22:00, -1.000R)
+      short entered 2023-04-26 20:00: second by second target at 27243.4 (2023-04-26 20:02:19, +1.333R before costs); on chart candles stop at 28343.4 (candle 2023-04-26 20:30, -1.000R)
+      short entered 2023-05-10 17:30: second by second stop at 27472.7 (2023-05-10 17:57:55, -1.000R before costs); on chart candles stop at 27481.2 (candle 2023-05-10 18:00, -1.025R)
+      short entered 2023-06-05 15:30: second by second target at 26266.1 (2023-06-05 15:52:11, +1.333R before costs); on chart candles target at 25991.9 (candle 2023-06-05 16:00, +3.070R)
+      short entered 2023-06-14 21:00: second by second stop at 25174.1 (2023-06-14 21:20:01, -1.000R before costs); on chart candles stop at 25174.1 (candle 2023-06-15 00:30, -1.000R)
+      short entered 2023-07-24 10:00: second by second stop at 29350.3 (2023-07-24 10:19:38, -1.001R before costs); on chart candles stop at 29358.1 (candle 2023-07-24 10:30, -1.042R)
+      long entered 2023-08-08 16:30: second by second target at 29793.3 (2023-08-08 16:50:42, +1.333R before costs); on chart candles target at 29793.3 (candle 2023-08-08 17:00, +1.333R)
+      long entered 2023-08-29 14:30: second by second target at 27209.4 (2023-08-29 14:33:38, +1.333R before costs); on chart candles target at 27484.8 (candle 2023-08-29 15:00, +2.678R)
+      short entered 2023-09-11 14:30: second by second target at 25150.3 (2023-09-11 14:41:29, +1.333R before costs); on chart candles target at 25138.8 (candle 2023-09-11 15:00, +1.401R)
+      long entered 2023-10-16 13:30: second by second target at 29919.3 (2023-10-16 13:30:17, +1.333R before costs); on chart candles stop at 27986.4 (candle 2023-10-16 14:00, -4.361R)
+      long entered 2023-10-23 22:30: second by second target at 32775.7 (2023-10-23 22:41:08, +1.333R before costs); on chart candles target at 33358.8 (candle 2023-10-23 23:00, +2.637R)
+   longest trade of the list: 1.8 days
+   Deep Backtesting, every request from the start of the tester's period, entries from the date range's start, checked 2026-12-22:
+      search list, period from 2023-05-01, date range 2023-11-01 to 2026-11-01: list trades 151; missing in the tester 0 (-); in the tester only 0 (-); other side 0; last difference none; list trades after it 151
+      search list, period from 2023-11-01, date range 2023-11-01 to 2026-11-01: list trades 151; missing in the tester 0 (-); in the tester only 0 (-); other side 0; last difference none; list trades after it 151
+      untouched list: the tester keeps no 15m candles from before 2023-11-01: not possible
+   ordinary chart, strategy flat at the chart's first candle, checks every 12 hours from 2026-12-22 for 35 days:
+      5,000 30m candles (Basic) reach back to 2026-09-08 20:00 on 2026-12-22: 10 list trades after that
+         B1: 71 checks; last difference later than 7 / 14 / 21 / 28 / 42 days: 0 / 0 / 0 / 0 / 0; latest 4.8 days; checks with a trade only in the tester 0, with a trade on the other side 0
+            checked 2026-12-27 00:00: list trades 9; missing in the tester 1 (2026-09-18 14:30); in the tester only 0 (-); other side 0; last difference 4.8 days after 2026-09-13 20:00; list trades after it 8
+            checked 2027-01-16 12:00: list trades 7; missing in the tester 2 (2026-10-07 02:30, 2026-10-08 15:30); in the tester only 0 (-); other side 0; last difference 4.3 days after 2026-10-04 08:00; list trades after it 5
+            checked 2026-12-27 12:00: list trades 9; missing in the tester 1 (2026-09-18 14:30); in the tester only 0 (-); other side 0; last difference 4.3 days after 2026-09-14 08:00; list trades after it 8
+         B2: 71 checks; last difference later than 7 / 14 / 21 / 28 / 42 days: 0 / 0 / 0 / 0 / 0; latest 4.8 days; checks with a trade only in the tester 0, with a trade on the other side 0
+            checked 2026-12-27 00:00: list trades 9; missing in the tester 1 (2026-09-18 14:30); in the tester only 0 (-); other side 0; last difference 4.8 days after 2026-09-13 20:00; list trades after it 8
+            checked 2027-01-16 12:00: list trades 7; missing in the tester 2 (2026-10-07 02:30, 2026-10-08 15:30); in the tester only 0 (-); other side 0; last difference 4.3 days after 2026-10-04 08:00; list trades after it 5
+            checked 2026-12-27 12:00: list trades 9; missing in the tester 1 (2026-09-18 14:30); in the tester only 0 (-); other side 0; last difference 4.3 days after 2026-09-14 08:00; list trades after it 8
+      10,000 30m candles (Essential, Plus) reach back to 2026-05-27 16:00 on 2026-12-22: 20 list trades after that
+         B1: 71 checks; last difference later than 7 / 14 / 21 / 28 / 42 days: 0 / 0 / 0 / 0 / 0; latest 4.4 days; checks with a trade only in the tester 0, with a trade on the other side 0
+            checked 2026-12-25 00:00: list trades 20; missing in the tester 2 (2026-06-02 23:00, 2026-06-04 00:30); in the tester only 0 (-); other side 0; last difference 4.4 days after 2026-05-30 16:00; list trades after it 18
+            checked 2026-12-24 00:00: list trades 20; missing in the tester 1 (2026-06-02 23:00); in the tester only 0 (-); other side 0; last difference 4.3 days after 2026-05-29 16:00; list trades after it 19
+            checked 2027-01-15 00:00: list trades 18; missing in the tester 1 (2026-06-24 14:00); in the tester only 0 (-); other side 0; last difference 3.9 days after 2026-06-20 16:00; list trades after it 17
+         B2: 71 checks; last difference later than 7 / 14 / 21 / 28 / 42 days: 0 / 0 / 0 / 0 / 0; latest 4.4 days; checks with a trade only in the tester 0, with a trade on the other side 0
+            checked 2026-12-25 00:00: list trades 20; missing in the tester 2 (2026-06-02 23:00, 2026-06-04 00:30); in the tester only 0 (-); other side 0; last difference 4.4 days after 2026-05-30 16:00; list trades after it 18
+            checked 2026-12-24 00:00: list trades 20; missing in the tester 1 (2026-06-02 23:00); in the tester only 0 (-); other side 0; last difference 4.3 days after 2026-05-29 16:00; list trades after it 19
+            checked 2027-01-15 00:00: list trades 18; missing in the tester 1 (2026-06-24 14:00); in the tester only 0 (-); other side 0; last difference 3.9 days after 2026-06-20 16:00; list trades after it 17
+      20,000 30m candles (Premium) reach back to 2025-10-31 08:00 on 2026-12-22: 47 list trades after that
+         B1: 71 checks; last difference later than 7 / 14 / 21 / 28 / 42 days: 0 / 0 / 0 / 0 / 0; latest 4.9 days; checks with a trade only in the tester 1, with a trade on the other side 0
+            checked 2027-01-14 12:00: list trades 45; missing in the tester 2 (2025-11-26 18:00, 2025-11-28 17:30); in the tester only 1 (2025-11-28 18:00); other side 0; last difference 4.9 days after 2025-11-23 20:00; list trades after it 43
+            checked 2027-01-22 00:00: list trades 42; missing in the tester 2 (2025-12-01 16:00, 2025-12-05 17:00); in the tester only 0 (-); other side 0; last difference 4.4 days after 2025-12-01 08:00; list trades after it 40
+            checked 2026-12-30 00:00: list trades 46; missing in the tester 1 (2025-11-12 16:00); in the tester only 0 (-); other side 0; last difference 4.3 days after 2025-11-08 08:00; list trades after it 45
+         B2: 71 checks; last difference later than 7 / 14 / 21 / 28 / 42 days: 0 / 0 / 0 / 0 / 0; latest 4.9 days; checks with a trade only in the tester 1, with a trade on the other side 0
+            checked 2027-01-14 12:00: list trades 45; missing in the tester 2 (2025-11-26 18:00, 2025-11-28 17:30); in the tester only 1 (2025-11-28 18:00); other side 0; last difference 4.9 days after 2025-11-23 20:00; list trades after it 43
+            checked 2027-01-22 00:00: list trades 42; missing in the tester 2 (2025-12-01 16:00, 2025-12-05 17:00); in the tester only 0 (-); other side 0; last difference 4.4 days after 2025-12-01 08:00; list trades after it 40
+            checked 2026-12-30 00:00: list trades 46; missing in the tester 1 (2025-11-12 16:00); in the tester only 0 (-); other side 0; last difference 4.3 days after 2025-11-08 08:00; list trades after it 45
+      25,000 30m candles (Expert) reach back to 2025-07-19 04:00 on 2026-12-22: 67 list trades after that
+         B1: 71 checks; last difference later than 7 / 14 / 21 / 28 / 42 days: 0 / 0 / 0 / 0 / 0; latest 4.4 days; checks with a trade only in the tester 0, with a trade on the other side 0
+            checked 2027-01-13 00:00: list trades 65; missing in the tester 2 (2025-08-11 02:30, 2025-08-14 13:00); in the tester only 0 (-); other side 0; last difference 4.4 days after 2025-08-10 04:00; list trades after it 63
+            checked 2027-01-23 12:00: list trades 63; missing in the tester 2 (2025-08-22 14:30, 2025-08-24 20:30); in the tester only 0 (-); other side 0; last difference 4.2 days after 2025-08-20 16:00; list trades after it 61
+            checked 2026-12-29 12:00: list trades 67; missing in the tester 2 (2025-07-30 15:00, 2025-07-30 19:00); in the tester only 0 (-); other side 0; last difference 4.1 days after 2025-07-26 16:00; list trades after it 65
+         B2: 71 checks; last difference later than 7 / 14 / 21 / 28 / 42 days: 0 / 0 / 0 / 0 / 0; latest 4.4 days; checks with a trade only in the tester 0, with a trade on the other side 0
+            checked 2027-01-13 00:00: list trades 65; missing in the tester 2 (2025-08-11 02:30, 2025-08-14 13:00); in the tester only 0 (-); other side 0; last difference 4.4 days after 2025-08-10 04:00; list trades after it 63
+            checked 2027-01-23 12:00: list trades 63; missing in the tester 2 (2025-08-22 14:30, 2025-08-24 20:30); in the tester only 0 (-); other side 0; last difference 4.2 days after 2025-08-20 16:00; list trades after it 61
+            checked 2026-12-29 12:00: list trades 67; missing in the tester 2 (2025-07-30 15:00, 2025-07-30 19:00); in the tester only 0 (-); other side 0; last difference 4.1 days after 2025-07-26 16:00; list trades after it 65
+      40,000 30m candles (Ultimate) reach back to 2024-09-09 16:00 on 2026-12-22: 112 list trades after that
+         B1: 71 checks; last difference later than 7 / 14 / 21 / 28 / 42 days: 0 / 0 / 0 / 0 / 0; latest 4.2 days; checks with a trade only in the tester 0, with a trade on the other side 0
+            checked 2027-01-09 00:00: list trades 109; missing in the tester 1 (2024-10-01 20:30); in the tester only 0 (-); other side 0; last difference 4.2 days after 2024-09-27 16:00; list trades after it 108
+            checked 2027-01-18 00:00: list trades 108; missing in the tester 1 (2024-10-10 18:00); in the tester only 0 (-); other side 0; last difference 4.1 days after 2024-10-06 16:00; list trades after it 107
+            checked 2027-01-04 00:00: list trades 110; missing in the tester 1 (2024-09-26 16:00); in the tester only 0 (-); other side 0; last difference 4.0 days after 2024-09-22 16:00; list trades after it 109
+         B2: 71 checks; last difference later than 7 / 14 / 21 / 28 / 42 days: 0 / 0 / 0 / 0 / 0; latest 4.2 days; checks with a trade only in the tester 0, with a trade on the other side 0
+            checked 2027-01-09 00:00: list trades 109; missing in the tester 1 (2024-10-01 20:30); in the tester only 0 (-); other side 0; last difference 4.2 days after 2024-09-27 16:00; list trades after it 108
+            checked 2027-01-18 00:00: list trades 108; missing in the tester 1 (2024-10-10 18:00); in the tester only 0 (-); other side 0; last difference 4.1 days after 2024-10-06 16:00; list trades after it 107
+            checked 2027-01-04 00:00: list trades 110; missing in the tester 1 (2024-09-26 16:00); in the tester only 0 (-); other side 0; last difference 4.0 days after 2024-09-22 16:00; list trades after it 109
+

@@ -1,0 +1,19 @@
+chart 5m: 12000 rows, 7006 with enough trades in both halves, 36 months
+  before costs 43% of rows are positive; after fees and funding 11% (median -45.0R); positive in both halves 5.4%
+ ranked by steadiness:
+  first half -> second half: best-40 mean on the scored part -6.5R (40% positive; their steadiness t was 2.5 where chosen); random 40: mean -76.7R, p95 -38.4R; months resampled: positive in 4% of draws fail
+  second half -> first half: best-40 mean on the scored part +5.6R (57% positive; their steadiness t was 2.2 where chosen); random 40: mean -58.8R, p95 -29.2R; months resampled: positive in 92% of draws fail
+  walk-forward (2/3 -> last 1/3): best-40 mean on the scored part -0.4R (50% positive; their steadiness t was 2.6 where chosen); random 40: mean -45.3R, p95 -21.5R; months resampled: positive in 47% of draws fail
+ ranked by net R:
+  first half -> second half: best-40 mean on the scored part -14.7R (48% positive; they had +129.5R where chosen); random 40: mean -76.5R, p95 -37.9R; months resampled: positive in 29% of draws fail
+  second half -> first half: best-40 mean on the scored part +19.3R (52% positive; they had +134.5R where chosen); random 40: mean -58.7R, p95 -29.1R; months resampled: positive in 66% of draws fail
+  walk-forward (2/3 -> last 1/3): best-40 mean on the scored part +14.8R (57% positive; they had +146.4R where chosen); random 40: mean -45.4R, p95 -21.8R; months resampled: positive in 62% of draws fail
+  candidates positive in both halves at base and stressed fee: 152
+    row 2648: halves +19.9 / +19.2R (t 2.2 / 2.3), total +39.1R (stress +18.7R), 396 trades, DD 8.7R | tfs [15, 60] conf 1 high 60.0 f_tf 240 band 1.0 inv False sl 3.0 tp 1.5 trail False max_bars 96 wait 0
+    row 9052: halves +6.5 / +4.8R (t 1.7 / 1.8), total +11.3R (stress +7.9R), 97 trades, DD 2.9R | tfs [5, 15, 240] conf 2 high 70.0 f_tf 60 band 1.0 inv False sl 6.0 tp 8.0 trail True max_bars 0 wait 0
+    row 10301: halves +172.7 / +114.3R (t 1.8 / 1.6), total +287.0R (stress +238.2R), 466 trades, DD 40.1R | tfs [5, 30] conf 1 high 60.0 f_tf 60 band 1.5 inv False sl 3.0 tp 0.0 trail False max_bars 0 wait 0
+    row 1171: halves +4.2 / +3.6R (t 1.9 / 1.5), total +7.8R (stress +4.3R), 141 trades, DD 2.0R | tfs [60, 240, 1440] conf 1 high 60.0 f_tf 1440 band 1.0 inv False sl 6.0 tp 1.5 trail False max_bars 48 wait 20
+    row 4427: halves +13.3 / +13.3R (t 1.5 / 1.7), total +26.6R (stress +18.1R), 362 trades, DD 6.5R | tfs [60] conf 1 high 75.0 f_tf 1440 band 0.0 inv False sl 6.0 tp 3.0 trail False max_bars 0 wait 0
+    row 9953: halves +19.9 / +28.6R (t 1.5 / 1.5), total +48.5R (stress +37.3R), 130 trades, DD 13.3R | tfs [60] conf 1 high 65.0 f_tf 240 band 0.0 inv False sl 2.0 tp 8.0 trail False max_bars 0 wait 0
+    row 9567: halves +9.0 / +4.7R (t 2.2 / 1.4), total +13.7R (stress +5.4R), 163 trades, DD 2.8R | tfs [15] conf 1 high 70.0 f_tf 60 band 1.5 inv False sl 4.0 tp 0.0 trail True max_bars 6 wait 0
+    row 7604: halves +9.3 / +10.6R (t 1.7 / 1.4), total +19.9R (stress +9.4R), 217 trades, DD 4.9R | tfs [60] conf 1 high 60.0 f_tf 1440 band 0.5 inv False sl 3.0 tp 2.0 trail True max_bars 192 wait 5

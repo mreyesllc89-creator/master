@@ -1,0 +1,7 @@
+fresh period 2026-11-01 to 2026-12-21 (end exclusive), base costs; funding where published; execution limit
+  5m NOT RECOMMENDED  pick  +0.00R in   0 trades | 25 candidates as a group  +1.28R ( 64% positive,  10.9 trades each) | 400 random with-the-filter: mean  -1.04R, median  -0.36R,  45% positive, 90th percentile +10.94R
+ 10m NOT RECOMMENDED  pick  +2.41R in   6 trades | 25 candidates as a group  +0.02R ( 52% positive,   9.1 trades each) | 400 random with-the-filter: mean  -0.11R, median  -0.44R,  39% positive, 90th percentile  +4.37R
+ 15m USABLE           pick  +1.90R in  13 trades | 25 candidates as a group  +0.41R ( 68% positive,   8.6 trades each) | 400 random with-the-filter: mean  +0.60R, median  +0.16R,  52% positive, 90th percentile  +7.91R
+ 30m USABLE           pick  +0.97R in   8 trades | 25 candidates as a group  +1.38R ( 64% positive,   8.3 trades each) | 400 random with-the-filter: mean  +0.57R, median  +0.00R,  49% positive, 90th percentile  +7.79R
+  1h NOT RECOMMENDED  pick  +0.00R in   0 trades | 25 candidates as a group  +2.09R ( 76% positive,   9.0 trades each) | 400 random with-the-filter: mean  +1.89R, median  +0.76R,  60% positive, 90th percentile  +7.89R
+  4h USABLE           pick  +5.20R in  11 trades | 25 candidates as a group  +3.94R ( 84% positive,   9.4 trades each) | 400 random with-the-filter: mean  +2.95R, median  +1.75R,  74% positive, 90th percentile  +9.08R

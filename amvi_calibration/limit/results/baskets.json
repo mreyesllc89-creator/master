@@ -1,0 +1,290 @@
+{
+ "market|5|search|5": {
+  "total": 79.81471249793609,
+  "stress": 58.54498745793029,
+  "dd": 8.886622102429214,
+  "weeks": 0.9988,
+  "members_pos": 1.0,
+  "trades": 846
+ },
+ "market|5|search|10": {
+  "total": 89.34556718248558,
+  "stress": 66.01549948075134,
+  "dd": 5.794435603196014,
+  "weeks": 1.0,
+  "members_pos": 1.0,
+  "trades": 1824
+ },
+ "market|5|search|25": {
+  "total": 63.64526809837358,
+  "stress": 45.59299962872623,
+  "dd": 3.015612372791388,
+  "weeks": 0.9998,
+  "members_pos": 1.0,
+  "trades": 4746
+ },
+ "market|5|untouched|5": {
+  "total": 34.00041872929406,
+  "stress": 18.616961513201463,
+  "dd": 12.21712581794074,
+  "weeks": 0.9394,
+  "members_pos": 1.0,
+  "trades": 756
+ },
+ "market|5|untouched|10": {
+  "total": 23.797015994972906,
+  "stress": 7.950326730970829,
+  "dd": 8.650715507001426,
+  "weeks": 0.9294,
+  "members_pos": 0.8,
+  "trades": 1606
+ },
+ "market|5|untouched|25": {
+  "total": 26.958100862754698,
+  "stress": 14.670281508391426,
+  "dd": 5.668916800990452,
+  "weeks": 0.9836,
+  "members_pos": 0.76,
+  "trades": 4061
+ },
+ "market|5|fresh|5": {
+  "total": -1.9621291940834091,
+  "stress": -3.00489002971458,
+  "dd": 3.1941542224537622,
+  "weeks": null,
+  "members_pos": 0.6,
+  "trades": 53
+ },
+ "market|5|fresh|10": {
+  "total": 9.445238773025235,
+  "stress": 8.487440170037965,
+  "dd": 2.3496554408588466,
+  "weeks": null,
+  "members_pos": 0.6,
+  "trades": 103
+ },
+ "market|5|fresh|25": {
+  "total": 6.5396436784671685,
+  "stress": 5.814775119891612,
+  "dd": 0.7126338316291917,
+  "weeks": null,
+  "members_pos": 0.68,
+  "trades": 254
+ },
+ "market|10|search|5": {
+  "total": 44.00649939726145,
+  "stress": 35.835062376603744,
+  "dd": 2.021024830388214,
+  "weeks": 1.0,
+  "members_pos": 1.0,
+  "trades": 692
+ },
+ "market|10|search|10": {
+  "total": 54.79156168091252,
+  "stress": 43.69876522236921,
+  "dd": 2.019214879902549,
+  "weeks": 1.0,
+  "members_pos": 1.0,
+  "trades": 1765
+ },
+ "market|10|search|25": {
+  "total": 58.05096795402637,
+  "stress": 46.16154059044022,
+  "dd": 1.8823983718143964,
+  "weeks": 1.0,
+  "members_pos": 1.0,
+  "trades": 4044
+ },
+ "market|10|untouched|5": {
+  "total": -3.954775267067035,
+  "stress": -8.858248303045809,
+  "dd": 8.335007142715808,
+  "weeks": 0.3136,
+  "members_pos": 0.4,
+  "trades": 529
+ },
+ "market|10|untouched|10": {
+  "total": 8.893210161888064,
+  "stress": 1.7962659836325607,
+  "dd": 3.8449022831846955,
+  "weeks": 0.8108,
+  "members_pos": 0.7,
+  "trades": 1453
+ },
+ "market|10|untouched|25": {
+  "total": 25.274170249641042,
+  "stress": 17.70847385612573,
+  "dd": 5.930681519264816,
+  "weeks": 0.9856,
+  "members_pos": 0.8,
+  "trades": 3320
+ },
+ "market|10|fresh|5": {
+  "total": 4.619101847509257,
+  "stress": 4.372304013922964,
+  "dd": 0.6260904810430397,
+  "weeks": null,
+  "members_pos": 1.0,
+  "trades": 33
+ },
+ "market|10|fresh|10": {
+  "total": 3.795702916190382,
+  "stress": 3.3847113630969767,
+  "dd": 1.0632236940200208,
+  "weeks": null,
+  "members_pos": 0.8,
+  "trades": 92
+ },
+ "market|10|fresh|25": {
+  "total": 3.817122396528727,
+  "stress": 3.373275208920067,
+  "dd": 0.4751691221286558,
+  "weeks": null,
+  "members_pos": 0.64,
+  "trades": 208
+ },
+ "limit|5|search|5": {
+  "total": 74.37843317610252,
+  "stress": 57.37549081158811,
+  "dd": 7.484044404194805,
+  "weeks": 0.9996,
+  "members_pos": 1.0,
+  "trades": 1462
+ },
+ "limit|5|search|10": {
+  "total": 49.57837793335656,
+  "stress": 37.08009871413914,
+  "dd": 4.628502051460938,
+  "weeks": 1.0,
+  "members_pos": 1.0,
+  "trades": 2125
+ },
+ "limit|5|search|25": {
+  "total": 56.81911984663724,
+  "stress": 45.136242351280906,
+  "dd": 2.409134812778664,
+  "weeks": 1.0,
+  "members_pos": 1.0,
+  "trades": 5385
+ },
+ "limit|5|untouched|5": {
+  "total": 25.30499509169094,
+  "stress": 12.888524090761162,
+  "dd": 9.881657081222283,
+  "weeks": 0.8894,
+  "members_pos": 1.0,
+  "trades": 1248
+ },
+ "limit|5|untouched|10": {
+  "total": 19.511888254802788,
+  "stress": 10.715477189150905,
+  "dd": 6.268086579531083,
+  "weeks": 0.9528,
+  "members_pos": 0.8,
+  "trades": 1799
+ },
+ "limit|5|untouched|25": {
+  "total": 19.347898808778872,
+  "stress": 11.547724862024593,
+  "dd": 3.581582886496868,
+  "weeks": 0.9824,
+  "members_pos": 0.76,
+  "trades": 4517
+ },
+ "limit|5|fresh|5": {
+  "total": -2.9114575943695415,
+  "stress": -3.7204689605612464,
+  "dd": 3.8905315241268226,
+  "weeks": null,
+  "members_pos": 0.4,
+  "trades": 81
+ },
+ "limit|5|fresh|10": {
+  "total": -0.9489486191228209,
+  "stress": -1.4788523301526593,
+  "dd": 1.438485584001462,
+  "weeks": null,
+  "members_pos": 0.5,
+  "trades": 109
+ },
+ "limit|5|fresh|25": {
+  "total": 1.2840900273636229,
+  "stress": 0.8363812972491815,
+  "dd": 0.9038813876710741,
+  "weeks": null,
+  "members_pos": 0.64,
+  "trades": 272
+ },
+ "limit|10|search|5": {
+  "total": 26.850354999080025,
+  "stress": 21.09990272514176,
+  "dd": 1.5229543926559899,
+  "weeks": 1.0,
+  "members_pos": 1.0,
+  "trades": 973
+ },
+ "limit|10|search|10": {
+  "total": 41.07201262046977,
+  "stress": 36.5736347991331,
+  "dd": 1.8486363737839218,
+  "weeks": 1.0,
+  "members_pos": 1.0,
+  "trades": 1493
+ },
+ "limit|10|search|25": {
+  "total": 47.814680088657234,
+  "stress": 40.921274905933636,
+  "dd": 1.3591028892269463,
+  "weeks": 1.0,
+  "members_pos": 1.0,
+  "trades": 4236
+ },
+ "limit|10|untouched|5": {
+  "total": -3.67961909624457,
+  "stress": -6.90827258250668,
+  "dd": 5.297748810997223,
+  "weeks": 0.187,
+  "members_pos": 0.4,
+  "trades": 728
+ },
+ "limit|10|untouched|10": {
+  "total": 9.974332477847064,
+  "stress": 7.0890774023155085,
+  "dd": 3.4324122947160407,
+  "weeks": 0.9022,
+  "members_pos": 0.7,
+  "trades": 1222
+ },
+ "limit|10|untouched|25": {
+  "total": 16.367262126154934,
+  "stress": 11.842996071698535,
+  "dd": 2.98940161244232,
+  "weeks": 0.9914,
+  "members_pos": 0.76,
+  "trades": 3513
+ },
+ "limit|10|fresh|5": {
+  "total": 1.3136036548606747,
+  "stress": 1.134933041445921,
+  "dd": 0.9881588181595933,
+  "weeks": null,
+  "members_pos": 0.8,
+  "trades": 46
+ },
+ "limit|10|fresh|10": {
+  "total": 1.4852655566226547,
+  "stress": 1.337770836037759,
+  "dd": 0.844232431582735,
+  "weeks": null,
+  "members_pos": 0.8,
+  "trades": 76
+ },
+ "limit|10|fresh|25": {
+  "total": 0.015013066033159106,
+  "stress": -0.25958443366667766,
+  "dd": 1.013570013017168,
+  "weeks": null,
+  "members_pos": 0.52,
+  "trades": 228
+ }
+}

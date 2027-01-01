@@ -1,0 +1,16 @@
+== untouched
+15m alone, 0.5%                       +19.7R ( +9.8%)  DD  7.0R (3.5%)  months positive  65%  worst month  -1.6R  mean/spread 0.40
+3m alone, 0.5%                        +20.6R (+10.3%)  DD  2.9R (1.4%)  months positive  59%  worst month  -1.9R  mean/spread 0.43
+30m limit alone, 0.5%                 +37.6R (+18.8%)  DD  9.8R (4.9%)  months positive  68%  worst month  -4.9R  mean/spread 0.43
+15m + 3m, 0.25% each                  +20.2R (+10.1%)  DD  3.3R (1.7%)  months positive  71%  worst month  -0.9R  mean/spread 0.58
+15m + 3m + 30m limit, 0.25% each      +39.0R (+19.5%)  DD  5.7R (2.9%)  months positive  76%  worst month  -3.1R  mean/spread 0.64
+15m + 3m + 30m limit, 0.167% each     +26.0R (+13.0%)  DD  3.8R (1.9%)  months positive  76%  worst month  -2.1R  mean/spread 0.64
+monthly correlation: 15m and 3m +0.03, 15m and 30m limit +0.01, 3m and 30m limit +0.28, 4h and 30m limit +0.32
+== search
+15m alone, 0.5%                       +21.1R (+10.6%)  DD  3.7R (1.8%)  months positive  67%  worst month  -2.1R  mean/spread 0.40
+3m alone, 0.5%                        +23.4R (+11.7%)  DD  2.9R (1.4%)  months positive  53%  worst month  -2.1R  mean/spread 0.43
+30m limit alone, 0.5%                 +47.1R (+23.6%)  DD  5.4R (2.7%)  months positive  75%  worst month  -4.3R  mean/spread 0.52
+15m + 3m, 0.25% each                  +22.2R (+11.1%)  DD  2.5R (1.2%)  months positive  72%  worst month  -1.2R  mean/spread 0.58
+15m + 3m + 30m limit, 0.25% each      +45.8R (+22.9%)  DD  4.0R (2.0%)  months positive  69%  worst month  -2.0R  mean/spread 0.70
+15m + 3m + 30m limit, 0.167% each     +30.5R (+15.3%)  DD  2.7R (1.3%)  months positive  69%  worst month  -1.4R  mean/spread 0.70
+monthly correlation: 15m and 3m +0.03, 15m and 30m limit +0.16, 3m and 30m limit +0.16, 4h and 30m limit -0.31

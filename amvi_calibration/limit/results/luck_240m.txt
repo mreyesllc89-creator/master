@@ -1,0 +1,7 @@
+chart 240m, 1000 no-skill worlds
+  positive in both halves: real 18.3%; luck alone 15.4% (5%..95%: 9.8..23.7%); 25% of the worlds have at least as many
+  candidates: real 1102; luck alone 874 (494..1524); 24% of the worlds have at least as many
+  with the filter minus inverted: real +27.9 points; luck alone -28.1..+30.6; a gap at least this large either way in 12% of the worlds
+  luck passes: first->second 3.0%, second->first 2.8%, walk-forward 4.4%, group test on the untouched months 2.0%, at least one of the four 9.5%
+  the steadiest candidate of a no-skill world: search window +25.9R (95th percentile +87.0R), worse-half steadiness t 2.06 (95th percentile 2.84); on the untouched months -2.1R
+  it is positive on the untouched months in 40% of the worlds; at base and stressed costs with 50+ trades in 32%; luck earns PAPER-TRADE or better in 7.1%, USABLE or better in 0.8%, RECOMMENDED in 0.0%
